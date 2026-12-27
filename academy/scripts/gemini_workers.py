@@ -19,8 +19,8 @@ import base64, concurrent.futures as cf, io, json, os, struct, sys, threading, t
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 KEY_FILE = "C:/Users/LeMonde/Desktop/Study_Hub_secrets/gemini.key"
 API = "https://generativelanguage.googleapis.com/v1beta"
-IMAGE_MODEL = os.environ.get("SH_IMAGE_MODEL", "gemini-2.5-flash-image")
-TTS_MODEL = os.environ.get("SH_TTS_MODEL", "gemini-2.5-flash-preview-tts")
+IMAGE_MODEL = os.environ.get("SH_IMAGE_MODEL", "gemini-3.1-flash-image")
+TTS_MODEL = os.environ.get("SH_TTS_MODEL", "gemini-3.8-flash-tts")
 VOICE = os.environ.get("SH_VOICE", "Kore")          # female prebuilt voice; set by parameter, never in the text
 DONE = os.path.join(ROOT, "scripts", "gemini_done.json")
 lock = threading.Lock()
@@ -71,7 +71,7 @@ def do_task(t):
     if t["kind"] == "image":
         payload = {"contents": [{"parts": [{"text": t["prompt"]}]}],
                    "generationConfig": {"responseModalities": ["IMAGE"], "imageConfig": {"aspectRatio": t.get("aspect", "16:9")}}}
-        res = call(f"models/{IMAGE_MODEL}:generateContent", payload)
+        res = call(f"models/{t.get('model', IMAGE_MODEL)}:generateContent", payload)
         for part in res["candidates"][0]["content"]["parts"]:
             if "inlineData" in part:
                 save_webp(base64.b64decode(part["inlineData"]["data"]), out)
@@ -81,7 +81,7 @@ def do_task(t):
         payload = {"contents": [{"parts": [{"text": t["text"]}]}],
                    "generationConfig": {"responseModalities": ["AUDIO"],
                                         "speechConfig": {"voiceConfig": {"prebuiltVoiceConfig": {"voiceName": t.get("voice", VOICE)}}}}}
-        res = call(f"models/{TTS_MODEL}:generateContent", payload)
+        res = call(f"models/{t.get('model', TTS_MODEL)}:generateContent", payload)
         part = res["candidates"][0]["content"]["parts"][0]["inlineData"]
         open(out, "wb").write(wav(base64.b64decode(part["data"])))
         return "ok"
