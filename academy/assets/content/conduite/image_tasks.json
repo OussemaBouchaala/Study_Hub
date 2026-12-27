@@ -1,0 +1,134 @@
+[
+ {
+  "kind": "image",
+  "out": "assets/img/gen/conduite/hero_subject.webp",
+  "aspect": "16:9",
+  "prompt": "A bright modern open-plan office in Tunis with a mixed team gathered around a large table covered with sticky notes and a laptop, one person pointing at a wall of coloured cards showing a transformation roadmap, warm Mediterranean light through tall windows Photorealistic, natural light, high detail, 16:9 editorial photograph. No text, no letters, no logos, no watermark, faces not identifiable (people seen from behind, blurred or at a distance)."
+ },
+ {
+  "kind": "image",
+  "out": "assets/img/gen/conduite/m0_hero.webp",
+  "aspect": "16:9",
+  "prompt": "A Tunisian textile factory floor in transition: rows of sewing machines, workers in light blue coats, new tablets mounted on stands next to old paper order sheets pinned on a board, morning light Photorealistic, natural light, high detail, 16:9 editorial photograph. No text, no letters, no logos, no watermark, faces not identifiable (people seen from behind, blurred or at a distance)."
+ },
+ {
+  "kind": "image",
+  "out": "assets/img/gen/conduite/m0_photo_factory.webp",
+  "aspect": "16:9",
+  "prompt": "Close view of an industrial workshop where an old paper logbook lies next to a modern touchscreen terminal on a workbench, shallow depth of field Photorealistic, natural light, high detail, 16:9 editorial photograph. No text, no letters, no logos, no watermark, faces not identifiable (people seen from behind, blurred or at a distance)."
+ },
+ {
+  "kind": "image",
+  "out": "assets/img/gen/conduite/m0_photo_cloud.webp",
+  "aspect": "16:9",
+  "prompt": "Wide aisle of a modern data centre with server racks and cool blue lighting, perspective view, no people Photorealistic, natural light, high detail, 16:9 editorial photograph. No text, no letters, no logos, no watermark, faces not identifiable (people seen from behind, blurred or at a distance)."
+ },
+ {
+  "kind": "image",
+  "out": "assets/img/gen/conduite/m1_hero.webp",
+  "aspect": "16:9",
+  "prompt": "A company town-hall meeting in a large Tunisian conference room: an audience of employees seen from behind facing a speaker standing near a large blank screen, attentive atmosphere Photorealistic, natural light, high detail, 16:9 editorial photograph. No text, no letters, no logos, no watermark, faces not identifiable (people seen from behind, blurred or at a distance)."
+ },
+ {
+  "kind": "image",
+  "out": "assets/img/gen/conduite/m1_photo_townhall.webp",
+  "aspect": "16:9",
+  "prompt": "A manager seen from behind talking with a small group of engineers around a standing table in an open space, gesture of explanation, natural light Photorealistic, natural light, high detail, 16:9 editorial photograph. No text, no letters, no logos, no watermark, faces not identifiable (people seen from behind, blurred or at a distance)."
+ },
+ {
+  "kind": "image",
+  "out": "assets/img/gen/conduite/m1_photo_manager.webp",
+  "aspect": "16:9",
+  "prompt": "Two colleagues in a one-to-one conversation in a glass meeting room, coffee cups on the table, calm and respectful atmosphere, faces turned away from the camera Photorealistic, natural light, high detail, 16:9 editorial photograph. No text, no letters, no logos, no watermark, faces not identifiable (people seen from behind, blurred or at a distance)."
+ },
+ {
+  "kind": "image",
+  "out": "assets/img/gen/conduite/m2_hero.webp",
+  "aspect": "16:9",
+  "prompt": "A night-shift team in a Tunisian industrial plant gathered at the end of a corridor, arms crossed, tense body language, cool industrial lighting, seen from a distance Photorealistic, natural light, high detail, 16:9 editorial photograph. No text, no letters, no logos, no watermark, faces not identifiable (people seen from behind, blurred or at a distance)."
+ },
+ {
+  "kind": "image",
+  "out": "assets/img/gen/conduite/m2_photo_listening.webp",
+  "aspect": "16:9",
+  "prompt": "A listening circle: eight employees sitting on chairs in a circle in a bright room, one person speaking with open hands, seen from above at an angle, faces not visible Photorealistic, natural light, high detail, 16:9 editorial photograph. No text, no letters, no logos, no watermark, faces not identifiable (people seen from behind, blurred or at a distance)."
+ },
+ {
+  "kind": "image",
+  "out": "assets/img/gen/conduite/m2_photo_workshop.webp",
+  "aspect": "16:9",
+  "prompt": "A co-construction workshop: hands placing coloured sticky notes on a large paper wall, markers on the table, close-up on hands Photorealistic, natural light, high detail, 16:9 editorial photograph. No text, no letters, no logos, no watermark, faces not identifiable (people seen from behind, blurred or at a distance)."
+ },
+ {
+  "kind": "image",
+  "out": "assets/img/gen/conduite/m3_hero.webp",
+  "aspect": "16:9",
+  "prompt": "Three paths in a green Tunisian landscape near Zaghouan merging into one road towards a hill at sunrise, symbolic of three models for one journey, wide angle Photorealistic, natural light, high detail, 16:9 editorial photograph. No text, no letters, no logos, no watermark, faces not identifiable (people seen from behind, blurred or at a distance)."
+ },
+ {
+  "kind": "image",
+  "out": "assets/img/gen/conduite/m3_photo_ice.webp",
+  "aspect": "16:9",
+  "prompt": "Macro photograph of an ice cube melting into water and a mould with new ice shapes beside it, symbolic of unfreeze and refreeze, clean light background Photorealistic, natural light, high detail, 16:9 editorial photograph. No text, no letters, no logos, no watermark, faces not identifiable (people seen from behind, blurred or at a distance)."
+ },
+ {
+  "kind": "image",
+  "out": "assets/img/gen/conduite/m3_photo_coalition.webp",
+  "aspect": "16:9",
+  "prompt": "A small team of five people seen from behind walking together in a corridor of a modern office building, determined movement Photorealistic, natural light, high detail, 16:9 editorial photograph. No text, no letters, no logos, no watermark, faces not identifiable (people seen from behind, blurred or at a distance)."
+ },
+ {
+  "kind": "image",
+  "out": "assets/img/gen/conduite/m4_hero.webp",
+  "aspect": "16:9",
+  "prompt": "A consultant's desk with an open notebook, organisational chart sketches drawn with lines and circles (no readable words), a laptop and a cup of Tunisian coffee, top-down view Photorealistic, natural light, high detail, 16:9 editorial photograph. No text, no letters, no logos, no watermark, faces not identifiable (people seen from behind, blurred or at a distance)."
+ },
+ {
+  "kind": "image",
+  "out": "assets/img/gen/conduite/m4_photo_interview.webp",
+  "aspect": "16:9",
+  "prompt": "A semi-structured interview: two people facing each other at a small table, one taking notes in a notebook, recorder on the table, faces out of frame Photorealistic, natural light, high detail, 16:9 editorial photograph. No text, no letters, no logos, no watermark, faces not identifiable (people seen from behind, blurred or at a distance)."
+ },
+ {
+  "kind": "image",
+  "out": "assets/img/gen/conduite/m4_photo_refinery.webp",
+  "aspect": "16:9",
+  "prompt": "An oil refinery at dusk with towers, pipes and flares, wide industrial landscape Photorealistic, natural light, high detail, 16:9 editorial photograph. No text, no letters, no logos, no watermark, faces not identifiable (people seen from behind, blurred or at a distance)."
+ },
+ {
+  "kind": "image",
+  "out": "assets/img/gen/conduite/m4_photo_bus.webp",
+  "aspect": "16:9",
+  "prompt": "A modern city bus depot with a row of buses, early morning, mechanics in the distance Photorealistic, natural light, high detail, 16:9 editorial photograph. No text, no letters, no logos, no watermark, faces not identifiable (people seen from behind, blurred or at a distance)."
+ },
+ {
+  "kind": "image",
+  "out": "assets/img/gen/conduite/m4_photo_bricks.webp",
+  "aspect": "16:9",
+  "prompt": "Colourful plastic construction bricks scattered on a designer's table with a partially built model, macro photography, no brand markings Photorealistic, natural light, high detail, 16:9 editorial photograph. No text, no letters, no logos, no watermark, faces not identifiable (people seen from behind, blurred or at a distance)."
+ },
+ {
+  "kind": "image",
+  "out": "assets/img/gen/conduite/m4_photo_kitchen.webp",
+  "aspect": "16:9",
+  "prompt": "Small kitchen appliances (pressure cooker, coffee machine, iron) arranged on a design studio table with prototype sketches, no brand markings Photorealistic, natural light, high detail, 16:9 editorial photograph. No text, no letters, no logos, no watermark, faces not identifiable (people seen from behind, blurred or at a distance)."
+ },
+ {
+  "kind": "image",
+  "out": "assets/img/gen/conduite/m4_photo_yogurt.webp",
+  "aspect": "16:9",
+  "prompt": "Supermarket dairy aisle with rows of plain yogurt pots without labels, shallow depth of field Photorealistic, natural light, high detail, 16:9 editorial photograph. No text, no letters, no logos, no watermark, faces not identifiable (people seen from behind, blurred or at a distance)."
+ },
+ {
+  "kind": "image",
+  "out": "assets/img/gen/conduite/m5_hero.webp",
+  "aspect": "16:9",
+  "prompt": "A software team in a Tunisian IT services company: developers seen from behind looking at a big screen showing abstract neural network visualisation shapes, evening light, modern office Photorealistic, natural light, high detail, 16:9 editorial photograph. No text, no letters, no logos, no watermark, faces not identifiable (people seen from behind, blurred or at a distance)."
+ },
+ {
+  "kind": "image",
+  "out": "assets/img/gen/conduite/m5_photo_training.webp",
+  "aspect": "16:9",
+  "prompt": "An internal training session: six developers with laptops in a classroom, a trainer near a whiteboard covered with abstract diagrams, seen from the back of the room Photorealistic, natural light, high detail, 16:9 editorial photograph. No text, no letters, no logos, no watermark, faces not identifiable (people seen from behind, blurred or at a distance)."
+ }
+]
