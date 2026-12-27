@@ -1,0 +1,5 @@
+# TD1Planification.pdf  (3 pages)  -> assets/img/cours/planif/td1/pNNN_k.webp
+p001_1.webp | 
+p002_1.webp | Octobre 2026 2 c) Donner les nombres de sites et le nombre de cellules par site ; d) Si le nombre de canaux par cellule est égal à 15. Calculer le nombre de canaux par site et par motif ; e) Si le rayon de la cellule est égal à 500 m, calculer la distance de réutilisation de la fréquence ; f) Déduir
+p003_1.webp | 
+p003_2.webp | 3
