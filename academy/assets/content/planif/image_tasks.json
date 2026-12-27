@@ -1,0 +1,134 @@
+[
+ {
+  "kind": "image",
+  "out": "assets/img/gen/planif/hero.webp",
+  "aspect": "16:9",
+  "prompt": "Photorealistic wide shot at dusk of a mobile telecom tower with three-sector panel antennas on a rooftop above the white houses and blue doors of Sidi Bou Said, Tunisia, the Gulf of Tunis glowing behind, subtle sense of radio coverage, photorealistic, high quality, natural light, no text, no logos, no watermark, no identifiable faces"
+ },
+ {
+  "kind": "image",
+  "out": "assets/img/gen/planif/m0_hero.webp",
+  "aspect": "16:9",
+  "prompt": "Clean editorial illustration on a desk: a notebook with hand-drawn hexagonal cell grid, a scientific calculator, a printed table of numbers and a small model of a lattice antenna tower, warm study lamp, Tunisian student room, photorealistic, high quality, natural light, no text, no logos, no watermark, no identifiable faces"
+ },
+ {
+  "kind": "image",
+  "out": "assets/img/gen/planif/m0_tower_power.webp",
+  "aspect": "16:9",
+  "prompt": "Low-angle photo of a tall lattice GSM tower with sector antennas and microwave dishes, and in the foreground a hand holding a smartphone, Tunis suburb, blue sky, photorealistic, high quality, natural light, no text, no logos, no watermark, no identifiable faces"
+ },
+ {
+  "kind": "image",
+  "out": "assets/img/gen/planif/m0_city_cells.webp",
+  "aspect": "16:9",
+  "prompt": "Aerial drone photo of a dense Tunisian city district (Tunis Lafayette) with several rooftop base station antennas visible, faint translucent hexagonal grid overlay drawn over the city, photorealistic, high quality, natural light, no text, no logos, no watermark, no identifiable faces"
+ },
+ {
+  "kind": "image",
+  "out": "assets/img/gen/planif/m1_hero.webp",
+  "aspect": "16:9",
+  "prompt": "Photorealistic, high quality: a crowded summer seaside festival at dusk in Sousse, Tunisia, many people holding phones up, a telecom mast with antennas visible above the palm trees, warm evening light, no text, no logos, no watermark, faces not identifiable"
+ },
+ {
+  "kind": "image",
+  "out": "assets/img/gen/planif/m1_noc.webp",
+  "aspect": "16:9",
+  "prompt": "Photorealistic, high quality: a mobile network operations centre with a large wall of screens showing coverage maps and network graphs, engineers seen from behind at desks, cool blue lighting, no readable text, no logos, no watermark"
+ },
+ {
+  "kind": "image",
+  "out": "assets/img/gen/planif/m1_drivetest.webp",
+  "aspect": "16:9",
+  "prompt": "Photorealistic, high quality: a white drive-test car with a small roof-mounted GPS and measurement antennas driving along a Tunis avenue with Mediterranean buildings, laptop with signal graphs visible inside through the window, daylight, no text, no logos, no watermark"
+ },
+ {
+  "kind": "image",
+  "out": "assets/img/gen/planif/m2_hero.webp",
+  "aspect": "16:9",
+  "prompt": "Photorealistic, high quality: aerial view of a dense Mediterranean city at golden hour with several rooftop cellular base station masts spread across the neighbourhoods, subtle impression of a repeating pattern, no text, no logos, no watermark"
+ },
+ {
+  "kind": "image",
+  "out": "assets/img/gen/planif/m2_sector_antennas.webp",
+  "aspect": "16:9",
+  "prompt": "Photorealistic, high quality close-up: a steel telecom mast top with three white panel sector antennas mounted at 120 degrees, cables and microwave dish, clear blue sky, no text, no logos, no watermark"
+ },
+ {
+  "kind": "image",
+  "out": "assets/img/gen/planif/m3_hero.webp",
+  "aspect": "16:9",
+  "prompt": "Photorealistic, high quality: two distant cellular towers on hills facing each other across a Tunisian valley at sunset, faint visual suggestion of overlapping radio waves in the air, cinematic, no text, no logos, no watermark"
+ },
+ {
+  "kind": "image",
+  "out": "assets/img/gen/planif/m4_hero.webp",
+  "aspect": "16:9",
+  "prompt": "Photorealistic, high quality: a GSM base station mast with three sector panel antennas on a hill near olive groves in rural Tunisia at golden hour, a small village with white houses in the valley, a person far away holding a phone, sense of distance between tower and user, no text, no logos, no watermark"
+ },
+ {
+  "kind": "image",
+  "out": "assets/img/gen/planif/m4_drive_test.webp",
+  "aspect": "16:9",
+  "prompt": "Photorealistic, high quality: interior of a radio drive-test car in a Tunisian city street, a laptop on the passenger seat showing colourful coverage map traces, measurement phones and a GPS antenna on the dashboard, white buildings and palm trees outside, no readable text, no logos, no watermark"
+ },
+ {
+  "kind": "image",
+  "out": "assets/img/gen/planif/m4_bts_cabinet.webp",
+  "aspect": "16:9",
+  "prompt": "Photorealistic, high quality: open telecom BTS cabinet on a rooftop showing rack-mounted transceiver (TRX) modules, combiners and thick coaxial feeder cables running up to sector antennas, technician gloves on the side, clean industrial detail, no readable text, no logos, no watermark"
+ },
+ {
+  "kind": "image",
+  "out": "assets/img/gen/planif/m5_hero.webp",
+  "aspect": "16:9",
+  "prompt": "Photorealistic, high quality: crowded narrow souk alley of the Sfax medina with people using mobile phones, a rooftop cellular site with three sector antennas visible above the arches, subtle abstract coloured light streaks across the frame suggesting radio signals jumping between frequencies, no text, no logos, no watermark"
+ },
+ {
+  "kind": "image",
+  "out": "assets/img/gen/planif/m6_hero.webp",
+  "aspect": "16:9",
+  "prompt": "Photorealistic, high quality: a radio planning engineer's large monitor showing a colourful coverage and interference heat map over a Mediterranean coastal city with a lake, cell sectors drawn as coloured wedges, dim office with evening light, shallow depth of field, no readable text, no logos, no watermark, no identifiable faces"
+ },
+ {
+  "kind": "image",
+  "out": "assets/img/gen/planif/m7_hero.webp",
+  "aspect": "16:9",
+  "prompt": "Photorealistic, high quality: a North African city at night during Ramadan, families on balconies and in streets holding mobile phones with glowing screens, warm lantern lights, a GSM antenna mast on a rooftop in the background, cinematic, no text, no logos, no watermark, faces not identifiable"
+ },
+ {
+  "kind": "image",
+  "out": "assets/img/gen/planif/m7_rush_hour.webp",
+  "aspect": "16:9",
+  "prompt": "Photorealistic, high quality: aerial view of a busy boulevard in Tunis at evening rush hour, dense cars with headlights, modern office buildings and residential blocks, several rooftop cellular antennas visible, golden hour, no text, no logos, no watermark"
+ },
+ {
+  "kind": "image",
+  "out": "assets/img/gen/planif/m7_callcentre.webp",
+  "aspect": "16:9",
+  "prompt": "Photorealistic, high quality: a modern call centre at busy hour, rows of agents with headsets seen from behind, large wall screen showing an abstract queue graph without readable text, cool lighting, no logos, no watermark, faces not identifiable"
+ },
+ {
+  "kind": "image",
+  "out": "assets/img/gen/planif/m8_hero.webp",
+  "aspect": "16:9",
+  "prompt": "Photorealistic, high quality: an open outdoor GSM base station cabinet at the foot of a lattice tower, transceiver boards in racks, fibre and coaxial cables, technician gloves on the door, sunny Mediterranean suburb background, no text, no logos, no watermark"
+ },
+ {
+  "kind": "image",
+  "out": "assets/img/gen/planif/m8_msc_racks.webp",
+  "aspect": "16:9",
+  "prompt": "Photorealistic, high quality: a telecom switching room with long rows of grey equipment racks, blinking status LEDs, structured cabling in overhead trays, raised floor, cool blue light, no readable text, no logos, no watermark"
+ },
+ {
+  "kind": "image",
+  "out": "assets/img/gen/planif/m9_hero.webp",
+  "aspect": "16:9",
+  "prompt": "Photorealistic, high quality: a car driving on a motorway in Tunisia towards a highway tunnel entrance at dusk, light trails, cellular antenna masts along the road on hills, cinematic wide shot, no text, no logos, no watermark"
+ },
+ {
+  "kind": "image",
+  "out": "assets/img/gen/planif/m9_drivetest.webp",
+  "aspect": "16:9",
+  "prompt": "Photorealistic, high quality: interior of a drive-test car, laptop on the passenger seat showing a map with a coloured route trace and signal charts without readable text, test phones and a GPS antenna on the dashboard, city street of Tunis through the windscreen, no logos, no watermark"
+ }
+]
