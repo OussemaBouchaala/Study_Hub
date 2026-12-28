@@ -17,11 +17,39 @@
   var root = document.documentElement;
   function applyPrefs() {
     root.setAttribute("data-theme", S.get("theme", "parchment"));
-    root.setAttribute("data-font", S.get("font", "serif"));
+    root.setAttribute("data-font", S.get("font", "baloo"));
     root.setAttribute("data-bold", S.get("bold", 0) ? "1" : "0");
     root.style.setProperty("--fs", S.get("fs", 17) + "px");
-    if (subject && subject.accent) root.style.setProperty("--accent", subject.accent);
+    if (S.get("theme", "parchment") === "light") root.style.setProperty("--accent", "#287a17"); /* one green, as in the light theme */
+    else if (subject && subject.accent) root.style.setProperty("--accent", subject.accent); else root.style.removeProperty("--accent");
+    fitBar();
   }
+  /* the top bar folds its controls behind the settings button as soon as they no longer fit (zoom, big text, narrow window) */
+  function fitBar() {
+    var tb = document.querySelector(".topbar"); if (!tb) return;
+    tb.classList.remove("compact");
+    if (tb.scrollWidth > tb.clientWidth + 1) tb.classList.add("compact");
+  }
+  window.addEventListener("resize", fitBar);
+  /* change the text size and keep the paragraph being read at the same place */
+  function setFs(v, x, y) {
+    v = Math.max(13, Math.min(26, v)); if (v === S.get("fs", 17)) return;
+    var a = document.elementFromPoint(x == null ? innerWidth / 2 : x, y == null ? innerHeight / 3 : y), t = a && a.closest("main") ? a.getBoundingClientRect().top : null;
+    S.set("fs", v); applyPrefs();
+    if (t != null) window.scrollBy(0, a.getBoundingClientRect().top - t);
+  }
+  /* A touchpad pinch only magnifies: lines then run off the screen. Over text, it changes the text size instead, so lines
+     wrap again. Pictures keep the normal pinch, and Ctrl + wheel or Ctrl + plus keep the browser zoom (which wraps by itself). */
+  var ctrlHeld = false, pinch = 0;
+  window.addEventListener("keydown", function (e) { if (e.key === "Control") ctrlHeld = true; });
+  window.addEventListener("keyup", function (e) { if (e.key === "Control") ctrlHeld = false; });
+  window.addEventListener("blur", function () { ctrlHeld = false; });
+  window.addEventListener("wheel", function (e) {
+    if (!e.ctrlKey || ctrlHeld || (window.visualViewport && visualViewport.scale > 1.01)) return;
+    if (e.target.closest && e.target.closest("img, svg, canvas, video, .overlay")) return;
+    e.preventDefault(); pinch += e.deltaY;
+    if (Math.abs(pinch) >= 12) { setFs(S.get("fs", 17) + (pinch < 0 ? 1 : -1), e.clientX, e.clientY); pinch = 0; }
+  }, { passive: false });
   applyPrefs();
 
   function el(tag, attrs, html) {
@@ -79,11 +107,11 @@
     sel("sel-lang", T("language"), [["en", "English"], ["fr", "Français"], ["aeb", "تونسي"]], I.lang, function (v) { I.setLang(v); });
     sel("sel-theme", T("theme"), [["light", T("theme_light")], ["dark", T("theme_dark")], ["parchment", T("theme_parchment")]], S.get("theme", "parchment"),
       function (v) { S.set("theme", v); applyPrefs(); });
-    sel("sel-font", T("font"), [["serif", "Source Serif"], ["sans", "Inter"], ["atkinson", "Atkinson Hyperlegible"], ["plex", "IBM Plex Sans Arabic"], ["readex", "Readex Pro"], ["cairo", "Cairo"], ["noto", "Noto Sans Arabic"], ["amiri", "Amiri"]],
-      S.get("font", "serif"), function (v) { S.set("font", v); applyPrefs(); });
+    sel("sel-font", T("font"), [["baloo", "Baloo Bhaijaan 2"], ["serif", "Source Serif"], ["sans", "Inter"], ["atkinson", "Atkinson Hyperlegible"], ["plex", "IBM Plex Sans Arabic"], ["readex", "Readex Pro"], ["cairo", "Cairo"], ["noto", "Noto Sans Arabic"], ["amiri", "Amiri"]],
+      S.get("font", "baloo"), function (v) { S.set("font", v); applyPrefs(); });
     function btn(label, aria, fn) { var b = el("button", { "class": "btn", type: "button", "aria-label": aria }); b.textContent = label; b.addEventListener("click", fn); prefs.appendChild(b); return b; }
-    btn("A-", T("smaller"), function () { S.set("fs", Math.max(13, S.get("fs", 17) - 1)); applyPrefs(); });
-    btn("A+", T("larger"), function () { S.set("fs", Math.min(26, S.get("fs", 17) + 1)); applyPrefs(); });
+    btn("A-", T("smaller"), function () { setFs(S.get("fs", 17) - 1); });
+    btn("A+", T("larger"), function () { setFs(S.get("fs", 17) + 1); });
     var bold = btn(T("bold"), T("bold"), function () { S.set("bold", S.get("bold", 0) ? 0 : 1); applyPrefs(); bold.setAttribute("aria-pressed", S.get("bold", 0) ? "true" : "false"); });
     bold.setAttribute("aria-pressed", S.get("bold", 0) ? "true" : "false");
     var rev = btn(T("review") + " (" + SRS.count(subjectId || null) + ")", T("review"), openReview); rev.id = "btn-review";
@@ -739,6 +767,7 @@
 
   function rebuildChrome() {
     var old = document.querySelector(".topbar"); var tb = buildTopbar(); if (old) old.replaceWith(tb); else body.insertBefore(tb, body.firstChild);
+    fitBar(); if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitBar);
     var sbOld = document.querySelector(".sidebar"); var sb = buildSidebar(); if (sbOld) sbOld.replaceWith(sb); else document.querySelector(".shell").insertBefore(sb, mainEl);
   }
 
