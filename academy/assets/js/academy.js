@@ -431,7 +431,7 @@
       w.appendChild(hd);
       var bd = el("div", { "class": "exo-body" });
       if (b.scan) bd.appendChild(figure({ src: b.scan, caption: b.scanCaption || "", ref: b.source }, "slide"));
-      bd.appendChild(el("div", null, I.tr(b.statement)));
+      bd.appendChild(el("div", { "class": "stmt" }, I.tr(b.statement)));
       (b.blocks || []).forEach(function (x, k) { bd.appendChild(renderBlock(x, "x" + k)); });
       w.appendChild(bd);
       function fold(label, content, extraClass, note) {

@@ -331,3 +331,6 @@ dfn[data-g] { font-style: normal; border-block-end: 2px dotted var(--accent); cu
 .toolbar { display: flex; gap: .5rem; flex-wrap: wrap; margin-block: 1rem; }
 
 .img-pending { min-block-size: 140px; display: flex; align-items: center; justify-content: center; text-align: center; padding: 1rem; background: repeating-linear-gradient(45deg, var(--surface-2), var(--surface-2) 10px, var(--surface) 10px, var(--surface) 20px); color: var(--ink-2); font-family: var(--font-ui); font-size: .85rem; }
+
+/* exam statements: keep the line breaks typed in the data */
+.exo .stmt { white-space: pre-line; }
