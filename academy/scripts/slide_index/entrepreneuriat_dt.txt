@@ -1,0 +1,68 @@
+# DESIGN THINKING_INSAT2026.pdf  (35 pages)  -> assets/img/cours/entrepreneuriat/dt/pNNN_k.webp
+p001_1.webp | Création d’Entreprise Design Thinking & Innovation Dr. Naouel ABDELMOULA
+p002_1.webp | 
+p003_1.webp | Innovation rigide VS Innovation organique Innovation rigide (planification stricte) • Industrie automobile traditionnelle : développement d’un nouveau modèle avec un plan figé sur plusieurs années, sans possibilité d’adapter le design selon le retour des clients avant la sortie. • Projet informatiqu
+p004_1.webp | 
+p004_2.webp | 
+p004_3.webp | 
+p005_1.webp | Programme • Etape1. Empathie & Définir – Origine et apparition du design thinking – Les étapes du DT – Etape1: L’empathie – Etape2: La définition • Etape 2. Idéation – La créativité – Les 10 types d’innovation – Les techniques de créativité – Génération de solution • Etape 3. Prototype et test – Qu’
+p006_1.webp | Innovation : Comparaison des Approches 📏Planification rigide Approche où tout est défini à l’avance, peu de place pour l’imprévu ou la créativité spontanée. 🌱Durabilité • Réduire les impacts négatifs, • Limiter la consommation et • ralentir les dégâts. 🌿Émergence organique Créer un cadre (fablab, ha
+p007_1.webp | 
+p008_1.webp | Etape (comprendre le
+p008_2.webp | 1. L’Empathie besoin du consommateur)
+p008_3.webp | 
+p008_4.webp | 
+p008_5.webp | Plutôt que de commencer par une nouvelle technologie brillante, nous commençons par essayer d’établir une empathie profonde et personnelle avec nos utilisateurs pour déterminer leurs besoins et leurs désirs. Pour cela nous devons remplir ces deux cases: Nos utilisateurs ont besoin d’un meilleur moye
+p009_1.webp | 
+p009_2.webp | 1. La carte d’empathie (Empathy Map) Elle permet de mieux comprendre l’utilisateur à travers ce qu’il dit, pense, fait et ressent. Objectif : comprendre ses besoins, ses émotions, ses frustrations et ses motivations.
+p010_1.webp | 
+p010_2.webp | 
+p011_1.webp | 
+p011_2.webp | Il décrit les étapes vécues par l’utilisateur lorsqu’il cherche à atteindre un objectif, ainsi que se actions, ses émotions et les difficultés rencontrées. Objectif : identifier les points de friction et les opportunités d’amélioration tout au long de l’expérience.
+p012_1.webp | 
+p012_2.webp | 
+p012_3.webp | 
+p013_1.webp | 
+p013_2.webp | 
+p013_3.webp | 
+p014_1.webp | 
+p014_2.webp | 2. Le persona Il représente un profil d’utilisateur type, construit à partir des données recueillies : caractéristiques, objectifs, besoins, comportements et difficultés. Objectif : donner un visage concret au public cible et éviter de concevoir une solution pour un utilisateur abstrait.
+p015_1.webp | Etape 2. Définir Les Outils
+p016_1.webp | Définir
+p017_1.webp | 2. Le HMW — How Might We? (Comment pourrions-nous… ?) Le HMW transforme le problème formulé dans le POV en une question ouverte qui stimule la créativité et la recherche de solutions. En français, on peut le traduire par : « Comment pourrions-nous… ? » Une bonne question HMW doit être : • Centrée su
+p018_1.webp | 
+p018_2.webp | 
+p018_3.webp | 
+p019_1.webp | 
+p020_1.webp | 
+p020_2.webp | 
+p020_3.webp | 
+p020_4.webp | 
+p021_1.webp | 
+p022_1.webp | 
+p022_2.webp | • La créativité • Les 10 types d’innovation • Les techniques de créativité C’est la phase où tout est permis (ou presque) les idées les plus
+p023_1.webp | 
+p023_2.webp | 
+p023_3.webp | 
+p024_1.webp | 
+p025_1.webp | LA ROUE DE LA FAISABILITÉ
+p026_1.webp | 
+p027_1.webp | BUSINESS MODEL CANEVAS Your GOALs: UNIQUE, SCALABLE, PROFITABLE
+p028_1.webp | 
+p028_2.webp | 
+p028_3.webp | 
+p028_4.webp | 
+p028_5.webp | 
+p028_6.webp | 
+p028_7.webp | 
+p029_1.webp | The Lean Canvas Conçu pour: Conçu par: Date: Version: Problème Alternatives existantes Coûts Solution Indicateurs de performance Proposition de valeur unique Votre « Pitch » Avantage compétitif Canaux Segments de clientèles Utilisateurs pionniers Revenus Quels sont les 3 principaux problèmes ou beso
+p030_1.webp | VALUE PROPOSITION CANEVAS (VPC) Roue de la faisabilité et VPC
+p031_1.webp | 
+p031_2.webp | 
+p031_3.webp | 
+p031_4.webp | 
+p032_1.webp | 
+p032_2.webp | 
+p033_1.webp | 
+p034_1.webp | 
+p035_1.webp | Story bord Quick & dirty Lego Service bluprint

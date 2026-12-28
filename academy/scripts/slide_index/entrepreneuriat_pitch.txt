@@ -1,0 +1,13 @@
+# TemplatePitching_INSAT2025.pdf  (12 pages)  -> assets/img/cours/entrepreneuriat/pitch/pNNN_k.webp
+p001_1.webp | DESIGN THINKING & INNOVATION RESPONSABLE DU COURS: DR. NAOUEL ABDELMOULA
+p002_1.webp | Durée de Pitching : 10 min maximum (Le dépassement est strictement non autorisé) Participation souhaitable de tous les membres de l’équipe du projet lors du Pitching ou de la séance QA (La non-participation de certains membres n’est pas tolérée) Langue de speech : Français, Anglais, Tunisien Respect
+p003_1.webp | •Données chiffrées (locale, nationale ou sectorielle) •Impact DDRSE direct (ODD concernés) •Population affectée Impact DDRSE
+p004_1.webp | •Fonctionnement en 3 points maximum •Technologie clé + briques low/hi-tech •Pourquoi cette solution est plus durable / régénérative Dr. Naouel Abdelmoula Innovation & Design Thinking
+p005_1.webp | •3 insights terrain (interviews, observations) •besoins prioritaires (classés 1 – 2 – 3) •courbe douleur / gain Dr. Naouel Abdelmoula Concurrence & USP / Adoption sociale
+p006_1.webp | •Proposition de valeur monétaire •Mécanisme de revenus •Coûts principaux •Parties prenantes clés de la chaîne de valeur Dr. Naouel Abdelmoula
+p007_1.webp | •Formulation en une phrase : « Pour… qui…, notre solution… contrairement à… » •3 bénéfices clés •1 élément différenciant (USP) Dr. Naouel Abdelmoula USP & innovation
+p008_1.webp | •Carte simple : utilisateur final, bénéficiaire, payeur, partenaires •Leur rôle dans adoption / implémentation Adoption sociale
+p009_1.webp | Prototype / POC •Schéma du prototype •Maquette / croquis / architecture •Features v0
+p010_1.webp | ACV / Empreinte carbone •Description rapide du cycle de vie (matières – usage – fin de vie) •Analyse qualitative (faible énergie, matériaux recyclables) •Risques environnementaux + solutions
+p011_1.webp | CONFORMITÉ & NORMES • Normes nationales/internationales pertinentes (ISO, safety, data, IA…) • Contraintes légales • Risques réglementaires Dr. Naouel Abdelmoula
+p012_1.webp | Membre Membre Membre Membre Membre

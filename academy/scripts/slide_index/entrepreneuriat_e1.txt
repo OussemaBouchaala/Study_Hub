@@ -1,0 +1,6 @@
+# Etape 1_ Empathie.pdf  (5 pages)  -> assets/img/cours/entrepreneuriat/e1/pNNN_k.webp
+p001_1.webp | ETAPE 1. L’EMPATHIE Comprendre le besoin du consommateur
+p002_1.webp | Plutôt que de commencer par une nouvelle technologie brillante, nous commençons par essayer d’établir une empathie profonde et personnelle avec nos utilisateurs pour déterminer leurs besoins et leurs désirs. Pour cela nous devons remplir ces deux cases: Nos utilisateurs ont besoin d’un meilleur moye
+p003_1.webp | 1. La carte d’empathie (Empathy Map) Elle permet de mieux comprendre l’utilisateur à travers ce qu’il dit, pense, fait et ressent. Objectif : comprendre ses besoins, ses émotions, ses frustrations et ses motivations.
+p004_1.webp | 2. Le persona Il représente un profil d’utilisateur type, construit à partir des données recueillies : caractéristiques, objectifs, besoins, comportements et difficultés. Objectif : donner un visage concret au public cible et éviter de concevoir une solution pour un utilisateur abstrait.
+p005_1.webp | 3. Le parcours utilisateur (User Journey Map) Il décrit les étapes vécues par l’utilisateur lorsqu’il cherche à atteindre un objectif, ainsi que ses actions, ses émotions et les difficultés rencontrées. Objectif : identifier les points de friction et les opportunités

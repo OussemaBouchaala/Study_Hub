@@ -1,0 +1,86 @@
+[
+  {
+    "kind": "image",
+    "out": "assets/img/gen/entrepreneuriat/hero.webp",
+    "aspect": "16:9",
+    "prompt": "Photorealistic, warm editorial photography of a modern Tunisian engineering innovation studio in Tunis: a wooden table covered with sticky notes, hand-drawn journey sketches, a small solar electronics prototype and notebooks, warm amber sunlight through tall windows, shallow depth of field, no text, no logos, no identifiable faces"
+  },
+  {
+    "kind": "image",
+    "out": "assets/img/gen/entrepreneuriat/m0_hero.webp",
+    "aspect": "16:9",
+    "prompt": "Photorealistic editorial photo of a sunlit university fablab workshop in Tunisia with a workbench, electronics kits, sketching boards and sustainable design materials, warm amber light, clean composition, no text, no logos, no identifiable faces"
+  },
+  {
+    "kind": "image",
+    "out": "assets/img/gen/entrepreneuriat/m0_organic.webp",
+    "aspect": "16:9",
+    "prompt": "Clean editorial illustration contrasting a rigid grey concrete maze on the left with a vibrant sunlit terraced Mediterranean garden and workshop on the right, warm amber and teal palette, no text, no logos"
+  },
+  {
+    "kind": "image",
+    "out": "assets/img/gen/entrepreneuriat/m1_hero.webp",
+    "aspect": "16:9",
+    "prompt": "Photorealistic landscape photography of a quiet Tunisian mountain village in Kasserine at dusk, stone houses, olive trees, winding dirt road and distant hills, atmospheric golden hour light, no text, no logos, no faces"
+  },
+  {
+    "kind": "image",
+    "out": "assets/img/gen/entrepreneuriat/m1_interview.webp",
+    "aspect": "16:9",
+    "prompt": "Photorealistic close-up editorial shot of an open field notebook with rough hand sketches, a pen, and two glasses of mint tea on a wooden cafe table in Tunisia, warm natural daylight, no readable text, no logos"
+  },
+  {
+    "kind": "image",
+    "out": "assets/img/gen/entrepreneuriat/m2_hero.webp",
+    "aspect": "16:9",
+    "prompt": "Photorealistic overhead shot of a design studio table with colour-coded sticky notes grouped into clusters, wooden compass, ruler and coffee cup, warm amber tone, no readable text, no logos"
+  },
+  {
+    "kind": "image",
+    "out": "assets/img/gen/entrepreneuriat/m2_benchmark.webp",
+    "aspect": "16:9",
+    "prompt": "Clean editorial illustration of a modern compass and balance scale surrounded by abstract geometric product cards on a warm cream desk, amber and blue accents, no text, no logos"
+  },
+  {
+    "kind": "image",
+    "out": "assets/img/gen/entrepreneuriat/m3_hero.webp",
+    "aspect": "16:9",
+    "prompt": "Photorealistic editorial photo of a creative brainstorming wall covered with bright amber, teal and blue blank sticky notes arranged in a diamond pattern in a sunlit studio, shallow depth of field, no text, no logos"
+  },
+  {
+    "kind": "image",
+    "out": "assets/img/gen/entrepreneuriat/m3_feasibility.webp",
+    "aspect": "16:9",
+    "prompt": "Clean architectural still life of three translucent overlapping coloured glass discs in blue, amber and teal resting on a white drafting table with soft sunlit shadows, no text, no logos"
+  },
+  {
+    "kind": "image",
+    "out": "assets/img/gen/entrepreneuriat/m4_hero.webp",
+    "aspect": "16:9",
+    "prompt": "Photorealistic editorial photo of a startup founder desk in Tunis with a grid canvas sheet, calculator, small hardware components and a laptop seen from behind, warm amber lighting, no readable text, no logos"
+  },
+  {
+    "kind": "image",
+    "out": "assets/img/gen/entrepreneuriat/m4_ecosystem.webp",
+    "aspect": "16:9",
+    "prompt": "Clean editorial illustration of a small Tunisian town hall, a solar hillside relay tower, a clinic and mountain cottages linked by soft glowing amber radio arcs at twilight, no text, no logos"
+  },
+  {
+    "kind": "image",
+    "out": "assets/img/gen/entrepreneuriat/m5_hero.webp",
+    "aspect": "16:9",
+    "prompt": "Photorealistic editorial photo of a university auditorium stage with a warm amber spotlight illuminating a sleek podium and a blank projection screen, empty seats in soft focus, no text, no logos, no people"
+  },
+  {
+    "kind": "image",
+    "out": "assets/img/gen/entrepreneuriat/m5_prototype.webp",
+    "aspect": "16:9",
+    "prompt": "Photorealistic close-up of a low-cost hardware prototype on an electronics workbench: a small weatherproof enclosure with three tactile coloured pushbuttons, a tiny solar panel, breadboard wires and a multimeter, warm workshop lighting, no readable text, no logos"
+  },
+  {
+    "kind": "image",
+    "out": "assets/img/gen/entrepreneuriat/m5_lca.webp",
+    "aspect": "16:9",
+    "prompt": "Clean editorial illustration of a circular product lifecycle showing raw minerals, a small solar circuit board, a cargo ship, a sunny hillside and a recycling workshop connected in a smooth loop, warm amber and green palette, no text, no logos"
+  }
+]
