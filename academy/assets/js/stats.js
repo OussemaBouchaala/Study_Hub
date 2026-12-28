@@ -5,9 +5,9 @@
   var CFG = window.SHGameNet || {}, I = window.SHI18n, C = window.SHCurriculum, body = document.body;
   if (!CFG.url || !CFG.key) return;
   var W = {
-    fr: { admin: "Espace admin", mail: "E-mail", pass: "Mot de passe", enter: "Entrer", close: "Fermer", out: "Se déconnecter", bad: "E-mail ou mot de passe incorrect.", no: "Ce compte n'est pas administrateur.", net: "Connexion impossible. Réessayez.", now: "Actifs maintenant", today: "Aujourd'hui", week: "7 derniers jours", total: "Depuis le début", subject: "Matière", home: "Accueil et pages communes", game: "Jeu", days: "Visiteurs par jour", note: "Un visiteur = un navigateur. La même personne sur téléphone et ordinateur compte deux fois. Actif = page ouverte dans les 2 dernières minutes." },
-    en: { admin: "Admin area", mail: "E-mail", pass: "Password", enter: "Sign in", close: "Close", out: "Sign out", bad: "Wrong e-mail or password.", no: "This account is not an administrator.", net: "Cannot connect. Try again.", now: "Active now", today: "Today", week: "Last 7 days", total: "Since the start", subject: "Subject", home: "Home and shared pages", game: "Game", days: "Visitors per day", note: "One visitor = one browser. The same person on a phone and a computer counts twice. Active = page open in the last 2 minutes." },
-    aeb: { admin: "فضاء الأدمين", mail: "الإيميل", pass: "كلمة السر", enter: "ادخل", close: "سكّر", out: "اخرج", bad: "الإيميل ولّا كلمة السر غالطين.", no: "الحساب هذا موش أدمين.", net: "ما نجّمناش نتّصلو. عاود جرّب.", now: "موجودين توّا", today: "اليوم", week: "آخر 7 أيام", total: "من الأوّل", subject: "المادة", home: "الصفحة الأولى والصفحات المشتركة", game: "اللعبة", days: "الزوّار كل يوم", note: "زائر = متصفّح واحد. نفس الشخص على التليفون والحاسوب يتحسب مرّتين. موجود = الصفحة محلولة في آخر دقيقتين." }
+    fr: { admin: "Espace admin", mail: "Nom d'utilisateur", pass: "Mot de passe", enter: "Entrer", close: "Fermer", out: "Se déconnecter", bad: "Nom d'utilisateur ou mot de passe incorrect.", no: "Ce compte n'est pas administrateur.", net: "Connexion impossible. Réessayez.", now: "Actifs maintenant", today: "Aujourd'hui", week: "7 derniers jours", total: "Depuis le début", subject: "Matière", home: "Accueil et pages communes", game: "Jeu", days: "Visiteurs par jour", note: "Un visiteur = un navigateur. La même personne sur téléphone et ordinateur compte deux fois. Actif = page ouverte dans les 2 dernières minutes." },
+    en: { admin: "Admin area", mail: "Username", pass: "Password", enter: "Sign in", close: "Close", out: "Sign out", bad: "Wrong username or password.", no: "This account is not an administrator.", net: "Cannot connect. Try again.", now: "Active now", today: "Today", week: "Last 7 days", total: "Since the start", subject: "Subject", home: "Home and shared pages", game: "Game", days: "Visitors per day", note: "One visitor = one browser. The same person on a phone and a computer counts twice. Active = page open in the last 2 minutes." },
+    aeb: { admin: "فضاء الأدمين", mail: "إسم المستعمل", pass: "كلمة السر", enter: "ادخل", close: "سكّر", out: "اخرج", bad: "الإسم ولّا كلمة السر غالطين.", no: "الحساب هذا موش أدمين.", net: "ما نجّمناش نتّصلو. عاود جرّب.", now: "موجودين توّا", today: "اليوم", week: "آخر 7 أيام", total: "من الأوّل", subject: "المادة", home: "الصفحة الأولى والصفحات المشتركة", game: "اللعبة", days: "الزوّار كل يوم", note: "زائر = متصفّح واحد. نفس الشخص على التليفون والحاسوب يتحسب مرّتين. موجود = الصفحة محلولة في آخر دقيقتين." }
   };
   function T(k) { return (W[I.lang] || W.en)[k]; }
   function api(path, data, token) {
@@ -44,14 +44,16 @@
   function card() { box.innerHTML = ""; var c = el("div", "card ad-card"), h = el("div", "ad-head"), x = el("button", "btn", T("close")); x.type = "button"; x.onclick = close; h.appendChild(el("h2", null, T("admin"))); h.appendChild(x); c.appendChild(h); box.appendChild(c); return c; }
   function login(msg) {
     clearInterval(timer); var c = card(), f = el("form", "ad-form"), m, p;
-    [["mail", "email", "username"], ["pass", "password", "current-password"]].forEach(function (x) { var l = el("label", null, T(x[0])), i = el("input"); i.type = x[1]; i.required = true; i.autocomplete = x[2]; i.dir = "ltr"; l.appendChild(i); f.appendChild(l); if (x[0] === "mail") m = i; else p = i; });
+    [["mail", "text", "username"], ["pass", "password", "current-password"]].forEach(function (x) { var l = el("label", null, T(x[0])), i = el("input"); i.type = x[1]; i.required = true; i.autocomplete = x[2]; i.dir = "ltr"; i.autocapitalize = "none"; i.spellcheck = false; l.appendChild(i); f.appendChild(l); if (x[0] === "mail") m = i; else p = i; });
     var er = el("p", "ad-msg", msg); er.setAttribute("role", "alert"); var b = el("button", "btn primary", T("enter")); f.appendChild(er); f.appendChild(b); c.appendChild(f); m.focus();
     f.onsubmit = function (e) {
       e.preventDefault(); b.disabled = true; er.textContent = "";
-      api("/auth/v1/token?grant_type=password", { email: m.value.trim(), password: p.value }).then(function (r) { return r.json().then(function (j) { if (!r.ok || !j.access_token) { b.disabled = false; er.textContent = r.status >= 500 || r.status === 429 ? T("net") : T("bad"); p.value = ""; return; } keep(j.access_token); load(); }); })
+      api("/auth/v1/token?grant_type=password", { email: user(m.value), password: p.value }).then(function (r) { return r.json().then(function (j) { if (!r.ok || !j.access_token) { b.disabled = false; er.textContent = r.status >= 500 || r.status === 429 ? T("net") : T("bad"); p.value = ""; return; } keep(j.access_token); load(); }); })
         .catch(function () { b.disabled = false; er.textContent = T("net"); });
     };
   }
+  /* the sign-in service wants an address: a username becomes name@studyhub.example (a domain that cannot exist, no mail is ever sent) */
+  function user(v) { v = v.trim().toLowerCase(); return v.indexOf("@") < 0 ? v + "@studyhub.example" : v; }
   function load() {
     api("/rest/v1/rpc/visit_stats", {}, tok).then(function (r) {
       if (!box) return; if (r.status === 401) { keep(null); login(""); return; } if (r.status === 403) { keep(null); login(T("no")); return; } if (!r.ok) throw 0;
