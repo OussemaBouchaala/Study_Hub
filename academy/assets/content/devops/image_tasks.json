@@ -4,59 +4,5 @@
     "out": "assets/img/gen/devops/hero.webp",
     "aspect": "16:9",
     "prompt": "Editorial architectural illustration of a modern cloud operations and software engineering bridge in warm amber and copper tones, glowing server racks connected by clean geometric light pathways to developer workstations, crisp minimalist aesthetic, no text, no logos, no watermark"
-  },
-  {
-    "kind": "image",
-    "out": "assets/img/gen/devops/m0_hero.webp",
-    "aspect": "16:9",
-    "prompt": "Photorealistic modern Tunisian fintech engineering office in Tunis at dusk, developers and operations engineers collaborating around shared glass whiteboards and clean monitoring screens, warm lighting, natural candid atmosphere, no text, no logos, no identifiable faces"
-  },
-  {
-    "kind": "image",
-    "out": "assets/img/gen/devops/m1_hero.webp",
-    "aspect": "16:9",
-    "prompt": "Clean editorial illustration of an automated software assembly conveyor pipeline moving glowing code packages through testing gates into cloud deployment chambers, warm copper and slate palette, isometric minimalist style, no text, no logos"
-  },
-  {
-    "kind": "image",
-    "out": "assets/img/gen/devops/m2_hero.webp",
-    "aspect": "16:9",
-    "prompt": "Photorealistic aerial view of a busy Mediterranean container port at Rades Tunisia at golden hour, standardized colorful shipping containers stacked neatly on a vessel, symbolizing software container portability, crisp daylight, no text, no logos"
-  },
-  {
-    "kind": "image",
-    "out": "assets/img/gen/devops/m3_hero.webp",
-    "aspect": "16:9",
-    "prompt": "Clean editorial illustration of a high-tech harbor control tower orchestrating dozens of glowing modular containers across interconnected server islands, warm amber and teal palette, no text, no logos"
-  },
-  {
-    "kind": "image",
-    "out": "assets/img/gen/devops/m4_hero.webp",
-    "aspect": "16:9",
-    "prompt": "Photorealistic view of a modern multi-lane highway interchange at night with smooth light trails shifting seamlessly from one lane to another, symbolizing zero-downtime blue-green and canary traffic routing, no text, no logos"
-  },
-  {
-    "kind": "image",
-    "out": "assets/img/gen/devops/m5_hero.webp",
-    "aspect": "16:9",
-    "prompt": "Clean editorial illustration of architectural blueprints transforming automatically into identical modular data center buildings, warm copper and blueprint blue tones, crisp vector-like lighting, no text, no logos"
-  },
-  {
-    "kind": "image",
-    "out": "assets/img/gen/devops/m6_hero.webp",
-    "aspect": "16:9",
-    "prompt": "Photorealistic modern network operations control room with dark-mode observability graphs, glowing time-series curves and calm green status indicators on curved displays, warm ambient accents, no readable text, no logos"
-  },
-  {
-    "kind": "image",
-    "out": "assets/img/gen/devops/m2_containers.webp",
-    "aspect": "16:9",
-    "prompt": "Clean technical editorial cutaway illustration comparing a heavy layered building with separate foundations versus lightweight modular apartments sharing a single strong foundation, warm copper and blue tones, no text, no labels"
-  },
-  {
-    "kind": "image",
-    "out": "assets/img/gen/devops/m5_datacenter.webp",
-    "aspect": "16:9",
-    "prompt": "Photorealistic symmetric corridor of a modern cloud data center with neat rows of server racks, warm amber and cool blue LED strips, clean cable management, no text, no logos"
   }
 ]

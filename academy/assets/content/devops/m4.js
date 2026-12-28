@@ -32,11 +32,48 @@
     };
   };
   var OK = ["Correct.", "Correct.", "صحيح."];
-  var pg = function (id, sub, blocks) { SHContent.page("devops.m4." + id, { subtitle: X(sub), blocks: blocks }); };
+  var JU = function (a) { return [{ t: "h3", text: { en: "Justification and sources", fr: "Justification et sources" } }, { t: "list", items: a.map(function (v) { return { en: v[0], fr: v[1] }; }) }]; };
+  var pg = function (id, sub, blocks, video) { var d = { subtitle: X(sub), blocks: blocks }; if (video) d.video = video; SHContent.page("devops.m4." + id, d); };
+  /* ---------- drawing helpers of the short narrated videos ---------- */
+  var VK = (function () {
+    var K = { ink: "#1B2430", blue: "#0072B2", orange: "#E69F00", green: "#009E73", red: "#D55E00", sky: "#56B4E9", pink: "#CC79A7", yellow: "#F0E442", grey: "#66758A", pale: "#DDE5EE", white: "#FFFFFF" }, lg = "en";
+    K.W = function (en, fr, ar) { return lg === "en" ? en : lg === "fr" ? fr : ar; };
+    K.T = function (x, y, s, o) { o = o || {}; var ar = /[\u0600-\u06FF]/.test(s), dir = "";
+      /* Arabic label: right to left, with Latin words and numbers isolated */
+      if (ar) { dir = ' direction="rtl"'; s = String(s).replace(/[A-Za-z0-9\u2212+](?:[A-Za-z0-9 .=\u00D7\u2212+%\/-]*[A-Za-z0-9%])?/g, "\u2066$&\u2069"); }
+      return '<text x="' + x + '" y="' + y + '"' + dir + ' font-size="' + (o.s || 22) + '" font-weight="' + (o.w || 600) + '" fill="' + (o.f === K.orange ? "#9A6000" : o.f || K.ink) + '" text-anchor="' + (o.a || "middle") + '">' + s + "</text>"; };
+    K.R = function (x, y, w, h, o) { o = o || {}; return '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="' + (o.r == null ? 8 : o.r) + '" fill="' + (o.f || "none") + '" stroke="' + (o.k || "none") + '" stroke-width="' + (o.w || 2) + '"' + (o.d ? ' stroke-dasharray="' + o.d + '"' : "") + (o.o ? ' opacity="' + o.o + '"' : "") + (o.c ? ' class="' + o.c + '"' : "") + "/>"; };
+    K.O = function (x, y, r, o) { o = o || {}; return '<circle cx="' + x + '" cy="' + y + '" r="' + r + '" fill="' + (o.f || "none") + '" stroke="' + (o.k || "none") + '" stroke-width="' + (o.w || 2) + '"' + (o.d ? ' stroke-dasharray="' + o.d + '"' : "") + (o.o ? ' opacity="' + o.o + '"' : "") + (o.c ? ' class="' + o.c + '"' : "") + "/>"; };
+    K.L = function (x1, y1, x2, y2, o) { o = o || {}; return '<line x1="' + x1 + '" y1="' + y1 + '" x2="' + x2 + '" y2="' + y2 + '" stroke="' + (o.k || K.ink) + '" stroke-width="' + (o.w || 3) + '" stroke-linecap="round"' + (o.d ? ' stroke-dasharray="' + o.d + '"' : "") + (o.c ? ' class="' + o.c + '"' : "") + "/>"; };
+    K.P = function (d, o) { o = o || {}; return '<path d="' + d + '" fill="' + (o.f || "none") + '" stroke="' + (o.k || "none") + '" stroke-width="' + (o.w || 3) + '" stroke-linejoin="round" stroke-linecap="round"' + (o.d ? ' stroke-dasharray="' + o.d + '"' : "") + (o.c ? ' class="' + o.c + '"' : "") + (o.o ? ' opacity="' + o.o + '"' : "") + "/>"; };
+    /* arrow: line plus head, no marker so no id is needed */
+    K.A = function (x1, y1, x2, y2, o) { o = o || {}; var w = o.w || 4, h = w * 3, t = Math.atan2(y2 - y1, x2 - x1), c = Math.cos(t), s = Math.sin(t), bx = x2 - h * c, by = y2 - h * s, n = function (v) { return v.toFixed(1); };
+      return K.L(n(x1), n(y1), n(bx), n(by), { k: o.k, w: w, c: o.c }) + '<polygon points="' + n(x2) + "," + n(y2) + " " + n(bx - h * 0.6 * s) + "," + n(by + h * 0.6 * c) + " " + n(bx + h * 0.6 * s) + "," + n(by - h * 0.6 * c) + '" fill="' + (o.k || K.ink) + '"/>'; };
+    /* fade in after a delay; the static state is the final one */
+    K.I = function (s, delay, dur) { delay = delay || 0; dur = dur || 0.7; var t = delay + dur; return '<g><animate attributeName="opacity" values="0;0;1" keyTimes="0;' + (delay / t).toFixed(3) + ';1" dur="' + t + 's" fill="freeze"/>' + s + "</g>"; };
+    /* move from (x0,y0) to (x1,y1) once; content is drawn around 0,0 */
+    K.M = function (s, x0, y0, x1, y1, dur, delay) { delay = delay || 0; var t = delay + dur; return '<g transform="translate(' + x1 + " " + y1 + ')"><animateTransform attributeName="transform" type="translate" values="' + x0 + " " + y0 + ";" + x0 + " " + y0 + ";" + x1 + " " + y1 + '" keyTimes="0;' + (delay / t).toFixed(3) + ';1" dur="' + t + 's" fill="freeze"/>' + s + "</g>"; };
+    /* travel along a path for ever */
+    K.F = function (s, d, dur, begin) { return "<g>" + s + '<animateMotion path="' + d + '" dur="' + dur + 's" begin="' + (begin || 0) + 's" repeatCount="indefinite"/></g>'; };
+    K.G = function (x, y, s) { return '<g transform="translate(' + x + " " + y + ')">' + s + "</g>"; };
+    /* antenna mast and phone */
+    K.mast = function (x, y, col, k) { k = k || 1; return '<g transform="translate(' + x + " " + y + ") scale(" + k + ')">' + K.P("M-16 40 L0 -30 L16 40 M-10 14 H10 M-13 28 H13", { k: col || K.ink, w: 4 }) + K.R(-14, -46, 8, 26, { f: col || K.ink, r: 2 }) + K.R(6, -46, 8, 26, { f: col || K.ink, r: 2 }) + "</g>"; };
+    K.phone = function (x, y, col, k) { k = k || 1; return '<g transform="translate(' + x + " " + y + ") scale(" + k + ')">' + K.R(-13, -24, 26, 48, { f: col || K.ink, r: 6 }) + K.R(-9, -17, 18, 31, { f: K.white, r: 2 }) + "</g>"; };
+    var S = function (b) { return '<svg viewBox="0 0 800 450" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI, Arial, sans-serif"><rect width="800" height="450" rx="14" fill="#F7F9FC"/>' + b + "</svg>"; };
+    /* rows: [draw function, ms, en, fr, aeb] */
+    K.make = function (title, rows) {
+      return { title: X(title), frames: rows.map(function (r) {
+        var o = {}; ["en", "fr", "aeb"].forEach(function (l) { lg = l; o[l] = S(r[0]()); });
+        return { svg: o.en === o.fr && o.en === o.aeb ? o.en : o, say: { en: r[2], fr: r[3], aeb: r[4] }, ms: r[1] };
+      }) };
+    };
+    return K;
+  })();
+  /* ---------- end of video helpers ---------- */
 
   /* ---------- p01 story ---------- */
   pg("p01", ["How to replace version 1 with version 2 without dropping a single user", "Comment remplacer v1 par v2 sans perdre un seul utilisateur", "كيفاش نبدّلو النسخة القديمة بالجديدة بلا ما نوقّفو الخدمة"], [
-    { t: "hero", src: "assets/img/gen/devops/m4_hero.webp", title: X(["Deployment strategies", "Stratégies de déploiement", "استراتيجيات النشر"]), text: X(["Every deployment strategy trades off downtime, infrastructure cost, rollback speed and blast radius.", "Chaque stratégie arbitre entre coupure de service, coût matériel, vitesse de rollback et rayon d'impact.", "كل استراتيجية نشر توازن بين انقطاع الخدمة، الكلفة، سرعة الرجوع للخلف، وحجم الخطر."]) },
+    { t: "hero", src: "assets/img/schem/devops/m4_hero.svg", title: X(["Deployment strategies", "Stratégies de déploiement", "استراتيجيات النشر"]), text: X(["Every deployment strategy trades off downtime, infrastructure cost, rollback speed and blast radius.", "Chaque stratégie arbitre entre coupure de service, coût matériel, vitesse de rollback et rayon d'impact.", "كل استراتيجية نشر توازن بين انقطاع الخدمة، الكلفة، سرعة الرجوع للخلف، وحجم الخطر."]) },
     { t: "comic", panels: [
       { who: "youssef", say: X(["Dr. Karim, our Tunisian e-commerce platform has 5,000 active shoppers right before Eid. We need to deploy checkout v2. If we shut down v1 first, everyone gets a 503 error!", "Dr. Karim, notre site e-commerce a 5 000 clients actifs avant l'Aïd. Si on arrête v1 avant de démarrer v2, tout le monde aura une erreur 503 !", "دكتور كريم، موقع البيع متاعنا فيه 5000 حريف قبل العيد. كان نسكّرو النسخة القديمة باش نشغّلو الجديدة، الناس الكل تجيهم غلطة 503!"]) },
       { who: "karim", say: X(["Shutting down all of v1 before starting v2 is called Recreate (Big Bang). It is cheap and simple, but it causes downtime — only acceptable for internal or non-critical apps.", "Arrêter toute la v1 avant v2 s'appelle Recreate (Big Bang). Simple et peu cher, mais avec coupure — acceptable uniquement pour des outils internes.", "هذاك يسمّيوه Recreate: ساهل ورخيص أمّا يقصّ الخدمة، يصلح كان للتطبيقات الداخلية."]) },
@@ -78,6 +115,56 @@
   ]);
 
   /* ---------- p03 Blue-Green & Canary ---------- */
+  /* ---------- video of p03 ---------- */
+  var VD_p03 = (function (K) {
+    var W = K.W, T = K.T, R = K.R, L = K.L, A = K.A, I = K.I;
+    /* users on the left, router in the middle, two versions on the right */
+    var srv = function (y, s, col, off) { return R(590, y, 170, 100, { f: off ? K.white : col, k: col, w: 4, r: 12, d: off ? "9 7" : "" }) + T(675, y + 62, s, { s: 38, f: off ? col : K.white }); };
+    var users = function (bad) { var o = ""; for (var i = 0; i < 100; i++) o += K.O(40 + (i % 10) * 19, 130 + Math.floor(i / 10) * 19, 7, { f: bad && bad(i) ? K.red : K.sky }); return o; };
+    var rt = function () { return K.O(400, 215, 46, { f: K.white, k: K.ink, w: 5 }) + K.P("M378 215 H422 M410 203 L422 215 L410 227", { k: K.ink, w: 5 }); };
+    var road = function (to, w, col, cls) { return L(445, 215, 580, to, { k: col, w: w, c: cls == null ? "flow" : cls }); };
+    var inn = function () { return L(236, 215, 350, 215, { k: K.grey, w: 8, c: "flow" }); };
+    var Y1 = 80, Y2 = 250;
+    return K.make(["Blue-Green or Canary: how many users suffer?", "Blue-Green ou Canary : combien d'utilisateurs touchés ?", "Blue-Green ولا Canary: قدّاش من مستعمل يتضرّ؟"], [
+      [function () { return users() + inn() + rt() + srv(Y1, "v1", K.blue) + road(130, 9, K.blue) + srv(Y2, "v2", K.green, true) + T(675, 385, "?", { s: 40, f: K.red }) + T(130, 360, "1000", { s: 32 }) + T(400, 50, W("how to move to v2?", "comment passer à v2 ?", "كيفاش نتعدّاو لـ v2؟"), { s: 28 }); }, 9500,
+        "Your shop runs version one, and a thousand customers are on it right now. Version two is ready. Tests are green, but real life always hides something. How do you switch?",
+        "Ta boutique tourne en version un, avec mille clients connectés. La version deux est prête. Les tests sont verts, mais la vraie vie cache toujours quelque chose. Comment basculer ?",
+        "حانوتك يخدم بالنسخة واحد، وفيه ألف كليون توّا. النسخة زوز حاضرة. الاختبارات خضر، أمّا الواقع ديما يخبّي حاجة. كيفاش تتعدّى؟"],
+      [function () { return users() + inn() + rt() + srv(Y1, "v1", K.blue) + road(130, 9, K.blue) + I(srv(Y2, "v2", K.green), 0.8) + T(675, 60, "Blue", { s: 26, f: K.blue }) + T(675, 385, "Green", { s: 26, f: K.green }) + T(400, 50, "Blue-Green", { s: 34 }) + T(400, 330, W("double cost", "coût double", "التكلفة مضاعفة"), { s: 26, f: K.red }); }, 10500,
+        "First idea: Blue-Green. You build a second complete shop, called Green, beside the old one, called Blue. Nobody enters Green yet. The price is clear: you pay for two shops.",
+        "Première idée : Blue-Green. Tu montes une deuxième boutique complète, Green, à côté de l'ancienne, Blue. Personne n'entre encore dans Green. Le prix est clair : tu paies deux boutiques.",
+        "الفكرة الأولى: Blue-Green. تبني حانوت ثاني كامل، اسمو Green، بجنب القديم اللي اسمو Blue. مازال حتى حدّ ما دخل لـ Green. الثمن واضح: تخلّص زوز حوانت."],
+      [function () { return users() + inn() + rt() + srv(Y1, "v1", K.blue, true) + srv(Y2, "v2", K.green) + '<g><line x1="445" y1="215" x2="580" y2="300" stroke="' + K.green + '" stroke-width="12" stroke-linecap="round" class="flow"><animate attributeName="y2" values="130;130;300" keyTimes="0;0.5;1" dur="2.4s" fill="freeze"/></line></g>' + T(300, 50, "0 %", { s: 36, f: K.green }) + A(350, 38, 420, 38, { k: K.green, w: 5 }) + T(490, 50, "100 %", { s: 36, f: K.green }) + I(K.P("M770 300 C795 240 795 180 770 130", { k: K.grey, w: 5, d: "8 7" }) + T(675, 210, W("undo: 1 switch", "retour : 1 bascule", "الرجوع: تبديلة"), { s: 20 }), 3); }, 11000,
+        "Then you turn the sign at the entrance. In one second, all the customers go to Green. If something breaks, you turn the sign back, and Blue is still there. The rollback is immediate.",
+        "Puis tu tournes le panneau à l'entrée. En une seconde, tous les clients vont dans Green. Si ça casse, tu remets le panneau, et Blue est toujours là. Le retour en arrière est immédiat.",
+        "بعد تدوّر البلاكة متاع المدخل. في ثانية، الكليونات الكل يمشيو لـ Green. كان تكسرت حاجة، ترجّع البلاكة، و Blue مازال غادي. الرجوع في لحظة."],
+      [function () { return users(function (i) { return i % 8 === 3 && i < 96; }) + inn() + rt() + srv(Y1, "v1", K.blue, true) + srv(Y2, "v2", K.green) + road(300, 12, K.green) + T(675, 385, "12 % !", { s: 28, f: K.red }) + T(400, 50, "1000 × 12 % = 120", { s: 36, f: K.red }) + T(130, 360, W("120 hit", "120 touchés", "120 متضرّر"), { s: 28, f: K.red }); }, 11000,
+        "But imagine a hidden bug: version two fails for twelve percent of the customers. With Blue-Green everybody is inside. Twelve percent of a thousand: one hundred and twenty people are hit before you react.",
+        "Mais imagine un bug caché : la version deux échoue pour douze pour cent des clients. En Blue-Green, tout le monde est dedans. Douze pour cent de mille : cent vingt personnes touchées avant ta réaction.",
+        "أمّا تخيّل bug مخبّي: النسخة زوز تفشل مع اثناش في المية من الكليونات. في Blue-Green الناس الكل داخلين. اثناش في المية من ألف: مية وعشرين واحد يتضرّ قبل ما تتصرّف."],
+      [function () { return users() + inn() + rt() + srv(Y1, "v1", K.blue) + road(130, 13, K.blue) + srv(Y2, "v2", K.green) + road(300, 4, K.green) + T(500, 145, "90 %", { s: 26, f: K.blue }) + T(485, 300, "10 %", { s: 26, f: K.green }) + T(400, 50, "Canary", { s: 34 }); }, 10500,
+        "Second idea: Canary. Miners took a small bird down to feel the gas before them. Here you send only ten percent of the customers to version two, and you watch.",
+        "Deuxième idée : le Canary. Les mineurs descendaient avec un petit oiseau qui sentait le gaz avant eux. Ici, tu envoies seulement dix pour cent des clients vers la version deux, et tu observes.",
+        "الفكرة الثانية: Canary. عمّال المناجم كانو يهبّطو عصفور صغير يحسّ بالغاز قبلهم. هوني تبعث كان عشرة في المية من الكليونات للنسخة زوز، وتراقب."],
+      [function () { return users(function (i) { return i === 47; }) + inn() + rt() + srv(Y1, "v1", K.blue) + road(130, 13, K.blue) + srv(Y2, "v2", K.green) + road(300, 4, K.red) + T(675, 385, "12 % !", { s: 28, f: K.red }) + T(400, 50, "1000 × 10 % × 12 % = 12", { s: 34, f: K.green }) + T(130, 360, W("12 hit", "12 touchés", "12 متضرّر"), { s: 28, f: K.green }); }, 11500,
+        "Same bug, same twelve percent. But only a hundred customers are on version two, so twelve people are hit instead of one hundred and twenty. That is one point two percent of the total.",
+        "Même bug, mêmes douze pour cent. Mais seulement cent clients sont sur la version deux, donc douze personnes touchées au lieu de cent vingt. Cela fait un virgule deux pour cent du total.",
+        "نفس الـ bug، ونفس الاثناش في المية. أمّا كان مية كليون على النسخة زوز، يعني اثناش واحد يتضرّ في بلاصة مية وعشرين. هذا واحد فاصل زوز في المية من الكل."],
+      [function () { var s = [10, 25, 50, 100], o = L(80, 370, 720, 370, { w: 3 }); s.forEach(function (v, i) { var h = v * 2.4, x = 110 + i * 155; o += I(R(x, 370 - 240, 90, 240, { f: "#CFE3F2", r: 5 }) + R(x, 370 - h, 90, h, { f: K.green, r: 5 }) + T(x + 45, 410, v + " %", { s: 26 }), i * 1.3) + (i < 3 ? I(A(x + 98, 250, x + 147, 250, { w: 4 }), i * 1.3 + 0.8) : ""); }); return o + T(400, 60, W("errors low? go up. High? back to 0", "peu d'erreurs ? on monte. Trop ? retour à 0", "أخطاء قليلة؟ نطلعو. برشا؟ نرجعو لـ 0"), { s: 26 }) + T(400, 100, "v2", { s: 26, f: K.green }); }, 11000,
+        "If the errors stay low, you go up step by step: ten percent, twenty-five, fifty, then one hundred. If they climb, you go back to zero. It is slower, but the damage stays small.",
+        "Si les erreurs restent basses, tu montes par paliers : dix pour cent, vingt-cinq, cinquante, puis cent. Si elles grimpent, tu reviens à zéro. C'est plus lent, mais les dégâts restent petits.",
+        "كان الأخطاء تقعد قليلة، تطلع درجة بدرجة: عشرة في المية، خمسة وعشرين، خمسين، وبعد مية. كان طلعو، ترجع للصفر. أبطى شويّة، أمّا الضرر يقعد صغير."],
+      [function () { var c = function (x, h, col, a, b) { return R(x, 100, 320, 250, { f: K.white, k: col, w: 5, r: 14 }) + T(x + 160, 155, h, { s: 32, f: col }) + T(x + 160, 220, a, { s: 25 }) + T(x + 160, 280, b, { s: 25 }); }; return c(60, "Blue-Green", K.blue, W("all at once", "tout d'un coup", "الكل مرّة وحدة"), W("two environments", "deux environnements", "زوز بيئات")) + I(c(420, "Canary", K.green, W("a few percent first", "quelques % d'abord", "شويّة في الأوّل"), W("then step by step", "puis par paliers", "وبعد بالدرجة")), 1.8) + T(400, 60, W("read the traffic", "regarde le trafic", "شوف الحركة"), { s: 28, f: K.red }) ; }, 11000,
+        "Exam trap: both keep two versions alive for a while, so look at the traffic. Everything switches at once between two environments: Blue-Green. A small share first, then more: Canary.",
+        "Piège d'examen : les deux gardent deux versions en vie un moment, alors regarde le trafic. Tout bascule d'un coup entre deux environnements : Blue-Green. Une petite part d'abord : Canary.",
+        "فخّ الامتحان: الزوز يخلّيو زوز نسخ يخدمو شويّة وقت، مالا شوف الحركة. الكل يتحوّل مرّة وحدة بين زوز بيئات: Blue-Green. جزء صغير في الأوّل: Canary."],
+      [function () { return users(function (i) { return i === 47; }) + inn() + rt() + srv(Y1, "v1", K.blue) + road(130, 13, K.blue) + srv(Y2, "v2", K.green) + road(300, 4, K.green) + T(400, 50, W("fast undo, or few people hit?", "retour rapide, ou peu de touchés ?", "رجوع فيسع، ولا ضرر قليل؟"), { s: 28 }); }, 8500,
+        "So ask yourself what you fear most: a slow way back, then choose Blue-Green; many people hit, then choose Canary.",
+        "Demande-toi ce que tu crains le plus : un retour trop lent, alors Blue-Green ; beaucoup de gens touchés, alors Canary.",
+        "اسأل روحك شنوّة تخاف أكثر: كان من رجوع بطيء، اختار Blue-Green؛ وكان من برشا ناس يتضرّو، اختار Canary."]
+    ]);
+  })(VK);
+  /* ---------- end of video p03 ---------- */
   pg("p03", ["Instant switchover with Blue-Green vs progressive risk reduction with Canary", "Bascule instantanée Blue-Green vs déploiement progressif Canary", "النشر الأزرق-الأخضر Blue-Green والكناري Canary والرجوع للخلف"], [
     H(["1. Blue-Green (Red-Black) deployment", "1. Déploiement Blue-Green (Red-Black)", "1. النشر الأزرق والأخضر Blue-Green"]),
     P(["In <dfn data-g=\"blue_green\">Blue-Green</dfn>, you deploy the new version (**Green**) **in parallel** alongside the currently active old version (**Blue**). After full validation on Green, the router / Kubernetes Service selector switches **100% of traffic instantly** from Blue to Green. If anything goes wrong, **rollback is instant** (switch back to Blue). Main drawback: **double infrastructure cost (2x resources)**.", "En <dfn data-g=\"blue_green\">Blue-Green</dfn>, la nouvelle version (**Green**) est déployée **en parallèle** de l'ancienne (**Blue**). Une fois validée, le routeur bascule **instantanément** 100% du trafic vers Green. Rollback instantané, mais **coût matériel doublé (2x)**.", "في <dfn data-g=\"blue_green\">Blue-Green</dfn> نشغّلو النسخة الجديدة بالتوازي مع القديمة. بعد التثبّت نحوّلو الحركة الكل في لحظة. الرجوع فوري أمّا التكلفة مضاعفة (2x)."]),
@@ -101,7 +188,7 @@
       { tf: true, q: ["A rollback cancels changes and returns to a previous version of code or infrastructure.", "Un rollback annule les changements et revient à une version précédente du code ou de l'infrastructure.", "الـ Rollback يلغي التغييرات ويرجّع لنسخة سابقة من الكود ولا البنية التحتية."],
         e: ["True: Exam 2025 Q15 exact answer [B].", "Vrai : Examen 2025 Q15 [B].", "صحيح: امتحان 2025 السؤال 15."] }
     ])
-  ]);
+  ], VD_p03);
 
   /* ---------- p04 A/B, Shadow, Feature Flags & Istio ---------- */
   pg("p04", ["Advanced traffic routing: A/B testing, Shadow deployments and Istio", "Routage avancé : tests A/B, Shadow et Istio", "استراتيجيات متقدّمة: اختبار A/B و Shadow و Istio"], [
@@ -186,11 +273,25 @@
         e: ["False: Recreate stops v1 before starting v2, so cost is 1x. Blue-Green requires 2x.", "Faux : Recreate coûte 1x ; c'est Blue-Green qui demande 2x.", "غلط: Recreate ما تطلبش موارد زايدة، Blue-Green هي اللي تطلب 2x."] },
       { tf: true, q: ["Comprehensive monitoring and alerting are essential to make Canary deployments safe.", "Une supervision complète et des alertes sont indispensables pour sécuriser un déploiement Canary.", "المراقبة والتنبيهات ضرورية باش يكون النشر الكناري آمن."],
         e: ["True: without metrics, you cannot detect errors in the canary slice.", "Vrai : sans métriques, impossible de détecter les erreurs du canari.", "صحيح: بلا مراقبة ما تلقطش الأخطاء في النسبة الصغيرة."] }
-    ], true)
+    ], true),
+    { t: "h2", text: { en: "Flashcards", fr: "Cartes de révision", aeb: "بطاقات المراجعة" } },
+    { t: "flash", cards: [
+      { id: "dm4c1", q: { en: "Recreate: what is its principle and its weak point?", fr: "Recreate : quel est son principe et son point faible ?" }, a: { en: "All of version 1 is stopped, then version 2 is started. Weak point: the service is cut in between.", fr: "On arrête toute la version 1, puis on démarre la version 2. Point faible : le service est coupé entre les deux." } },
+      { id: "dm4c2", q: { en: "Rolling update: how does it avoid downtime?", fr: "Rolling update : comment évite-t-il la coupure ?" }, a: { en: "Pods are replaced a few at a time: the new one must be ready before an old one is removed.", fr: "Les Pods sont remplacés par petits groupes : le nouveau doit être prêt avant de retirer un ancien." } },
+      { id: "dm4c3", q: { en: "Blue-green: what are the two environments?", fr: "Blue-green : que sont les deux environnements ?" }, a: { en: "Two identical environments side by side: blue is live, green carries the new version. The router switches all the traffic at once.", fr: "Deux environnements identiques côte à côte : le bleu sert les utilisateurs, le vert porte la nouvelle version. Le routeur bascule tout le trafic d'un coup." } },
+      { id: "dm4c4", q: { en: "What is the price of blue-green?", fr: "Quel est le prix du blue-green ?" }, a: { en: "Twice the servers during the operation. In exchange, going back is immediate.", fr: "Deux fois plus de serveurs pendant l'opération. En échange, le retour arrière est immédiat." } },
+      { id: "dm4c5", q: { en: "Canary: what is its principle?", fr: "Canary : quel est son principe ?" }, a: { en: "A small share of the traffic (5 % for example) goes to the new version; the share grows only if the errors stay low.", fr: "Une petite part du trafic (5 % par exemple) va vers la nouvelle version ; la part augmente seulement si les erreurs restent faibles." } },
+      { id: "dm4c6", q: { en: "Canary at 10 %, and the new version fails for 12 % of its requests. What share of all requests fails?", fr: "Canary à 10 %, et la nouvelle version échoue sur 12 % de ses requêtes. Quelle part de toutes les requêtes échoue ?" }, a: { en: "0.10 x 0.12 = 1.2 %.", fr: "0,10 x 0,12 = 1,2 %." } },
+      { id: "dm4c7", q: { en: "Canary or A/B testing: what does each one measure?", fr: "Canary ou A/B testing : que mesure chacun ?" }, a: { en: "Canary: technical health (errors, latency). A/B testing: business value (clicks, sales) on chosen user groups.", fr: "Canary : la santé technique (erreurs, latence). A/B testing : la valeur métier (clics, ventes) sur des groupes choisis." } },
+      { id: "dm4c8", q: { en: "What is a shadow deployment?", fr: "Qu'est-ce qu'un déploiement shadow ?" }, a: { en: "Real traffic is copied to the new version, and its answers are thrown away. The users see nothing.", fr: "Le trafic réel est copié vers la nouvelle version, et ses réponses sont jetées. Les utilisateurs ne voient rien." } },
+      { id: "dm4c9", q: { en: "What is a rollback?", fr: "Qu'est-ce qu'un rollback ?" }, a: { en: "Cancelling the last change and going back to the previous working version of the code or the infrastructure.", fr: "Annuler le dernier changement et revenir à la version précédente du code ou de l'infrastructure qui fonctionnait." } },
+      { id: "dm4c10", q: { en: "A bank wants an immediate return to the old version. Which strategy?", fr: "Une banque veut un retour immédiat à l'ancienne version. Quelle stratégie ?" }, a: { en: "Blue-green: the old environment is still running, so the router only has to switch back.", fr: "Blue-green : l'ancien environnement tourne encore, il suffit de rebasculer le routeur." } }
+    ] }
   ]);
 
   /* ---------- p07 Exam 2025 ---------- */
   pg("p07", ["Exam DevOps Janvier 2025: Canary, Blue-Green and Rollback", "Examen DevOps Janvier 2025 : Canary, Blue-Green et Rollback", "امتحان جانفي 2025: الكناري و Blue-Green والرجوع للخلف"], [
+    C("warning", ["Proposed answer, no official correction","Réponse proposée, pas de correction officielle","حلّ مقترح، ما فمّاش تصحيح رسمي"], ["No correction of this exam was found in the files. The answer below is proposed; its last section gives the course slide or the source behind each question. Exam 2025: the yellow marks on the scan have no known author; they are not an official correction.","Aucune correction de cet examen n'a été trouvée dans les fichiers. La réponse ci-dessous est proposée ; sa dernière partie donne la slide du cours ou la source de chaque question. Examen 2025 : les surlignages jaunes du scan sont d'auteur inconnu ; ce n'est pas une correction officielle.","ما لقيناش تصحيح الامتحان هذا في الملفّات. الحلّ اللي لوطة مقترح، وفي آخرو تلقى الشريحة ولا المصدر متاع كل سؤال. امتحان 2025: العلامات الصفراء ما نعرفوش شكون حطّها، موش تصحيح رسمي."]),
     {
       t: "exercise",
       title: X(["Exam 2025 (Q10-Q11, Q14-Q15): Canary, Blue-Green & Rollback", "Examen 2025 (Q10-Q11, Q14-Q15) : Canary, Blue-Green et Rollback", "امتحان 2025 (الأسئلة 10، 11، 14، 15): استراتيجيات النشر"]),
@@ -213,7 +314,11 @@
             ["<b>2025 Q14: [A].</b> Same concept as Q11 seen from another side: because both versions are already running, the router flips traffic instantly (and back, for an instant rollback). \"Green\" has nothing to do with ecology [B].", "<b>2025 Q14 : [A].</b> Même concept que Q11 vu sous un autre angle : comme les deux versions tournent déjà, le routeur bascule le trafic instantanément (et en sens inverse pour un rollback immédiat). « Vert » n'a rien d'écologique [B].", "السؤال 14 (2025) الجواب <bdi dir=\"ltr\">[A]</bdi>: نفس فكرة السؤال 11: الزوز نسخ خدّامين، إذن التحويل يصير في لحظة. الأخضر ما عندو حتّى علاقة بالبيئة <bdi dir=\"ltr\">(B)</bdi>."],
             ["<b>2025 Q15: [B].</b> A rollback restores the previous known-good version (for example kubectl rollout undo, or git revert then redeploy). A backup [A] only saves data, it does not revert a release.", "<b>2025 Q15 : [B].</b> Un rollback restaure la version précédente qui fonctionnait (par exemple kubectl rollout undo, ou git revert puis redéploiement). Une sauvegarde [A] conserve seulement les données, elle n'annule pas une livraison.", "السؤال 15 (2025) الجواب <bdi dir=\"ltr\">[B]</bdi>: الـ <bdi dir=\"ltr\">(Rollback)</bdi> يرجّع النسخة اللي قبلها اللي كانت تخدم (كيما <bdi dir=\"ltr\">(kubectl rollout undo)</bdi>). الـ <bdi dir=\"ltr\">(Backup)</bdi> <bdi dir=\"ltr\">(A)</bdi> يحفظ البيانات برك."]
           ])
-        ]
+        ].concat(JU([
+          ["<b>Q10:</b> Internet source: Martin Fowler, Canary Release, martinfowler.com/bliki/CanaryRelease.html. Not in the course slides.","<b>Q10 :</b> Source internet : Martin Fowler, Canary Release, martinfowler.com/bliki/CanaryRelease.html. Absent des slides du cours."],
+          ["<b>Q11 and Q14:</b> Internet source: Martin Fowler, Blue Green Deployment, martinfowler.com/bliki/BlueGreenDeployment.html. Two production environments as identical as possible; the router is switched, and switched back to roll back. Not in the course slides.","<b>Q11 et Q14 :</b> Source internet : Martin Fowler, Blue Green Deployment, martinfowler.com/bliki/BlueGreenDeployment.html. Deux environnements de production aussi identiques que possible ; on bascule le routeur, et on le rebascule pour revenir en arrière. Absent des slides du cours."],
+          ["<b>Q15:</b> Course: Introduction à Kubernetes (ri3_k8s_101.pdf), slide 36 (rollback in case of a problem); TP4 GitOps, ArgoCD et Observabilité, page 2 (rollback to a previous stable state).","<b>Q15 :</b> Cours : Introduction à Kubernetes (ri3_k8s_101.pdf), slide 36 (retour arrière en cas de problème) ; TP4 GitOps, ArgoCD et Observabilité, page 2 (retour à un état stable antérieur)."]
+        ]))
       }
     }
   ]);

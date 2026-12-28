@@ -29,8 +29,45 @@
     }) };
   };
   var OK = ["Correct.", "Correct.", "صحيح."];
-  var pg = function (id, sub, blocks) { SHContent.page("planif.m2." + id, { subtitle: X(sub), blocks: blocks }); };
-  var EXR = function (o) { return { t: "exercise", title: X(o.title), source: o.source, points: o.points, scan: o.scan, scanCaption: X(o.scanCaption), statement: o.statement, blocks: o.blocks, hint: X(o.hint), solution: { blocks: o.sol }, official: o.official }; };
+  var pg = function (id, sub, blocks, video) { var d = { subtitle: X(sub), blocks: blocks }; if (video) d.video = video; SHContent.page("planif.m2." + id, d); };
+  /* ---------- drawing helpers of the short narrated videos ---------- */
+  var VK = (function () {
+    var K = { ink: "#1B2430", blue: "#0072B2", orange: "#E69F00", green: "#009E73", red: "#D55E00", sky: "#56B4E9", pink: "#CC79A7", yellow: "#F0E442", grey: "#66758A", pale: "#DDE5EE", white: "#FFFFFF" }, lg = "en";
+    K.W = function (en, fr, ar) { return lg === "en" ? en : lg === "fr" ? fr : ar; };
+    K.T = function (x, y, s, o) { o = o || {}; var ar = /[\u0600-\u06FF]/.test(s), dir = "";
+      /* Arabic label: right to left, with Latin words and numbers isolated */
+      if (ar) { dir = ' direction="rtl"'; s = String(s).replace(/[A-Za-z0-9\u2212+](?:[A-Za-z0-9 .=\u00D7\u2212+%\/-]*[A-Za-z0-9%])?/g, "\u2066$&\u2069"); }
+      return '<text x="' + x + '" y="' + y + '"' + dir + ' font-size="' + (o.s || 22) + '" font-weight="' + (o.w || 600) + '" fill="' + (o.f === K.orange ? "#9A6000" : o.f || K.ink) + '" text-anchor="' + (o.a || "middle") + '">' + s + "</text>"; };
+    K.R = function (x, y, w, h, o) { o = o || {}; return '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="' + (o.r == null ? 8 : o.r) + '" fill="' + (o.f || "none") + '" stroke="' + (o.k || "none") + '" stroke-width="' + (o.w || 2) + '"' + (o.d ? ' stroke-dasharray="' + o.d + '"' : "") + (o.o ? ' opacity="' + o.o + '"' : "") + (o.c ? ' class="' + o.c + '"' : "") + "/>"; };
+    K.O = function (x, y, r, o) { o = o || {}; return '<circle cx="' + x + '" cy="' + y + '" r="' + r + '" fill="' + (o.f || "none") + '" stroke="' + (o.k || "none") + '" stroke-width="' + (o.w || 2) + '"' + (o.d ? ' stroke-dasharray="' + o.d + '"' : "") + (o.o ? ' opacity="' + o.o + '"' : "") + (o.c ? ' class="' + o.c + '"' : "") + "/>"; };
+    K.L = function (x1, y1, x2, y2, o) { o = o || {}; return '<line x1="' + x1 + '" y1="' + y1 + '" x2="' + x2 + '" y2="' + y2 + '" stroke="' + (o.k || K.ink) + '" stroke-width="' + (o.w || 3) + '" stroke-linecap="round"' + (o.d ? ' stroke-dasharray="' + o.d + '"' : "") + (o.c ? ' class="' + o.c + '"' : "") + "/>"; };
+    K.P = function (d, o) { o = o || {}; return '<path d="' + d + '" fill="' + (o.f || "none") + '" stroke="' + (o.k || "none") + '" stroke-width="' + (o.w || 3) + '" stroke-linejoin="round" stroke-linecap="round"' + (o.d ? ' stroke-dasharray="' + o.d + '"' : "") + (o.c ? ' class="' + o.c + '"' : "") + (o.o ? ' opacity="' + o.o + '"' : "") + "/>"; };
+    /* arrow: line plus head, no marker so no id is needed */
+    K.A = function (x1, y1, x2, y2, o) { o = o || {}; var w = o.w || 4, h = w * 3, t = Math.atan2(y2 - y1, x2 - x1), c = Math.cos(t), s = Math.sin(t), bx = x2 - h * c, by = y2 - h * s, n = function (v) { return v.toFixed(1); };
+      return K.L(n(x1), n(y1), n(bx), n(by), { k: o.k, w: w, c: o.c }) + '<polygon points="' + n(x2) + "," + n(y2) + " " + n(bx - h * 0.6 * s) + "," + n(by + h * 0.6 * c) + " " + n(bx + h * 0.6 * s) + "," + n(by - h * 0.6 * c) + '" fill="' + (o.k || K.ink) + '"/>'; };
+    /* fade in after a delay; the static state is the final one */
+    K.I = function (s, delay, dur) { delay = delay || 0; dur = dur || 0.7; var t = delay + dur; return '<g><animate attributeName="opacity" values="0;0;1" keyTimes="0;' + (delay / t).toFixed(3) + ';1" dur="' + t + 's" fill="freeze"/>' + s + "</g>"; };
+    /* move from (x0,y0) to (x1,y1) once; content is drawn around 0,0 */
+    K.M = function (s, x0, y0, x1, y1, dur, delay) { delay = delay || 0; var t = delay + dur; return '<g transform="translate(' + x1 + " " + y1 + ')"><animateTransform attributeName="transform" type="translate" values="' + x0 + " " + y0 + ";" + x0 + " " + y0 + ";" + x1 + " " + y1 + '" keyTimes="0;' + (delay / t).toFixed(3) + ';1" dur="' + t + 's" fill="freeze"/>' + s + "</g>"; };
+    /* travel along a path for ever */
+    K.F = function (s, d, dur, begin) { return "<g>" + s + '<animateMotion path="' + d + '" dur="' + dur + 's" begin="' + (begin || 0) + 's" repeatCount="indefinite"/></g>'; };
+    K.G = function (x, y, s) { return '<g transform="translate(' + x + " " + y + ')">' + s + "</g>"; };
+    /* antenna mast and phone */
+    K.mast = function (x, y, col, k) { k = k || 1; return '<g transform="translate(' + x + " " + y + ") scale(" + k + ')">' + K.P("M-16 40 L0 -30 L16 40 M-10 14 H10 M-13 28 H13", { k: col || K.ink, w: 4 }) + K.R(-14, -46, 8, 26, { f: col || K.ink, r: 2 }) + K.R(6, -46, 8, 26, { f: col || K.ink, r: 2 }) + "</g>"; };
+    K.phone = function (x, y, col, k) { k = k || 1; return '<g transform="translate(' + x + " " + y + ") scale(" + k + ')">' + K.R(-13, -24, 26, 48, { f: col || K.ink, r: 6 }) + K.R(-9, -17, 18, 31, { f: K.white, r: 2 }) + "</g>"; };
+    var S = function (b) { return '<svg viewBox="0 0 800 450" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI, Arial, sans-serif"><rect width="800" height="450" rx="14" fill="#F7F9FC"/>' + b + "</svg>"; };
+    /* rows: [draw function, ms, en, fr, aeb] */
+    K.make = function (title, rows) {
+      return { title: X(title), frames: rows.map(function (r) {
+        var o = {}; ["en", "fr", "aeb"].forEach(function (l) { lg = l; o[l] = S(r[0]()); });
+        return { svg: o.en === o.fr && o.en === o.aeb ? o.en : o, say: { en: r[2], fr: r[3], aeb: r[4] }, ms: r[1] };
+      }) };
+    };
+    return K;
+  })();
+  /* ---------- end of video helpers ---------- */
+  var JU = function (a) { return [{ t: "h3", text: { en: "Justification and sources", fr: "Justification et sources" } }, { t: "list", items: a.map(function (v) { return { en: v[0], fr: v[1] }; }) }]; };
+  var EXR = function (o) { return { t: "exercise", title: X(o.title), source: o.source, points: o.points, scan: o.scan, scanCaption: X(o.scanCaption), statement: o.statement, blocks: o.blocks, hint: X(o.hint), solution: { blocks: o.src ? o.sol.concat(JU(o.src)) : o.sol }, official: o.official }; };
   var FIG = function (src, cap) { return { t: "figure", src: src, caption: X(cap) }; };
   /* hex grid generator: flat-top hexes, axial coords, cluster labels from (i, j) */
   var PAL = ["#0072B2", "#E69F00", "#009E73", "#CC79A7", "#56B4E9", "#D55E00", "#F0E442", "#8E6C8A", "#2F6690", "#6A994E", "#B5651D", "#999999"];
@@ -101,6 +138,70 @@
   ]);
 
   /* ---------- p03 D and K ---------- */
+  /* ---------- video of p03 ---------- */
+  var VD_p03 = (function (K) {
+    var W = K.W, T = K.T, R = K.R, L = K.L, A = K.A, I = K.I, r = 40, dx = r * Math.sqrt(3), OX = 262, OY = 225;
+    var px = function (q, s) { return OX + dx * (q + s / 2); }, py = function (s) { return OY - 1.5 * r * s; };
+    var hex = function (cx, cy, f, k, w, rr) { var p = []; for (var a = 0; a < 6; a++) { var t = Math.PI / 6 + a * Math.PI / 3; p.push((cx + (rr || r) * Math.cos(t)).toFixed(1) + "," + (cy + (rr || r) * Math.sin(t)).toFixed(1)); } return '<polygon points="' + p.join(" ") + '" fill="' + f + '" stroke="' + (k || K.grey) + '" stroke-width="' + (w || 1.5) + '"/>'; };
+    var cols = [K.blue, "#CFE3F2", "#FBE3B0", "#BFE6D8", "#F1D3E2", "#F8F2B4", "#F5CDB5"];
+    var co = [[2, 1], [-1, 3], [-3, 2], [-2, -1], [1, -3], [3, -2]];
+    var isCo = function (q, s) { return (q === 0 && s === 0) || co.some(function (c) { return c[0] === q && c[1] === s; }); };
+    var grid = function (fn) { var o = ""; for (var s = -3; s <= 3; s++) for (var q = -6; q <= 6; q++) { var x = px(q, s), y = py(s); if (x < 42 || x > 490) continue; o += hex(x, y, fn(q, s)); } return o; };
+    var plain = function () { return K.white; }, me = function (q, s) { return q === 0 && s === 0 ? K.blue : K.white; };
+    var pair = function (q, s) { return q === 0 && s === 0 || q === 2 && s === 1 ? K.blue : K.white; };
+    var six = function (q, s) { return isCo(q, s) ? K.blue : K.white; };
+    var clu = function (q, s) { return cols[(((q + 5 * s) % 7) + 7) % 7]; };
+    var f1 = function (q, s) { return T(px(q, s), py(s) + 7, "f1", { f: K.white, s: 20 }); };
+    var fs = function () { return f1(0, 0) + co.map(function (c) { return f1(c[0], c[1]); }).join(""); };
+    var dot = function (x, y) { return K.O(x, y, 6, { f: K.ink }); };
+    var tx = px(2, 1), ty = py(1), cx = px(2, 0);
+    var walk = A(OX, OY, px(1, 0), OY, { k: K.red, w: 5 }) + A(px(1, 0), OY, cx, OY, { k: K.red, w: 5 }) + A(cx, OY, tx, ty, { k: K.orange, w: 5 });
+    var D = L(OX, OY, tx, ty, { k: K.ink, w: 5 });
+    var P = function (rows) { return rows.map(function (q, i) { return I(T(645, q[0], q[1], { s: q[2] || 26, f: q[3] || K.ink }), i * 0.9); }).join(""); };
+    return K.make(["How far away can a frequency be used again?", "À quelle distance réutiliser une fréquence ?", "قدّاش لازم نبعدو باش نعاودو نفس التردّد؟"], [
+      [function () { return grid(function (q, s) { return s === 0 && (q === 0 || q === 1) ? K.blue : K.white; }) + f1(0, 0) + f1(1, 0) + K.O((px(0, 0) + px(1, 0)) / 2, OY, 58, { k: K.red, w: 5, c: "pulse" }) + T(645, 215, "D = ?", { s: 48, f: K.red }) + T(645, 255, "f1 + f1", { s: 24, f: K.blue }); }, 11000,
+        "You are driving and two radio stations use the same frequency. If they are too close, you hear both at once. A mobile network has the same worry: how far away can we use a frequency again?",
+        "Tu roules, et deux radios émettent sur la même fréquence. Trop proches, tu entends les deux mélangées. Le réseau mobile a le même souci : à quelle distance peut-on réutiliser une fréquence ?",
+        "كي تبدا تسوق وزوز إذاعات على نفس التردّد، لوكان قراب من بعضهم تسمعهم مخلّطين. الشبكة عندها نفس المشكلة: قدّاش لازم نبعدو باش نعاودو نستعملو نفس التردّد؟"],
+      [function () { return grid(me) + L(OX, OY, OX, OY - r, { k: K.orange, w: 5 }) + T(OX - 16, OY - 8, "R", { f: K.white, s: 22 }) + A(OX, OY, px(1, 0), OY, { k: K.red, w: 5 }) + dot(OX, OY) + dot(px(1, 0), OY) + P([[190, "R", 34, K.orange], [240, W("one step", "un pas", "خطوة وحدة"), 24], [285, "U = √3 · R", 32, K.red]]); }, 11000,
+        "Take a honeycomb of cells, each with radius R. To go from the centre of one cell to the centre of its neighbour, you cover the square root of three times R. That is our step.",
+        "Prends un nid d'abeilles de cellules, chacune de rayon R. Pour aller du centre d'une cellule au centre de sa voisine, on parcourt racine de trois fois R. C'est notre pas.",
+        "تخيّل خلايا كيف شهد العسل، كل وحدة شعاعها R. باش تمشي من مركز خلية لمركز جارتها تقطع جذر ثلاثة مضروب في R. هاذي هي الخطوة متاعنا."],
+      [function () { return grid(me) + A(OX, OY, px(1, 0), OY, { k: K.red, w: 5 }) + I(A(px(1, 0), OY, cx, OY, { k: K.red, w: 5 }), 1.4) + K.M(K.O(0, 0, 11, { f: K.orange, k: K.ink }), OX, OY, cx, OY, 2.6, 0.3) + P([[225, "i = 2", 44, K.red]]); }, 9000,
+        "Now walk like a pawn on a board. Go straight ahead for i cells. Here i is two, so you take two steps, always from centre to centre.",
+        "Maintenant, avance comme un pion sur un plateau. Tu vas tout droit de i cellules. Ici i vaut deux, donc deux pas, toujours de centre à centre.",
+        "توّا امشي كيف حجرة على رقعة. امشي قدّامك i خلايا. هوني i يساوي زوز، يعني زوز خطوات، ديما من مركز لمركز."],
+      [function () { return grid(pair) + A(OX, OY, px(1, 0), OY, { k: K.red, w: 5 }) + A(px(1, 0), OY, cx, OY, { k: K.red, w: 5 }) + L(cx, OY, px(3, 0), OY, { k: K.grey, w: 2, d: "5 6" }) + K.P("M" + (cx + 32) + " " + OY + " A32 32 0 0 0 " + (cx + 16) + " " + (OY - 27.7), { k: K.ink, w: 3 }) + T(cx + 56, OY - 14, "60°", { s: 20 }) + I(A(cx, OY, tx, ty, { k: K.orange, w: 5 }), 1) + K.M(K.O(0, 0, 11, { f: K.orange, k: K.ink }), cx, OY, tx, ty, 1.6, 1) + P([[200, "i = 2", 34, K.red], [245, "60°", 30], [295, "j = 1", 44, K.orange]]); }, 9500,
+        "Then turn by sixty degrees and walk j cells. Here j is one. The cell where you land is the nearest one allowed to use the same frequency as yours.",
+        "Ensuite tu tournes de soixante degrés et tu avances de j cellules. Ici j vaut un. La cellule où tu arrives est la plus proche qui a le droit de reprendre ta fréquence.",
+        "بعد دور ستّين درجة وامشي j خلايا. هوني j يساوي واحد. الخلية اللي توصللها هي أقرب وحدة عندها الحقّ تعاود تستعمل نفس التردّد متاعك."],
+      [function () { return grid(pair) + walk + I(D, 0.4) + dot(OX, OY) + dot(tx, ty) + T((OX + tx) / 2 - 22, (OY + ty) / 2 - 12, "D", { s: 30 }) + P([[165, "K = i² + i·j + j²", 27], [215, "4 + 2 + 1", 32, K.red], [275, "K = 7", 48, K.blue]]); }, 12000,
+        "The straight line between the two is the reuse distance, D. The number of cells in the pattern is K: i squared, plus i times j, plus j squared. That is four plus two plus one, so seven.",
+        "La ligne droite entre les deux, c'est la distance de réutilisation, D. Le nombre de cellules du motif, c'est K : i au carré, plus i fois j, plus j au carré. Quatre plus deux plus un, donc sept.",
+        "الخطّ المستقيم بيناتهم هو مسافة إعادة الاستعمال، D. وعدد خلايا الموتيف هو K: مربّع i، زايد i في j، زايد مربّع j. أربعة زايد زوز زايد واحد، يعني سبعة."],
+      [function () { return grid(clu) + co.map(function (c, i) { return I(L(OX, OY, px(c[0], c[1]), py(c[1]), { k: K.ink, w: 2.5, d: "6 6" }), 0.4 + i * 0.35); }).join("") + K.O(OX, OY, 17, { f: K.blue }) + fs() + P([[200, "K = 7", 44, K.blue], [250, W("7 groups of channels", "7 groupes de fréquences", "7 مجموعات"), 22], [290, "6 × f1", 26]]); }, 10500,
+        "Repeat the walk in six directions and you find six cells with your frequency around you. Between them, the seven colours of the pattern repeat without any hole.",
+        "Refais la marche dans six directions : tu trouves six cellules avec ta fréquence autour de toi. Entre elles, les sept couleurs du motif se répètent sans laisser de trou.",
+        "كان تعاود المشية في ستّة اتجاهات، تلقى ستّة خلايا بنفس التردّد متاعك دايرين بيك. وبيناتهم السبعة ألوان متاع الموتيف يتعاودو بلا حتى فراغ."],
+      [function () { return grid(pair) + D + dot(OX, OY) + dot(tx, ty) + T((OX + tx) / 2 - 22, (OY + ty) / 2 - 12, "D", { s: 30 }) + P([[165, "D = √K · U", 30], [215, "U = √3 · R", 30, K.red]]) + I(R(545, 250, 205, 70, { f: K.white, k: K.blue, w: 4, r: 12 }) + T(647, 296, "D = √(3K) · R", { s: 28, f: K.blue }), 2.2); }, 10500,
+        "In steps, D is the square root of K. And each step is the square root of three times R. Put them together: D equals the square root of three K, times R. That is the formula to know.",
+        "En nombre de pas, D vaut racine de K. Et chaque pas vaut racine de trois fois R. On assemble : D égale racine de trois K, fois R. C'est la formule à savoir.",
+        "بعدد الخطوات، D يساوي جذر K. وكل خطوة تساوي جذر ثلاثة في R. نجمعوهم: D يساوي جذر ثلاثة K، مضروب في R. هاذي هي القاعدة اللي لازم تعرفها."],
+      [function () { var b = [[3, 1.5, K.sky], [7, 2.29, K.blue], [12, 3, K.green]]; return T(400, 62, "R = 500 m", { s: 28 }) + b.map(function (q, i) { var y = 110 + i * 100, w = q[1] * 170; return T(80, y + 38, "K = " + q[0], { s: 26 }) + '<rect x="150" y="' + y + '" width="' + w + '" height="56" rx="8" fill="' + q[2] + '"><animate attributeName="width" from="0" to="' + w + '" dur="' + (1 + i * 0.6) + 's" fill="freeze"/></rect>' + T(150 + w + 14, y + 38, W(String(q[1]), String(q[1]).replace(".", ","), String(q[1])) + " km", { s: 26, a: "start" }); }).join(""); }, 11500,
+        "Take cells of five hundred metres. With K equal to three, D is one and a half kilometres. With seven, about two point three kilometres. With twelve, exactly three kilometres.",
+        "Prends des cellules de cinq cents mètres. Avec K égal à trois, D fait un kilomètre et demi. Avec sept, environ deux virgule trois kilomètres. Avec douze, exactement trois kilomètres.",
+        "خوذ خلايا شعاعها خمسة ميات ميترو. مع K يساوي ثلاثة، D كيلومترو ونصف. مع سبعة، تقريب زوز فاصل ثلاثة كيلومترو. ومع اثناش، ثلاثة كيلومترو بالضبط."],
+      [function () { var ok = [1, 3, 4, 7, 9, 12]; var o = ""; for (var n = 1; n <= 12; n++) { var g = ok.indexOf(n) >= 0, x = 90 + ((n - 1) % 6) * 108, y = n <= 6 ? 105 : 245; o += R(x, y, 82, 82, { f: g ? K.green : K.white, k: g ? K.green : K.red, w: 3, r: 14 }) + T(x + 41, y + 53, n, { s: 34, f: g ? K.white : K.grey }) + (g ? "" : I(L(x + 12, y + 70, x + 70, y + 12, { k: K.red, w: 5 }), 0.3 + n * 0.12)); } return T(400, 65, "K = i² + i·j + j²", { s: 28 }) + o + T(400, 385, "K = 5 ?", { s: 30, f: K.red }); }, 10500,
+        "Here is the exam trap. K cannot be any number. Five, six, eight or ten do not exist, because no pair i and j gives them. Only one, three, four, seven, nine, twelve and so on are possible.",
+        "Le piège à l'examen : K ne peut pas être n'importe quel nombre. Cinq, six, huit ou dix n'existent pas, car aucun couple i, j ne les donne. On a un, trois, quatre, sept, neuf, douze, et ainsi de suite.",
+        "فخّ الامتحان: K ما ينجّمش يكون أي عدد. خمسة، ستّة، ثمنية ولا عشرة ما فمّاش، خاطر حتى i و j ما يعطيوهم. الموجود: واحد، ثلاثة، أربعة، سبعة، تسعة، اثناش، وهكّا."],
+      [function () { return L(400, 330, 400, 210, { w: 8 }) + K.P("M340 350 H460", { k: K.ink, w: 8 }) + '<g><animateTransform attributeName="transform" type="rotate" values="-7 400 210;7 400 210;-7 400 210" dur="5s" repeatCount="indefinite"/>' + L(190, 210, 610, 210, { w: 8 }) + R(120, 120, 180, 88, { f: K.blue, r: 12 }) + R(500, 120, 180, 88, { f: K.orange, r: 12 }) + T(210, 173, W("distance D", "distance D", "المسافة D"), { f: K.white, s: 24 }) + T(590, 173, W("channels", "canaux", "القنوات"), { f: K.ink, s: 24 }) + "</g>" + T(400, 405, W("K sets the balance", "K règle l'équilibre", "K يحدّد التوازن"), { s: 26 }); }, 9500,
+        "Remember the balance: a large K keeps identical frequencies far apart, so the call is clean, but every cell gets fewer channels.",
+        "Retiens l'équilibre : un grand K éloigne les fréquences identiques, donc l'appel est propre, mais chaque cellule reçoit moins de canaux.",
+        "شدّ في بالك التوازن: كي K يكبر، نفس التردّدات يبعدو على بعضهم والمكالمة تولّي نظيفة، أمّا كل خلية تاخذ قنوات أقلّ."]
+    ]);
+  })(VK);
+  /* ---------- end of video p03 ---------- */
   pg("p03", ["Where D = √(3K)·R and K = i² + ij + j² come from", "D'où viennent D = √(3K)·R et K = i² + ij + j²", "منين جاو القانونين D و K"], [
     H(["1. Finding the nearest co-cell: the i, j walk", "1. Trouver la co-cellule la plus proche : la marche i, j", "1. كيفاش نلقاو أقرب خلية مشتركة: المشية i و j"]),
     P(["Start from the centre of a cell. Walk i cells straight (crossing sides, from centre to centre), turn 60 degrees, walk j cells. You land on the centre of the nearest co-cell. i and j are integers; each step has length U = √3 R, the distance between adjacent centres.", "Pars du centre d'une cellule. Avance de i cellules tout droit (de centre en centre), tourne de 60 degrés, avance de j cellules. Tu arrives au centre de la co-cellule la plus proche. i et j sont entiers ; chaque pas vaut U = √3 R.", "ابدا من مركز خلية. امشي " + Bd("i") + " خلايا قدّامك من مركز لمركز، دور 60 درجة، وامشي " + Bd("j") + " خلايا. توصل لمركز أقرب خلية مشتركة. " + Bd("i") + " و " + Bd("j") + " أعداد صحيحة، وكل خطوة طولها " + Bd("U = √3 R") + "."]),
@@ -133,7 +234,7 @@
       { q: ["K = 7, R = 1 km. D = ?", "K = 7, R = 1 km. D = ?", "K = 7 و R = 1 كم، قدّاش D؟"], o: ["4.58 km", "7 km", "2.65 km"], a: 0,
         w: [OK, ["D is not K·R.", "D n'est pas K·R.", Bd("D") + " موش " + Bd("K·R") + "."], ["That is √K·R; the factor 3 is missing.", "C'est √K·R ; il manque le 3.", "هذا " + Bd("√K·R") + " ونقص الـ 3."]], e: ["√21 = 4.58.", "√21 = 4,58.", "√21 = 4.58."] }
     ])
-  ]);
+  ], VD_p03);
 
   /* ---------- p04 practical clusters and sectorisation ---------- */
   var sect = '<svg viewBox="0 0 520 220" xmlns="http://www.w3.org/2000/svg"><g stroke="currentColor" stroke-width="1"><polygon points="130,110 105,153 55,153 30,110 55,67 105,67" fill="#0072B244"/><polygon points="216,60 191,103 141,103 116,60 141,17 191,17" fill="#E69F0044"/><polygon points="216,160 191,203 141,203 116,160 141,117 191,117" fill="#009E7344"/></g><circle class="pulse" cx="130" cy="110" r="6" fill="#D55E00"/><g stroke="#D55E00" stroke-width="2"><line x1="130" y1="110" x2="90" y2="110"/><line x1="130" y1="110" x2="150" y2="75"/><line x1="130" y1="110" x2="150" y2="145"/></g><g font-size="13" fill="currentColor"><text x="60" y="115">A1</text><text x="160" y="65">A2</text><text x="160" y="165">A3</text><text x="260" y="60">one site (one BTS location)</text><text x="260" y="85">3 sector antennas at 120 degrees</text><text x="260" y="110">3 cells, 3 frequency groups</text><text x="260" y="150">4/12: 4 sites x 3 sectors = 12 cells</text><text x="260" y="175">groups A1..A3, B1..B3, C1..C3, D1..D3</text></g></svg>';
@@ -209,7 +310,19 @@
       { q: ["Example combination in slide 26", "Exemple de combinaison de la slide 26", "مثال التركيب في " + Bd("slide 26")], o: [["7 peripheral and 4 central", "7 périphérique et 4 central", "7 للأطراف و 4 للوسط"], ["4 peripheral and 7 central", "4 périphérique et 7 central", "4 للأطراف و 7 للوسط"], ["1 and 21", "1 et 21", "1 و 21"]], a: 0, w: [OK, ["Reversed: the central zone uses the smaller cluster.", "Inversé : la zone centrale a le plus petit motif.", "بالمقلوب."], ["No.", "Non.", "لا."]], e: ["Slide 26.", "Slide 26.", "الـ " + Bd("slide 26") + "."] },
       { tf: true, q: ["A mobile moving between zones of the same concentric cell needs an intra-cell handover.", "Un mobile qui change de zone dans la même cellule concentrique nécessite un handover intra-cellulaire.", "التليفون اللي يبدّل المنطقة في نفس الخلية يستحق " + Bd("handover") + " داخلي."], e: ["Slide 29.", "Slide 29.", "الـ " + Bd("slide 29") + "."] },
       { tf: false, q: ["Fixed allocation means frequencies change every burst.", "L'allocation fixe signifie que les fréquences changent à chaque burst.", "التخصيص الثابت معناه الترددات تتبدّل في كل " + Bd("burst") + "."], e: ["That is frequency hopping; fixed means rarely changed.", "C'est le saut de fréquence ; fixe = rarement changé.", "هذا القفز الترددي، والثابت ما يتبدّلش."] }
-    ], true)
+    ], true),
+    { t: "h2", text: { en: "Flashcards", fr: "Cartes de révision", aeb: "بطاقات المراجعة" } },
+    { t: "flash", cards: [
+      { id: "pm2c1", q: { en: "What is a cluster (motif) of size K?", fr: "Qu'est-ce qu'un motif de taille K ?" }, a: { en: "The K cells that share the whole band once. The cluster is then repeated over the zone.", fr: "Les K cellules qui se partagent toute la bande une seule fois. Le motif est ensuite répété sur la zone." } },
+      { id: "pm2c2", q: { en: "Which values of K are possible on a regular grid?", fr: "Quelles valeurs de K sont possibles sur une grille régulière ?" }, a: { en: "K = i² + ij + j²: 1, 3, 4, 7, 9, 12, 13...", fr: "K = i² + ij + j² : 1, 3, 4, 7, 9, 12, 13..." } },
+      { id: "pm2c3", q: { en: "Reuse distance D as a function of K and R?", fr: "Distance de réutilisation D en fonction de K et R ?" }, a: { en: "D = R √(3K).", fr: "D = R √(3K)." } },
+      { id: "pm2c4", q: { en: "How do you find the co-cell with i and j?", fr: "Comment trouver la co-cellule avec i et j ?" }, a: { en: "Move i cells along one axis, turn 60 degrees, move j cells.", fr: "Avancer de i cellules selon un axe, tourner de 60 degrés, avancer de j cellules." } },
+      { id: "pm2c5", q: { en: "What does the notation 4/12 mean?", fr: "Que signifie la notation 4/12 ?" }, a: { en: "4 sites and 12 cells per cluster, so 3 sectors per site.", fr: "4 sites et 12 cellules par motif, donc 3 secteurs par site." } },
+      { id: "pm2c6", q: { en: "180 channels, organisation 4/12: channels per cell and per site?", fr: "180 canaux, organisation 4/12 : canaux par cellule et par site ?" }, a: { en: "180/12 = 15 per cell and 3 × 15 = 45 per site.", fr: "180/12 = 15 par cellule et 3 × 15 = 45 par site." } },
+      { id: "pm2c7", q: { en: "K gets smaller: what happens to capacity and to interference?", fr: "K diminue : que deviennent la capacité et l'interférence ?" }, a: { en: "More channels per cell, so more capacity; but D is shorter, so C/I is lower.", fr: "Plus de canaux par cellule, donc plus de capacité ; mais D diminue, donc le C/I baisse." } },
+      { id: "pm2c8", q: { en: "What is reuse partitioning?", fr: "Qu'est-ce que le reuse partitioning ?" }, a: { en: "Two patterns in the same cell: a small one near the base station where C/I is high, a larger one at the edge.", fr: "Deux motifs dans la même cellule : un petit près de la station, où le C/I est élevé, un plus grand en bordure." } },
+      { id: "pm2c9", q: { en: "Trap: 5/15 is used, but is 15 of the form i² + ij + j²?", fr: "Piège : 5/15 est utilisé, mais 15 est-il de la forme i² + ij + j² ?" }, a: { en: "No. The 5 sites do not form a regular hexagonal cluster, so do not look for i and j.", fr: "Non. Les 5 sites ne forment pas un motif hexagonal régulier : ne cherche pas i et j." } }
+    ] }
   ]);
 
   /* ---------- p08 TD1 Ex1 ---------- */
@@ -220,9 +333,13 @@
       source: "TD1 Afif (octobre 2026) · Exercice 1", points: undefined,
       scan: "assets/img/cours/planif/td1/p001_1.webp",
       scanCaption: ["TD1 statement page 1 (figure 1: cell configuration)", "Énoncé TD1 page 1 (figure 1 : configuration cellulaire)", "نص " + Bd("TD1") + " الصفحة 1"],
-      statement: "Exercice n°1<br>On considère la configuration cellulaire donnée par la figure 1.<br>On donne : la surface d'un hexagone est : S = (3√3/2)·R².<br>1- Démontrer que l'unité de la distance de réutilisation de fréquence est donnée par la relation suivante : U/R = √3.<br>2- Montrer que la surface d'un cluster est donnée par l'expression suivante : Scluster = √3·D²/2.<br>3- En déduire l'expression de K, nombre de cellules par cluster appelé aussi facteur de réutilisation.<br>4- Démontrer que la distance D de réutilisation de fréquence s'écrit sous la forme : D² = i² + ij + j² sachant que i = x2 − x1, j = y2 − y1.<br>5- Donner alors l'expression de K en fonction i et de j.",
+      statement: "Exercice n°1<br>On considère la configuration cellulaire donnée par la figure 1.<br>On donne : la surface d'un hexagone est : S = (3√3/2)·R².<br>1- Démontrer que l'unité de la distance de réutilisation de fréquence est donnée par la relation suivante : U = √3 R.<br>2- Montrer que la surface d'un cluster est donnée par l'expression suivante : Scluster = √3·D²/2.<br>3- En déduire l'expression de K, nombre de cellules par cluster appelé aussi facteur de réutilisation.<br>4- Démontrer que la distance D de réutilisation de fréquence s'écrit sous la forme : D² = i² + ij + j² sachant que i = x2 − x1, j = y2 − y1.<br>5- Donner alors l'expression de K en fonction i et de j.",
       hint: ["Use the apothem for U, a big hexagon of radius D/√3 for the cluster, and oblique axes at 60 degrees for D (distances in units of U).", "Utilise l'apothème pour U, un grand hexagone de rayon D/√3 pour le motif, et des axes obliques à 60 degrés pour D (en unités de U).", "استعمل العامد لـ " + Bd("U") + "، سداسي كبير شعاعو " + Bd("D/√3") + " للموتيف، ومحاور مايلة بـ 60 درجة لـ " + Bd("D") + "."],
       official: true,
+      src: [
+        ["Q1 to Q4: Correction: handwritten class notes \"TD1 planification corr complet.pdf\" (RT5 2023-2024 archive, author not named). In these notes the names X and Y are swapped compared with figure 1; the result is the same.","Q1 à Q4 : Correction : notes de classe manuscrites « TD1 planification corr complet.pdf » (archive RT5 2023-2024, auteur non indiqué). Dans ces notes les noms X et Y sont inversés par rapport à la figure 1 ; le résultat est le même."],
+        ["Q5: Source: Planification Part 1, slides 21 to 23.","Q5 : Source : Planification Part 1, slides 21 à 23."]
+      ],
       blocks: [FIG("assets/img/cours/planif/td1/p003_1.webp", ["Figure 2 of TD1 (used in Exercise 3).", "Figure 2 du TD1 (utilisée dans l'exercice 3).", "الشكل 2 متاع " + Bd("TD1") + "."])],
       sol: [
         td1c(2, ["Official class correction, Exercise 1 questions 1 to 4.", "Correction officielle en classe, Exercice 1 questions 1 à 4.", "التصحيح الرسمي في القسم، الأسئلة 1 لـ 4."]),
@@ -245,6 +362,7 @@
 
   /* ---------- p09 TD1 Ex2 ---------- */
   pg("p09", ["TD1 Exercise 2: the 4/12 organisation and the x/y table", "TD1 Exercice 2 : l'organisation 4/12 et le tableau x/y", "التمرين 2 متاع TD1: التنظيم 4/12 والجدول"], [
+    C("warning", ["One value is missing in the correction","Une valeur manque dans la correction","فمّا قيمة ناقصة في التصحيح"], ["The handwritten class correction leaves the number of cells per cluster of the 3/9 organisation empty. The 9 in our table is deduced from the x/y notation.","La correction manuscrite laisse vide le nombre de cellules par motif de l'organisation 3/9. Le 9 de notre tableau est déduit de la notation x/y.","التصحيح المكتوب باليد خلّى عدد الخلايا في الموتيف متاع التنظيم 3/9 فارغ. الـ 9 في الجدول متاعنا مستنتجة من الترميز."]),
     EXR({
       title: ["TD1, Exercise 2", "TD1, Exercice n°2", "التمرين 2 متاع TD1"],
       source: "TD1 Afif (octobre 2026) · Exercice 2", points: undefined,
@@ -253,6 +371,11 @@
       statement: "Exercice n°2<br>1. Soit l'organisation cellulaire 4/12 ;<br>a) Schématiser cette organisation, placer les BTS ainsi que les différents groupes des fréquences ;<br>b) Donner le nombre de BTS ;<br>c) Donner les nombres de sites et le nombre de cellules par site ;<br>d) Si le nombre de canaux par cellule est égal à 15. Calculer le nombre de canaux par site et par motif ;<br>e) Si le rayon de la cellule est égal à 500 m, calculer la distance de réutilisation de la fréquence ;<br>f) Déduire la capacité maximale de ce système, sachant que le rendement est égal à 73%.<br>2. Remplir le tableau ci-dessous : Organisation 1/3, 5/15, 7/21, 3/9 ; Nombre de BTS par organisation ; Nombre de sites par organisation ; Nombre de secteurs par site ; Nombre de cellules par motif ; Nombre de cellules par site.<br>3- Calculer le facteur de réutilisation co-canal (il s'agit également de la taille du cluster K).",
       hint: ["x/y = x sites (BTS) and y cells per cluster.", "x/y = x sites (BTS) et y cellules par motif.", Bd("x/y") + " = " + Bd("x") + " مواقع و " + Bd("y") + " خلايا في الموتيف."],
       official: true,
+      src: [
+        ["Q1: Correction: handwritten class notes \"TD1 planification corr complet.pdf\" (RT5 2023-2024 archive, author not named). Course: Planification Part 1, slides 21 to 23 (reuse distance) and 34 (efficiency).","Q1 : Correction : notes de classe manuscrites « TD1 planification corr complet.pdf » (archive RT5 2023-2024, auteur non indiqué). Cours : Planification Part 1, slides 21 à 23 (distance de réutilisation) et 34 (rendement)."],
+        ["Q2: Correction: same notes, except the 9 cells per cluster of 3/9, which is deduced from the x/y notation.","Q2 : Correction : mêmes notes, sauf les 9 cellules par motif de 3/9, déduites de la notation x/y."],
+        ["Q3: Source: Planification Part 1, slides 21 to 23 (K is the cluster size).","Q3 : Source : Planification Part 1, slides 21 à 23 (K est la taille du motif)."]
+      ],
       sol: [
         td1c(3, ["Official correction, Exercise 2 part 1.", "Correction officielle, Exercice 2 partie 1.", "التصحيح الرسمي، التمرين 2 الجزء 1."]),
         { t: "h3", text: X(["1a) Drawing", "1a) Schéma", "1a) الرسم"]) },

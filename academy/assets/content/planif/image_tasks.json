@@ -73,24 +73,6 @@
  },
  {
   "kind": "image",
-  "out": "assets/img/gen/planif/m4_bts_cabinet.webp",
-  "aspect": "16:9",
-  "prompt": "Photorealistic, high quality: open telecom BTS cabinet on a rooftop showing rack-mounted transceiver (TRX) modules, combiners and thick coaxial feeder cables running up to sector antennas, technician gloves on the side, clean industrial detail, no readable text, no logos, no watermark"
- },
- {
-  "kind": "image",
-  "out": "assets/img/gen/planif/m5_hero.webp",
-  "aspect": "16:9",
-  "prompt": "Photorealistic, high quality: crowded narrow souk alley of the Sfax medina with people using mobile phones, a rooftop cellular site with three sector antennas visible above the arches, subtle abstract coloured light streaks across the frame suggesting radio signals jumping between frequencies, no text, no logos, no watermark"
- },
- {
-  "kind": "image",
-  "out": "assets/img/gen/planif/m6_hero.webp",
-  "aspect": "16:9",
-  "prompt": "Photorealistic, high quality: a radio planning engineer's large monitor showing a colourful coverage and interference heat map over a Mediterranean coastal city with a lake, cell sectors drawn as coloured wedges, dim office with evening light, shallow depth of field, no readable text, no logos, no watermark, no identifiable faces"
- },
- {
-  "kind": "image",
   "out": "assets/img/gen/planif/m7_hero.webp",
   "aspect": "16:9",
   "prompt": "Photorealistic, high quality: a North African city at night during Ramadan, families on balconies and in streets holding mobile phones with glowing screens, warm lantern lights, a GSM antenna mast on a rooftop in the background, cinematic, no text, no logos, no watermark, faces not identifiable"
@@ -100,18 +82,6 @@
   "out": "assets/img/gen/planif/m7_rush_hour.webp",
   "aspect": "16:9",
   "prompt": "Photorealistic, high quality: aerial view of a busy boulevard in Tunis at evening rush hour, dense cars with headlights, modern office buildings and residential blocks, several rooftop cellular antennas visible, golden hour, no text, no logos, no watermark"
- },
- {
-  "kind": "image",
-  "out": "assets/img/gen/planif/m7_callcentre.webp",
-  "aspect": "16:9",
-  "prompt": "Photorealistic, high quality: a modern call centre at busy hour, rows of agents with headsets seen from behind, large wall screen showing an abstract queue graph without readable text, cool lighting, no logos, no watermark, faces not identifiable"
- },
- {
-  "kind": "image",
-  "out": "assets/img/gen/planif/m8_hero.webp",
-  "aspect": "16:9",
-  "prompt": "Photorealistic, high quality: an open outdoor GSM base station cabinet at the foot of a lattice tower, transceiver boards in racks, fibre and coaxial cables, technician gloves on the door, sunny Mediterranean suburb background, no text, no logos, no watermark"
  },
  {
   "kind": "image",

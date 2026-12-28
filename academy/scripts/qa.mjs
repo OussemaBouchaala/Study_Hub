@@ -22,7 +22,9 @@ const sb = { console }; sb.window = sb; sb.document = { documentElement: { dir: 
 const load = (f) => { try { vm.runInContext(fs.readFileSync(f, "utf8"), sb, { filename: f }); } catch (e) { P0.push(`load: ${rel(f)}: ${e.message}`); } };
 load(path.join(ROOT, "assets/js/curriculum.js"));
 for (const f of walk(path.join(ROOT, "assets/curriculum"))) if (f.endsWith(".js")) load(f);
-for (const f of walk(path.join(ROOT, "assets/content"))) if (f.endsWith(".js")) load(f);
+// a module file that no curriculum lists is never shown to learners: skip it
+const inSite = (f) => { const m = f.replace(/\\/g, "/").match(/content\/([^/]+)\/(m\d+)\.js$/); if (!m) return true; const s = sb.SHCurriculum.get(m[1]); return !s || s.modules.some((x) => x.id === m[2]); };
+for (const f of walk(path.join(ROOT, "assets/content"))) if (f.endsWith(".js") && inSite(f)) load(f);
 load(path.join(ROOT, "assets/data/cast.js"));
 const C = sb.SHCurriculum, pages = sb.SHContent.pages, gloss = sb.SHGlossary || {};
 const subjects = C.subjects.filter((s) => !only || s.id === only);

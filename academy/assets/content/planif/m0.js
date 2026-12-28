@@ -177,6 +177,18 @@
       { q: ["N independent users each with σ. Group deviation", "N usagers indépendants d'écart-type σ. Écart-type du groupe", "N مستعمل مستقلّين بانحراف σ. انحراف المجموعة"], o: [["Nσ", "Nσ", "Nσ"], ["σ√N", "σ√N", "σ√N"], ["σ/N", "σ/N", "σ/N"]], a: 1, w: [["Only if fully correlated.", "Seulement s'ils sont totalement corrélés.", "كان يكونو مرتبطين برك."], OK, ["That is the deviation of the average, not of the sum.", "C'est l'écart-type de la moyenne.", "هذا انحراف المعدّل."]], e: ["Slide 84.", "Slide 84.", Bd("Slide 84") + "."] },
       { tf: true, q: ["dBm − dBm gives a value in dB.", "dBm − dBm donne une valeur en dB.", Bd("dBm − dBm") + " يعطي " + Bd("dB") + "."], e: ["A ratio of two powers.", "Rapport de deux puissances.", "نسبة بين قوّتين."] },
       { tf: false, q: ["Special events (New Year) are used to dimension the network.", "Les évènements spéciaux (Nouvel An) servent à dimensionner le réseau.", "الأحداث الخاصّة تُستعمل في التحجيم."], e: ["Slide 82: only the busy hour of a normal day.", "Slide 82 : seulement l'heure de pointe d'un jour normal.", Bd("Slide 82") + ": ساعة الذروة متاع نهار عادي."] }
-    ], true)
+    ], true),
+    { t: "h2", text: { en: "Flashcards", fr: "Cartes de révision", aeb: "بطاقات المراجعة" } },
+    { t: "flash", cards: [
+      { id: "pm0c1", q: { en: "What does the Poisson law count?", fr: "Que compte la loi de Poisson ?" }, a: { en: "The number of random arrivals (calls) in a window t. Mean λt, variance also λt.", fr: "Le nombre d'arrivées aléatoires (appels) dans une fenêtre t. Moyenne λt, variance aussi λt." } },
+      { id: "pm0c2", q: { en: "If arrivals are Poisson, what law does the time between two calls follow?", fr: "Si les arrivées suivent Poisson, quelle loi suit le temps entre deux appels ?" }, a: { en: "The exponential law, with mean 1/λ. It has no memory.", fr: "La loi exponentielle, de moyenne 1/λ. Elle est sans mémoire." } },
+      { id: "pm0c3", q: { en: "What is one Erlang?", fr: "Qu'est-ce qu'un Erlang ?" }, a: { en: "One channel busy all the time. A = λ × mean call duration (same time unit).", fr: "Un canal occupé en permanence. A = λ × durée moyenne d'appel (même unité de temps)." } },
+      { id: "pm0c4", q: { en: "Convert 2 W, 8 W and 20 W into dBm.", fr: "Convertir 2 W, 8 W et 20 W en dBm." }, a: { en: "33 dBm, 39 dBm and 43 dBm: P(dBm) = 10 log10(P in mW).", fr: "33 dBm, 39 dBm et 43 dBm : P(dBm) = 10 log10(P en mW)." } },
+      { id: "pm0c5", q: { en: "dB or dBm: what is the difference?", fr: "dB ou dBm : quelle différence ?" }, a: { en: "dB is a ratio (gain, loss). dBm is an absolute power referred to 1 mW. dBm − dBm = dB.", fr: "Le dB est un rapport (gain, perte). Le dBm est une puissance absolue rapportée à 1 mW. dBm − dBm = dB." } },
+      { id: "pm0c6", q: { en: "Link between dBW and dBm?", fr: "Lien entre dBW et dBm ?" }, a: { en: "P(dBW) = P(dBm) − 30.", fr: "P(dBW) = P(dBm) − 30." } },
+      { id: "pm0c7", q: { en: "Why hexagons for cells?", fr: "Pourquoi des hexagones pour les cellules ?" }, a: { en: "They tile the plane with no gap or overlap and are the tiling shape closest to a disc.", fr: "Ils pavent le plan sans trou ni recouvrement et sont la forme de pavage la plus proche du disque." } },
+      { id: "pm0c8", q: { en: "Area of a hexagon of radius R?", fr: "Surface d'un hexagone de rayon R ?" }, a: { en: "S = (3√3/2) R², about 2.6 R².", fr: "S = (3√3/2) R², environ 2,6 R²." } },
+      { id: "pm0c9", q: { en: "Distance U between two adjacent cell centres?", fr: "Distance U entre deux centres de cellules adjacentes ?" }, a: { en: "U = √3 R (twice the apothem).", fr: "U = √3 R (deux fois l'apothème)." } }
+    ] }
   ]);
 })();

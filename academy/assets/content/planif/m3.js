@@ -29,8 +29,45 @@
     }) };
   };
   var OK = ["Correct.", "Correct.", "صحيح."];
-  var pg = function (id, sub, blocks) { SHContent.page("planif.m3." + id, { subtitle: X(sub), blocks: blocks }); };
-  var EXR = function (o) { return { t: "exercise", title: X(o.title), source: o.source, points: o.points, scan: o.scan, scanCaption: X(o.scanCaption), statement: o.statement, blocks: o.blocks, hint: X(o.hint), solution: { blocks: o.sol }, official: o.official }; };
+  var pg = function (id, sub, blocks, video) { var d = { subtitle: X(sub), blocks: blocks }; if (video) d.video = video; SHContent.page("planif.m3." + id, d); };
+  /* ---------- drawing helpers of the short narrated videos ---------- */
+  var VK = (function () {
+    var K = { ink: "#1B2430", blue: "#0072B2", orange: "#E69F00", green: "#009E73", red: "#D55E00", sky: "#56B4E9", pink: "#CC79A7", yellow: "#F0E442", grey: "#66758A", pale: "#DDE5EE", white: "#FFFFFF" }, lg = "en";
+    K.W = function (en, fr, ar) { return lg === "en" ? en : lg === "fr" ? fr : ar; };
+    K.T = function (x, y, s, o) { o = o || {}; var ar = /[\u0600-\u06FF]/.test(s), dir = "";
+      /* Arabic label: right to left, with Latin words and numbers isolated */
+      if (ar) { dir = ' direction="rtl"'; s = String(s).replace(/[A-Za-z0-9\u2212+](?:[A-Za-z0-9 .=\u00D7\u2212+%\/-]*[A-Za-z0-9%])?/g, "\u2066$&\u2069"); }
+      return '<text x="' + x + '" y="' + y + '"' + dir + ' font-size="' + (o.s || 22) + '" font-weight="' + (o.w || 600) + '" fill="' + (o.f === K.orange ? "#9A6000" : o.f || K.ink) + '" text-anchor="' + (o.a || "middle") + '">' + s + "</text>"; };
+    K.R = function (x, y, w, h, o) { o = o || {}; return '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="' + (o.r == null ? 8 : o.r) + '" fill="' + (o.f || "none") + '" stroke="' + (o.k || "none") + '" stroke-width="' + (o.w || 2) + '"' + (o.d ? ' stroke-dasharray="' + o.d + '"' : "") + (o.o ? ' opacity="' + o.o + '"' : "") + (o.c ? ' class="' + o.c + '"' : "") + "/>"; };
+    K.O = function (x, y, r, o) { o = o || {}; return '<circle cx="' + x + '" cy="' + y + '" r="' + r + '" fill="' + (o.f || "none") + '" stroke="' + (o.k || "none") + '" stroke-width="' + (o.w || 2) + '"' + (o.d ? ' stroke-dasharray="' + o.d + '"' : "") + (o.o ? ' opacity="' + o.o + '"' : "") + (o.c ? ' class="' + o.c + '"' : "") + "/>"; };
+    K.L = function (x1, y1, x2, y2, o) { o = o || {}; return '<line x1="' + x1 + '" y1="' + y1 + '" x2="' + x2 + '" y2="' + y2 + '" stroke="' + (o.k || K.ink) + '" stroke-width="' + (o.w || 3) + '" stroke-linecap="round"' + (o.d ? ' stroke-dasharray="' + o.d + '"' : "") + (o.c ? ' class="' + o.c + '"' : "") + "/>"; };
+    K.P = function (d, o) { o = o || {}; return '<path d="' + d + '" fill="' + (o.f || "none") + '" stroke="' + (o.k || "none") + '" stroke-width="' + (o.w || 3) + '" stroke-linejoin="round" stroke-linecap="round"' + (o.d ? ' stroke-dasharray="' + o.d + '"' : "") + (o.c ? ' class="' + o.c + '"' : "") + (o.o ? ' opacity="' + o.o + '"' : "") + "/>"; };
+    /* arrow: line plus head, no marker so no id is needed */
+    K.A = function (x1, y1, x2, y2, o) { o = o || {}; var w = o.w || 4, h = w * 3, t = Math.atan2(y2 - y1, x2 - x1), c = Math.cos(t), s = Math.sin(t), bx = x2 - h * c, by = y2 - h * s, n = function (v) { return v.toFixed(1); };
+      return K.L(n(x1), n(y1), n(bx), n(by), { k: o.k, w: w, c: o.c }) + '<polygon points="' + n(x2) + "," + n(y2) + " " + n(bx - h * 0.6 * s) + "," + n(by + h * 0.6 * c) + " " + n(bx + h * 0.6 * s) + "," + n(by - h * 0.6 * c) + '" fill="' + (o.k || K.ink) + '"/>'; };
+    /* fade in after a delay; the static state is the final one */
+    K.I = function (s, delay, dur) { delay = delay || 0; dur = dur || 0.7; var t = delay + dur; return '<g><animate attributeName="opacity" values="0;0;1" keyTimes="0;' + (delay / t).toFixed(3) + ';1" dur="' + t + 's" fill="freeze"/>' + s + "</g>"; };
+    /* move from (x0,y0) to (x1,y1) once; content is drawn around 0,0 */
+    K.M = function (s, x0, y0, x1, y1, dur, delay) { delay = delay || 0; var t = delay + dur; return '<g transform="translate(' + x1 + " " + y1 + ')"><animateTransform attributeName="transform" type="translate" values="' + x0 + " " + y0 + ";" + x0 + " " + y0 + ";" + x1 + " " + y1 + '" keyTimes="0;' + (delay / t).toFixed(3) + ';1" dur="' + t + 's" fill="freeze"/>' + s + "</g>"; };
+    /* travel along a path for ever */
+    K.F = function (s, d, dur, begin) { return "<g>" + s + '<animateMotion path="' + d + '" dur="' + dur + 's" begin="' + (begin || 0) + 's" repeatCount="indefinite"/></g>'; };
+    K.G = function (x, y, s) { return '<g transform="translate(' + x + " " + y + ')">' + s + "</g>"; };
+    /* antenna mast and phone */
+    K.mast = function (x, y, col, k) { k = k || 1; return '<g transform="translate(' + x + " " + y + ") scale(" + k + ')">' + K.P("M-16 40 L0 -30 L16 40 M-10 14 H10 M-13 28 H13", { k: col || K.ink, w: 4 }) + K.R(-14, -46, 8, 26, { f: col || K.ink, r: 2 }) + K.R(6, -46, 8, 26, { f: col || K.ink, r: 2 }) + "</g>"; };
+    K.phone = function (x, y, col, k) { k = k || 1; return '<g transform="translate(' + x + " " + y + ") scale(" + k + ')">' + K.R(-13, -24, 26, 48, { f: col || K.ink, r: 6 }) + K.R(-9, -17, 18, 31, { f: K.white, r: 2 }) + "</g>"; };
+    var S = function (b) { return '<svg viewBox="0 0 800 450" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI, Arial, sans-serif"><rect width="800" height="450" rx="14" fill="#F7F9FC"/>' + b + "</svg>"; };
+    /* rows: [draw function, ms, en, fr, aeb] */
+    K.make = function (title, rows) {
+      return { title: X(title), frames: rows.map(function (r) {
+        var o = {}; ["en", "fr", "aeb"].forEach(function (l) { lg = l; o[l] = S(r[0]()); });
+        return { svg: o.en === o.fr && o.en === o.aeb ? o.en : o, say: { en: r[2], fr: r[3], aeb: r[4] }, ms: r[1] };
+      }) };
+    };
+    return K;
+  })();
+  /* ---------- end of video helpers ---------- */
+  var JU = function (a) { return [{ t: "h3", text: { en: "Justification and sources", fr: "Justification et sources" } }, { t: "list", items: a.map(function (v) { return { en: v[0], fr: v[1] }; }) }]; };
+  var EXR = function (o) { return { t: "exercise", title: X(o.title), source: o.source, points: o.points, scan: o.scan, scanCaption: X(o.scanCaption), statement: o.statement, blocks: o.blocks, hint: X(o.hint), solution: { blocks: o.src ? o.sol.concat(JU(o.src)) : o.sol }, official: o.official }; };
   var FIG = function (src, cap) { return { t: "figure", src: src, caption: X(cap) }; };
   /* hex grid generator: flat-top hexes, axial coords, cluster labels from (i, j) */
   var PAL = ["#0072B2", "#E69F00", "#009E73", "#CC79A7", "#56B4E9", "#D55E00", "#F0E442", "#8E6C8A", "#2F6690", "#6A994E", "#B5651D", "#999999"];
@@ -92,6 +129,64 @@
   ]);
 
   /* ---------- p02 C/I and q ---------- */
+  /* ---------- video of p02 ---------- */
+  var VD_p02 = (function (K) {
+    var W = K.W, T = K.T, R = K.R, L = K.L, A = K.A, I = K.I, OX = 270, OY = 225;
+    var hx = function (cx, cy, r, f, k, w) { var p = []; for (var a = 0; a < 6; a++) { var t = Math.PI / 6 + a * Math.PI / 3; p.push((cx + r * Math.cos(t)).toFixed(1) + "," + (cy + r * Math.sin(t)).toFixed(1)); } return '<polygon points="' + p.join(" ") + '" fill="' + f + '" stroke="' + k + '" stroke-width="' + (w || 3) + '"/>'; };
+    var pos = function (d) { return [0, 1, 2, 3, 4, 5].map(function (n) { var t = (19 + 60 * n) * Math.PI / 180; return [OX + d * Math.cos(t), OY - d * Math.sin(t) * 0.92]; }); };
+    /* scene: serving cell in the middle, six cells on the same channel, phone at the right edge */
+    var six = function (d, r) { return pos(d).map(function (p) { return hx(p[0], p[1], r, "#FBE9DD", K.red) + K.mast(p[0], p[1] + 2, K.red, r / 62); }).join(""); };
+    var mid = function (r) { return hx(OX, OY, r, "#DDECF7", K.blue) + K.mast(OX, OY + 8, K.blue, 0.8); };
+    var MX = OX + 56, MY = OY - 22;
+    var ph = K.phone(MX, MY, K.ink, 0.7);
+    var waves = function (d) { return pos(d).map(function (p, i) { var ex = MX + (p[0] - MX) * 0.2, ey = MY + (p[1] - MY) * 0.2, sx = MX + (p[0] - MX) * 0.78, sy = MY + (p[1] - MY) * 0.78; return A(sx, sy, ex, ey, { k: K.red, w: 3, c: "flow" }); }).join(""); };
+    var base = function () { return six(182, 40) + mid(72); };
+    var row = function (y, s, z, f, d) { return I(T(640, y, s, { s: z || 26, f: f || K.ink }), d || 0); };
+    var gauge = function (v, col, d) { var y = function (x) { return 370 - x * 15; }; return R(600, y(20), 60, 300, { f: K.white, k: K.ink, w: 3, r: 10 }) + '<rect x="603" y="' + y(v) + '" width="54" height="' + (368 - y(v)) + '" rx="6" fill="' + col + '"><animate attributeName="height" from="0" to="' + (368 - y(v)) + '" dur="1.6s" fill="freeze"/><animate attributeName="y" from="368" to="' + y(v) + '" dur="1.6s" fill="freeze"/></rect>' + L(585, y(9), 675, y(9), { k: K.ink, w: 4, d: "8 6" }) + T(690, y(9) + 7, "9 dB", { a: "start", s: 22 }); };
+    return K.make(["C/I: is my cell louder than the six others?", "C/I : ma cellule couvre-t-elle les six autres ?", "الـ C/I: خليتي أقوى من الستّة الأخرين؟"], [
+      [function () { return base() + ph + waves(180) + T(640, 215, "C / I = ?", { s: 44 }) ; }, 10500,
+        "You are in a noisy café. Your friend talks to you, and six other tables talk too. You understand only if your friend is clearly louder. The phone lives exactly that, on its own channel.",
+        "Tu es dans un café bruyant. Ton ami te parle, et six autres tables parlent aussi. Tu comprends seulement si ton ami est nettement plus fort. Le téléphone vit exactement ça, sur son canal.",
+        "تخيّل روحك في قهوة فيها حسّ. صاحبك يحكي معاك، وستّة طوايل أخرين يحكيو زادة. تفهم كان صاحبك أقوى منهم بالقدا. التليفون يعيش نفس الحكاية على القناة متاعو."],
+      [function () { return base() + A(OX + 14, OY - 22, MX - 11, MY, { k: K.blue, w: 5 }) + ph + T(OX + 32, OY + 100, "R", { f: K.blue, s: 24 }) + L(OX, OY + 78, OX + 62, OY + 78, { k: K.blue, w: 4 }) + row(190, "C", 60, K.blue) + row(235, W("useful signal", "signal utile", "الإشارة اللي نحبّوها"), 24, K.ink, 0.6) + row(275, W("distance R", "distance R", "المسافة R"), 24, K.blue, 1.2); }, 10500,
+        "C is the power of the useful signal, the one from your own cell. We put the phone at the very edge, at distance R from its antenna. It is the worst place, where C is weakest.",
+        "C, c'est la puissance du signal utile, celui de ta cellule. On place le téléphone tout au bord, à la distance R de son antenne. C'est le pire endroit, là où C est le plus faible.",
+        "الـ C هي قوّة الإشارة اللي نحبّو عليها، متاع خليتك. نحطّو التليفون في الطرف، على بعد R من الهوائي متاعو. هاذي أتعس بلاصة، وين C أضعف ما يكون."],
+      [function () { return base() + ph + waves(180) + T(MX + 38, MY - 40, "D − R", { s: 20, f: K.red }) + row(190, "I", 60, K.red) + row(235, "6 ×", 30, K.red, 0.6) + row(280, W("distance D − R", "distance D − R", "المسافة D − R"), 24, K.red, 1.2); }, 10000,
+        "I is the interference: the sum of what comes from the six nearest cells that reuse your channel. In the worst case each one is at a distance of D minus R.",
+        "I, c'est l'interférence : la somme de ce qui arrive des six cellules les plus proches qui réutilisent ton canal. Au pire, chacune est à une distance de D moins R.",
+        "الـ I هي التشويش: مجموع اللي يجي من أقرب ستّة خلايا يعاودو يستعملو نفس القناة. في أتعس حالة، كل وحدة على بعد D ناقص R."],
+      [function () { var o = L(90, 380, 730, 380, { w: 3 }) + K.mast(90, 338, K.blue, 1); var bars = [[230, 256, "1"], [400, 16, "1/16"], [640, 1.5, "1/256"]]; o += bars.map(function (b, i) { return I(R(b[0] - 26, 380 - b[1], 52, b[1], { f: i ? K.sky : K.blue, r: 3 }) + T(b[0], 368 - b[1], b[2], { s: 24 }), 0.3 + i * 1.3) + T(b[0], 412, ["d", "2d", "4d"][i], { s: 24 }); }).join(""); return o + T(570, 90, W("city: exponent 4", "ville : exposant 4", "في المدينة: الأسّ 4"), { s: 26, f: K.red }); }, 11000,
+        "Power dies quickly with distance. In a city we often take an exponent of four. Go twice as far, and the signal is sixteen times weaker. That is what protects us from the other cells.",
+        "La puissance meurt vite avec la distance. En ville, on prend souvent un exposant de quatre. Deux fois plus loin, le signal est seize fois plus faible. C'est ce qui nous protège des autres cellules.",
+        "القوّة تموت فيسع مع المسافة. في المدينة عادة ناخذو الأسّ أربعة. كي تبعد مرّتين، الإشارة تضعف ستّاش مرّة. هذا اللي يحمينا من الخلايا الأخرين."],
+      [function () { return base() + L(OX, OY, pos(180)[0][0], pos(180)[0][1], { w: 4 }) + T(OX + 108, OY - 48, "D", { s: 28 }) + ph + row(140, "q = D / R", 32, K.ink) + row(190, "q = √(3K)", 32, K.blue, 1) + I(R(515, 222, 250, 100, { f: K.white, k: K.blue, w: 4, r: 12 }) + T(640, 262, "C/I =", { s: 24 }) + T(640, 300, "(q − 1)⁴ / 6", { s: 30, f: K.blue }), 2); }, 12500,
+        "Now divide. Call q the ratio of D to R; it is the square root of three K. The ratio C over I becomes: q minus one, to the power four, divided by six. The six is for the six neighbours.",
+        "On divise. Appelle q le rapport entre D et R ; il vaut racine de trois K. Le rapport C sur I devient : q moins un, puissance quatre, divisé par six. Le six, ce sont les six voisines.",
+        "توّا نقسمو. نسمّيو q النسبة بين D و R، وتساوي جذر ثلاثة K. النسبة C على I تولّي: q ناقص واحد، أسّ أربعة، مقسوم على ستّة. الستّة هوما الستّة جيران."],
+      [function () { var s = [["K = 7", K.blue], [W("q = 4.58", "q = 4,58", "q = 4.58")], [W("q − 1 = 3.58", "q − 1 = 3,58", "q − 1 = 3.58")], [W("3.58⁴ ≈ 165", "3,58⁴ ≈ 165", "3.58⁴ ≈ 165")], [W("165 / 6 = 27.5", "165 / 6 = 27,5", "165 / 6 = 27.5"), K.green]]; return s.map(function (q, i) { return I(R(250, 40 + i * 76, 300, 56, { f: K.white, k: q[1] || K.pale, w: 3, r: 12 }) + T(400, 77 + i * 76, q[0], { s: 28, f: q[1] || K.ink }) + (i < 4 ? A(400, 97 + i * 76, 400, 115 + i * 76, { k: K.grey, w: 3 }) : ""), i * 1.5); }).join(""); }, 13000,
+        "Let us do it with K equal to seven. q is about four point five eight. Minus one: three point five eight. To the power four: about one hundred and sixty-five. Divided by six: twenty-seven and a half.",
+        "Faisons-le avec K égal à sept. q vaut environ quatre virgule cinq huit. Moins un : trois virgule cinq huit. Puissance quatre : environ cent soixante-cinq. Divisé par six : vingt-sept et demi.",
+        "نعملوها مع K يساوي سبعة. الـ q تقريب أربعة فاصل ثمنية وخمسين. ناقص واحد: ثلاثة فاصل ثمنية وخمسين. أسّ أربعة: تقريب مية وخمسة وستّين. على ستّة: سبعة وعشرين ونصف."],
+      [function () { return T(300, 150, W("10 · log(27.5)", "10 · log(27,5)", "10 · log(27.5)"), { s: 32 }) + I(T(300, 220, W("14.4 dB", "14,4 dB", "14.4 dB"), { s: 54, f: K.green }), 1) + I(T(300, 285, "K = 7", { s: 28, f: K.blue }), 1.6) + gauge(14.4, K.green); }, 11000,
+        "In decibels we take ten times the logarithm, and we get fourteen point four. GSM asks for nine decibels at least. So a pattern of seven passes, with more than five decibels of margin.",
+        "En décibels, on prend dix fois le logarithme, et on trouve quatorze virgule quatre. Le GSM demande au moins neuf décibels. Un motif de sept passe donc, avec plus de cinq décibels de marge.",
+        "بالديسيبل، ناخذو عشرة مرّات اللوغاريتم، ونلقاو أرْبعطاش فاصل أربعة. الـ GSM يطلب على الأقلّ تسعة ديسيبل. يعني موتيف بسبعة يتعدّى، ومازال عندو أكثر من خمسة ديسيبل زيادة."],
+      [function () { return T(300, 150, "K = 4", { s: 34, f: K.blue }) + I(T(300, 220, W("7.9 dB", "7,9 dB", "7.9 dB"), { s: 54, f: K.red }), 0.8) + I(T(300, 285, "&lt; 9 dB", { s: 32, f: K.red }), 1.6) + gauge(7.9, K.red); }, 9500,
+        "And with a pattern of four? The same calculation gives only seven point nine decibels. It is just under the limit. More channels per cell, but calls at the edge would suffer.",
+        "Et avec un motif de quatre ? Le même calcul donne seulement sept virgule neuf décibels. C'est juste sous la limite. Plus de canaux par cellule, mais au bord les appels souffriraient.",
+        "وكان ناخذو موتيف بأربعة؟ نفس الحساب يعطي كان سبعة فاصل تسعة ديسيبل. تحت الحدّ بشويّة. قنوات أكثر في كل خلية، أمّا المكالمات في الطرف يتعذّبو."],
+      [function () { var g = '<g><animateTransform attributeName="transform" type="translate" values="0 0;' + (OX * 0.45) + " " + (OY * 0.45) + '" dur="2.5s" fill="freeze"/><g><animateTransform attributeName="transform" type="scale" values="1;0.55" dur="2.5s" fill="freeze"/>' + base() + ph + "</g></g>"; return g.replace("<g><animateTransform", '<g transform="translate(' + (OX * 0.45) + " " + (OY * 0.45) + ')"><animateTransform').replace("<g><animateTransform", '<g transform="scale(0.55)"><animateTransform') + row(170, "R / 2", 30, K.blue) + row(215, "D / 2", 30, K.red, 0.6) + row(290, W("same C/I", "même C/I", "نفس الـ C/I"), 36, K.green, 2.4); }, 11500,
+        "Here is the exam trap. Shrink all the cells by half: R is halved, D is halved too, so q does not move and C over I stays the same. Only K decides the quality, not the size of the cells.",
+        "Le piège à l'examen : réduis toutes les cellules de moitié. R est divisé par deux, D aussi, donc q ne bouge pas et le C sur I reste le même. C'est K qui décide, pas la taille des cellules.",
+        "فخّ الامتحان: صغّر الخلايا الكل للنصف. R تنقسم على زوز، و D زادة، يعني q ما تتحرّكش و C على I يقعد كيف ما هو. الـ K هو اللي يقرّر، موش كبر الخلية."],
+      [function () { return base() + A(OX + 14, OY - 22, MX - 11, MY, { k: K.blue, w: 5 }) + ph + waves(180) + row(170, "K = 7", 40, K.blue) + row(230, W("14.4 dB &gt; 9 dB", "14,4 dB &gt; 9 dB", "14.4 dB &gt; 9 dB"), 28, K.green, 0.7); }, 8500,
+        "So plan like this: choose the smallest pattern that still lets your cell speak clearly above the six others.",
+        "Alors, planifie ainsi : choisis le plus petit motif qui laisse encore ta cellule parler clairement au-dessus des six autres.",
+        "مالا خطّط هكّا وما تنساش: اختار أصغر موتيف اللي مازال يخلّي خليتك تتسمع بالواضح فوق الستّة الأخرين."]
+    ]);
+  })(VK);
+  /* ---------- end of video p02 ---------- */
   pg("p02", ["C/I as a ratio of distances", "Le C/I comme rapport de distances", "الـ C/I كنسبة مسافات"], [
     H(["1. What C and I are", "1. Ce que sont C et I", "1. شنوّة C و I"]),
     P(["C (carrier) is the power of the useful signal received from the serving base station. I is the sum of the powers received on the same channel from all co-channel cells. The <dfn data-g=\"ci\">C/I</dfn> ratio measures how clearly the receiver can separate the wanted signal from the others. Noise is neglected because in dense cellular networks interference dominates.", "C (carrier) est la puissance du signal utile reçu de la station serveuse. I est la somme des puissances reçues sur le même canal de toutes les co-cellules. Le rapport <dfn data-g=\"ci\">C/I</dfn> mesure à quel point le récepteur distingue le signal voulu des autres. Le bruit est négligé car dans les réseaux denses l'interférence domine.", "الـ " + Bd("C") + " هي قوّة الإشارة المفيدة من المحطّة اللي تخدمك. الـ " + Bd("I") + " هو مجموع القوى اللي توصل على نفس القناة من الخلايا المشتركة الكل. النسبة <dfn data-g=\"ci\">" + Bd("C/I") + "</dfn> تقيس قدّاش المستقبل ينجّم يفرز الإشارة المطلوبة على الأخرين. التشويش الحراري نهملوه خاطر في الشبكات الكثيفة التداخل هو اللي غالب."]),
@@ -117,7 +212,7 @@
         w: [OK, ["Faster attenuation hurts distant interferers more than the near server.", "Une atténuation plus rapide pénalise davantage les brouilleurs lointains.", "التوهين الأسرع يضرّ البعاد أكثر."], ["It depends on α.", "Il dépend de α.", "يتعلّق بـ " + Bd("α") + "."]], e: ["(q − 1)^α grows with α since q − 1 > 1.", "(q − 1)^α croît avec α car q − 1 > 1.", "خاطر " + Bd("q − 1 > 1") + "."] },
       { tf: true, q: ["Scaling all cells down with the same K keeps C/I unchanged.", "Réduire toutes les cellules avec le même K garde le C/I inchangé.", "تصغير الخلايا الكل بنفس " + Bd("K") + " ما يبدّلش " + Bd("C/I") + "."], e: ["C/I depends on q = √(3K) only.", "C/I ne dépend que de q = √(3K).", "يتعلّق بـ " + Bd("q") + " برك."] }
     ])
-  ]);
+  ], VD_p02);
 
   /* ---------- p03 threshold to cluster ---------- */
   pg("p03", ["From a C/I threshold to the minimum cluster", "Du seuil de C/I au motif minimal", "من عتبة C/I لأصغر موتيف"], [
@@ -191,12 +286,26 @@
       { q: ["To decrease D while keeping C/I", "Pour diminuer D en gardant le C/I", "باش ننقّصو D ونحافظو على C/I"], o: [["reduce powers so R shrinks, same K", "réduire les puissances pour réduire R, même K", "ننقّصو القوّة باش R يصغار بنفس K"], ["increase power", "augmenter la puissance", "نزيدو القوّة"], ["increase K", "augmenter K", "نكبّرو K"]], a: 0, w: [OK, ["Larger cells, larger D.", "Cellules plus grandes.", "خلايا أكبر."], ["That increases D.", "Cela augmente D.", "يكبّر D."]], e: ["Slide 30.", "Slide 30.", "الـ " + Bd("slide 30") + "."] },
       { tf: true, q: ["C/I and ACIPR are both protection ratios but against different interferers.", "C/I et ACIPR sont deux rapports de protection contre des interférents différents.", "الـ " + Bd("C/I") + " والـ " + Bd("ACIPR") + " زوز نسب حماية ضدّ مشوّشين مختلفين."], e: ["Co-channel vs adjacent channel.", "Co-canal contre canal adjacent.", "نفس القناة ضدّ المجاورة."] },
       { tf: false, q: ["The C/I of a regular cluster depends on the absolute value of R.", "Le C/I d'un motif régulier dépend de la valeur absolue de R.", "الـ " + Bd("C/I") + " يتعلّق بقيمة " + Bd("R") + " المطلقة."], e: ["Only on q = D/R.", "Seulement de q = D/R.", "كان بـ " + Bd("q") + "."] }
-    ], true)
+    ], true),
+    { t: "h2", text: { en: "Flashcards", fr: "Cartes de révision", aeb: "بطاقات المراجعة" } },
+    { t: "flash", cards: [
+      { id: "pm3c1", q: { en: "Define C/I.", fr: "Définir le C/I." }, a: { en: "Power of the useful carrier divided by the sum of the co-channel interfering powers.", fr: "Puissance de la porteuse utile divisée par la somme des puissances brouilleuses co-canal." } },
+      { id: "pm3c2", q: { en: "C/I with six interferers of the first ring?", fr: "C/I avec les six brouilleurs de la première couronne ?" }, a: { en: "C/I = (D/R)^α / 6 approximately, or (D/R − 1)^α / 6 at the cell edge.", fr: "C/I = (D/R)^α / 6 environ, ou (D/R − 1)^α / 6 en bordure de cellule." } },
+      { id: "pm3c3", q: { en: "Which patterns go with a threshold of 9 dB, and of 3 dB?", fr: "Quels motifs pour un seuil de 9 dB, et de 3 dB ?" }, a: { en: "9 dB gives K = 7 or 9; 3 dB gives K = 3 or 4.", fr: "9 dB donne K = 7 ou 9 ; 3 dB donne K = 3 ou 4." } },
+      { id: "pm3c4", q: { en: "What is the ACIPR?", fr: "Qu'est-ce que l'ACIPR ?" }, a: { en: "The minimum ratio C/A between the carrier and the adjacent channel for an acceptable quality.", fr: "Le rapport minimal C/A entre la porteuse et le canal adjacent pour une qualité acceptable." } },
+      { id: "pm3c5", q: { en: "How is the ACIPR threshold obtained?", fr: "Comment obtient-on le seuil d'ACIPR ?" }, a: { en: "By listening tests: the adjacent interferer is raised until the quality is just acceptable.", fr: "Par des tests d'écoute : on augmente l'interférent adjacent jusqu'à la qualité tout juste acceptable." } },
+      { id: "pm3c6", q: { en: "C/I or C/A: how is each one controlled?", fr: "C/I ou C/A : comment maîtrise-t-on chacun ?" }, a: { en: "C/I by the reuse distance (cluster size). C/A by the channel spacing inside the site and by filtering.", fr: "Le C/I par la distance de réutilisation (taille du motif). Le C/A par l'espacement des canaux dans le site et le filtrage." } },
+      { id: "pm3c7", q: { en: "System capacity with Np channels, cluster N, and zone area S?", fr: "Capacité du système avec Np canaux, motif N et zone de surface S ?" }, a: { en: "Capacity = Np × (S / Scell) / N: channels of the band times the number of clusters.", fr: "Capacité = Np × (S / Scell) / N : canaux de la bande fois nombre de motifs." } },
+      { id: "pm3c8", q: { en: "What is the efficiency (rendement) of a cell?", fr: "Qu'est-ce que le rendement d'une cellule ?" }, a: { en: "Traffic channels divided by total channels (traffic + signalling).", fr: "Canaux de trafic divisés par canaux totaux (trafic + signalisation)." } },
+      { id: "pm3c9", q: { en: "N = 7 or N = 9: which one carries more, and by how much?", fr: "N = 7 ou N = 9 : lequel écoule le plus, et de combien ?" }, a: { en: "N = 7, by 9/7 = 1.29, so 29 % more, but with a lower C/I.", fr: "N = 7, d'un facteur 9/7 = 1,29, soit 29 % de plus, mais avec un C/I plus faible." } },
+      { id: "pm3c10", q: { en: "Three ways to accept a smaller cluster?", fr: "Trois moyens d'accepter un motif plus petit ?" }, a: { en: "Sectorisation, frequency hopping, power control and DTX: they all lower the interference.", fr: "Sectorisation, saut de fréquence, contrôle de puissance et DTX : ils réduisent l'interférence." } }
+    ] }
   ]);
 
   /* ---------- p07 TD1 Ex3 ---------- */
   var td1c = function (n, cap) { return { t: "slide", src: "assets/img/cours/planif/td1c/p00" + n + "_1.webp", ref: "TD1 correction · page " + n, caption: X(cap) }; };
   pg("p07", ["TD1 Exercise 3: C/I with the first and second rings", "TD1 Exercice 3 : C/I avec première et deuxième couronnes", "التمرين 3 متاع TD1: C/I بالحلقتين"], [
+    C("warning", ["The correction stops before the number","La correction s'arrête avant le nombre","التصحيح يوقف قبل الرقم"], ["The handwritten class correction ends with the literal formula. The numerical value 1.45 dB is our own calculation from that formula.","La correction manuscrite se termine par la formule littérale. La valeur numérique 1,45 dB est notre propre calcul à partir de cette formule.","التصحيح المكتوب باليد يوقف في القانون. القيمة 1.45 حسبناها أحنا من نفس القانون."]),
     EXR({
       title: ["TD1, Exercise 3", "TD1, Exercice n°3", "التمرين 3 متاع TD1"],
       source: "TD1 Afif (octobre 2026) · Exercice 3",
@@ -205,6 +314,10 @@
       statement: "Exercice n° 3.<br>Trouver le rapport C/I pour le modèle cellulaire montré au dessous en tenant compte de premier et deuxième cercle couronne. Utiliser i = 2 et j = 1.<br>Figure 2. Motif Cellulaire pour i = 2 et j = 1 (N=7)",
       hint: ["Free-space model (α = 2) as in the official correction; second-ring distance D2 = 2·D1·cos30.", "Modèle espace libre (α = 2) comme dans la correction officielle ; distance de la deuxième couronne D2 = 2·D1·cos30.", "نموذج الفضاء الحر " + Bd("α = 2") + " كيف التصحيح الرسمي، و " + Bd("D2 = 2·D1·cos30") + "."],
       official: true,
+      src: [
+        ["Method: Correction: handwritten class notes \"TD1 planification corr complet.pdf\" (RT5 2023-2024 archive, author not named): α = 2 (free space), first ring at D, second ring at 2·D·cos30.","Method : Correction : notes de classe manuscrites « TD1 planification corr complet.pdf » (archive RT5 2023-2024, auteur non indiqué) : α = 2 (espace libre), première couronne à D, deuxième à 2·D·cos30."],
+        ["Numerical value: computed here (1.395, that is 1.45 dB), not in the notes. C/I with six interferers: Planification Part 1, slides 30 to 32.","Numerical value : calculée ici (1,395, soit 1,45 dB), absente des notes. C/I à six brouilleurs : Planification Part 1, slides 30 à 32."]
+      ],
       sol: [
         td1c(5, ["Official correction, Exercise 3 (start): α = 2 free space, K = 7, C from the Friis formula.", "Correction officielle, Exercice 3 (début) : α = 2 espace libre, K = 7, C par la formule de Friis.", "التصحيح الرسمي: " + Bd("α = 2") + " و " + Bd("K = 7") + "."]),
         ST([
@@ -226,6 +339,7 @@
 
   /* ---------- p08 DS 2022 Ex1 ---------- */
   pg("p08", ["DS November 2022, Exercise 1: eight reflection questions", "DS novembre 2022, Exercice 1 : huit questions de réflexion", "فرض نوفمبر 2022 التمرين 1: ثمانية أسئلة تفكير"], [
+    C("warning", ["Proposed answer, no official correction","Réponse proposée, pas de correction officielle","حلّ مقترح، ما فمّاش تصحيح رسمي"], ["No correction of this exam was found in the files. The answer below is proposed; its last section gives the course slide or the source behind each question.","Aucune correction de cet examen n'a été trouvée dans les fichiers. La réponse ci-dessous est proposée ; sa dernière partie donne la slide du cours ou la source de chaque question.","ما لقيناش تصحيح الامتحان هذا في الملفّات. الحلّ اللي لوطة مقترح، وفي آخرو تلقى الشريحة ولا المصدر متاع كل سؤال."]),
     C("tip", ["This is the format of the 2027 exam", "C'est le format de l'examen 2027", "هذا شكل امتحان 2027"], ["Reflection questions without calculation. Each answer: definition, mechanism, consequence on planning, example.", "Questions de réflexion sans calcul. Chaque réponse : définition, mécanisme, conséquence sur la planification, exemple.", "أسئلة تفكير بلا حساب. كل جواب: تعريف، آلية، أثر على التخطيط، ومثال."]),
     EXR({
       title: ["Exercise 1 (13 pts = 2+2+2+1+1+1+2+2)", "Exercice n°1 (13 pts = 2+2+2+1+1+1+2+2)", "التمرين 1 (13 نقطة)"],
@@ -235,6 +349,16 @@
       statement: "Exercice n°1 ((13pts = 2+2+2+1+1+1+2+2)<br>1). Lors de l'étude du concept cellulaire on définit la taille de motif par K=i²+ij+j². Que représente K pour un motif donné ? Et quelle est le besoin des variables « i » et « j » dans la planification cellulaire ? Illustrez votre réponse par un schéma.<br>2). Lors de planification d'un réseau cellulaire on doit spécifier le type de la zone (exp : rurale ou urbaine) dans laquelle on va déployer le réseau en question. A quoi ce détail va vous servir dans le processus de planification ? Une réponse détaillée avec des justifications est exigée.<br>3). Le modèle de trafic et le modèle de mobilité représentent deux paramètres essentiels d'entrée du processus global de planification, montrez comment ces modèles influent sur la planification en vous basant sur un exemple de modèle étudié en classe.<br>4). Que représente le rapport C/I ? Pourquoi ce rapport est primordial pour accomplir le processus de planification ?<br>5). Expliquez comment le rapport C/I peut impacter le choix de motif (régulier ou irrégulier) de réutilisation de fréquences à adopter ?<br>6). En plus du rapport C/I, un autre paramètre à prendre en compte dans le processus de planification est le rapport de protection sur canal adjacent (ACIPR). Quelle est la relation entre ces deux rapports ? et quelle est la différence entre eux ?<br>7). Quelle est la relation entre le ACIPR, la QoE et la QoS ?<br>8). La planification seul ne peut pas garantir la satisfaction des clients d'un opérateur quelconque. Si vous êtes d'accord expliquez ce qu'un opérateur peut faire pour fidéliser ses abonnés et accueillir de nouveaux clients. Toutefois vous vous opposez à cette suggestion, expliquez votre point de vue.",
       hint: ["Slides 8, 11-14, 21-26, 30-33, 63, 83-85.", "Slides 8, 11-14, 21-26, 30-33, 63, 83-85.", "الـ " + Bd("slides 8, 11-14, 21-26, 30-33, 63, 83-85") + "."],
       official: false,
+      src: [
+        ["Q1: Source: Planification Part 1, slides 20 to 23. See also TD1, Exercise 1.","Q1 : Source : Planification Part 1, slides 20 à 23. Voir aussi TD1, exercice 1."],
+        ["Q2: Source: Planification Part 1, slides 8, 9 (zone types and the two processes); Planification Part 1, slide 35 (2 W in town, 8 W in rural zones); Planification Part 2, slide 87 (blocking rates); Planification Part 2, slide 93 (first constraint per zone).","Q2 : Source : Planification Part 1, slides 8, 9 (types de zone et les deux processus) ; Planification Part 1, slide 35 (2 W en ville, 8 W en zone rurale) ; Planification Part 2, slide 87 (taux de blocage) ; Planification Part 2, slide 93 (première contrainte par zone)."],
+        ["Q3: Source: Planification Part 1, slides 11 to 14 (traffic and mobility models); Planification Part 2, slides 83 to 85 (user groups, peak load).","Q3 : Source : Planification Part 1, slides 11 à 14 (modèles de trafic et de mobilité) ; Planification Part 2, slides 83 à 85 (groupes d'usagers, charge de pointe)."],
+        ["Q4: Source: Planification Part 1, slides 30 to 32 (definition, link with D/R, S/N = 0.9 C/I + 10 dB).","Q4 : Source : Planification Part 1, slides 30 à 32 (définition, lien avec D/R, S/N = 0,9 C/I + 10 dB)."],
+        ["Q5: Source: Planification Part 1, slides 24 to 29 (irregular pattern, reuse partitioning); Planification Part 1, slide 32 (9 dB gives 7 or 9, 3 dB gives 3 or 4); Planification Part 2, slide 63 (1x1 and 1x3); Planification Part 2, slides 66 to 69 (interference matrix).","Q5 : Source : Planification Part 1, slides 24 à 29 (motif irrégulier, reuse partitioning) ; Planification Part 1, slide 32 (9 dB donne 7 ou 9, 3 dB donne 3 ou 4) ; Planification Part 2, slide 63 (1x1 et 1x3) ; Planification Part 2, slides 66 à 69 (matrice d'interférence)."],
+        ["Q6: Source: Planification Part 1, slides 30 and 33 (A about 9 dB below C); Planification Part 2, slides 70 and 71 (separations, αij).","Q6 : Source : Planification Part 1, slides 30 et 33 (A environ 9 dB sous C) ; Planification Part 2, slides 70 et 71 (séparations, αij)."],
+        ["Q7: Source: Planification Part 1, slide 33 (threshold obtained by listening tests). The slide does not use the words QoE and QoS: that link is our reading of it.","Q7 : Source : Planification Part 1, slide 33 (seuil obtenu par des tests d'écoute). La slide n'emploie pas les mots QoE et QoS : ce lien est notre lecture."],
+        ["Q8: Source: Planification Part 1, slides 4 to 6; Planification Part 1, slide 16; Planification Part 2, slide 77 (marketing, value of the service). Opinion question: the commercial actions proposed are general knowledge, not course content.","Q8 : Source : Planification Part 1, slides 4 à 6 ; Planification Part 1, slide 16 ; Planification Part 2, slide 77 (marketing, valeur du service). Question d'opinion : les actions commerciales proposées relèvent de la culture générale, pas du cours."]
+      ],
       sol: [
         { t: "h3", text: X(["1) K, i and j (2 pts)", "1) K, i et j (2 pts)", "1) K و i و j"]) },
         P(["K is the cluster size: the number of cells of the pattern that together use the whole band; each cell gets 1/K of the channels and the pattern is repeated (K is also the co-channel reuse factor). i and j are integers that locate the nearest co-channel cell: from a cell centre, move i cells along one axis, turn 60 degrees, move j cells. They are needed (a) to place the co-cells in the drawing and assign frequency groups, (b) to compute the reuse distance D = U√(i² + ij + j²) = R√(3K), hence C/I, and (c) because only K = i² + ij + j² (1, 3, 4, 7, 9, 12, 13...) tile the hexagon grid regularly.", "K est la taille du motif : le nombre de cellules qui utilisent ensemble toute la bande ; chaque cellule reçoit 1/K des canaux et le motif est répété (K est aussi le facteur de réutilisation co-canal). i et j sont des entiers qui situent la co-cellule la plus proche : depuis un centre, avancer de i cellules selon un axe, tourner de 60 degrés, avancer de j cellules. Ils servent (a) à placer les co-cellules et affecter les groupes de fréquences, (b) à calculer D = U√(i² + ij + j²) = R√(3K), donc le C/I, et (c) parce que seuls les K = i² + ij + j² (1, 3, 4, 7, 9, 12, 13...) pavent régulièrement la grille.", "الـ " + Bd("K") + " هو حجم الموتيف: عدد الخلايا اللي تستعمل مع بعضها الحزمة الكل، وكل خلية تاخذ " + Bd("1/K") + " من القنوات. الـ " + Bd("i") + " و " + Bd("j") + " أعداد صحيحة يحدّدو أقرب خلية مشتركة: من المركز تمشي " + Bd("i") + " خلايا، تدور 60 درجة، وتمشي " + Bd("j") + ". يلزمونا باش نحطّو الخلايا المشتركة ونوزّعو المجموعات، باش نحسبو " + Bd("D = R√(3K)") + " يعني " + Bd("C/I") + "، وخاطر كان القيم هاذي تغطّي الشبكة بانتظام."]),
@@ -260,6 +384,7 @@
 
   /* ---------- p09 DS 2022 Ex2 ---------- */
   pg("p09", ["DS November 2022, Exercise 2: clusters and system capacity", "DS novembre 2022, Exercice 2 : motifs et capacité du système", "فرض نوفمبر 2022 التمرين 2: الموتيف وسعة النظام"], [
+    C("warning", ["Proposed answer, no official correction","Réponse proposée, pas de correction officielle","حلّ مقترح، ما فمّاش تصحيح رسمي"], ["No correction of this exam was found in the files. The answer below is proposed; its last section gives the course slide or the source behind each question. In question 7 the statement does not say what the efficiency ρ is measured on: two readings are given.","Aucune correction de cet examen n'a été trouvée dans les fichiers. La réponse ci-dessous est proposée ; sa dernière partie donne la slide du cours ou la source de chaque question. À la question 7, l'énoncé ne précise pas à quoi s'applique le rendement ρ : deux lectures sont données.","ما لقيناش تصحيح الامتحان هذا في الملفّات. الحلّ اللي لوطة مقترح، وفي آخرو تلقى الشريحة ولا المصدر متاع كل سؤال. في السؤال 7 النصّ ما يفسّرش المردود على شنوّة يتحسب، على هذا حطّينا زوز قراءات."]),
     EXR({
       title: ["Exercise 2 (7 pts = 0.5+0.5+1+1+2+1+1)", "Exercice n°2 (7 pts = 0,5+0,5+1+1+2+1+1)", "التمرين 2 (7 نقاط)"],
       source: "DS Afif novembre 2022 · Exercice 2", points: 7,
@@ -269,6 +394,12 @@
       blocks: [FIG("assets/img/exams/planif/ds2022_ex2b.webp", ["Statement continued, page 2", "Suite de l'énoncé, page 2", "بقيّة النص، الصفحة 2"])],
       hint: ["Number of cells = Szone/Scell; reproductions = cells/N; channels per cell = Np/N; capacity = channels per cell x number of cells.", "Nombre de cellules = Szone/Scell ; reproductions = cellules/N ; canaux par cellule = Np/N ; capacité = canaux par cellule x nombre de cellules.", "عدد الخلايا = مساحة المنطقة على مساحة الخلية، والتكرار = الخلايا على N، والسعة = القنوات في الخلية ضرب عدد الخلايا."],
       official: false,
+      src: [
+        ["Q1 to Q4: Source: Planification Part 1, slides 20 to 23 (the band is shared inside one cluster, the cluster is repeated). Values recomputed.","Q1 à Q4 : Source : Planification Part 1, slides 20 à 23 (la bande est partagée dans un motif, le motif est répété). Valeurs recalculées."],
+        ["Q5: Source: Planification Part 1, slides 21 to 23 (D = R√(3K)); Planification Part 1, slides 30 to 32 (C/I, 9 dB threshold). 14.4 dB and 17.1 dB use α = 4, a usual assumption that the statement does not give.","Q5 : Source : Planification Part 1, slides 21 à 23 (D = R√(3K)) ; Planification Part 1, slides 30 à 32 (C/I, seuil de 9 dB). 14,4 dB et 17,1 dB utilisent α = 4, hypothèse usuelle que l'énoncé ne donne pas."],
+        ["Q6: Source: Planification Part 2, slide 93 (capacity first in urban zones); Planification Part 1, slides 25 to 29 (reuse partitioning); Planification Part 2, slides 57 and 63 (1x1 and 1x3).","Q6 : Source : Planification Part 2, slide 93 (capacité d'abord en zone urbaine) ; Planification Part 1, slides 25 à 29 (reuse partitioning) ; Planification Part 2, slides 57 et 63 (1x1 et 1x3)."],
+        ["Q7: Source: Planification Part 1, slide 34 (efficiency = traffic channels / total channels). The statement does not define ρ: the result depends on this reading.","Q7 : Source : Planification Part 1, slide 34 (rendement = canaux de trafic / canaux totaux). L'énoncé ne définit pas ρ : le résultat dépend de cette lecture."]
+      ],
       sol: [
         { t: "h3", text: X(["1) Reproductions of the cluster N = 7", "1) Reproductions du cluster N = 7", "1) تكرار الموتيف N = 7"]) },
         ST([[["Number of cells", "Nombre de cellules", "عدد الخلايا"], "N_{cell}=\\frac{S_{zone}}{S_{cell}}=\\frac{2000}{6}=333.3"], [["Reproductions", "Reproductions", "التكرار"], "M=\\frac{N_{cell}}{N}=\\frac{333.3}{7}=47.6\\approx 48\\ \\text{fois}"]]),
