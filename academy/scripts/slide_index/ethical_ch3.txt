@@ -1,0 +1,27 @@
+# ch3.pdf  (26 pages)  -> assets/img/cours/ethical/ch3/pNNN_1.webp
+p001_1.webp | ETHICAL HACKING Chapter 3: Hacking, Ethical Hacking & Reconnaissance 12/28/2026 1
+p002_1.webp | CHAPTER OVERVIEW 1 What is hacking? 2 Ethical hacking best practices 3 Penetration testing 4 Reconnaissance & information gathering 12/28/2026 2
+p003_1.webp | WHAT IS HACKING? Social engineering is a form of cyber attack where attackers manipulate people into revealing sensitive information or performing actions that compromise security. Instead of exploiting technical weaknesses in systems, these attacks rely on influencing human behaviour often by creating a sense of urgency, trust or fear. 12/28/2026 3
+p004_1.webp | ETHICAL HACKING IS STILL HACKING Ethical hacking is hacking performed with authorization for a legitimate security purpose. HACKING │ ┌───────┴────────┐ │ │ Authorized Unauthorized │ │ Ethical Malicious hacking hacking 12/28/2026 4
+p005_1.webp | ETHICAL HACKING BEST PRACTICES • The professional principles and good practices that govern ethical hacking. 12/28/2026 5
+p006_1.webp | RULE 1. ALWAYS HAVE AUTHORIZATION No authorization -> no test Even if the system is vulnerable. Even if you are curious. Even if you think you're helping. 12/28/2026 6
+p007_1.webp | RULE 2. RESPECT THE SCOPE Only test: • authorized systems; • authorized IP addresses; • authorized applications; • authorized accounts; • authorized techniques. 12/28/2026 7
+p008_1.webp | RULE 3. MINIMIZE IMPACT The goal is to demonstrate a vulnerability, not destroy the system. This introduces the principle of least impact. 12/28/2026 8
+p009_1.webp | RULE 3. MINIMIZE IMPACT The goal is to demonstrate a vulnerability, not destroy the system. This introduces the principle of least impact. 12/28/2026 9
+p010_1.webp | RULE 4. PROTECT THE DATA YOU ENCOUNTER • passwords; • personal information; • customer records; • confidential documents; 12/28/2026 10
+p011_1.webp | RULE 5. DON'T CREATE UNNECESSARY PERSISTENCE Sample Footer Text If you obtain access to a system during a test, don't leave behind: • accounts; • backdoors; • scheduled tasks; • malicious files; 12/28/2026 11
+p012_1.webp | RULE 6. DOCUMENT EVERYTHING • What did I test? • When? • How? • What did I discover? • What evidence do I have? • What was the impact? 12/28/2026 12
+p013_1.webp | 3 — INTRODUCTION TO PENETRATION TESTING • Penetration testing is an authorized security assessment in which a tester attempts to identify and, where permitted, exploit vulnerabilities in a controlled environment in order to determine the security impact of those vulnerabilities. 12/28/2026 13
+p014_1.webp | VULNERABILITY ASSESSMENT VS PENETRATION TEST Vulnerability assessment: "What vulnerabilities are present?" Penetration test: "Can these vulnerabilities actually be exploited, and what could an attacker achieve?" 12/28/2026 14
+p015_1.webp | THE PENTESTING LIFECYCLE Pre-engagement ↓ Reconnaissance ↓ Scanning & Enumeration ↓ Vulnerability Identification ↓ Exploitation ↓ Post-Exploitation ↓ Reporting 12/28/2026 15
+p016_1.webp | THE PENTESTING LIFECYCLE 1. Pre-engagement Define authorization, scope, objectives and rules. 2. Reconnaissance Gather information about the target. 3. Scanning & Enumeration Identify hosts, ports, services and technologies. 4. Vulnerability Identification Determine potential weaknesses. 5. Exploitation Validate vulnerabilities by exploiting them within the authorized scope. 6. Post-exploitation Determine what an attacker could potentially achieve after gaining access. 7. Reporting Document findings, evidence, impact and remediation. 12/28/2026 16
+p017_1.webp | 4 — RECONNAISSANCE & INFORMATION GATHERING "If I want to attack a castle, what's the first thing I do?« 12/28/2026 17
+p018_1.webp | WHAT IS RECONNAISSANCE Reconnaissance is the process of collecting information about a target before attempting to interact with or compromise it. Attack surface The collection of points through which an attacker could potentially interact with or attempt to compromise a system, application, network, or organization. 12/28/2026 18
+p019_1.webp | PASSIVE VS ACTIVE RECONNAISSANCE Passive reconnaissance Gather information without directly interacting with the target infrastructure. Examples: search engines; public websites; social media; public DNS information; certificate transparency data; public documentation; job advertisements; leaked/publicly exposed information. 12/28/2026 19
+p020_1.webp | PASSIVE VS ACTIVE RECONNAISSANCE Active reconnaissance Interact directly with the target. Examples: • querying a server; • checking whether a host responds; • identifying open ports; • enumerating services. • social engineering attacks such as viphing, tailgaiting, etc. 12/28/2026 20
+p021_1.webp | WHAT ARE WE TRYING TO DISCOVER? Organization company domains; subsidiaries; locations; technologies; employees/roles. 12/28/2026 21
+p022_1.webp | WHAT ARE WE TRYING TO DISCOVER? Infrastructure IP addresses; domains; subdomains; DNS records; cloud infrastructure. 12/28/2026 22
+p023_1.webp | WHAT ARE WE TRYING TO DISCOVER? Network hosts; ports; services; protocols. 12/28/2026 23
+p024_1.webp | WHAT ARE WE TRYING TO DISCOVER? Applications websites; APIs; technologies; frameworks; versions. 12/28/2026 24
+p025_1.webp | WHAT ARE WE TRYING TO DISCOVER? People employees; roles; email formats; publicly exposed information. 12/28/2026 25
+p026_1.webp | Sample Footer Text 12/28/2026 26

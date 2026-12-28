@@ -63,7 +63,8 @@ SHCurriculum.subject({
       { id: "p11", type: "exam", min: 25, title: { en: "Exam 2024 (resit): SEB reinvents its classics", fr: "Examen 2024 (contrôle) : SEB réinvente ses classiques", aeb: "امتحان 2024 (دورة التدارك): SEB" } },
       { id: "p12", type: "td", min: 25, title: { en: "TD: the drifting refinery project", fr: "TD : le dérapage d'un projet de ligne de raffinage", aeb: "TD: مشروع خط التكرير اللي خرج على السكّة" } },
       { id: "p13", type: "td", min: 25, title: { en: "TD: a decision process that escapes the board", fr: "TD : un processus de décision qui échappe au comité de direction", aeb: "TD: قرار يهرب من لجنة الإدارة" } },
-      { id: "p14", type: "td", min: 20, title: { en: "TD: Danone facing the crisis", fr: "TD : les grandes manœuvres de Danone face à la crise", aeb: "TD: Danone قدّام الأزمة" } }
+      { id: "p14", type: "td", min: 20, title: { en: "TD: Danone facing the crisis", fr: "TD : les grandes manœuvres de Danone face à la crise", aeb: "TD: Danone قدّام الأزمة" } },
+      { id: "p15", type: "exam", min: 30, title: { en: "DS October 2024: Decathlon changes course", fr: "DS octobre 2024 : virage à 180 degrés chez Decathlon", aeb: "فرض أكتوبر 2024: ديكاتلون تبدّل الوجهة" } }
     ] },
     { id: "m5", title: { en: "The engineer as change agent: the project", fr: "L'ingénieur acteur du changement : le projet", aeb: "المهندس فاعل في التغيير: المشروع" }, pages: [
       { id: "p01", type: "story", min: 5, title: { en: "From web development to AI", fr: "Du développement web à l'IA", aeb: "من تطوير الويب للذكاء الاصطناعي" } },

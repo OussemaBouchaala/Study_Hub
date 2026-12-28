@@ -1,0 +1,26 @@
+# ch2.pdf  (26 pages)  -> assets/img/cours/ethical/ch2/pNNN_1.webp
+p001_1.webp | ETHICAL HACKING Chapter 2: Social engineering 12/28/2026 1
+p002_1.webp | ATTACK SURFACE 12/28/2026 2
+p003_1.webp | THE HUMAN ATTACK SURFACE • users • administrators • helpdesk personnel • developers • executives • contractors • suppliers 12/28/2026 3
+p004_1.webp | SOCIAL ENGINEERING Social engineering is a form of cyber attack where attackers manipulate people into revealing sensitive information or performing actions that compromise security. Instead of exploiting technical weaknesses in systems, these attacks rely on influencing human behaviour often by creating a sense of urgency, trust or fear. 12/28/2026 4 • Phishing • Phishing - spear phishing • Phishing - whaling • Vishing • Smishing • Pretexting • Tailgating • Foot in the door
+p005_1.webp | PHISHING • Deceiving people through emails • Can be automated with Large Language Models at low cost • Credential theft, session hijacking, malware delivery, or command execution. • Often not targeted to one person 12/28/2026 5
+p006_1.webp | PHISHING - SPEAR PHISHING • type of phishing: scam through email • targets a specific individual, or group (often VIP or Administrator) 12/28/2026 6
+p007_1.webp | PHISHING - WHALING • Social engineering attack that targets big • Example of targets: the CEO or an executive (CFO, CTO, CISO) 12/28/2026 7
+p008_1.webp | VISHING • Voice phishing • Fraudulent phone calls or voice messages • Second most common cause of data breaches in 2022 according to Cisco 12/28/2026 8
+p009_1.webp | SMISHING • SMS phishing 12/28/2026 9
+p010_1.webp | PRETEXTING • It’s the use of fabricated story, or pretext, to gain the victim’s trust 12/28/2026 10
+p011_1.webp | TAILGATING • Tailgating is when someone tries to enter a space that is off- limits to them. The most common kind of tailgating attack involves sneaking into a prohibited place behind a person who is authorized to enter. 12/28/2026 11
+p012_1.webp | FOOT IN THE DOOR • Is a technique in which the attacker disguises similarly to the custom etiquette of the organisation and tries to get into the company by placing their foot on the door after an employee • A technique of asking LLMs indirect malicious requests so as to bypass its ethics alignment 12/28/2026 12
+p013_1.webp | 12/28/2026 13
+p014_1.webp | PSYCHOLOGICAL PRINCIPLES Without turning it into a manipulation tutorial, explain concepts such as: • authority • urgency • fear • curiosity • trust • confidentiality • familiarity 12/28/2026 14
+p015_1.webp | CASE STUDIES 12/28/2026 15
+p017_1.webp | 12/28/2026 17
+p018_1.webp | WHAT IS HACKING? Social engineering is a form of cyber attack where attackers manipulate people into revealing sensitive information or performing actions that compromise security. Instead of exploiting technical weaknesses in systems, these attacks rely on influencing human behaviour often by creating a sense of urgency, trust or fear. 12/28/2026 18
+p019_1.webp | ETHICAL HACKING IS STILL HACKING Ethical hacking is hacking performed with authorization for a legitimate security purpose. HACKING │ ┌───────┴────────┐ │ │ Authorized Unauthorized │ │ Ethical Malicious hacking hacking 12/28/2026 19
+p020_1.webp | ETHICAL HACKING BEST PRACTICES • The professional principles and good practices that govern ethical hacking. 12/28/2026 20
+p021_1.webp | RULE 1. ALWAYS HAVE AUTHORIZATION No authorization -> no test Even if the system is vulnerable. Even if you are curious. Even if you think you're helping. 12/28/2026 21
+p022_1.webp | RULE 2. RESPECT THE SCOPE Only test: • authorized systems; • authorized IP addresses; • authorized applications; • authorized accounts; • authorized techniques. 12/28/2026 22
+p023_1.webp | RULE 3. MINIMIZE IMPACT The goal is to demonstrate a vulnerability, not destroy the system. This introduces the principle of least impact. 12/28/2026 23
+p024_1.webp | RULE 4. PROTECT THE DATA YOU ENCOUNTER • passwords; • personal information; • customer records; • confidential documents; 12/28/2026 24
+p025_1.webp | RULE 5. DON'T CREATE UNNECESSARY PERSISTENCE If you obtain access to a system during a test, don't leave behind: • accounts; • backdoors; • scheduled tasks; • malicious files; 12/28/2026 25
+p026_1.webp | RULE 6. DOCUMENT EVERYTHING • What did I test? • When? • How? • What did I discover? • What evidence do I have? • What was the impact? 12/28/2026 26

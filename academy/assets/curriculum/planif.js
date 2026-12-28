@@ -25,7 +25,8 @@
         P("p03", "lesson", 14, "Simplified process: traffic-driven or coverage-driven", "Processus simplifié : orienté trafic ou orienté couverture", "المسار المبسّط: موجّه للحركة ولا للتغطية"),
         P("p04", "lesson", 14, "Global process: traffic and mobility models, iterations", "Processus global : modèles de trafic et de mobilité, itérations", "المسار الكامل: نماذج الحركة والتنقّل والتكرار"),
         P("p05", "quiz", 12, "QCM: planning process", "QCM : processus de planification", "أسئلة اختيار: مسار التخطيط"),
-        P("p06", "exam", 20, "Exam Feb 2017 (contrôle), Exercise 1", "Examen février 2017 (contrôle), Exercice 1", "امتحان فيفري 2017 (دورة التدارك)، التمرين 1")] },
+        P("p06", "exam", 20, "Exam Feb 2017 (contrôle), Exercise 1", "Examen février 2017 (contrôle), Exercice 1", "امتحان فيفري 2017 (دورة التدارك)، التمرين 1"),
+        P("p07", "exam", 25, "DS October 2024, Exercise 1", "DS octobre 2024, Exercice 1", "فرض أكتوبر 2024، التمرين 1")] },
       { id: "m2", title: T("Frequency reuse and clusters", "Réutilisation de fréquences et motifs", "إعادة استعمال الترددات والموتيف"), pages: [
         P("p01", "story", 6, "Only 24 frequencies for a whole city", "Seulement 24 fréquences pour toute une ville", "24 تردّد برك لمدينة كاملة"),
         P("p02", "lesson", 14, "Reuse, co-cells, cluster and reuse distance", "Réutilisation, co-cellules, motif et distance de réutilisation", "إعادة الاستعمال، الخلايا المشتركة، الموتيف ومسافة الإعادة"),
@@ -35,7 +36,8 @@
         P("p06", "lab", 12, "Lab: build a cluster", "Lab : construire un motif", "مخبر: ابني موتيف"),
         P("p07", "quiz", 12, "QCM: frequency reuse", "QCM : réutilisation de fréquences", "أسئلة اختيار: إعادة الاستعمال"),
         P("p08", "td", 25, "TD1 Exercise 1: hexagon geometry and K", "TD1 Exercice 1 : géométrie hexagonale et K", "التمرين 1 متاع <bdi dir=\"ltr\">(TD1)</bdi>: هندسة السداسي و <bdi dir=\"ltr\">(K)</bdi>"),
-        P("p09", "td", 25, "TD1 Exercise 2: cluster organisations", "TD1 Exercice 2 : organisations des motifs", "التمرين 2 متاع <bdi dir=\"ltr\">(TD1)</bdi>: تنظيم الموتيفات")] },
+        P("p09", "td", 25, "TD1 Exercise 2: cluster organisations", "TD1 Exercice 2 : organisations des motifs", "التمرين 2 متاع <bdi dir=\"ltr\">(TD1)</bdi>: تنظيم الموتيفات"),
+        P("p10", "exam", 25, "DS October 2024, Exercise 2", "DS octobre 2024, Exercice 2", "فرض أكتوبر 2024، التمرين 2")] },
       { id: "m3", title: T("C/I, adjacent channel and capacity", "C/I, canal adjacent et capacité", "النسبة <bdi dir=\"ltr\">(C/I)</bdi> والقناة المجاورة والسعة"), pages: [
         P("p01", "story", 6, "Two voices on the same channel", "Deux voix sur le même canal", "زوز أصوات على نفس القناة"),
         P("p02", "lesson", 16, "C/I and the reuse ratio q = D/R", "C/I et le rapport q = D/R", "النسبة <bdi dir=\"ltr\">(C/I)</bdi> و <bdi dir=\"ltr\">(q = D/R)</bdi>"),
@@ -72,7 +74,8 @@
         P("p10", "exam", 25, "Exam 2021, Exercise 1", "Examen 2021, Exercice 1", "امتحان 2021، التمرين 1"),
         P("p11", "exam", 25, "Exam 2022, Exercise 1", "Examen 2022, Exercice 1", "امتحان 2022، التمرين 1"),
         P("p12", "exam", 25, "Exam 2024, Exercise 1", "Examen 2024, Exercice 1", "امتحان 2024، التمرين 1"),
-        P("p13", "exam", 20, "Exam 2026, Exercise 4", "Examen 2026, Exercice 4", "امتحان 2026، التمرين 4")] },
+        P("p13", "exam", 20, "Exam 2026, Exercise 4", "Examen 2026, Exercice 4", "امتحان 2026، التمرين 4"),
+        P("p14", "exam", 30, "Exam 2025, Exercise 2", "Examen 2025, Exercice 2", "امتحان 2025، التمرين 2")] },
       { id: "m6", title: T("Frequency allocation and matrices", "Allocation des fréquences et matrices", "توزيع الترددات والمصفوفات"), pages: [
         P("p01", "story", 6, "Who may share a carrier with whom", "Qui peut partager une porteuse avec qui", "شكون ينجّم يقسم الحامل مع شكون"),
         P("p02", "lesson", 16, "Interference matrix, histogram and overlap matrix", "Matrice d'interférence, histogramme et matrice de recouvrement", "مصفوفة التداخل والهيستوغرام ومصفوفة التراكب"),
@@ -91,7 +94,8 @@
         P("p09", "exam", 20, "Exam January 2017, Exercise 1", "Examen janvier 2017, Exercice 1", "امتحان جانفي 2017، التمرين 1"),
         P("p10", "exam", 20, "Exam 2022, Exercise 3", "Examen 2022, Exercice 3", "امتحان 2022، التمرين 3"),
         P("p11", "exam", 10, "Exam 2024, Exercise 3", "Examen 2024, Exercice 3", "امتحان 2024، التمرين 3"),
-        P("p12", "exam", 20, "Exam 2026, Exercise 1", "Examen 2026, Exercice 1", "امتحان 2026، التمرين 1")] },
+        P("p12", "exam", 20, "Exam 2026, Exercise 1", "Examen 2026, Exercice 1", "امتحان 2026، التمرين 1"),
+        P("p13", "exam", 12, "DS October 2024, Exercise 3", "DS octobre 2024, Exercice 3", "فرض أكتوبر 2024، التمرين 3")] },
       { id: "m8", title: T("GSM cell and network dimensioning", "Dimensionnement des cellules et du réseau GSM", "تحجيم الخلايا والشبكة <bdi dir=\"ltr\">(GSM)</bdi>"), pages: [
         P("p01", "story", 6, "How many TRX for Ennasr?", "Combien de TRX pour Ennasr ?", "قدّاش من <bdi dir=\"ltr\">(TRX)</bdi> للنصر؟"),
         P("p02", "lesson", 14, "Dimensioning a cell: high and low traffic", "Dimensionnement d'une cellule : forte et faible densité", "تحجيم خلية: كثافة عالية وضعيفة"),
@@ -100,7 +104,8 @@
         P("p05", "lesson", 14, "Fixed network: BSC, Abis, Ater, MSC, HLR, SS7", "Réseau fixe : BSC, Abis, Ater, MSC, HLR, SS7", "الشبكة الثابتة: <bdi dir=\"ltr\">(BSC)</bdi> و <bdi dir=\"ltr\">(Abis)</bdi> و <bdi dir=\"ltr\">(MSC)</bdi> و <bdi dir=\"ltr\">(HLR)</bdi> و <bdi dir=\"ltr\">(SS7)</bdi>"),
         P("p06", "quiz", 12, "QCM: GSM dimensioning", "QCM : dimensionnement GSM", "أسئلة اختيار: تحجيم <bdi dir=\"ltr\">(GSM)</bdi>"),
         P("p07", "exam", 30, "Exam 2026, Exercise 2", "Examen 2026, Exercice 2", "امتحان 2026، التمرين 2"),
-        P("p08", "exam", 25, "Exam 2021, Exercise 3", "Examen 2021, Exercice 3", "امتحان 2021، التمرين 3")] },
+        P("p08", "exam", 25, "Exam 2021, Exercise 3", "Examen 2021, Exercice 3", "امتحان 2021، التمرين 3"),
+        P("p09", "exam", 30, "Exam 2025, Exercise 1", "Examen 2025, Exercice 1", "امتحان 2025، التمرين 1")] },
       { id: "m9", title: T("Handover and the TP", "Handover et TP", "الـ <bdi dir=\"ltr\">(Handover)</bdi> والأشغال التطبيقية"), pages: [
         P("p01", "story", 6, "The call that survives the tunnel", "L'appel qui survit au tunnel", "المكالمة اللي تفلت من النفق"),
         P("p02", "lesson", 16, "The GSM handover decision algorithm", "L'algorithme de décision de handover GSM", "خوارزمية قرار الـ <bdi dir=\"ltr\">(Handover)</bdi>"),

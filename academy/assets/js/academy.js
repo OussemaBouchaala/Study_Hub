@@ -237,13 +237,15 @@
 
   /* ---------- code highlighting (tiny, safe) ---------- */
   function highlight(code, lang) {
-    var s = I.esc(code);
     var kws = "def|return|if|else|elif|for|while|in|import|from|as|class|function|const|let|var|new|public|private|static|void|int|double|float|True|False|None|null|true|false|try|except|catch|throw|lambda|yield|apiVersion|kind|metadata|spec|FROM|RUN|COPY|CMD|EXPOSE|WORKDIR|ENV";
-    s = s.replace(/(#[^\n]*|\/\/[^\n]*)/g, '<span class="cm">$1</span>');
-    s = s.replace(/(&quot;[^&\n]*?&quot;|'[^'\n]*?')/g, '<span class="st">$1</span>');
-    s = s.replace(new RegExp("\\b(" + kws + ")\\b", "g"), '<span class="kw">$1</span>');
-    s = s.replace(/\b(\d+(?:\.\d+)?)\b/g, '<span class="nu">$1</span>');
-    return s;
+    // one pass over the raw text, so that nothing inside a comment, a string or our own tags is coloured twice
+    var re = new RegExp("((?:^|(?<=\\s))#[^\\n]*|(?<!:)\\/\\/[^\\n]*)|(\"[^\"\\n]*\"|'[^'\\n]*')|\\b(" + kws + ")\\b|\\b(\\d+(?:\\.\\d+)?)\\b", "gm");
+    var out = "", last = 0, m;
+    while ((m = re.exec(code))) {
+      out += I.esc(code.slice(last, m.index)) + '<span class="' + (m[1] ? "cm" : m[2] ? "st" : m[3] ? "kw" : "nu") + '">' + I.esc(m[0]) + "</span>";
+      last = m.index + m[0].length;
+    }
+    return out + I.esc(code.slice(last));
   }
 
   /* ---------- block renderer ---------- */
