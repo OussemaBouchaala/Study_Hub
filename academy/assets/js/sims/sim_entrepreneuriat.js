@@ -126,7 +126,7 @@
         if (minPillar >= 6 && ice >= 7) {
           verdict = L("Balanced Experience Innovation: strong candidate for MVP", "Innovation d'expérience équilibrée : bon candidat pour un MVP", "ابتكار متوازن: فكرة قويّة وجاهزة لـ " + B("MVP"));
         } else if (s.des < 6) {
-          verdict = L("Desirability risk: technology looking for a problem (go back to Empathy)", "Risque de désirabilité : technologie sans vrai besoin (retour à l'Empathie)", "خطر غياب الرغبة: تكنولوجيا بلا حاجة حقيقية، ارجع لمرحلة التعاطف");
+          verdict = L("Desirability risk: technology looking for a problem (go back to Empathy)", "Risque de désirabilité : technologie sans vrai besoin (retour à l'Empathie)", "خطر غياب الرغبة (Risque de désirabilité): تكنولوجيا بلا حاجة حقيقية، ارجع لمرحلة التعاطف (Empathie)");
         } else if (s.via < 6) {
           verdict = L("Viability risk: users love it, but nobody pays (rework the BMC)", "Risque de viabilité : besoin réel mais aucun modèle de revenus (revoir le BMC)", "خطر الجدوى الاقتصادية: الناس يحبّوه أمّا حتّى حد ما يخلّص، عاود اخدم " + B("BMC"));
         } else {
@@ -154,9 +154,9 @@
         { k: "Q", v: 60, min: 5, max: 200, step: 5, label: L("Target annual units Q", "Volume annuel visé Q", "عدد الوحدات السنوي " + B("Q")) }
       ],
       presets: [
-        { label: L("Normal: healthy 50 % margin", "Normal : marge saine de 50 %", "عادي: هامش ربح سليم"), set: { F: 12000, v: 300, P: 600, Q: 60 } },
-        { label: L("Edge: thin margin (high Q*)", "Limite : marge faible (Q* élevé)", "حدّ: هامش صغير وعتبة عالية"), set: { F: 15000, v: 450, P: 520, Q: 120 } },
-        { label: L("Failure: price below variable cost", "Défaillance : prix sous le coût variable", "انهيار: السوم أقل من الكلفة"), set: { F: 10000, v: 420, P: 350, Q: 80 } }
+        { label: L("Normal: healthy 50 % margin", "Normal : marge saine de 50 %", "عادي: هامش ربح (marge) سليم"), set: { F: 12000, v: 300, P: 600, Q: 60 } },
+        { label: L("Edge: thin margin (high Q*)", "Limite : marge faible (Q* élevé)", "حدّ: هامش صغير (marge faible) وعتبة عالية (Q* élevé)"), set: { F: 15000, v: 450, P: 520, Q: 120 } },
+        { label: L("Failure: price below variable cost", "Défaillance : prix sous le coût variable", "انهيار: السوم أقل من الكلفة (coût variable)"), set: { F: 10000, v: 420, P: 350, Q: 80 } }
       ],
       draw: function (g, w, h, s) {
         var x0 = 58, y0 = 18, x1 = w - 20, y1 = h - 34;
@@ -206,9 +206,9 @@
         var rev = s.P * s.Q, cost = s.F + s.v * s.Q, prof = rev - cost;
         var verdict;
         if (cm <= 0) {
-          verdict = L("Negative unit margin: every sale loses money! Raise price or cut variable cost.", "Marge unitaire négative : chaque vente fait perdre de l'argent !", "هامش سالب: كل بيعة تخسّرك فلوس، زيد في السوم ولا نقّص في الكلفة المتغيّرة.");
+          verdict = L("Negative unit margin: every sale loses money! Raise price or cut variable cost.", "Marge unitaire négative : chaque vente fait perdre de l'argent !", "هامش سالب (Marge unitaire négative): كل بيعة تخسّرك فلوس، زيد في السوم ولا نقّص في الكلفة المتغيّرة (coût variable).");
         } else if (prof >= 0) {
-          verdict = L("Profitable: target volume exceeds break-even.", "Rentable : le volume visé dépasse le seuil de rentabilité.", "مربح: حجم البيع يفوت عتبة المردودية.");
+          verdict = L("Profitable: target volume exceeds break-even.", "Rentable : le volume visé dépasse le seuil de rentabilité.", "مربح: حجم البيع يفوت عتبة المردودية (seuil de rentabilité).");
         } else {
           verdict = L("Below break-even: you need " + f0(Math.ceil(qStar - s.Q)) + " more units to break even.", "Sous le seuil : il manque " + f0(Math.ceil(qStar - s.Q)) + " unités pour atteindre l'équilibre.", "تحت عتبة المردودية: مازلت تستحق " + f0(Math.ceil(qStar - s.Q)) + " وحدة باش تغطّي المصاريف.");
         }

@@ -6,7 +6,7 @@ SHCurriculum.subject({
   summary: {
     en: "Why organisations change, why people resist, how to communicate, the Lewin, Kotter and ADKAR models, the diagnostic and the CREER method used in every exam case study, and your own Kotter project.",
     fr: "Pourquoi les organisations changent, pourquoi les personnes résistent, comment communiquer, les modèles de Lewin, Kotter et ADKAR, le diagnostic et la démarche CREER utilisée dans chaque étude de cas d'examen, et votre projet Kotter.",
-    aeb: "علاش الشركات تتبدّل، علاش الناس تقاوم، كيفاش نتواصلو، النماذج متاع <bdi dir=\"ltr\">(Lewin, Kotter, ADKAR)</bdi>، التشخيص والمنهجية <bdi dir=\"ltr\">(CREER)</bdi> اللي تطيح في كل دراسة حالة في الامتحان، والمشروع متاعك بـ <bdi dir=\"ltr\">(Kotter)</bdi>."
+    aeb: "علاش الشركات تتبدّل، علاش الناس تقاوم، كيفاش نتواصلو، النماذج متاع <bdi dir=\"ltr\">(Lewin, Kotter, ADKAR)</bdi>، التشخيص <bdi dir=\"ltr\">(diagnostic)</bdi> والمنهجية <bdi dir=\"ltr\">(CREER)</bdi> اللي تطيح في كل دراسة حالة في الامتحان، والمشروع متاعك بـ <bdi dir=\"ltr\">(Kotter)</bdi>."
   },
   modules: [
     { id: "m0", title: { en: "Foundations: what is change?", fr: "Fondations : qu'est-ce que le changement ?", aeb: "الأساسيات: شنوّة التغيير؟" }, pages: [

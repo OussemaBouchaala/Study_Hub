@@ -9,7 +9,7 @@
     summary: T(
       "From zero to exam: threats and vocabulary, ISO/IEC 27001 and its Annex A, the 93 controls of ISO/IEC 27002:2022, SOC, SIEM, EDR and XDR, continuity, NIST CSF 2.0, the CISO, risk management and certifications. With the 2022, 2024 and 2025 papers and the TD of December 2026.",
       "De zéro à l'examen : menaces et vocabulaire, ISO/IEC 27001 et son Annexe A, les 93 mesures d'ISO/IEC 27002:2022, SOC, SIEM, EDR et XDR, continuité, NIST CSF 2.0, le RSSI, gestion des risques et certifications. Avec les sujets 2022, 2024 et 2025 et le TD de décembre 2026.",
-      "من الصفر للامتحان: التهديدات والمفردات، <bdi dir=\"ltr\">(ISO 27001)</bdi> والملحق، الـ93 إجراء متاع <bdi dir=\"ltr\">(ISO 27002)</bdi>، مركز العمليات وأدوات الكشف، الاستمرارية، <bdi dir=\"ltr\">(NIST CSF 2.0)</bdi>، مسؤول الأمن، الخطر والشهادات. مع مواضيع 2022 و2024 و2025 وتمرين ديسمبر 2026."
+      "من الصفر للامتحان: التهديدات <bdi dir=\"ltr\">(menaces)</bdi> والمفردات، <bdi dir=\"ltr\">(ISO 27001)</bdi> والملحق <bdi dir=\"ltr\">(Annexe A)</bdi>، الـ93 إجراء <bdi dir=\"ltr\">(mesures)</bdi> متاع <bdi dir=\"ltr\">(ISO 27002)</bdi>، مركز العمليات <bdi dir=\"ltr\">(SOC)</bdi> وأدوات الكشف <bdi dir=\"ltr\">(SIEM, EDR et XDR)</bdi>، الاستمرارية <bdi dir=\"ltr\">(continuité)</bdi>، <bdi dir=\"ltr\">(NIST CSF 2.0)</bdi>، مسؤول الأمن <bdi dir=\"ltr\">(RSSI)</bdi>، الخطر <bdi dir=\"ltr\">(gestion des risques)</bdi> والشهادات. مع مواضيع 2022 و2024 و2025 وتمرين ديسمبر 2026."
     ),
     modules: [
       { id: "m0", title: T("Why standards: threats and vocabulary", "Pourquoi des normes : menaces et vocabulaire", "علاش المعايير: التهديدات والمفردات"), pages: [
@@ -84,7 +84,7 @@
       { id: "m7", title: T("NIST CSF 2.0 and the CISO", "NIST CSF 2.0 et le RSSI", "إطار <bdi dir=\"ltr\">(NIST)</bdi> ومسؤول الأمن"), pages: [
         P("p01", "lesson", 12, "The CSF 2.0: core, profiles, tiers", "Le CSF 2.0 : noyau, profils, niveaux", "الإطار: نواة وملفات ومستويات"),
         P("p02", "lesson", 13, "The six functions", "Les six fonctions", "الوظائف الستة"),
-        P("p03", "lesson", 13, "Profiles and tiers", "Profils et niveaux", "الملفات والمستويات"),
+        P("p03", "lesson", 13, "Profiles and tiers", "Profils et niveaux", "الملفات <bdi dir=\"ltr\">(Profil actuel et cible)</bdi> والمستويات <bdi dir=\"ltr\">(niveaux)</bdi>"),
         P("p04", "lesson", 14, "The CISO, a control plan, ISO 27001 vs CSF", "Le RSSI, un plan de contrôle, ISO 27001 vs CSF", "مسؤول الأمن وخطة التفقّد والمقارنة"),
         P("p05", "quiz", 12, "QCM: CSF 2.0 and CISO", "QCM : CSF 2.0 et RSSI", "أسئلة: الإطار ومسؤول الأمن"),
         P("p06", "exam", 35, "DS November 2024, Ex 1: concepts, CISO, NIST wheel", "DS novembre 2024, Ex 1 : notions, RSSI, roue du NIST", "فرض نوفمبر 2024، التمرين 1"),

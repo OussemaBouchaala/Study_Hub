@@ -11,12 +11,12 @@
   /* 1. Kubler-Ross change curve explorer                                */
   /* ------------------------------------------------------------------ */
   var PHASES = [
-    { to: 12, name: L("Shock / denial", "Choc / déni", "صدمة / إنكار"), stage: L("1. Shock", "1. Choc", "1. الصدمة"), role: L("INFORM: explain clearly, repeat, be available", "INFORMER : expliquer clairement, répéter, être disponible", "يعلم: يفسّر بوضوح، يعاود، يكون موجود"), col: C.sky },
-    { to: 28, name: L("Anger / fear", "Colère / peur", "غضب / خوف"), stage: L("1. Shock", "1. Choc", "1. الصدمة"), role: L("INFORM and listen: let emotions out, do not argue back", "INFORMER et écouter : laisser s'exprimer, ne pas contre-argumenter", "يعلم ويسمع: يخلّي المشاعر تخرج، ما يتجادلش"), col: C.verm },
-    { to: 42, name: L("Bargaining / negotiation", "Marchandage / négociation", "مساومة / تفاوض"), stage: L("2. Questioning", "2. Remise en question", "2. المراجعة"), role: L("GUIDE: clarify what is negotiable and what is not", "GUIDER : clarifier ce qui est négociable et ce qui ne l'est pas", "يوجّه: يوضّح شنوّة ينجم يتناقش وشنوّة لا"), col: C.orange },
-    { to: 58, name: L("Sadness / depression (the dip)", "Tristesse / dépression (le creux)", "حزن / إحباط (القاع)"), stage: L("2. Questioning", "2. Remise en question", "2. المراجعة"), role: L("GUIDE: support, train, set small achievable goals", "GUIDER : soutenir, former, fixer de petits objectifs atteignables", "يوجّه: يساند، يكوّن، يحطّ أهداف صغيرة ممكنة"), col: C.purple },
-    { to: 78, name: L("Acceptance / discovering meaning", "Acceptation / découverte du sens", "قبول / اكتشاف المعنى"), stage: L("3. Remobilisation", "3. Remobilisation", "3. إعادة التعبئة"), role: L("ENCOURAGE: celebrate first successes, give autonomy", "ENCOURAGER : célébrer les premiers succès, donner de l'autonomie", "يشجّع: يحتفل بالنجاحات الأولى، يعطي استقلالية"), col: C.blue },
-    { to: 101, name: L("Commitment / action", "Engagement / action", "التزام / فعل"), stage: L("4. Commitment", "4. Engagement", "4. الالتزام"), role: L("RECOGNISE: reward, make the new way the norm", "RECONNAÎTRE : valoriser, faire du nouveau la norme", "يعترف: يثمّن، يرجّع الجديد هو العادي"), col: C.green }
+    { to: 12, name: L("Shock / denial", "Choc / déni", "صدمة (Choc) / إنكار (déni)"), stage: L("1. Shock", "1. Choc", "1. الصدمة (Choc)"), role: L("INFORM: explain clearly, repeat, be available", "INFORMER : expliquer clairement, répéter, être disponible", "يعلم (INFORMER): يفسّر بوضوح، يعاود، يكون موجود"), col: C.sky },
+    { to: 28, name: L("Anger / fear", "Colère / peur", "غضب (Colère) / خوف (peur)"), stage: L("1. Shock", "1. Choc", "1. الصدمة (Choc)"), role: L("INFORM and listen: let emotions out, do not argue back", "INFORMER et écouter : laisser s'exprimer, ne pas contre-argumenter", "يعلم (INFORMER) ويسمع: يخلّي المشاعر تخرج، ما يتجادلش"), col: C.verm },
+    { to: 42, name: L("Bargaining / negotiation", "Marchandage / négociation", "مساومة (Marchandage) / تفاوض (négociation)"), stage: L("2. Questioning", "2. Remise en question", "2. المراجعة (Remise en question)"), role: L("GUIDE: clarify what is negotiable and what is not", "GUIDER : clarifier ce qui est négociable et ce qui ne l'est pas", "يوجّه (GUIDER): يوضّح شنوّة ينجم يتناقش وشنوّة لا"), col: C.orange },
+    { to: 58, name: L("Sadness / depression (the dip)", "Tristesse / dépression (le creux)", "حزن (Tristesse) / إحباط (القاع (creux))"), stage: L("2. Questioning", "2. Remise en question", "2. المراجعة (Remise en question)"), role: L("GUIDE: support, train, set small achievable goals", "GUIDER : soutenir, former, fixer de petits objectifs atteignables", "يوجّه (GUIDER): يساند، يكوّن، يحطّ أهداف صغيرة ممكنة"), col: C.purple },
+    { to: 78, name: L("Acceptance / discovering meaning", "Acceptation / découverte du sens", "قبول (Acceptation) / اكتشاف المعنى (découverte du sens)"), stage: L("3. Remobilisation", "3. Remobilisation", "3. إعادة التعبئة (Remobilisation)"), role: L("ENCOURAGE: celebrate first successes, give autonomy", "ENCOURAGER : célébrer les premiers succès, donner de l'autonomie", "يشجّع (ENCOURAGER): يحتفل بالنجاحات الأولى، يعطي استقلالية"), col: C.blue },
+    { to: 101, name: L("Commitment / action", "Engagement / action", "التزام (Engagement) / فعل (action)"), stage: L("4. Commitment", "4. Engagement", "4. الالتزام (Engagement)"), role: L("RECOGNISE: reward, make the new way the norm", "RECONNAÎTRE : valoriser, faire du nouveau la norme", "يعترف (RECONNAÎTRE): يثمّن، يرجّع الجديد هو العادي"), col: C.green }
   ];
   function morale(t, acc) {
     /* t in 0..100; acc in 0..1 (accompaniment quality). Returns 0..100 */
@@ -72,7 +72,7 @@
       out.innerHTML = "<b>" + ctx.tr(ph.stage) + "</b>: " + ctx.tr(ph.name) + "<br>" +
         ctx.tr(L("Manager's role", "Rôle du manager", "دور المدير")) + ": <b>" + ctx.tr(ph.role) + "</b><br>" +
         ctx.tr(L("Morale now", "Moral actuel", "المعنويات توّا")) + ": " + Math.round(m) + " / 100. " +
-        ctx.tr(L("Deepest point of the dip", "Point le plus bas du creux", "أعمق نقطة في القاع")) + ": " + Math.round(minM) + " / 100. " +
+        ctx.tr(L("Deepest point of the dip", "Point le plus bas du creux", "أعمق نقطة في القاع (creux)")) + ": " + Math.round(minM) + " / 100. " +
         ctx.tr(L("Dashed grey line: the same change with no accompaniment.", "Ligne grise pointillée : le même changement sans accompagnement.", "الخط الرمادي المتقطّع: نفس التغيير بلا مرافقة."));
     }
     rt.addEventListener("input", function () { st.t = +rt.value; draw(); });
@@ -87,12 +87,12 @@
   /* 2. Stakeholder map (attitude x influence), drag the actors         */
   /* ------------------------------------------------------------------ */
   var ACTORS_DEFAULT = [
-    { id: "dg", name: L("General management", "Direction générale", "الإدارة العامّة"), x: 0.85, y: 0.9 },
-    { id: "rh", name: L("HR", "RH", "الموارد البشرية"), x: 0.75, y: 0.55 },
-    { id: "mp", name: L("Front-line managers", "Managers de proximité", "المديرين القريبين"), x: 0.45, y: 0.75 },
-    { id: "tl", name: L("Tech leads / seniors", "Tech leads / seniors", "التقنيين الكبار"), x: 0.5, y: 0.6 },
-    { id: "op", name: L("Operational teams", "Équipes opérationnelles", "الفرق الميدانية"), x: 0.2, y: 0.35 },
-    { id: "sy", name: L("Union", "Syndicat", "النقابة"), x: 0.15, y: 0.8 }
+    { id: "dg", name: L("General management", "Direction générale", "الإدارة العامّة (Direction générale)"), x: 0.85, y: 0.9 },
+    { id: "rh", name: L("HR", "RH", "الموارد البشرية (RH)"), x: 0.75, y: 0.55 },
+    { id: "mp", name: L("Front-line managers", "Managers de proximité", "المديرين القريبين (Managers de proximité)"), x: 0.45, y: 0.75 },
+    { id: "tl", name: L("Tech leads / seniors", "Tech leads / seniors", "التقنيين الكبار (Tech leads / seniors)"), x: 0.5, y: 0.6 },
+    { id: "op", name: L("Operational teams", "Équipes opérationnelles", "الفرق الميدانية (Équipes opérationnelles)"), x: 0.2, y: 0.35 },
+    { id: "sy", name: L("Union", "Syndicat", "النقابة (Syndicat)"), x: 0.15, y: 0.8 }
   ];
   SHSims["conduite_matrix"] = function (host, ctx) {
     var actors = JSON.parse(JSON.stringify(ctx.params.actors || ACTORS_DEFAULT));
@@ -105,9 +105,9 @@
     svg.appendChild(sv("line", { x1: X0, y1: Y0 + PH / 2, x2: X0 + PW, y2: Y0 + PH / 2, stroke: "#aaa", "stroke-dasharray": "5 5" }));
     svg.appendChild(sv("rect", { x: X0, y: Y0, width: PW, height: PH, fill: "none", stroke: "#999" }));
     var labs = []; function lab(x, y, l, extra) { var t = sv("text", extra || { x: x, y: y, "font-size": 13, fill: "#444", "text-anchor": "middle" }); t._l = l; svg.appendChild(t); labs.push(t); return t; }
-    lab(X0 + PW / 6, Y0 + 16, L("Opponents", "Opposants", "معارضين"));
-    lab(X0 + PW / 2, Y0 + 16, L("Neutrals", "Neutres", "محايدين"));
-    lab(X0 + 5 * PW / 6, Y0 + 16, L("Allies", "Alliés", "حلفاء"));
+    lab(X0 + PW / 6, Y0 + 16, L("Opponents", "Opposants", "معارضين (Opposants)"));
+    lab(X0 + PW / 2, Y0 + 16, L("Neutrals", "Neutres", "محايدين (Neutres)"));
+    lab(X0 + 5 * PW / 6, Y0 + 16, L("Allies", "Alliés", "حلفاء (Alliés)"));
     lab(X0 + PW / 2, H - 12, L("attitude towards the change", "attitude face au changement", "الموقف من التغيير"));
     lab(0, 0, L("influence", "influence", "التأثير"), { x: 16, y: Y0 + PH / 2, "font-size": 13, fill: "#444", "text-anchor": "middle", transform: "rotate(-90 16 " + (Y0 + PH / 2) + ")" });
     var gTok = sv("g", {}); svg.appendChild(gTok);
@@ -126,9 +126,9 @@
     host.appendChild(hint); host.appendChild(svg); host.appendChild(ctl); host.appendChild(out);
     function zoneOf(a) { return a.x < 1 / 3 ? 0 : (a.x < 2 / 3 ? 1 : 2); }
     var STRAT = [
-      L("containment strategy: try to understand their motivations, listen to their criticism and convince them when possible", "stratégie de contention : essayer de comprendre leurs motivations, écouter leurs critiques et les convaincre (quand c'est possible)", "استراتيجية احتواء: نحاولو نفهمو دوافعهم، نسمعو انتقاداتهم ونقنعوهم كي ينجم"),
-      L("engagement strategy: try to convince them by bringing them value and answering their questions (workshops, pilot groups)", "stratégie d'engagement : tenter de les convaincre en leur apportant de la valeur et en répondant à leurs questions (ateliers, groupes pilotes)", "استراتيجية إشراك: نحاولو نقنعوهم بإنّا نجيبولهم قيمة ونجاوبو على أسئلتهم (ورشات، مجموعات تجريبية)"),
-      L("extension strategy: support and value their commitment, make them relays and ambassadors", "stratégie d'extension : soutenir et valoriser leur engagement, en faire des relais et ambassadeurs", "استراتيجية توسيع: نساندو ونثمّنو التزامهم، نرجّعوهم نواقل وسفراء")
+      L("containment strategy: try to understand their motivations, listen to their criticism and convince them when possible", "stratégie de contention : essayer de comprendre leurs motivations, écouter leurs critiques et les convaincre (quand c'est possible)", "استراتيجية احتواء (stratégie de contention): نحاولو نفهمو دوافعهم، نسمعو انتقاداتهم ونقنعوهم كي ينجم"),
+      L("engagement strategy: try to convince them by bringing them value and answering their questions (workshops, pilot groups)", "stratégie d'engagement : tenter de les convaincre en leur apportant de la valeur et en répondant à leurs questions (ateliers, groupes pilotes)", "استراتيجية إشراك (stratégie d'engagement): نحاولو نقنعوهم بإنّا نجيبولهم قيمة ونجاوبو على أسئلتهم (ورشات، مجموعات تجريبية (groupes pilotes))"),
+      L("extension strategy: support and value their commitment, make them relays and ambassadors", "stratégie d'extension : soutenir et valoriser leur engagement, en faire des relais et ambassadeurs", "استراتيجية توسيع (stratégie d'extension): نساندو ونثمّنو التزامهم، نرجّعوهم نواقل (relais) وسفراء (ambassadeurs)")
     ];
     function draw() {
       toks.forEach(function (g) {
@@ -172,14 +172,14 @@
   /* 3. Kotter ordering game                                             */
   /* ------------------------------------------------------------------ */
   var KOTTER = [
-    L("Create a sense of urgency", "Créer un sentiment d'urgence", "نخلقو إحساس بالاستعجال"),
-    L("Build a guiding coalition", "Former une coalition", "نكوّنو تحالف قيادة"),
-    L("Develop a vision and strategy", "Développer une vision et une stratégie", "نبنيو رؤية واستراتيجية"),
-    L("Communicate the vision", "Communiquer la vision", "نوصلو الرؤية"),
-    L("Empower action, remove obstacles (irritants)", "Inciter à l'action, lever les obstacles (irritants)", "نحرّكو الفعل ونحيّو العوائق"),
-    L("Generate quick wins", "Générer des victoires rapides", "نحقّقو انتصارات سريعة"),
-    L("Consolidate gains, produce more change", "Consolider les gains, poursuivre le changement", "نثبّتو المكاسب ونكمّلو"),
-    L("Anchor the change in the culture", "Ancrer le changement dans la culture", "نرسّخو التغيير في الثقافة")
+    L("Create a sense of urgency", "Créer un sentiment d'urgence", "نخلقو إحساس بالاستعجال (sentiment d'urgence)"),
+    L("Build a guiding coalition", "Former une coalition", "نكوّنو تحالف قيادة (coalition)"),
+    L("Develop a vision and strategy", "Développer une vision et une stratégie", "نبنيو رؤية (vision) واستراتيجية"),
+    L("Communicate the vision", "Communiquer la vision", "نوصلو الرؤية (vision)"),
+    L("Empower action, remove obstacles (irritants)", "Inciter à l'action, lever les obstacles (irritants)", "نحرّكو الفعل ونحيّو العوائق (obstacles)"),
+    L("Generate quick wins", "Générer des victoires rapides", "نحقّقو انتصارات سريعة (victoires rapides)"),
+    L("Consolidate gains, produce more change", "Consolider les gains, poursuivre le changement", "نثبّتو المكاسب (Consolider les gains) ونكمّلو"),
+    L("Anchor the change in the culture", "Ancrer le changement dans la culture", "نرسّخو التغيير (Ancrer le changement) في الثقافة")
   ];
   SHSims["conduite_kotter"] = function (host, ctx) {
     var order = [];
@@ -195,7 +195,7 @@
     host.appendChild(hint); host.appendChild(list); host.appendChild(ctl); host.appendChild(out);
     function move(i, d) { var j = i + d; if (j < 0 || j > 7) return; var t = order[i]; order[i] = order[j]; order[j] = t; checked = false; draw(); }
     function draw() {
-      hint.textContent = ctx.tr(L("Put Kotter's eight steps in the right order with the up and down buttons, then check.", "Remettez les huit étapes de Kotter dans l'ordre avec les boutons haut et bas, puis vérifiez.", "رتّب الثمنية مراحل متاع كوتر بالبوتونات فوق ولوطا، ومن بعد ثبّت."));
+      hint.textContent = ctx.tr(L("Put Kotter's eight steps in the right order with the up and down buttons, then check.", "Remettez les huit étapes de Kotter dans l'ordre avec les boutons haut et bas, puis vérifiez.", "رتّب الثمنية مراحل متاع كوتر (Kotter) بالبوتونات فوق ولوطا، ومن بعد ثبّت."));
       [bC, bS, bA].forEach(function (b) { b.textContent = ctx.tr(b._lab); });
       list.innerHTML = "";
       order.forEach(function (k, i) {
@@ -210,8 +210,8 @@
       });
       if (checked) {
         var good = 0; order.forEach(function (k, i) { if (k === i) good++; });
-        out.innerHTML = "<b>" + good + " / 8</b> " + ctx.tr(good === 8 ? L("Perfect. Remember the three blocks: climate for change (1-3), engage the organisation (4-6), implement and sustain (7-8).", "Parfait. Retenez les trois blocs : créer le climat (1-3), engager l'organisation (4-6), mettre en œuvre et pérenniser (7-8).", "ممتاز. تفكّر الثلاثة بلوكات: نخلقو المناخ (1-3)، نحرّكو الشركة (4-6)، نطبّقو ونرسّخو (7-8).") :
-          L("Green steps are in place. Tip: urgency always comes first, anchoring always last, and quick wins come after the vision is communicated.", "Les étapes vertes sont bien placées. Astuce : l'urgence toujours en premier, l'ancrage toujours en dernier, et les victoires rapides après la communication de la vision.", "المراحل الخضراء في بلاصتها. نصيحة: الاستعجال ديما الأوّل، الترسيخ ديما الأخير، والانتصارات السريعة بعد ما نوصلو الرؤية."));
+        out.innerHTML = "<b>" + good + " / 8</b> " + ctx.tr(good === 8 ? L("Perfect. Remember the three blocks: climate for change (1-3), engage the organisation (4-6), implement and sustain (7-8).", "Parfait. Retenez les trois blocs : créer le climat (1-3), engager l'organisation (4-6), mettre en œuvre et pérenniser (7-8).", "ممتاز. تفكّر الثلاثة بلوكات: نخلقو المناخ (1-3)، نحرّكو الشركة (4-6)، نطبّقو (mettre en œuvre) ونرسّخو (7-8).") :
+          L("Green steps are in place. Tip: urgency always comes first, anchoring always last, and quick wins come after the vision is communicated.", "Les étapes vertes sont bien placées. Astuce : l'urgence toujours en premier, l'ancrage toujours en dernier, et les victoires rapides après la communication de la vision.", "المراحل الخضراء في بلاصتها. نصيحة: الاستعجال (urgence) ديما الأوّل، الترسيخ (ancrage) ديما الأخير، والانتصارات السريعة (victoires rapides) بعد ما نوصلو الرؤية (communication de la vision)."));
       } else out.textContent = ctx.tr(L("Not checked yet.", "Pas encore vérifié.", "مازال ما ثبّتتش."));
     }
     bC.onclick = function () { checked = true; draw(); };
@@ -224,11 +224,11 @@
   /* 4. ADKAR barrier-point diagnosis                                    */
   /* ------------------------------------------------------------------ */
   var ADK = [
-    { k: "A", n: L("Awareness of the need", "Awareness : conscience de la nécessité", "الوعي بالحاجة"), act: L("Explain the why: data, risks of not changing, the burning platform.", "Expliquer le pourquoi : données, risques de ne pas changer, plateforme en feu.", "نفسّرو العلاش: أرقام، مخاطر إذا ما نبدّلوش.") },
-    { k: "D", n: L("Desire to take part", "Desire : désir de participer et soutenir", "الرغبة في المشاركة"), act: L("Show personal benefits (what's in it for me), involve, listen to fears, use respected relays.", "Montrer les bénéfices individuels, impliquer, écouter les peurs, utiliser des relais respectés.", "نورّيو الفايدة الشخصية، ندخّلو الناس، نسمعو المخاوف، نستعملو نواقل محترمين.") },
-    { k: "K", n: L("Knowledge of how to change", "Knowledge : savoir comment changer", "المعرفة كيفاش نبدّلو"), act: L("Train: courses, guides, demonstrations, examples.", "Former : formations, guides, démonstrations, exemples.", "نكوّنو: تكوينات، أدلّة، عروض، أمثلة.") },
-    { k: "A", n: L("Ability to implement", "Ability : capacité à mettre en œuvre", "القدرة على التطبيق"), act: L("Practise with coaching, time and support on the job; accompany the first real uses.", "Pratiquer avec du coaching, du temps et un soutien sur le terrain ; accompagner les premières utilisations.", "نتدرّبو بالكوتشينغ والوقت والمساندة في الخدمة؛ نرافقو أوّل استعمالات.") },
-    { k: "R", n: L("Reinforcement to sustain", "Reinforcement : maintenir dans le temps", "التعزيز باش يدوم"), act: L("Recognise and reward, measure, celebrate, remove the old way so nobody slips back.", "Reconnaître et récompenser, mesurer, célébrer, supprimer l'ancienne façon pour éviter le retour en arrière.", "نعترفو ونكافيو، نقيسو، نحتفلو، ننحّيو الطريقة القديمة باش حتّى حدّ ما يرجع.") }
+    { k: "A", n: L("Awareness of the need", "Awareness : conscience de la nécessité", "الوعي (Awareness) بالحاجة"), act: L("Explain the why: data, risks of not changing, the burning platform.", "Expliquer le pourquoi : données, risques de ne pas changer, plateforme en feu.", "نفسّرو العلاش: أرقام، مخاطر إذا ما نبدّلوش.") },
+    { k: "D", n: L("Desire to take part", "Desire : désir de participer et soutenir", "الرغبة (Desire) في المشاركة"), act: L("Show personal benefits (what's in it for me), involve, listen to fears, use respected relays.", "Montrer les bénéfices individuels, impliquer, écouter les peurs, utiliser des relais respectés.", "نورّيو الفايدة الشخصية (bénéfices individuels)، ندخّلو الناس، نسمعو المخاوف، نستعملو نواقل (relais) محترمين.") },
+    { k: "K", n: L("Knowledge of how to change", "Knowledge : savoir comment changer", "المعرفة (Knowledge) كيفاش نبدّلو"), act: L("Train: courses, guides, demonstrations, examples.", "Former : formations, guides, démonstrations, exemples.", "نكوّنو: تكوينات، أدلّة، عروض، أمثلة.") },
+    { k: "A", n: L("Ability to implement", "Ability : capacité à mettre en œuvre", "القدرة (Ability) على التطبيق"), act: L("Practise with coaching, time and support on the job; accompany the first real uses.", "Pratiquer avec du coaching, du temps et un soutien sur le terrain ; accompagner les premières utilisations.", "نتدرّبو بالكوتشينغ (coaching) والوقت والمساندة في الخدمة؛ نرافقو أوّل استعمالات.") },
+    { k: "R", n: L("Reinforcement to sustain", "Reinforcement : maintenir dans le temps", "التعزيز (Reinforcement) باش يدوم"), act: L("Recognise and reward, measure, celebrate, remove the old way so nobody slips back.", "Reconnaître et récompenser, mesurer, célébrer, supprimer l'ancienne façon pour éviter le retour en arrière.", "نعترفو ونكافيو، نقيسو، نحتفلو، ننحّيو الطريقة القديمة باش حتّى حدّ ما يرجع.") }
   ];
   SHSims["conduite_adkar"] = function (host, ctx) {
     var vals = (ctx.params.start || [4, 2, 3, 3, 2]).slice(), init = vals.slice();
@@ -249,13 +249,13 @@
     var out = ctx.el("div", { "class": "card", "aria-live": "polite" });
     host.appendChild(intro); host.appendChild(grid); host.appendChild(ctl); host.appendChild(out);
     function draw() {
-      intro.textContent = ctx.tr(L("Rate one employee (or a team) from 1 to 5 on each element. ADKAR is sequential: the first element scoring 3 or less is the barrier point, and you must fix it before working on the next ones.", "Notez un salarié (ou une équipe) de 1 à 5 sur chaque élément. ADKAR est séquentiel : le premier élément à 3 ou moins est le point de blocage, à traiter avant les suivants.", "عطي عدد من 1 لـ 5 لخدّام (ولّا فريق) في كل عنصر. النموذج متسلسل: أوّل عنصر عندو 3 ولّا أقلّ هو نقطة التعطيل، لازم نصلّحوها قبل اللي بعدها."));
+      intro.textContent = ctx.tr(L("Rate one employee (or a team) from 1 to 5 on each element. ADKAR is sequential: the first element scoring 3 or less is the barrier point, and you must fix it before working on the next ones.", "Notez un salarié (ou une équipe) de 1 à 5 sur chaque élément. ADKAR est séquentiel : le premier élément à 3 ou moins est le point de blocage, à traiter avant les suivants.", "عطي عدد من 1 لـ 5 لخدّام (ولّا فريق) في كل عنصر. النموذج (ADKAR) متسلسل (séquentiel): أوّل عنصر عندو 3 ولّا أقلّ هو نقطة التعطيل (point de blocage)، لازم نصلّحوها قبل اللي بعدها."));
       [p1, p2, rs].forEach(function (b) { b.textContent = ctx.tr(b._lab); });
       var bar = -1;
       ADK.forEach(function (a, i) { rows[i].n.textContent = a.k + " - " + ctx.tr(a.n); rows[i].v.textContent = vals[i]; rows[i].s.value = vals[i]; if (bar < 0 && vals[i] <= 3) bar = i; });
       ADK.forEach(function (a, i) { rows[i].n.style.fontWeight = i === bar ? "700" : "400"; rows[i].n.style.color = i === bar ? C.verm : ""; });
-      if (bar < 0) out.innerHTML = "<b>" + ctx.tr(L("No barrier point: the change is adopted. Keep reinforcing.", "Pas de point de blocage : le changement est adopté. Continuez à renforcer.", "ما فمّاش نقطة تعطيل: التغيير تقبّل. كمّل عزّز.")) + "</b>";
-      else out.innerHTML = ctx.tr(L("Barrier point", "Point de blocage", "نقطة التعطيل")) + ": <b>" + ADK[bar].k + " (" + ctx.tr(ADK[bar].n) + ")</b><br>" +
+      if (bar < 0) out.innerHTML = "<b>" + ctx.tr(L("No barrier point: the change is adopted. Keep reinforcing.", "Pas de point de blocage : le changement est adopté. Continuez à renforcer.", "ما فمّاش نقطة تعطيل (point de blocage): التغيير تقبّل. كمّل عزّز.")) + "</b>";
+      else out.innerHTML = ctx.tr(L("Barrier point", "Point de blocage", "نقطة التعطيل (Point de blocage)")) + ": <b>" + ADK[bar].k + " (" + ctx.tr(ADK[bar].n) + ")</b><br>" +
         ctx.tr(L("Action", "Action", "الفعل")) + ": " + ctx.tr(ADK[bar].act) +
         (vals.slice(bar + 1).some(function (x) { return x >= 4; }) ? "<br><i>" + ctx.tr(L("Note: later elements look high, but they will not hold while this one is low. Training people who do not want the change (K before D) wastes money.", "Remarque : les éléments suivants semblent hauts, mais ils ne tiendront pas tant que celui-ci est bas. Former des gens qui ne veulent pas le changement (K avant D) gaspille de l'argent.", "ملاحظة: العناصر اللي بعدو تبان عالية، أما ما يصمدوش ما دام هذا ضعيف. تكوين ناس ما يحبّوش التغيير خسارة فلوس.")) + "</i>" : "");
     }
@@ -269,8 +269,8 @@
   /* 5. Force-field analysis (Lewin)                                     */
   /* ------------------------------------------------------------------ */
   var FORCES = {
-    drive: [L("Clients ask for AI products", "Les clients demandent de l'IA", "الحرفاء يطلبو منتوجات ذكاء اصطناعي"), L("Better margins on AI projects", "Meilleures marges sur les projets IA", "ربح أكبر في مشاريع الذكاء الاصطناعي"), L("Support of general management", "Soutien de la direction générale", "مساندة الإدارة العامّة")],
-    rest: [L("Fear of becoming a beginner again", "Peur de redevenir débutant", "الخوف من الرجوع مبتدئ"), L("Workload during training", "Charge de travail pendant la formation", "الخدمة الزايدة وقت التكوين"), L("Distrust of the provider", "Méfiance envers le prestataire", "عدم الثقة في المزوّد")]
+    drive: [L("Clients ask for AI products", "Les clients demandent de l'IA", "الحرفاء يطلبو منتوجات ذكاء اصطناعي (IA)"), L("Better margins on AI projects", "Meilleures marges sur les projets IA", "ربح (marges) أكبر في مشاريع الذكاء الاصطناعي (IA)"), L("Support of general management", "Soutien de la direction générale", "مساندة الإدارة العامّة (direction générale)")],
+    rest: [L("Fear of becoming a beginner again", "Peur de redevenir débutant", "الخوف من الرجوع مبتدئ"), L("Workload during training", "Charge de travail pendant la formation", "الخدمة الزايدة (Charge de travail) وقت التكوين"), L("Distrust of the provider", "Méfiance envers le prestataire", "عدم الثقة في المزوّد (prestataire)")]
   };
   SHSims["conduite_forces"] = function (host, ctx) {
     var d = [4, 3, 4], r = [5, 4, 3], d0 = d.slice(), r0 = r.slice();
@@ -286,15 +286,15 @@
     var bar = sv("rect", { y: 25, height: 20, rx: 10 }); svg.appendChild(bar);
     svg.appendChild(sv("line", { x1: 300, y1: 15, x2: 300, y2: 55, stroke: "#333", "stroke-width": 2 }));
     var ctl = ctx.el("div", { style: "display:flex;flex-wrap:wrap;gap:.6rem;margin-block:.6rem" });
-    var p1 = btn(ctx, L("Push harder (raise drivers)", "Pousser plus fort (augmenter les forces motrices)", "ندفعو أقوى (نزيدو القوى الدافعة)"));
-    var p2 = btn(ctx, L("Reduce resistance (Lewin's advice)", "Réduire les résistances (conseil de Lewin)", "ننقّصو المقاومة (نصيحة لوين)"));
+    var p1 = btn(ctx, L("Push harder (raise drivers)", "Pousser plus fort (augmenter les forces motrices)", "ندفعو أقوى (نزيدو القوى الدافعة (forces motrices))"));
+    var p2 = btn(ctx, L("Reduce resistance (Lewin's advice)", "Réduire les résistances (conseil de Lewin)", "ننقّصو المقاومة (نصيحة لوين (Lewin))"));
     var rs = btn(ctx, L("Reset", "Réinitialiser", "نعاود من الأوّل"));
     [p1, p2, rs].forEach(function (b) { ctl.appendChild(b); });
     var out = ctx.el("div", { "class": "card", "aria-live": "polite" });
     host.appendChild(intro); host.appendChild(wrap); host.appendChild(svg); host.appendChild(ctl); host.appendChild(out);
     function draw() {
-      intro.textContent = ctx.tr(L("Set the strength of each force (0 to 5). Change moves forward only when driving forces outweigh restraining forces.", "Réglez la force de chaque élément (0 à 5). Le changement n'avance que si les forces motrices l'emportent sur les forces de résistance.", "حدّد قوّة كل عنصر (من 0 لـ 5). التغيير يتقدّم كان كي القوى الدافعة تغلب القوى المقاومة."));
-      hD.textContent = ctx.tr(L("Driving forces", "Forces motrices", "القوى الدافعة")); hR.textContent = ctx.tr(L("Restraining forces", "Forces de résistance", "القوى المقاومة"));
+      intro.textContent = ctx.tr(L("Set the strength of each force (0 to 5). Change moves forward only when driving forces outweigh restraining forces.", "Réglez la force de chaque élément (0 à 5). Le changement n'avance que si les forces motrices l'emportent sur les forces de résistance.", "حدّد قوّة كل عنصر (من 0 لـ 5). التغيير يتقدّم كان كي القوى الدافعة (forces motrices) تغلب القوى المقاومة (forces de résistance)."));
+      hD.textContent = ctx.tr(L("Driving forces", "Forces motrices", "القوى الدافعة (Forces motrices)")); hR.textContent = ctx.tr(L("Restraining forces", "Forces de résistance", "القوى المقاومة (Forces de résistance)"));
       rd.forEach(function (x, i) { x.s.textContent = ctx.tr(x.lb) + ": " + d[i]; x.i.value = d[i]; });
       rr.forEach(function (x, i) { x.s.textContent = ctx.tr(x.lb) + ": " + r[i]; x.i.value = r[i]; });
       [p1, p2, rs].forEach(function (b) { b.textContent = ctx.tr(b._lab); });
@@ -302,10 +302,10 @@
       var w = Math.min(280, Math.abs(net) * 18);
       bar.setAttribute("x", net >= 0 ? 300 : 300 - w); bar.setAttribute("width", w); bar.setAttribute("fill", net > 0 ? C.green : (net < 0 ? C.verm : C.grey));
       var tension = Math.min(sd, sr);
-      out.innerHTML = ctx.tr(L("Driving", "Motrices", "الدافعة")) + " = <b>" + sd + "</b>, " + ctx.tr(L("restraining", "résistance", "المقاومة")) + " = <b>" + sr + "</b>, " + ctx.tr(L("balance", "solde", "الفرق")) + " = <b>" + (net > 0 ? "+" : "") + net + "</b>. " +
-        ctx.tr(net > 0 ? L("The change moves (unfreezing is possible).", "Le changement avance (le dégel est possible).", "التغيير يتقدّم (الذوبان ممكن).") : (net < 0 ? L("Status quo wins: the system stays frozen.", "Le statu quo l'emporte : le système reste figé.", "الوضع القديم يغلب: النظام يقعد مجمّد.") : L("Equilibrium: nothing moves.", "Équilibre : rien ne bouge.", "توازن: حتّى شي ما يتحرّك."))) +
-        "<br>" + ctx.tr(L("Tension in the system (smaller of the two sums)", "Tension dans le système (la plus petite des deux sommes)", "التوتّر في النظام (الأصغر بين الزوز)")) + ": <b>" + tension + "</b>. " +
-        ctx.tr(L("Pushing harder raises tension and resistance; lowering restraining forces moves the balance with less conflict.", "Pousser plus fort augmente la tension et la résistance ; réduire les forces de résistance déplace l'équilibre avec moins de conflit.", "كي تدزّ أقوى يزيد التوتّر والمقاومة؛ كي تنقّص المقاومة يتحرّك التوازن بأقلّ صراع."));
+      out.innerHTML = ctx.tr(L("Driving", "Motrices", "الدافعة (Motrices)")) + " = <b>" + sd + "</b>, " + ctx.tr(L("restraining", "résistance", "المقاومة (résistance)")) + " = <b>" + sr + "</b>, " + ctx.tr(L("balance", "solde", "الفرق (solde)")) + " = <b>" + (net > 0 ? "+" : "") + net + "</b>. " +
+        ctx.tr(net > 0 ? L("The change moves (unfreezing is possible).", "Le changement avance (le dégel est possible).", "التغيير يتقدّم (الذوبان (dégel) ممكن).") : (net < 0 ? L("Status quo wins: the system stays frozen.", "Le statu quo l'emporte : le système reste figé.", "الوضع القديم (statu quo) يغلب: النظام يقعد مجمّد (figé).") : L("Equilibrium: nothing moves.", "Équilibre : rien ne bouge.", "توازن (Équilibre): حتّى شي ما يتحرّك."))) +
+        "<br>" + ctx.tr(L("Tension in the system (smaller of the two sums)", "Tension dans le système (la plus petite des deux sommes)", "التوتّر (Tension) في النظام (الأصغر بين الزوز)")) + ": <b>" + tension + "</b>. " +
+        ctx.tr(L("Pushing harder raises tension and resistance; lowering restraining forces moves the balance with less conflict.", "Pousser plus fort augmente la tension et la résistance ; réduire les forces de résistance déplace l'équilibre avec moins de conflit.", "كي تدزّ أقوى يزيد التوتّر (tension) والمقاومة (résistance)؛ كي تنقّص المقاومة يتحرّك التوازن (équilibre) بأقلّ صراع."));
     }
     function put(a, v) { for (var i = 0; i < a.length; i++) a[i] = v[i]; }
     p1.onclick = function () { put(d, [5, 5, 5]); put(r, r0); draw(); };

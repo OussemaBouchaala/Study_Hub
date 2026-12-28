@@ -10,7 +10,7 @@ SHGlossary.normes = {
   "def": {
    "en": "Organised way to manage information security: scope, risk, controls, audit, improvement.",
    "fr": "Façon organisée de gérer la sécurité : périmètre, risque, mesures, audit, amélioration.",
-   "aeb": "طريقة منظّمة لإدارة الأمن: مجال وخطر وإجراءات وتدقيق وتحسين."
+   "aeb": "طريقة منظّمة لإدارة الأمن: مجال <bdi dir=\"ltr\">(périmètre)</bdi> وخطر <bdi dir=\"ltr\">(risque)</bdi> وإجراءات <bdi dir=\"ltr\">(mesures)</bdi> وتدقيق <bdi dir=\"ltr\">(audit)</bdi> وتحسين <bdi dir=\"ltr\">(amélioration)</bdi>."
   }
  },
  "asset": {
@@ -34,7 +34,7 @@ SHGlossary.normes = {
   "def": {
    "en": "Possible cause of an unwanted incident.",
    "fr": "Cause possible d'un incident non souhaité.",
-   "aeb": "سبب ممكن لحادثة."
+   "aeb": "سبب ممكن لحادثة <bdi dir=\"ltr\">(incident)</bdi>."
   }
  },
  "vulnerability": {
@@ -46,7 +46,7 @@ SHGlossary.normes = {
   "def": {
    "en": "Weakness that a threat can exploit.",
    "fr": "Faiblesse qu'une menace peut exploiter.",
-   "aeb": "ضعف ينجّم التهديد يستغلّو."
+   "aeb": "ضعف ينجّم التهديد <bdi dir=\"ltr\">(menace)</bdi> يستغلّو."
   }
  },
  "risk": {
@@ -70,7 +70,7 @@ SHGlossary.normes = {
   "def": {
    "en": "Risk that stays after treatment.",
    "fr": "Risque qui reste après traitement.",
-   "aeb": "الخطر اللي يقعد بعد المعالجة."
+   "aeb": "الخطر <bdi dir=\"ltr\">(Risque)</bdi> اللي يقعد بعد المعالجة <bdi dir=\"ltr\">(traitement)</bdi>."
   }
  },
  "control": {
@@ -82,7 +82,7 @@ SHGlossary.normes = {
   "def": {
    "en": "Measure that modifies a risk.",
    "fr": "Mesure qui modifie un risque.",
-   "aeb": "حاجة تبدّل مستوى الخطر."
+   "aeb": "حاجة تبدّل مستوى الخطر <bdi dir=\"ltr\">(risque)</bdi>."
   }
  },
  "cia": {
@@ -106,7 +106,7 @@ SHGlossary.normes = {
   "def": {
    "en": "List of the controls kept or excluded, with the reason.",
    "fr": "Liste des mesures retenues ou exclues, avec la raison.",
-   "aeb": "قائمة الإجراءات المختارة والمرفوضة بالسبب."
+   "aeb": "قائمة الإجراءات <bdi dir=\"ltr\">(mesures)</bdi> المختارة والمرفوضة بالسبب."
   }
  },
  "annexa": {
@@ -118,7 +118,7 @@ SHGlossary.normes = {
   "def": {
    "en": "93 reference controls of ISO 27001, detailed in ISO 27002.",
    "fr": "93 mesures de référence d'ISO 27001, détaillées dans ISO 27002.",
-   "aeb": "93 إجراء مرجعي في <bdi dir=\"ltr\">(ISO 27001)</bdi> ومشروحين في <bdi dir=\"ltr\">(ISO 27002)</bdi>."
+   "aeb": "93 إجراء مرجعي <bdi dir=\"ltr\">(mesures de référence)</bdi> في <bdi dir=\"ltr\">(ISO 27001)</bdi> ومشروحين في <bdi dir=\"ltr\">(ISO 27002)</bdi>."
   }
  },
  "pdca": {
@@ -130,7 +130,7 @@ SHGlossary.normes = {
   "def": {
    "en": "Plan, do, check, act.",
    "fr": "Planifier, faire, vérifier, agir.",
-   "aeb": "خطّط، طبّق، ثبّت، صحّح."
+   "aeb": "خطّط <bdi dir=\"ltr\">(Planifier)</bdi>، طبّق <bdi dir=\"ltr\">(faire)</bdi>، ثبّت <bdi dir=\"ltr\">(vérifier)</bdi>، صحّح <bdi dir=\"ltr\">(agir)</bdi>."
   }
  },
  "attribute": {
@@ -142,7 +142,7 @@ SHGlossary.normes = {
   "def": {
    "en": "Label used to sort the controls of ISO 27002.",
    "fr": "Étiquette pour trier les mesures d'ISO 27002.",
-   "aeb": "علامة باش ترتّب الإجراءات."
+   "aeb": "علامة باش ترتّب الإجراءات <bdi dir=\"ltr\">(mesures)</bdi>."
   }
  },
  "preventive": {
@@ -154,7 +154,7 @@ SHGlossary.normes = {
   "def": {
    "en": "Acts before, during, or after the incident.",
    "fr": "Agit avant, pendant ou après l'incident.",
-   "aeb": "يخدم قبل ولا وقت ولا بعد الحادثة."
+   "aeb": "يخدم قبل ولا وقت ولا بعد الحادثة <bdi dir=\"ltr\">(incident)</bdi>."
   }
  },
  "iso27001": {
@@ -166,7 +166,7 @@ SHGlossary.normes = {
   "def": {
    "en": "Requirements of the ISMS; an organisation can be certified.",
    "fr": "Exigences du SMSI ; une organisation peut être certifiée.",
-   "aeb": "متطلبات النظام، والمؤسسة تنجّم تاخذ شهادة."
+   "aeb": "متطلبات <bdi dir=\"ltr\">(Exigences)</bdi> النظام <bdi dir=\"ltr\">(SMSI)</bdi>، والمؤسسة تنجّم تاخذ شهادة."
   }
  },
  "iso27002": {
@@ -178,7 +178,7 @@ SHGlossary.normes = {
   "def": {
    "en": "Guide of 93 controls; no certificate.",
    "fr": "Guide de 93 mesures ; pas de certificat.",
-   "aeb": "دليل 93 إجراء وبلا شهادة."
+   "aeb": "دليل 93 إجراء <bdi dir=\"ltr\">(mesures)</bdi> وبلا شهادة <bdi dir=\"ltr\">(certificat)</bdi>."
   }
  },
  "iso27005": {
@@ -190,7 +190,7 @@ SHGlossary.normes = {
   "def": {
    "en": "Guidance on information security risk.",
    "fr": "Recommandations sur le risque de sécurité de l'information.",
-   "aeb": "إرشادات على خطر أمن المعلومات."
+   "aeb": "إرشادات على خطر أمن المعلومات <bdi dir=\"ltr\">(risque de sécurité de l'information)</bdi>."
   }
  },
  "iso31000": {
@@ -202,7 +202,7 @@ SHGlossary.normes = {
   "def": {
    "en": "Guidelines for every kind of risk.",
    "fr": "Lignes directrices pour tout type de risque.",
-   "aeb": "إرشادات لكل أنواع الخطر."
+   "aeb": "إرشادات <bdi dir=\"ltr\">(Lignes directrices)</bdi> لكل أنواع الخطر <bdi dir=\"ltr\">(risque)</bdi>."
   }
  },
  "iso22301": {
@@ -214,7 +214,7 @@ SHGlossary.normes = {
   "def": {
    "en": "Requirements for business continuity management.",
    "fr": "Exigences pour la continuité d'activité.",
-   "aeb": "متطلبات استمرارية النشاط."
+   "aeb": "متطلبات <bdi dir=\"ltr\">(Exigences)</bdi> استمرارية النشاط <bdi dir=\"ltr\">(continuité d'activité)</bdi>."
   }
  },
  "ebios": {
@@ -226,7 +226,7 @@ SHGlossary.normes = {
   "def": {
    "en": "French risk method in five workshops (ANSSI).",
    "fr": "Méthode de risque de l'ANSSI en cinq ateliers.",
-   "aeb": "طريقة فرنسية في خمسة ورشات."
+   "aeb": "طريقة فرنسية في خمسة ورشات <bdi dir=\"ltr\">(ateliers)</bdi>."
   }
  },
  "csf": {
@@ -238,7 +238,7 @@ SHGlossary.normes = {
   "def": {
    "en": "Voluntary framework: six functions, profiles, tiers.",
    "fr": "Cadre volontaire : six fonctions, profils, niveaux.",
-   "aeb": "إطار اختياري: ستة وظائف وملفات ومستويات."
+   "aeb": "إطار اختياري <bdi dir=\"ltr\">(Cadre volontaire)</bdi>: ستة وظائف <bdi dir=\"ltr\">(fonctions)</bdi> وملفات <bdi dir=\"ltr\">(profils)</bdi> ومستويات <bdi dir=\"ltr\">(niveaux)</bdi>."
   }
  },
  "profile": {
@@ -250,7 +250,7 @@ SHGlossary.normes = {
   "def": {
    "en": "Description of the current or target state with the CSF.",
    "fr": "Description de l'état actuel ou cible avec le CSF.",
-   "aeb": "وصف الحالة الحالية ولا الهدف."
+   "aeb": "وصف الحالة الحالية <bdi dir=\"ltr\">(état actuel)</bdi> ولا الهدف <bdi dir=\"ltr\">(cible)</bdi>."
   }
  },
  "tier": {
@@ -274,7 +274,7 @@ SHGlossary.normes = {
   "def": {
    "en": "Steers the security strategy and reports to management.",
    "fr": "Pilote la stratégie de sécurité et rend compte à la direction.",
-   "aeb": "يقود خطة الأمن ويعلم الإدارة."
+   "aeb": "يقود خطة الأمن <bdi dir=\"ltr\">(stratégie de sécurité)</bdi> ويعلم الإدارة."
   }
  },
  "zerotrust": {
@@ -334,7 +334,7 @@ SHGlossary.normes = {
   "def": {
    "en": "Vault, approval and recording for administrators.",
    "fr": "Coffre, approbation et enregistrement pour les administrateurs.",
-   "aeb": "خزنة وموافقة وتسجيل للمديرين."
+   "aeb": "خزنة <bdi dir=\"ltr\">(Coffre)</bdi> وموافقة وتسجيل للمديرين <bdi dir=\"ltr\">(administrateurs)</bdi>."
   }
  },
  "siem": {
@@ -346,7 +346,7 @@ SHGlossary.normes = {
   "def": {
    "en": "Tool that collects, correlates logs and alerts.",
    "fr": "Outil qui collecte, corrèle les journaux et alerte.",
-   "aeb": "أداة تجمع السجلات وتربطها وتنبّه."
+   "aeb": "أداة تجمع السجلات <bdi dir=\"ltr\">(journaux)</bdi> وتربطها <bdi dir=\"ltr\">(corrèle)</bdi> وتنبّه."
   }
  },
  "soc": {
@@ -358,7 +358,7 @@ SHGlossary.normes = {
   "def": {
    "en": "People, processes and tools that detect and follow incidents.",
    "fr": "Personnes, processus et outils qui détectent et suivent les incidents.",
-   "aeb": "عباد وإجراءات وأدوات يكتشفو ويتابعو الحوادث."
+   "aeb": "عباد وإجراءات وأدوات يكتشفو ويتابعو الحوادث <bdi dir=\"ltr\">(incidents)</bdi>."
   }
  },
  "edr": {
@@ -370,7 +370,7 @@ SHGlossary.normes = {
   "def": {
    "en": "Detects behaviour on endpoints, investigates, isolates.",
    "fr": "Détecte le comportement des terminaux, enquête, isole.",
-   "aeb": "تكتشف سلوك الأجهزة وتعزل."
+   "aeb": "تكتشف سلوك الأجهزة <bdi dir=\"ltr\">(terminaux)</bdi> وتعزل."
   }
  },
  "xdr": {
@@ -382,7 +382,7 @@ SHGlossary.normes = {
   "def": {
    "en": "Links endpoints, network, mail, identity and cloud.",
    "fr": "Relie terminaux, réseau, mail, identité et cloud.",
-   "aeb": "تربط الأجهزة والشبكة والبريد والهوية والسحابة."
+   "aeb": "تربط الأجهزة <bdi dir=\"ltr\">(terminaux)</bdi> والشبكة <bdi dir=\"ltr\">(réseau)</bdi> والبريد <bdi dir=\"ltr\">(mail)</bdi> والهوية <bdi dir=\"ltr\">(identité)</bdi> والسحابة <bdi dir=\"ltr\">(cloud)</bdi>."
   }
  },
  "antivirus": {
@@ -526,7 +526,7 @@ SHGlossary.normes = {
   "def": {
    "en": "Detects and blocks outgoing sensitive data.",
    "fr": "Détecte et bloque la sortie de données sensibles.",
-   "aeb": "يكتشف ويمنع خروج المعطيات الحساسة."
+   "aeb": "يكتشف ويمنع خروج المعطيات الحساسة <bdi dir=\"ltr\">(données sensibles)</bdi>."
   }
  },
  "masking": {
@@ -562,7 +562,7 @@ SHGlossary.normes = {
   "def": {
    "en": "List of ten critical web application risks.",
    "fr": "Liste de dix risques critiques des applications web.",
-   "aeb": "قائمة عشرة مخاطر للويب."
+   "aeb": "قائمة عشرة مخاطر <bdi dir=\"ltr\">(risques)</bdi> للويب <bdi dir=\"ltr\">(applications web)</bdi>."
   }
  },
  "sast": {
@@ -574,7 +574,7 @@ SHGlossary.normes = {
   "def": {
    "en": "Analysis of source code without running it.",
    "fr": "Analyse du code source sans l'exécuter.",
-   "aeb": "تحليل الكود بلا تشغيل."
+   "aeb": "تحليل الكود <bdi dir=\"ltr\">(code source)</bdi> بلا تشغيل."
   }
  },
  "devsecops": {
@@ -586,7 +586,7 @@ SHGlossary.normes = {
   "def": {
    "en": "Security in every stage of the software pipeline.",
    "fr": "Sécurité à chaque étape de la chaîne logicielle.",
-   "aeb": "الأمن في كل مرحلة من السلسلة."
+   "aeb": "الأمن في كل مرحلة من السلسلة <bdi dir=\"ltr\">(chaîne logicielle)</bdi>."
   }
  },
  "bydesign": {
@@ -610,7 +610,7 @@ SHGlossary.normes = {
   "def": {
    "en": "Tunisian national cybersecurity agency.",
    "fr": "Agence nationale de cybersécurité tunisienne.",
-   "aeb": "الوكالة التونسية للأمن السيبراني."
+   "aeb": "الوكالة التونسية للأمن السيبراني <bdi dir=\"ltr\">(cybersécurité)</bdi>."
   }
  },
  "inpdp": {
@@ -622,7 +622,7 @@ SHGlossary.normes = {
   "def": {
    "en": "Tunisian authority for personal data.",
    "fr": "Instance tunisienne de protection des données personnelles.",
-   "aeb": "السلطة التونسية للمعطيات الشخصية."
+   "aeb": "السلطة التونسية للمعطيات الشخصية <bdi dir=\"ltr\">(données personnelles)</bdi>."
   }
  }
 };

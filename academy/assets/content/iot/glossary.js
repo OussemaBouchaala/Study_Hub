@@ -7,7 +7,7 @@
   G("iot", "Internet of Things (IoT)", "Internet des objets (IoT)", "إنترنت الأشياء " + b("IoT"),
     "Physical objects (sensors, actuators, machines) connected to networks so they report what they sense and can be controlled remotely.",
     "Objets physiques (capteurs, actionneurs, machines) connectés aux réseaux pour remonter ce qu'ils mesurent et être pilotés à distance.",
-    "أشياء حقيقية كيما الكابتورات والمحرّكات متّصلة بالشبكة، تبعث شنوّة تقيس ونجّمو نتحكّمو فيها من بعيد.");
+    "أشياء حقيقية <bdi dir=\"ltr\">(Objets physiques)</bdi> كيما الكابتورات <bdi dir=\"ltr\">(capteurs)</bdi> والمحرّكات <bdi dir=\"ltr\">(actionneurs)</bdi> متّصلة بالشبكة، تبعث شنوّة تقيس ونجّمو نتحكّمو فيها من بعيد.");
   G("m2m", "Machine to machine (M2M)", "Machine à machine (M2M)", "ماشينة لماشينة " + b("M2M"),
     "Direct data exchange between devices (sensor, controller, actuator) without a human in the loop.",
     "Échange direct de données entre équipements (capteur, contrôleur, actionneur) sans intervention humaine.",
@@ -15,11 +15,11 @@
   G("fog", "Fog computing", "Fog computing", "الـ " + b("Fog Computing"),
     "Processing in the local network of the devices (controllers, gateways) so data does not need to travel to the cloud.",
     "Traitement dans le réseau local des objets (contrôleurs, passerelles) pour que les données n'aient pas à monter au cloud.",
-    "معالجة في الشبكة المحلية متاع الأجهزة، باش المعطيات ما تستحقش تطلع للكلاود.");
+    "معالجة <bdi dir=\"ltr\">(Traitement)</bdi> في الشبكة المحلية <bdi dir=\"ltr\">(réseau local)</bdi> متاع الأجهزة، باش المعطيات ما تستحقش تطلع للكلاود.");
   G("edge", "Edge computing", "Edge computing", "الـ " + b("Edge Computing"),
     "Moving computation and storage close to where data is produced, at the edge of the network, to cut latency and bandwidth.",
     "Rapprocher le calcul et le stockage de la source des données, en bordure du réseau, pour réduire latence et bande passante.",
-    "نقرّبو الحساب والتخزين من بلاصة ما تتولّد المعطيات، في طرف الشبكة، باش ينقص التأخير والترافيك.");
+    "نقرّبو الحساب <bdi dir=\"ltr\">(calcul)</bdi> والتخزين <bdi dir=\"ltr\">(stockage)</bdi> من بلاصة ما تتولّد المعطيات، في طرف الشبكة <bdi dir=\"ltr\">(bordure du réseau)</bdi>، باش ينقص التأخير <bdi dir=\"ltr\">(latence)</bdi> والترافيك <bdi dir=\"ltr\">(bande passante)</bdi>.");
   G("cloud", "Cloud computing", "Cloud computing", "الكلاود " + b("Cloud"),
     "Remote data centres offering compute, storage and services on demand (IaaS, PaaS, SaaS).",
     "Centres de données distants offrant calcul, stockage et services à la demande (IaaS, PaaS, SaaS).",
@@ -31,7 +31,7 @@
   G("gateway", "Gateway", "Passerelle (gateway)", "الـ " + b("Gateway"),
     "Device that sits between two networks (for example ZigBee and IP), relays data and can translate protocols, filter and secure.",
     "Équipement entre deux réseaux (par exemple ZigBee et IP) qui relaie les données et peut traduire les protocoles, filtrer et sécuriser.",
-    "جهاز بين شبكتين، يعدّي المعطيات ونجّم يترجم البروتوكولات ويصفّي ويأمّن.");
+    "جهاز بين شبكتين، يعدّي المعطيات ونجّم يترجم البروتوكولات <bdi dir=\"ltr\">(traduire les protocoles)</bdi> ويصفّي <bdi dir=\"ltr\">(filtrer)</bdi> ويأمّن <bdi dir=\"ltr\">(sécuriser)</bdi>.");
   G("broker", "MQTT broker", "Broker MQTT", "الـ " + b("Broker"),
     "Central server of MQTT: receives every published message and forwards it to the clients subscribed to its topic.",
     "Serveur central de MQTT : reçoit chaque message publié et le transmet aux clients abonnés à son topic.",
@@ -47,7 +47,7 @@
   G("qos", "Quality of Service (QoS) in MQTT", "Qualité de service (QoS) MQTT", "الـ " + b("QoS") + " في " + b("MQTT"),
     "Delivery guarantee per hop: 0 at most once, 1 at least once (PUBACK), 2 exactly once (PUBREC, PUBREL, PUBCOMP).",
     "Garantie de livraison par saut : 0 au plus une fois, 1 au moins une fois (PUBACK), 2 exactement une fois (PUBREC, PUBREL, PUBCOMP).",
-    "ضمان الوصول في كل قفزة: 0 مرّة على الأكثر، 1 مرّة على الأقل، 2 مرّة وحدة بالضبط.");
+    "ضمان الوصول <bdi dir=\"ltr\">(Garantie de livraison)</bdi> في كل قفزة <bdi dir=\"ltr\">(saut)</bdi>: 0 مرّة على الأكثر <bdi dir=\"ltr\">(au plus une fois)</bdi>، 1 مرّة على الأقل <bdi dir=\"ltr\">(au moins une fois)</bdi>، 2 مرّة وحدة بالضبط <bdi dir=\"ltr\">(exactement une fois)</bdi>.");
   G("retain", "Retained message", "Message retenu (retain)", "الميساج المحفوظ " + b("Retain"),
     "Last message of a topic that the broker keeps and sends immediately to any new subscriber.",
     "Dernier message d'un topic conservé par le broker et envoyé immédiatement à tout nouvel abonné.",
@@ -95,11 +95,11 @@
   G("tcp", "TCP", "TCP", b("TCP"),
     "Connection-oriented transport: handshake, acknowledgements, retransmission and ordering. Reliable but heavier.",
     "Transport orienté connexion : poignée de main, acquittements, retransmission et ordre. Fiable mais plus lourd.",
-    "نقل بالكونيكسيون: مصافحة، تأكيدات، إعادة إرسال وترتيب. مضمون أما أثقل.");
+    "نقل بالكونيكسيون <bdi dir=\"ltr\">(Transport orienté connexion)</bdi>: مصافحة <bdi dir=\"ltr\">(handshake)</bdi>، تأكيدات <bdi dir=\"ltr\">(acquittements)</bdi>، إعادة إرسال <bdi dir=\"ltr\">(retransmission)</bdi> وترتيب <bdi dir=\"ltr\">(ordre)</bdi>. مضمون <bdi dir=\"ltr\">(Fiable)</bdi> أما أثقل.");
   G("udp", "UDP", "UDP", b("UDP"),
     "Connectionless transport: independent datagrams, no delivery or order guarantee, very light.",
     "Transport sans connexion : datagrammes indépendants, sans garantie de livraison ni d'ordre, très léger.",
-    "نقل بلاش كونيكسيون: باكيات مستقلّة، ما فماش ضمان وصول ولا ترتيب، خفيف برشا.");
+    "نقل بلاش كونيكسيون <bdi dir=\"ltr\">(Transport sans connexion)</bdi>: باكيات مستقلّة <bdi dir=\"ltr\">(datagrammes indépendants)</bdi>، ما فماش ضمان وصول <bdi dir=\"ltr\">(garantie de livraison)</bdi> ولا ترتيب <bdi dir=\"ltr\">(ordre)</bdi>، خفيف برشا.");
   G("port", "Port", "Port", "البور " + b("Port"),
     "16-bit number that identifies an application on a host: MQTT 1883, MQTT/TLS 8883, CoAP 5683, HTTP 80, HTTPS 443.",
     "Numéro de 16 bits qui identifie une application sur une machine : MQTT 1883, MQTT/TLS 8883, CoAP 5683, HTTP 80, HTTPS 443.",
@@ -115,7 +115,7 @@
   G("throughput", "Throughput", "Débit utile", "الديبي الفعلي " + b("Throughput"),
     "Data rate actually achieved, always at most the bandwidth.",
     "Débit réellement obtenu, toujours au plus égal à la bande passante.",
-    "الديبي اللي وصل بالحق، ديما أقل ولا يساوي عرض النطاق.");
+    "الديبي اللي وصل بالحق، ديما أقل ولا يساوي عرض النطاق <bdi dir=\"ltr\">(bande passante)</bdi>.");
   G("amqp", "AMQP", "AMQP", b("AMQP"),
     "Advanced Message Queuing Protocol: message-oriented middleware with exchanges, queues and bindings, over TCP.",
     "Advanced Message Queuing Protocol : middleware orienté messages avec exchanges, files et bindings, sur TCP.",
@@ -151,7 +151,7 @@
   G("csmaca", "CSMA/CA", "CSMA/CA", b("CSMA/CA"),
     "Carrier Sense Multiple Access with Collision Avoidance: wait a random back-off, sense the channel, send only if it is free.",
     "Accès multiple avec écoute de porteuse et évitement de collision : attendre un back-off aléatoire, écouter le canal, émettre s'il est libre.",
-    "تستنّى وقت عشوائي، تسمع القناة، وتبعث كان فارغة.");
+    "تستنّى وقت عشوائي <bdi dir=\"ltr\">(back-off aléatoire)</bdi>، تسمع القناة <bdi dir=\"ltr\">(canal)</bdi>، وتبعث كان فارغة.");
   G("sixlowpan", "6LoWPAN", "6LoWPAN", b("6LoWPAN"),
     "IPv6 over Low-power Wireless Personal Area Networks: adaptation layer that compresses IPv6/UDP headers and fragments packets to fit 802.15.4 frames.",
     "IPv6 sur réseaux personnels sans fil basse consommation : couche d'adaptation qui compresse les en-têtes IPv6/UDP et fragmente pour tenir dans les trames 802.15.4.",
@@ -171,11 +171,11 @@
   G("rank", "Rank (RPL)", "Rang (RPL)", "الرتبة " + b("Rank"),
     "Position of a node relative to the root in the DODAG; it strictly increases going down, which prevents loops.",
     "Position d'un nœud par rapport à la racine dans le DODAG ; il croît strictement en descendant, ce qui évite les boucles.",
-    "بلاصة العقدة بالنسبة للجذر، تكبر ديما كي نهبطو، وهكّا ما فماش دوائر.");
+    "بلاصة العقدة <bdi dir=\"ltr\">(nœud)</bdi> بالنسبة للجذر، تكبر ديما كي نهبطو، وهكّا ما فماش دوائر <bdi dir=\"ltr\">(boucles)</bdi>.");
   G("lpwan", "LPWAN", "LPWAN", b("LPWAN"),
     "Low-Power Wide-Area Network: long range (5 to 40 km), very low data rate, years of battery life. Examples: Sigfox, LoRaWAN, NB-IoT.",
     "Réseau étendu basse consommation : longue portée (5 à 40 km), très faible débit, des années sur pile. Ex. : Sigfox, LoRaWAN, NB-IoT.",
-    "شبكة بعيدة المدى من 5 لـ 40 كم، ديبي صغير برشا، والبطارية تدوم سنين.");
+    "شبكة بعيدة المدى <bdi dir=\"ltr\">(Réseau étendu)</bdi> من 5 لـ 40 كم، ديبي صغير برشا <bdi dir=\"ltr\">(très faible débit)</bdi>، والبطارية تدوم سنين.");
   G("sigfox", "Sigfox", "Sigfox", b("Sigfox"),
     "French proprietary LPWAN operator: ultra narrow band (100 Hz) at 868 MHz in Europe, up to 140 uplink messages of 12 bytes per day, D-BPSK up and GFSK down.",
     "Opérateur LPWAN propriétaire français : ultra narrow band (100 Hz) à 868 MHz en Europe, jusqu'à 140 messages montants de 12 octets par jour, D-BPSK montant et GFSK descendant.",
@@ -183,7 +183,7 @@
   G("unb", "Ultra Narrow Band (UNB)", "Ultra Narrow Band (UNB)", b("UNB"),
     "Modulation that concentrates the transmit power in a very narrow band (high power spectral density), which gives very long range and good noise immunity.",
     "Modulation qui concentre la puissance d'émission dans une bande très étroite (forte densité spectrale), d'où une très longue portée et une bonne immunité au bruit.",
-    "تجمّع الطاقة في نطاق ضيّق برشا، وهكّا توصل بعيد وتقاوم الضجيج.");
+    "تجمّع الطاقة <bdi dir=\"ltr\">(puissance d'émission)</bdi> في نطاق ضيّق برشا <bdi dir=\"ltr\">(bande très étroite)</bdi>، وهكّا توصل بعيد وتقاوم الضجيج <bdi dir=\"ltr\">(immunité au bruit)</bdi>.");
   G("lora", "LoRa", "LoRa", b("LoRa"),
     "Semtech patented physical layer using chirp spread spectrum in ISM bands (868 MHz in Europe).",
     "Couche physique brevetée par Semtech, à étalement de spectre par chirp, dans les bandes ISM (868 MHz en Europe).",
@@ -219,7 +219,7 @@
   G("linkbudget", "Link budget and sensitivity", "Bilan de liaison et sensibilité", "الـ " + b("Link Budget") + " والحساسية",
     "Received power = transmitted power + gains - losses; the link works while the received power stays above the receiver sensitivity (in dBm).",
     "Puissance reçue = puissance émise + gains - pertes ; la liaison marche tant que la puissance reçue reste au-dessus de la sensibilité du récepteur (en dBm).",
-    "القوّة المقبولة = المبعوثة + الأرباح - الخسائر، والرابط يخدم ما دامها فوق حساسية الريسيبتور.");
+    "القوّة المقبولة <bdi dir=\"ltr\">(puissance reçue)</bdi> = المبعوثة <bdi dir=\"ltr\">(puissance émise)</bdi> + الأرباح <bdi dir=\"ltr\">(gains)</bdi> - الخسائر <bdi dir=\"ltr\">(pertes)</bdi>، والرابط <bdi dir=\"ltr\">(liaison)</bdi> يخدم ما دامها فوق حساسية الريسيبتور <bdi dir=\"ltr\">(sensibilité du récepteur)</bdi>.");
   G("dutycycle", "Duty cycle", "Duty cycle", "الـ " + b("Duty Cycle"),
     "Fraction of time a radio transmits (active time over total time); limited to 1 % in the European 868 MHz band.",
     "Fraction du temps où la radio émet (temps actif sur temps total) ; limitée à 1 % dans la bande européenne 868 MHz.",
@@ -259,7 +259,7 @@
   G("v2x", "V2X", "V2X", b("V2X"),
     "Vehicle-to-everything communication (vehicles, infrastructure, pedestrians, network) for cooperative perception and safety.",
     "Communication véhicule vers tout (véhicules, infrastructure, piétons, réseau) pour la perception coopérative et la sécurité.",
-    "اتصال الكرهبة مع كل شي: كراهب، بنية تحتية، مترجّلين وشبكة.");
+    "اتصال الكرهبة مع كل شي <bdi dir=\"ltr\">(vehicle-to-everything)</bdi>: كراهب، بنية تحتية <bdi dir=\"ltr\">(infrastructure)</bdi>، مترجّلين <bdi dir=\"ltr\">(piétons)</bdi> وشبكة.");
   G("edgeai", "Edge AI", "Edge AI", b("Edge AI"),
     "Running machine-learning inference (and sometimes training) on edge devices close to the data source.",
     "Exécuter l'inférence (et parfois l'entraînement) d'apprentissage automatique sur des équipements edge près des données.",
@@ -303,7 +303,7 @@
   G("etcd", "etcd", "etcd", b("etcd"),
     "Consistent key-value store that holds the whole cluster state.",
     "Base clé-valeur cohérente qui contient tout l'état du cluster.",
-    "قاعدة مفتاح/قيمة فيها حالة الكلاستر الكل.");
+    "قاعدة مفتاح/قيمة <bdi dir=\"ltr\">(base clé-valeur)</bdi> فيها حالة الكلاستر <bdi dir=\"ltr\">(cluster)</bdi> الكل.");
   G("deployment", "Deployment", "Deployment", "الـ " + b("Deployment"),
     "Kubernetes object that declares a desired number of identical pod replicas and manages rolling updates and rollbacks; managed by the controller manager.",
     "Objet Kubernetes qui déclare un nombre voulu de répliques identiques et gère les mises à jour progressives et les retours arrière ; géré par le controller manager.",
@@ -347,7 +347,7 @@
   G("replay", "Experience replay", "Experience replay", "الـ " + b("Experience Replay"),
     "Buffer of past transitions (state, action, reward, next state) sampled at random to train the DQN, which breaks temporal correlations.",
     "Mémoire de transitions passées (état, action, récompense, état suivant) échantillonnées au hasard pour entraîner le DQN, ce qui casse les corrélations temporelles.",
-    "ذاكرة فيها التجارب القديمة، ناخذو منها بالصدفة باش ندرّبو، وهكّا نكسرو الترابط في الوقت.");
+    "ذاكرة فيها التجارب القديمة <bdi dir=\"ltr\">(transitions passées)</bdi>، ناخذو منها بالصدفة <bdi dir=\"ltr\">(échantillonnées au hasard)</bdi> باش ندرّبو، وهكّا نكسرو الترابط في الوقت <bdi dir=\"ltr\">(corrélations temporelles)</bdi>.");
   G("epsilon", "Epsilon-greedy policy", "Politique epsilon-greedy", "سياسة " + b("ε-greedy"),
     "Choose a random action with probability epsilon (exploration) and the best known action with probability 1 - epsilon (exploitation).",
     "Choisir une action aléatoire avec la probabilité epsilon (exploration) et la meilleure action connue avec 1 - epsilon (exploitation).",

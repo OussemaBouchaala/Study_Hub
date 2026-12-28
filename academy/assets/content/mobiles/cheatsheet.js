@@ -22,14 +22,14 @@
       X("Spectrum: FR1 Sub-6 GHz (Sub-3 + C-band 3.4-3.8 GHz, UL decoupling 1.8 GHz), FR2 mmWave (24.25-52.6 GHz, Rel-17 up to 71 GHz).", "Spectre : FR1 Sub-6 GHz (Sub-3 + bande C 3,4-3,8 GHz, découplage UL 1,8 GHz), FR2 mmWave (24,25-52,6 GHz, Rel-17 jusqu'à 71 GHz).", "الطيف: " + B("FR1") + " تحت 6 " + B("GHz") + " (حزمة " + B("C 3.5 GHz") + ") و " + B("FR2 mmWave") + " فوق 24 " + B("GHz") + ".")
     ] },
     H("5G Core (SBA), Migration & 4G Mapping", "Coeur 5G (SBA), migration et correspondance 4G", "قلب 5G و SBA والانتقال ومكافئات 4G"),
-    { t: "table", head: [X("5G NF (NGC)", "NF 5G (NGC)", "الوظيفة في 5G"), X("Role", "Rôle", "الدور"), X("4G EPC Equivalent", "Équivalent 4G EPC", "المكافئ في 4G")], rows: [
-      ["AMF", X("Access & mobility, slice selection, N1/N2", "Accès et mobilité, sélection de tranche, N1/N2", "النفاذ والتنقّل واختيار الشريحة"), "MME (mobility part)"],
-      ["SMF", X("PDU session management, IP, UPF control (N4)", "Gestion de session PDU, IP, contrôle UPF (N4)", "تسيير الجلسات والتحكّم في UPF"), "MME (session) + S/P-GW-C"],
-      ["UPF", X("User-plane routing & forwarding (N3/N6)", "Routage et transfert plan usager (N3/N6)", "توجيه ونقل بيانات المستعمل"), "S-GW-U + P-GW-U"],
-      ["AUSF", X("Authentication server", "Serveur d'authentification", "خادم التوثيق"), "MME (authentication)"],
-      ["UDM", X("Unified subscriber profiles (fixed + mobile)", "Profils abonnés unifiés (fixe + mobile)", "بيانات المشتركين الموحّدة"), "HSS"],
-      ["PCF", X("Policy control, slicing, roaming rules", "Contrôle de politique, slicing, itinérance", "قواعد السياسة والتقطيع"), "PCRF"],
-      ["NRF / NSSF / NEF", X("NF discovery / Slice selection / API exposure", "Découverte NF / Sélection tranche / Exposition API", "اكتشاف الوظائف / اختيار الشريحة / كشف API"), X("New in 5G SBA", "Nouveaux en 5G SBA", "جديد في 5G SBA")]
+    { t: "table", head: [X("5G NF (NGC)", "NF 5G (NGC)", "الوظيفة <bdi dir=\"ltr\">(NF)</bdi> في 5G"), X("Role", "Rôle", "الدور"), X("4G EPC Equivalent", "Équivalent 4G EPC", "المكافئ في 4G")], rows: [
+      ["AMF", X("Access & mobility, slice selection, N1/N2", "Accès et mobilité, sélection de tranche, N1/N2", "النفاذ <bdi dir=\"ltr\">(Accès)</bdi> والتنقّل <bdi dir=\"ltr\">(mobilité)</bdi> واختيار الشريحة <bdi dir=\"ltr\">(sélection de tranche)</bdi>"), "MME (mobility part)"],
+      ["SMF", X("PDU session management, IP, UPF control (N4)", "Gestion de session PDU, IP, contrôle UPF (N4)", "تسيير الجلسات <bdi dir=\"ltr\">(Gestion de session)</bdi> والتحكّم في UPF"), "MME (session) + S/P-GW-C"],
+      ["UPF", X("User-plane routing & forwarding (N3/N6)", "Routage et transfert plan usager (N3/N6)", "توجيه <bdi dir=\"ltr\">(Routage)</bdi> ونقل <bdi dir=\"ltr\">(transfert)</bdi> بيانات المستعمل <bdi dir=\"ltr\">(plan usager)</bdi>"), "S-GW-U + P-GW-U"],
+      ["AUSF", X("Authentication server", "Serveur d'authentification", "خادم التوثيق <bdi dir=\"ltr\">(Serveur d'authentification)</bdi>"), "MME (authentication)"],
+      ["UDM", X("Unified subscriber profiles (fixed + mobile)", "Profils abonnés unifiés (fixe + mobile)", "بيانات المشتركين الموحّدة <bdi dir=\"ltr\">(Profils abonnés unifiés)</bdi>"), "HSS"],
+      ["PCF", X("Policy control, slicing, roaming rules", "Contrôle de politique, slicing, itinérance", "قواعد السياسة <bdi dir=\"ltr\">(Contrôle de politique)</bdi> والتقطيع <bdi dir=\"ltr\">(slicing)</bdi>"), "PCRF"],
+      ["NRF / NSSF / NEF", X("NF discovery / Slice selection / API exposure", "Découverte NF / Sélection tranche / Exposition API", "اكتشاف الوظائف <bdi dir=\"ltr\">(Découverte NF)</bdi> / اختيار الشريحة <bdi dir=\"ltr\">(Sélection tranche)</bdi> / كشف <bdi dir=\"ltr\">(Exposition)</bdi> API"), X("New in 5G SBA", "Nouveaux en 5G SBA", "جديد في 5G SBA")]
     ] },
     H("C-RAN, gNB Split & O-RAN", "C-RAN, découpage gNB et O-RAN", "بنية C-RAN وتقسيم gNB و O-RAN"),
     { t: "list", items: [

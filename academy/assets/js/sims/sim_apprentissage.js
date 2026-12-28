@@ -58,7 +58,7 @@
         vals[c.k].textContent = c.fmt ? c.fmt(state[c.k]) : String(state[c.k]);
       });
       btns.forEach(function (x) { x[0].innerHTML = ctx.tr(x[1]); });
-      rb.innerHTML = ctx.tr(L("Reset", "Réinitialiser", "رجّع كيف ما كان"));
+      rb.innerHTML = ctx.tr(L("Reset", "Réinitialiser", "رجّع كيف ما كان (Réinitialiser)"));
       var dpr = window.devicePixelRatio || 1, w = cv.clientWidth || 640, h = spec.h || 320;
       cv.width = w * dpr; cv.height = h * dpr;
       var g = cv.getContext("2d"); g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, w, h);
@@ -79,14 +79,14 @@
       h: 320,
       controls: [
         { k: "lr", v: 0.18, min: 0.01, max: 1.15, step: 0.01, label: L("Learning rate (eta)", "Taux d'apprentissage (eta)", "خطوة التعلّم " + B("eta")), fmt: function (v) { return f2(v, 2); } },
-        { k: "steps", v: 12, min: 1, max: 30, step: 1, label: L("Gradient steps", "Pas de gradient", "عدد الخطوات") },
+        { k: "steps", v: 12, min: 1, max: 30, step: 1, label: L("Gradient steps", "Pas de gradient", "عدد الخطوات (Pas de gradient)") },
         { k: "N", v: 200, min: 50, max: 1000, step: 50, label: L("Dataset samples N", "Échantillons N", "عدد الأمثلة " + B("N")) },
         { k: "bs", v: 5, min: 5, max: 100, step: 5, label: L("Batch size", "Taille de batch", "حجم الدفعة " + B("Batch")) },
         { k: "ep", v: 1000, min: 10, max: 1000, step: 10, label: L("Epochs", "Époques", "عدد الدورات " + B("Epochs")) }
       ],
       presets: [
-        { label: L("Normal: good convergence (eta=0.18)", "Normal : bonne convergence (eta=0,18)", "عادي: تقارب باهي"), set: { lr: 0.18, steps: 12, N: 200, bs: 5, ep: 1000 } },
-        { label: L("Edge: too slow (eta=0.02)", "Limite : trop lent (eta=0,02)", "حدّ: بطيء برشا"), set: { lr: 0.02, steps: 12, N: 200, bs: 5, ep: 1000 } },
+        { label: L("Normal: good convergence (eta=0.18)", "Normal : bonne convergence (eta=0,18)", "عادي: تقارب (convergence) باهي"), set: { lr: 0.18, steps: 12, N: 200, bs: 5, ep: 1000 } },
+        { label: L("Edge: too slow (eta=0.02)", "Limite : trop lent (eta=0,02)", "حدّ (Limite): بطيء برشا"), set: { lr: 0.02, steps: 12, N: 200, bs: 5, ep: 1000 } },
         { label: L("Failure: diverges (eta=1.08)", "Défaillance : divergence (eta=1,08)", "انهيار: ينفجر " + B("eta=1.08")), set: { lr: 1.08, steps: 10, N: 200, bs: 5, ep: 1000 } }
       ],
       draw: function (g, w, h, s) {
@@ -125,15 +125,15 @@
         var bpe = Math.ceil(s.N / s.bs), tot = bpe * s.ep;
         var last = pts[pts.length - 1];
         var status = diverged
-          ? L("Diverged: step > 1 overshoots the bowl and grows!", "Divergence : le pas > 1 dépasse le minimum et explose !", "انفجار: الخطوة كبيرة برشا، الخسارة تكبر عوض ما تصغار!")
+          ? L("Diverged: step > 1 overshoots the bowl and grows!", "Divergence : le pas > 1 dépasse le minimum et explose !", "انفجار (Divergence): الخطوة (pas) كبيرة برشا، الخسارة (perte) تكبر عوض ما تصغار!")
           : (last.l < 0.05
-            ? L("Converged cleanly near the minimum.", "Convergence propre près du minimum.", "تقارب باهي قريب من أدنى خسارة.")
-            : L("Still descending: increase eta or steps.", "Descente encore lente : augmente eta ou les pas.", "مازال يهبط بشويّة: زيد في خطوة التعلّم ولا عدد الخطوات."));
+            ? L("Converged cleanly near the minimum.", "Convergence propre près du minimum.", "تقارب (Convergence) باهي قريب من أدنى خسارة (minimum).")
+            : L("Still descending: increase eta or steps.", "Descente encore lente : augmente eta ou les pas.", "مازال يهبط بشويّة: زيد في خطوة التعلّم (eta) ولا عدد الخطوات (pas)."));
         return { html: [
-          SHTr(L("Final weight and loss", "Poids et perte finaux", "الوزن والخسارة في الآخر")) + ": <b dir=\"ltr\">w = " + f2(last.w, 3) + ", L(w) = " + f2(last.l, 4) + "</b>",
-          SHTr(L("Status", "État", "الحالة")) + ": <b>" + SHTr(status) + "</b>",
-          SHTr(L("Batches per epoch", "Batches par epoch", "عدد الدفعات في الدورة")) + ": <b dir=\"ltr\">" + s.N + " / " + s.bs + " = " + bpe + "</b>; " +
-          SHTr(L("Total weight updates", "Mises à jour totales", "مجموع التحديثات")) + ": <b dir=\"ltr\">" + bpe + " x " + s.ep + " = " + tot + "</b>"
+          SHTr(L("Final weight and loss", "Poids et perte finaux", "الوزن (Poids) والخسارة (perte) في الآخر")) + ": <b dir=\"ltr\">w = " + f2(last.w, 3) + ", L(w) = " + f2(last.l, 4) + "</b>",
+          SHTr(L("Status", "État", "الحالة (État)")) + ": <b>" + SHTr(status) + "</b>",
+          SHTr(L("Batches per epoch", "Batches par epoch", "عدد الدفعات (Batches) في الدورة (epoch)")) + ": <b dir=\"ltr\">" + s.N + " / " + s.bs + " = " + bpe + "</b>; " +
+          SHTr(L("Total weight updates", "Mises à jour totales", "مجموع التحديثات (Mises à jour)")) + ": <b dir=\"ltr\">" + bpe + " x " + s.ep + " = " + tot + "</b>"
         ].join("<br>") };
       }
     });
@@ -154,7 +154,7 @@
       presets: [
         { label: L("Normal: Same 3x3 (28x28x3)", "Normal : Same 3x3 (28x28x3)", "عادي: " + B("Same 3x3")), set: { W1: 28, D1: 3, K: 32, F: 3, P: 1, S: 1 } },
         { label: L("Edge: VGG-19 conv1 (224x224x3)", "Limite : VGG-19 conv1 (224x224x3)", "حدّ: " + B("VGG-19")), set: { W1: 224, D1: 3, K: 64, F: 3, P: 1, S: 1 } },
-        { label: L("Failure: non-integer stride", "Défaillance : stride non entier", "خطأ: قسمة غير صحيحة"), set: { W1: 28, D1: 3, K: 16, F: 5, P: 0, S: 3 } }
+        { label: L("Failure: non-integer stride", "Défaillance : stride non entier", "خطأ (Défaillance): قسمة غير صحيحة (stride non entier)"), set: { W1: 28, D1: 3, K: 16, F: 5, P: 0, S: 3 } }
       ],
       draw: function (g, w, h, s) {
         var raw = (s.W1 - s.F + 2 * s.P) / s.S + 1;
@@ -199,15 +199,15 @@
         }
 
         var padNote = (s.S === 1 && s.P === (s.F - 1) / 2)
-          ? L("Same padding: spatial size preserved (W2 = W1).", "Same padding : taille spatiale préservée (W2 = W1).", "حشو متساوي: حجم الصورة بقى نفسو.")
-          : (s.P === 0 ? L("Valid padding (no zeros added).", "Valid padding (aucun zéro ajouté).", "من غير حشو أصفار.") : L("Custom padding P = " + s.P + ".", "Padding personnalisé P = " + s.P + ".", "حشو مخصّص " + B("P = " + s.P) + "."));
+          ? L("Same padding: spatial size preserved (W2 = W1).", "Same padding : taille spatiale préservée (W2 = W1).", "حشو متساوي: حجم الصورة (taille spatiale) بقى نفسو.")
+          : (s.P === 0 ? L("Valid padding (no zeros added).", "Valid padding (aucun zéro ajouté).", "من غير حشو أصفار (Valid padding).") : L("Custom padding P = " + s.P + ".", "Padding personnalisé P = " + s.P + ".", "حشو مخصّص " + B("P = " + s.P) + "."));
 
         return { html: [
-          SHTr(L("Conv output formula", "Formule de sortie Conv", "قانون حجم الخرج")) + ": <b dir=\"ltr\">W2 = (" + s.W1 + " - " + s.F + " + 2*" + s.P + ") / " + s.S + " + 1 = " + f2(raw, 2) + "</b>",
-          valid ? SHTr(padNote) : "<b style=\"color:#D55E00\">" + SHTr(L("Warning: (W1 - F + 2P) is not divisible by S!", "Attention : (W1 - F + 2P) n'est pas divisible par S !", "ردّ بالك: القسمة على الخطوة موش عدد صحيح!")) + "</b>",
-          SHTr(L("Weights per filter", "Poids par filtre", "الأوزان لكل فلتر")) + ": <b dir=\"ltr\">" + s.F + " x " + s.F + " x " + s.D1 + " = " + weightsPerFilter + "</b>; " +
-          SHTr(L("Total Conv weights", "Total poids Conv", "مجموع الأوزان")) + ": <b dir=\"ltr\">" + totalWeights + "</b> (" + SHTr(L("with K biases", "avec K biais", "مع الانحيازات")) + ": <b dir=\"ltr\">" + totalWithBias + "</b>)",
-          valid ? (SHTr(L("After 2x2 MaxPool (S=2)", "Après MaxPool 2x2 (S=2)", "بعد " + B("MaxPool 2x2"))) + ": <b dir=\"ltr\">" + Wpool + " x " + Wpool + " x " + s.K + "</b> (0 " + SHTr(L("learnable parameters", "paramètres apprenables", "معاملات تتعلّم")) + ")") : ""
+          SHTr(L("Conv output formula", "Formule de sortie Conv", "قانون حجم الخرج (Formule de sortie Conv)")) + ": <b dir=\"ltr\">W2 = (" + s.W1 + " - " + s.F + " + 2*" + s.P + ") / " + s.S + " + 1 = " + f2(raw, 2) + "</b>",
+          valid ? SHTr(padNote) : "<b style=\"color:#D55E00\">" + SHTr(L("Warning: (W1 - F + 2P) is not divisible by S!", "Attention : (W1 - F + 2P) n'est pas divisible par S !", "ردّ بالك: القسمة على الخطوة (stride) موش عدد صحيح!")) + "</b>",
+          SHTr(L("Weights per filter", "Poids par filtre", "الأوزان (Poids) لكل فلتر")) + ": <b dir=\"ltr\">" + s.F + " x " + s.F + " x " + s.D1 + " = " + weightsPerFilter + "</b>; " +
+          SHTr(L("Total Conv weights", "Total poids Conv", "مجموع الأوزان (Total poids Conv)")) + ": <b dir=\"ltr\">" + totalWeights + "</b> (" + SHTr(L("with K biases", "avec K biais", "مع الانحيازات (biais)")) + ": <b dir=\"ltr\">" + totalWithBias + "</b>)",
+          valid ? (SHTr(L("After 2x2 MaxPool (S=2)", "Après MaxPool 2x2 (S=2)", "بعد " + B("MaxPool 2x2"))) + ": <b dir=\"ltr\">" + Wpool + " x " + Wpool + " x " + s.K + "</b> (0 " + SHTr(L("learnable parameters", "paramètres apprenables", "معاملات تتعلّم (paramètres apprenables)")) + ")") : ""
         ].filter(Boolean).join("<br>") };
       }
     });
@@ -224,8 +224,8 @@
       ],
       presets: [
         { label: L("Normal: 4-bit + near N(0,1)", "Normal : 4 bits + proche N(0,1)", "عادي: 4 بت وقريب من " + B("N(0,1)")), set: { bits: 4, mu: 0.6, sig: 0.8 } },
-        { label: L("Edge: 1-bit high compression", "Limite : 1 bit forte compression", "حدّ: ضغط قوي 1 بت"), set: { bits: 1, mu: 0.0, sig: 1.0 } },
-        { label: L("Failure: unregularized latent", "Défaillance : latent non régularisé", "انهيار: فضاء كامن بعيد"), set: { bits: 6, mu: 2.2, sig: 0.2 } }
+        { label: L("Edge: 1-bit high compression", "Limite : 1 bit forte compression", "حدّ (Limite): ضغط قوي (forte compression) 1 بت"), set: { bits: 1, mu: 0.0, sig: 1.0 } },
+        { label: L("Failure: unregularized latent", "Défaillance : latent non régularisé", "انهيار (Défaillance): فضاء كامن (latent) بعيد"), set: { bits: 6, mu: 2.2, sig: 0.2 } }
       ],
       draw: function (g, w, h, s) {
         /* Left half: Gaussian N(0,1) vs q(z|x)=N(mu, sig^2). Right half: Bitwidth vs PSNR curve */
@@ -270,8 +270,8 @@
         var kl = 0.5 * (s.mu * s.mu + s.sig * s.sig - Math.log(s.sig * s.sig) - 1);
         var mse = Math.pow(255, 2) / Math.pow(10, curPsnr / 10);
         return { html: [
-          SHTr(L("KL divergence KL(q || N(0,1))", "Divergence KL(q || N(0,1))", "تباعد " + B("KL"))) + ": <b dir=\"ltr\">" + f2(kl, 4) + " nats</b> (" + SHTr(kl < 0.01 ? L("exact match!", "accord exact !", "تطابق تام!") : L("pushes q(z|x) toward N(0,1)", "pousse q(z|x) vers N(0,1)", "يدزّ التوزيع نحو التوزيع المعياري")) + ")",
-          SHTr(L("Quantization levels (2^a)", "Niveaux de quantification (2^a)", "مستويات التكميم")) + ": <b dir=\"ltr\">2^" + s.bits + " = " + curLevels + "</b>; " +
+          SHTr(L("KL divergence KL(q || N(0,1))", "Divergence KL(q || N(0,1))", "تباعد " + B("KL"))) + ": <b dir=\"ltr\">" + f2(kl, 4) + " nats</b> (" + SHTr(kl < 0.01 ? L("exact match!", "accord exact !", "تطابق تام (accord exact)!") : L("pushes q(z|x) toward N(0,1)", "pousse q(z|x) vers N(0,1)", "يدزّ التوزيع نحو التوزيع المعياري (N(0,1)")) + ")",
+          SHTr(L("Quantization levels (2^a)", "Niveaux de quantification (2^a)", "مستويات التكميم (Niveaux de quantification)")) + ": <b dir=\"ltr\">2^" + s.bits + " = " + curLevels + "</b>; " +
           SHTr(L("Illustrative PSNR / MSE", "PSNR / MSE illustratifs", "تقدير " + B("PSNR / MSE"))) + ": <b dir=\"ltr\">" + f2(curPsnr, 1) + " dB (MSE = " + f2(mse, 1) + ")</b>"
         ].join("<br>") };
       }

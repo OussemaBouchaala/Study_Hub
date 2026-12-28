@@ -86,8 +86,8 @@
       ],
       presets: [
         { label: L("Normal: Exam Feb 2017 (a,b,r,c,d)", "Normal : Examen fév 2017", "عادي: امتحان فيفري 2017"), set: { wa: 43, wb: 20, wr: 18, wc: 10, wd: 9 } },
-        { label: L("Edge: Uniform distribution", "Limite : Distribution uniforme", "حدّ: توزيع متساوي"), set: { wa: 20, wb: 20, wr: 20, wc: 20, wd: 20 } },
-        { label: L("Skewed: One dominant symbol", "Asymétrique : Un symbole dominant", "منحاز: رمز واحد غالب"), set: { wa: 88, wb: 3, wr: 3, wc: 3, wd: 3 } }
+        { label: L("Edge: Uniform distribution", "Limite : Distribution uniforme", "حدّ: توزيع متساوي (Distribution uniforme)"), set: { wa: 20, wb: 20, wr: 20, wc: 20, wd: 20 } },
+        { label: L("Skewed: One dominant symbol", "Asymétrique : Un symbole dominant", "منحاز (Asymétrique): رمز واحد غالب (symbole dominant)"), set: { wa: 88, wb: 3, wr: 3, wc: 3, wd: 3 } }
       ],
       draw: function (g, w, h, s, rtl, c) {
         var raw = [{ sym: "a", w: s.wa }, { sym: "b", w: s.wb }, { sym: "r", w: s.wr }, { sym: "c", w: s.wc }, { sym: "d", w: s.wd }];
@@ -145,8 +145,8 @@
         var lines = [
           [L("Shannon entropy H", "Entropie de Shannon H", "إنتروبيا شانون " + B("H")), f2(H, 3) + " bits/sym"],
           [L("Huffman average length L", "Longueur moyenne Huffman L", "متوسّط طول " + B("Huffman")), f2(Lavg, 3) + " bits/sym"],
-          [L("Minimal fixed-length code", "Code fixe minimal", "كود ثابت أدنى"), fixedBits + " bits/sym"],
-          [L("Compression gain vs fixed", "Gain par rapport au code fixe", "ربح الضغط مقارنة بالثابت"), f2(gain, 1) + " %"]
+          [L("Minimal fixed-length code", "Code fixe minimal", "كود ثابت أدنى (Code fixe minimal)"), fixedBits + " bits/sym"],
+          [L("Compression gain vs fixed", "Gain par rapport au code fixe", "ربح الضغط (Gain) مقارنة بالثابت (code fixe)"), f2(gain, 1) + " %"]
         ];
         return { html: lines.map(function (r) { return c.tr(r[0]) + ': <b dir="ltr">' + r[1] + "</b>"; }).join("<br>") };
       }
@@ -210,10 +210,10 @@
       h: 270,
       controls: [
         { k: "q", v: 50, min: 5, max: 95, step: 5, label: L("JPEG Quality Q", "Qualité JPEG Q", "جودة " + B("JPEG")), fmt: function (v) { return v + "%"; } },
-        { k: "pat", v: 1, min: 0, max: 2, step: 1, label: L("Block pattern (0 smooth, 1 edge, 2 checker)", "Motif du bloc (0 lisse, 1 bord, 2 damier)", "نمط البلوك (0 ناعم، 1 حافّة، 2 شطرنج)"), fmt: function (v) { return ["Smooth", "Edge", "Checker"][v]; } }
+        { k: "pat", v: 1, min: 0, max: 2, step: 1, label: L("Block pattern (0 smooth, 1 edge, 2 checker)", "Motif du bloc (0 lisse, 1 bord, 2 damier)", "نمط البلوك (0 ناعم (lisse)، 1 حافّة (bord)، 2 شطرنج (damier))"), fmt: function (v) { return ["Smooth", "Edge", "Checker"][v]; } }
       ],
       presets: [
-        { label: L("Normal: Edge at Q = 50%", "Normal : Bord à Q = 50%", "عادي: حافّة بجودة 50%"), set: { q: 50, pat: 1 } },
+        { label: L("Normal: Edge at Q = 50%", "Normal : Bord à Q = 50%", "عادي: حافّة (Bord) بجودة 50%"), set: { q: 50, pat: 1 } },
         { label: L("High quality: Q = 90%", "Haute qualité : Q = 90%", "جودة عالية: 90%"), set: { q: 90, pat: 1 } },
         { label: L("Severe loss: Q = 5%", "Forte perte : Q = 5%", "خسارة كبيرة: 5%"), set: { q: 5, pat: 1 } }
       ],
@@ -278,15 +278,15 @@
     frame(host, ctx, {
       h: 300,
       controls: [
-        { k: "qr", v: 70, min: 10, max: 90, step: 5, label: L("Query Red bin (%)", "Requête : Rouge (%)", "نسبة الأحمر في الاستعلام") },
-        { k: "qg", v: 20, min: 5, max: 80, step: 5, label: L("Query Green bin (%)", "Requête : Vert (%)", "نسبة الأخضر في الاستعلام") },
+        { k: "qr", v: 70, min: 10, max: 90, step: 5, label: L("Query Red bin (%)", "Requête : Rouge (%)", "نسبة الأحمر في الاستعلام (Requête)") },
+        { k: "qg", v: 20, min: 5, max: 80, step: 5, label: L("Query Green bin (%)", "Requête : Vert (%)", "نسبة الأخضر في الاستعلام (Requête)") },
         { k: "k", v: 5, min: 1, max: 10, step: 1, label: L("Scope k (top retrieved)", "Portée k (images retournées)", "عدد النتائج " + B("k")) },
-        { k: "met", v: 0, min: 0, max: 2, step: 1, label: L("Metric (0:L1, 1:L2, 2:Inter)", "Métrique (0:L1, 1:L2, 2:Inter)", "المقياس (0:L1، 1:L2، 2:تقاطع)"), fmt: function (v) { return ["L1", "L2", "Intersection"][v]; } }
+        { k: "met", v: 0, min: 0, max: 2, step: 1, label: L("Metric (0:L1, 1:L2, 2:Inter)", "Métrique (0:L1, 1:L2, 2:Inter)", "المقياس (0:L1، 1:L2، 2:تقاطع (Inter))"), fmt: function (v) { return ["L1", "L2", "Intersection"][v]; } }
       ],
       presets: [
         { label: L("Normal: Red apple query, k = 5", "Normal : Requête pomme rouge, k = 5", "عادي: تفّاحة حمراء، " + B("k = 5")), set: { qr: 70, qg: 20, k: 5, met: 0 } },
         { label: L("Edge: High recall scope k = 10", "Limite : Grande portée k = 10", "حدّ: نطاق واسع " + B("k = 10")), set: { qr: 70, qg: 20, k: 10, met: 1 } },
-        { label: L("Semantic gap: Pure red query", "Fossé sémantique : Rouge pur", "فجوة دلالية: أحمر صافي"), set: { qr: 85, qg: 10, k: 3, met: 0 } }
+        { label: L("Semantic gap: Pure red query", "Fossé sémantique : Rouge pur", "فجوة دلالية (Fossé sémantique): أحمر صافي"), set: { qr: 85, qg: 10, k: 3, met: 0 } }
       ],
       draw: function (g, w, h, s, rtl, c) {
         var qb = Math.max(5, 100 - s.qr - s.qg);
@@ -354,8 +354,8 @@
       h: 270,
       controls: [
         { k: "method", v: 0, min: 0, max: 1, step: 1, label: L("Method (0:LSB, 1:Patchwork)", "Méthode (0:LSB, 1:Patchwork)", "الطريقة (0:LSB، 1:Patchwork)"), fmt: function (v) { return v === 0 ? "LSB" : "Patchwork"; } },
-        { k: "bright", v: 0, min: -20, max: 20, step: 1, label: L("Brightness attack", "Attaque luminosité", "هجوم الإضاءة"), fmt: function (v) { return (v >= 0 ? "+" : "") + v; } },
-        { k: "quant", v: 1, min: 1, max: 8, step: 1, label: L("Quantization step (compression)", "Pas de quantification (compression)", "خطوة التكميم (ضغط)") }
+        { k: "bright", v: 0, min: -20, max: 20, step: 1, label: L("Brightness attack", "Attaque luminosité", "هجوم الإضاءة (Attaque luminosité)"), fmt: function (v) { return (v >= 0 ? "+" : "") + v; } },
+        { k: "quant", v: 1, min: 1, max: 8, step: 1, label: L("Quantization step (compression)", "Pas de quantification (compression)", "خطوة التكميم (ضغط (compression))") }
       ],
       presets: [
         { label: L("Normal: LSB, no attack", "Normal : LSB, sans attaque", "عادي: " + B("LSB") + " بلا هجوم"), set: { method: 0, bright: 0, quant: 1 } },
@@ -403,7 +403,7 @@
 
           var lines = [
             [L("MSE / PSNR (imperceptibility)", "MSE / PSNR (imperceptibilité)", "مقياس " + B("MSE / PSNR")), f2(mse, 2) + " / " + (isFinite(psnr) ? f2(psnr, 2) + " dB" : "inf dB")],
-            [L("Hamming distance", "Distance de Hamming", "مسافة هامينغ"), errs + " / " + N + " bits"],
+            [L("Hamming distance", "Distance de Hamming", "مسافة هامينغ (Distance de Hamming)"), errs + " / " + N + " bits"],
             [L("BER / BCR", "BER / BCR", "نسبة الخطأ " + B("BER / BCR")), f2(ber * 100, 1) + "% / " + f2(bcr * 100, 1) + "%"]
           ];
           return { html: lines.map(function (r) { return c.tr(r[0]) + ': <b dir="ltr">' + r[1] + "</b>"; }).join("<br>") };
@@ -436,7 +436,7 @@
           var linesP = [
             [L("Pairs n (capacity: 1 bit)", "Paires n (capacité : 1 bit)", "عدد الأزواج " + B("n")), String(pairs)],
             [L("MSE / PSNR (imperceptibility)", "MSE / PSNR (imperceptibilité)", "مقياس " + B("MSE / PSNR")), f2(mse, 2) + " / " + f2(psnrP, 2) + " dB"],
-            [L("Detector statistic Sum(a_i - b_i)", "Statistique Somme(a_i - b_i)", "مجموع الفرق"), sumAtt + " (expected 2n = " + target + ")"]
+            [L("Detector statistic Sum(a_i - b_i)", "Statistique Somme(a_i - b_i)", "مجموع الفرق (Statistique Somme(a_i - b_i)"), sumAtt + " (expected 2n = " + target + ")"]
           ];
           return { html: linesP.map(function (r) { return c.tr(r[0]) + ': <b dir="ltr">' + r[1] + "</b>"; }).join("<br>") };
         }

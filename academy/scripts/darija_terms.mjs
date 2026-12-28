@@ -53,18 +53,22 @@ if (mode === "extract") {
 if (mode === "apply") {
   const items = JSON.parse(fs.readFileSync(L + "dj_items.json", "utf8")), add = JSON.parse(fs.readFileSync(L + "dj_add.json", "utf8")), by = {};
   for (const x of items) { const v = add[x.id] || x.aeb; if (v !== x.raw) (by[x.s] = by[x.s] || new Map()).set(x.raw, v); }
-  let total = 0;
+  let total = 0, rest = 0;
   for (const [f, s] of files) {
     const fp = path.join(ROOT, f), src = fs.readFileSync(fp, "utf8"), before = load(src), map = new Map(by[s] || []);
     walk(before, (o) => { if (!map.has(o.aeb) && unmath(o.aeb) !== o.aeb) map.set(o.aeb, unmath(o.aeb)); });
+    /* words drawn inside a picture are left alone */
+    const svgs = []; walk(before, (o) => { for (const l of ["aeb", "fr", "en"]) if (/<svg/.test(o[l] || "")) svgs.push(o[l]); }); const sv = svgs.join("\n"); for (const k of [...map.keys()]) if (sv && sv.includes(k.replace(/<[^>]*>/g, ""))) map.delete(k);
     if (!map.size) continue;
-    const [out, n] = patch(src, map); if (!n) continue;
+    /* some files write "(Term)" and a helper adds the bdi tags: look for that form too */
+    const bare = (t) => t.replace(/<bdi dir="ltr">(\([^<]*\))<\/bdi>/g, "$1"), lits = new Map(map); for (const [k, v] of map) if (bare(k) !== k || bare(v) !== v) if (!lits.has(bare(k))) lits.set(bare(k), bare(v));
+    const [out, n] = patch(src, lits); if (!n) continue;
     /* proof: after the change every text is the same, except the planned ones */
     const A = [], B = []; const flat = (o, a, sn = new Set()) => { if (typeof o === "string") a.push(o); else if (o && typeof o === "object" && !sn.has(o)) { sn.add(o); for (const k in o) { a.push(k); flat(o[k], a, sn); } } };
     flat(before, A); flat(load(out), B); if (A.length !== B.length) throw new Error("structure changed " + f);
     let left = 0; A.forEach((x, i) => { const w = map.has(x) ? map.get(x) : x; if (B[i] !== w) { if (B[i] === x) left++; else throw new Error("unplanned change " + f + ": " + x.slice(0, 80)); } });
-    fs.writeFileSync(fp, out); total += n; if (left) console.log(f, left, "texts built by code, not changed");
+    fs.writeFileSync(fp, out); total += n; if (left) { rest += left; if (process.argv[3]) A.forEach((x, i) => { if (map.has(x) && B[i] === x) console.log(f, x.slice(0, 140)); }); }
   }
   for (const f of fs.readdirSync(path.join(ROOT, "assets/js/sims"))) { const map = by["sim_" + f.replace(/^sim_|\.js$/g, "")]; if (!map) continue; const fp = path.join(ROOT, "assets/js/sims", f), [out, n] = patch(fs.readFileSync(fp, "utf8"), map); new vm.Script(out); fs.writeFileSync(fp, out); total += n; }
-  console.log(total, "texts updated");
+  console.log(total, "texts updated,", rest, "built by code and not changed");
 }

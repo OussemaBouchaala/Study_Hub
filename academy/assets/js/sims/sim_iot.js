@@ -216,14 +216,14 @@
     var selT = K.select(L("Topic of the next PUBLISH", "Topic du prochain PUBLISH", "الـ " + B("Topic") + " متاع الـ " + B("PUBLISH") + " الجاي"),
       TOPICS.map(function (x) { return { v: x, t: L(x, x, x) }; }), S.topic, function (v) { S.topic = v; });
     var selQ = K.select(L("QoS level", "Niveau de QoS", "مستوى الـ " + B("QoS")),
-      [{ v: "0", t: L("QoS 0: at most once", "QoS 0 : au plus une fois", "QoS 0: مرّة على الأكثر") },
-       { v: "1", t: L("QoS 1: at least once", "QoS 1 : au moins une fois", "QoS 1: مرّة على الأقل") },
-       { v: "2", t: L("QoS 2: exactly once", "QoS 2 : exactement une fois", "QoS 2: مرّة وحدة بالضبط") }], "1", function (v) { S.qos = +v; });
-    var slL = K.slider(L("Packet loss probability", "Probabilité de perte", "احتمال ضياع الباكية"), 0, 0.6, 0.05, 0, function (v) { S.loss = v; }, function (v) { return Math.round(v * 100) + " %"; });
+      [{ v: "0", t: L("QoS 0: at most once", "QoS 0 : au plus une fois", "QoS 0: مرّة على الأكثر (au plus une fois)") },
+       { v: "1", t: L("QoS 1: at least once", "QoS 1 : au moins une fois", "QoS 1: مرّة على الأقل (au moins une fois)") },
+       { v: "2", t: L("QoS 2: exactly once", "QoS 2 : exactement une fois", "QoS 2: مرّة وحدة بالضبط (exactement une fois)") }], "1", function (v) { S.qos = +v; });
+    var slL = K.slider(L("Packet loss probability", "Probabilité de perte", "احتمال ضياع الباكية (Probabilité de perte)"), 0, 0.6, 0.05, 0, function (v) { S.loss = v; }, function (v) { return Math.round(v * 100) + " %"; });
     var inF = [0, 1, 2].map(function (k) {
       return K.input(L("Subscriber " + (k + 1) + " filter", "Filtre de l'abonné " + (k + 1), "فيلتر المشترك " + (k + 1)), S.filters[k], function (v) { S.filters[k] = v.trim(); });
     });
-    var chA = K.check(L("Publish automatically every 3 s", "Publier automatiquement toutes les 3 s", "ننشرو وحدنا كل 3 ثواني"), false, function (v) { S.auto = v; S.nextAuto = S.t; });
+    var chA = K.check(L("Publish automatically every 3 s", "Publier automatiquement toutes les 3 s", "ننشرو وحدنا (Publier automatiquement) كل 3 ثواني"), false, function (v) { S.auto = v; S.nextAuto = S.t; });
 
     function setAll(q, loss, topic, f) {
       S.qos = q; selQ.set(String(q)); S.loss = loss; slL.set(loss); S.topic = topic; selT.set(topic);
@@ -238,13 +238,13 @@
     K.button(TXT.normal, function () { reset(); PRE.normal(); });
     K.button(TXT.edge, function () { reset(); PRE.edge(); });
     K.button(TXT.fail, function () { reset(); PRE.fail(); });
-    K.button(L("Publish one message", "Publier un message", "ننشرو ميساج"), publish, true);
+    K.button(L("Publish one message", "Publier un message", "ننشرو (Publier) ميساج"), publish, true);
     K.button(TXT.reset, function () { reset(); });
-    var oPub = K.out(L("Published", "Publiés", "تنشرو"));
-    var oWire = K.out(L("Packets on the wire", "Paquets sur le lien", "باكيات عدّات"));
-    var oDel = K.out(L("Delivered S1 / S2 / S3", "Livrés S1 / S2 / S3", "وصلو S1 / S2 / S3"));
-    var oDup = K.out(L("Duplicates", "Doublons", "نسخ معاودة"));
-    var oLost = K.out(L("Lost messages", "Messages perdus", "ميساجات ضاعت"));
+    var oPub = K.out(L("Published", "Publiés", "تنشرو (Publiés)"));
+    var oWire = K.out(L("Packets on the wire", "Paquets sur le lien", "باكيات عدّات (Paquets sur le lien)"));
+    var oDel = K.out(L("Delivered S1 / S2 / S3", "Livrés S1 / S2 / S3", "وصلو (Livrés) S1 / S2 / S3"));
+    var oDup = K.out(L("Duplicates", "Doublons", "نسخ معاودة (Doublons)"));
+    var oLost = K.out(L("Lost messages", "Messages perdus", "ميساجات ضاعت (Messages perdus)"));
     K.mountReadout();
     K.note(L("Each hop (publisher to broker, broker to subscriber) has its own QoS handshake. Retries are drawn after a timeout. A filter can use + for one level and # for all remaining levels (last position only).",
       "Chaque saut (publisher vers broker, broker vers abonné) a sa propre poignée de main QoS. Les retransmissions sont dessinées après un timeout. Un filtre peut utiliser + pour un niveau et # pour tous les niveaux restants (en dernière position seulement).",
@@ -267,13 +267,13 @@
         g.save(); g.strokeStyle = m ? COL.green : c.line; g.lineWidth = m ? 2 : 1; g.setLineDash(m ? [] : [4, 4]);
         g.beginPath(); g.moveTo(bk.x, bk.y); g.lineTo(sp.x, sp.y); g.stroke(); g.restore();
         K.box(g, sp.x - 85, sp.y - 30, 170, 60, c.surf2, ok ? (m ? COL.green : c.line) : COL.verm);
-        K.text(g, K.tr(L("Subscriber S", "Abonné S", "مشترك S")) + (k + 1), sp.x, sp.y - 14, "center", c.ink, "bold 12px system-ui");
+        K.text(g, K.tr(L("Subscriber S", "Abonné S", "مشترك (Abonné) S")) + (k + 1), sp.x, sp.y - 14, "center", c.ink, "bold 12px system-ui");
         K.text(g, f || "-", sp.x, sp.y + 3, "center", ok ? COL.blue : COL.verm, "12px monospace");
         K.text(g, ok ? (m ? K.tr(L("matches", "correspond", "يتطابق")) : K.tr(L("no match", "ne correspond pas", "ما يتطابقش"))) : K.tr(L("invalid filter", "filtre invalide", "فيلتر غالط")), sp.x, sp.y + 19, "center", ok ? c.ink2 : COL.verm, "11px system-ui");
       }
       g.save(); g.strokeStyle = COL.blue; g.lineWidth = 2; g.beginPath(); g.moveTo(pb.x, pb.y); g.lineTo(bk.x, bk.y); g.stroke(); g.restore();
       K.box(g, pb.x - 75, pb.y - 32, 150, 64, c.surf2, COL.blue);
-      K.text(g, K.tr(L("Publisher", "Publisher", "الناشر")), pb.x, pb.y - 14, "center", c.ink, "bold 12px system-ui");
+      K.text(g, K.tr(L("Publisher", "Publisher", "الناشر (Publisher)")), pb.x, pb.y - 14, "center", c.ink, "bold 12px system-ui");
       K.text(g, S.topic, pb.x, pb.y + 4, "center", COL.blue, "11px monospace");
       K.text(g, "QoS " + S.qos, pb.x, pb.y + 20, "center", c.ink2, "11px system-ui");
       K.box(g, bk.x - 60, bk.y - 34, 120, 68, COL.orange, null);
@@ -313,11 +313,11 @@
     var r = rng(S.seed);
     var cv = K.canvas(760, 380);
     var selType = K.select(L("Message type", "Type de message", "نوع الميساج"),
-      [{ v: "CON", t: L("CON (confirmable, needs an ACK)", "CON (confirmable, attend un ACK)", "CON (لازم يجيه ACK)") }, { v: "NON", t: L("NON (non-confirmable)", "NON (non confirmable)", "NON (بلاش ACK)") }], "CON", function (v) { S.type = v; });
-    var slLoss = K.slider(L("Loss probability per message", "Probabilité de perte par message", "احتمال ضياع كل ميساج"), 0, 0.9, 0.05, 0, function (v) { S.loss = v; }, function (v) { return Math.round(v * 100) + " %"; });
+      [{ v: "CON", t: L("CON (confirmable, needs an ACK)", "CON (confirmable, attend un ACK)", "CON (لازم يجيه ACK (confirmable))") }, { v: "NON", t: L("NON (non-confirmable)", "NON (non confirmable)", "NON (بلاش ACK (non confirmable))") }], "CON", function (v) { S.type = v; });
+    var slLoss = K.slider(L("Loss probability per message", "Probabilité de perte par message", "احتمال ضياع (Probabilité de perte) كل ميساج"), 0, 0.9, 0.05, 0, function (v) { S.loss = v; }, function (v) { return Math.round(v * 100) + " %"; });
     var selMode = K.select(L("Server answer", "Réponse du serveur", "ردّ السرفور"),
       [{ v: "piggy", t: L("Piggybacked in the ACK", "Piggybacked dans l'ACK", "داخل الـ ACK (Piggybacked)") }, { v: "sep", t: L("Separate (server is slow)", "Séparée (serveur lent)", "وحدها (Separate) كي السرفور بطيء") }], "piggy", function (v) { S.mode = v; });
-    var chObs = K.check(L("Observe the resource (3 notifications)", "Observer la ressource (3 notifications)", "نعملو Observe على المورد (3 إشعارات)"), false, function (v) { S.observe = v; });
+    var chObs = K.check(L("Observe the resource (3 notifications)", "Observer la ressource (3 notifications)", "نعملو Observe على المورد (3 إشعارات (notifications))"), false, function (v) { S.observe = v; });
 
     function lost() { return r() < S.loss; }
     function build() {
@@ -339,7 +339,7 @@
           t = T0 * (Math.pow(2, k) - 1); info.tx++;
           if (k) info.timeouts.push(T0 * Math.pow(2, k - 1));
           var lq = lost();
-          S.ev.push({ t: t, d: 1, n: "CON GET /temp MID " + hex(mid) + (k ? " (" + K.tr(L("retry", "retransmission", "إعادة")) + " " + k + ")" : ""), lost: lq });
+          S.ev.push({ t: t, d: 1, n: "CON GET /temp MID " + hex(mid) + (k ? " (" + K.tr(L("retry", "retransmission", "إعادة (retransmission)")) + " " + k + ")" : ""), lost: lq });
           if (lq) continue;
           if (!serverGot) { serverGot = true; serverAt = t + OW; }
           if (S.mode === "piggy") {
@@ -353,7 +353,7 @@
             if (!sepSent) {
               sepSent = true; var ts = t + OW + 1.5, lr = lost();
               S.ev.push({ t: ts, d: -1, n: "CON 2.05 Content 22.5 MID " + hex(mid + 1), lost: lr });
-              if (lr) { ts += T0; S.ev.push({ t: ts, d: -1, n: "CON 2.05 (" + K.tr(L("retry", "retransmission", "إعادة")) + ") MID " + hex(mid + 1), lost: false }); }
+              if (lr) { ts += T0; S.ev.push({ t: ts, d: -1, n: "CON 2.05 (" + K.tr(L("retry", "retransmission", "إعادة (retransmission)")) + ") MID " + hex(mid + 1), lost: false }); }
               S.ev.push({ t: ts + OW + 0.05, d: 1, n: "ACK MID " + hex(mid + 1), lost: false });
               info.ok = true; delivered = true; info.total = Math.max(info.total, ts + 2 * OW + 0.05);
             }
@@ -368,7 +368,7 @@
           var tn = base + 4 * k, ln = lost(), nm = (S.type === "CON" ? "CON" : "NON") + " 2.05 Observe:" + (k + 1) + " " + (22.5 + k * 0.5);
           S.ev.push({ t: tn, d: -1, n: nm, lost: ln });
           if (S.type === "CON") {
-            if (ln) { tn += 2.5; S.ev.push({ t: tn, d: -1, n: nm + " (" + K.tr(L("retry", "retransmission", "إعادة")) + ")", lost: false }); }
+            if (ln) { tn += 2.5; S.ev.push({ t: tn, d: -1, n: nm + " (" + K.tr(L("retry", "retransmission", "إعادة (retransmission)")) + ")", lost: false }); }
             S.ev.push({ t: tn + OW + 0.05, d: 1, n: "ACK", lost: false });
           }
           info.total = tn + 2 * OW;
@@ -389,9 +389,9 @@
     K.button(TXT.normal, function () { PRE.normal(); build(); });
     K.button(TXT.edge, function () { PRE.edge(); build(); });
     K.button(TXT.fail, function () { PRE.fail(); build(); });
-    K.button(L("Send the request", "Envoyer la requête", "نبعثو الطلب"), build, true);
+    K.button(L("Send the request", "Envoyer la requête", "نبعثو الطلب (requête)"), build, true);
     K.button(TXT.reset, function () { S.ev = []; S.info = null; S.t = 0; S.seed = 3; S.mid = 0x7d34; });
-    var oTx = K.out(L("Transmissions of the request", "Transmissions de la requête", "قدّاش مرّة تبعث الطلب"));
+    var oTx = K.out(L("Transmissions of the request", "Transmissions de la requête", "قدّاش مرّة تبعث الطلب (Transmissions de la requête)"));
     var oT0 = K.out(L("Initial timeout", "Timeout initial", "الـ Timeout الأوّل"));
     var oTo = K.out(L("Timeouts", "Timeouts", "الـ Timeouts"));
     var oTot = K.out(L("Total time", "Temps total", "الوقت الكل"));
@@ -451,7 +451,7 @@
         oTx(i.tx); oT0(S.type === "CON" ? fmt(i.t0, 2) + " s" : "-");
         oTo(i.timeouts.length ? i.timeouts.map(function (x) { return fmt(x, 1); }).join(", ") + " s" : "-");
         oTot(fmt(i.total, 2) + " s");
-        oRes(i.ok ? K.tr(L("response received", "réponse reçue", "الردّ وصل")) : (S.type === "NON" ? K.tr(L("lost, no retransmission", "perdu, pas de retransmission", "ضاع، ما فماش إعادة")) : K.tr(L("gave up after 4 retries", "abandon après 4 retransmissions", "فشل بعد 4 إعادات"))), i.ok ? COL.green : COL.verm);
+        oRes(i.ok ? K.tr(L("response received", "réponse reçue", "الردّ وصل")) : (S.type === "NON" ? K.tr(L("lost, no retransmission", "perdu, pas de retransmission", "ضاع، ما فماش إعادة (retransmission)")) : K.tr(L("gave up after 4 retries", "abandon après 4 retransmissions", "فشل بعد 4 إعادات (retransmissions)"))), i.ok ? COL.green : COL.verm);
       }
     });
   };
@@ -470,8 +470,8 @@
     S_("kb", L("Message size (kB)", "Taille du message (ko)", "حجم الميساج (kB)"), 0.1, 500, 0.1, function (v) { return v + " kB"; });
     S_("bw", L("Uplink bandwidth (Mbit/s)", "Bande passante montante (Mbit/s)", "عرض النطاق الطالع (Mbit/s)"), 1, 100, 1, function (v) { return v + " Mbit/s"; });
     S_("rate", L("Messages per second", "Messages par seconde", "قدّاش ميساج في الثانية"), 1, 200, 1, function (v) { return v + " /s"; });
-    S_("pE", L("Processing time at the edge (ms)", "Temps de traitement à l'edge (ms)", "وقت المعالجة في الـ Edge (ms)"), 1, 50, 1, function (v) { return v + " ms"; });
-    S_("pC", L("Processing time in the cloud (ms)", "Temps de traitement dans le cloud (ms)", "وقت المعالجة في الكلاود (ms)"), 1, 50, 1, function (v) { return v + " ms"; });
+    S_("pE", L("Processing time at the edge (ms)", "Temps de traitement à l'edge (ms)", "وقت المعالجة (Temps de traitement) في الـ Edge (ms)"), 1, 50, 1, function (v) { return v + " ms"; });
+    S_("pC", L("Processing time in the cloud (ms)", "Temps de traitement dans le cloud (ms)", "وقت المعالجة (Temps de traitement) في الكلاود (ms)"), 1, 50, 1, function (v) { return v + " ms"; });
     S_("hops", L("Internet routers to the cloud", "Routeurs Internet jusqu'au cloud", "قدّاش راوتور للكلاود"), 2, 30, 1);
     function setAll(o) { for (var k in o) { S[k] = o[k]; sl[k].set(o[k]); } }
     var PRE = {
@@ -482,7 +482,7 @@
     K.button(TXT.normal, PRE.normal); K.button(TXT.edge, PRE.edge); K.button(TXT.fail, PRE.fail); K.button(TXT.reset, PRE.normal);
     var oE = K.out(L("Edge RTT", "RTT edge", "الـ RTT للـ Edge"));
     var oC = K.out(L("Cloud RTT", "RTT cloud", "الـ RTT للكلاود"));
-    var oRho = K.out(L("Uplink load", "Charge du lien montant", "ضغط الرابط"));
+    var oRho = K.out(L("Uplink load", "Charge du lien montant", "ضغط الرابط (Charge du lien montant)"));
     var oMax = K.out(L("Max messages/s on the uplink", "Messages/s max sur le lien", "أقصى ميساجات في الثانية"));
     K.mountReadout();
     K.note(L("Model: propagation = distance / (2 x 10^8 m/s), transmission = size / bandwidth, queueing on the uplink as an M/M/1 queue (Wq = rho Ts / (1 - rho)), 1 ms per router and direction, backhaul to the cloud 1 Gbit/s, 1 kB answer.",
@@ -520,7 +520,7 @@
         g.fillStyle = p[3]; g.beginPath(); g.arc(x, y, 6, 0, 7); g.fill();
       });
       /* stacked bars */
-      var parts = [["prop", COL.sky, L("propagation", "propagation", "انتشار")], ["tx", COL.orange, L("transmission", "transmission", "إرسال")], ["q", COL.verm, L("queueing", "attente", "طابور")], ["proc", COL.purple, L("processing", "traitement", "معالجة")]];
+      var parts = [["prop", COL.sky, L("propagation", "propagation", "انتشار (propagation)")], ["tx", COL.orange, L("transmission", "transmission", "إرسال (transmission)")], ["q", COL.verm, L("queueing", "attente", "طابور (attente)")], ["proc", COL.purple, L("processing", "traitement", "معالجة (traitement)")]];
       var maxT = Math.max(isFinite(R.c.tot) ? R.c.tot : 0, isFinite(R.e.tot) ? R.e.tot : 0, 0.02);
       var x0 = 150, wbar = cv.w - 230;
       [["e", 200, L("Edge", "Edge", "Edge")], ["c", 250, L("Cloud", "Cloud", "الكلاود")]].forEach(function (row) {
@@ -538,8 +538,8 @@
         g.fillStyle = p[1]; g.fillRect(rtl ? lx - 12 : lx, 290, 12, 12);
         K.text(g, K.tr(p[2]), rtl ? lx - 18 : lx + 18, 296, rtl ? "right" : "left", col.ink2, "11px system-ui");
       });
-      oE(isFinite(R.e.tot) ? fmt(R.e.tot * 1000, 1) + " ms" : K.tr(L("saturated", "saturé", "مختنق")), R.e.tot < 0.02 ? COL.green : COL.verm);
-      oC(isFinite(R.c.tot) ? fmt(R.c.tot * 1000, 1) + " ms" : K.tr(L("saturated", "saturé", "مختنق")));
+      oE(isFinite(R.e.tot) ? fmt(R.e.tot * 1000, 1) + " ms" : K.tr(L("saturated", "saturé", "مختنق (saturé)")), R.e.tot < 0.02 ? COL.green : COL.verm);
+      oC(isFinite(R.c.tot) ? fmt(R.c.tot * 1000, 1) + " ms" : K.tr(L("saturated", "saturé", "مختنق (saturé)")));
       oRho(Math.round(R.rho * 100) + " %", R.rho >= 1 ? COL.verm : (R.rho > 0.7 ? COL.orange : ""));
       oMax(fmt(R.max, 1));
     });
@@ -557,13 +557,13 @@
     var cv = K.canvas(760, 300);
     var sl = {};
     function S_(k, txt, mn, mx, stp, show) { sl[k] = K.slider(txt, mn, mx, stp, S[k], function (v) { S[k] = v; }, show); }
-    S_("sigma", L("Noise sigma", "Écart-type du bruit sigma", "الضجيج sigma"), 0, 5, 0.1);
+    S_("sigma", L("Noise sigma", "Écart-type du bruit sigma", "الضجيج (bruit) sigma"), 0, 5, 0.1);
     S_("lam", L("Events per 100 samples (Poisson)", "Événements par 100 échantillons (Poisson)", "أحداث في كل 100 قيمة (Poisson)"), 0, 5, 0.1);
-    S_("amp", L("Event amplitude", "Amplitude d'un événement", "قوّة الحدث"), 0, 15, 0.5);
-    S_("N", L("Sliding window N (mean)", "Fenêtre glissante N (moyenne)", "النافذة المنزلقة N (متوسّط)"), 1, 20, 1);
-    S_("k", L("Down-sampling: keep 1 of k", "Sous-échantillonnage : garder 1 sur k", "ناخذو قيمة وحدة من k"), 1, 10, 1);
-    S_("db", L("Deadband threshold", "Seuil de bande morte", "عتبة الـ Deadband"), 0, 8, 0.1);
-    S_("speed", L("Samples per second", "Échantillons par seconde", "قيم في الثانية"), 5, 100, 5);
+    S_("amp", L("Event amplitude", "Amplitude d'un événement", "قوّة الحدث (Amplitude d'un événement)"), 0, 15, 0.5);
+    S_("N", L("Sliding window N (mean)", "Fenêtre glissante N (moyenne)", "النافذة المنزلقة (Fenêtre glissante) N (متوسّط (moyenne))"), 1, 20, 1);
+    S_("k", L("Down-sampling: keep 1 of k", "Sous-échantillonnage : garder 1 sur k", "ناخذو قيمة وحدة من k (Sous-échantillonnage)"), 1, 10, 1);
+    S_("db", L("Deadband threshold", "Seuil de bande morte", "عتبة (Seuil) الـ Deadband"), 0, 8, 0.1);
+    S_("speed", L("Samples per second", "Échantillons par seconde", "قيم (Échantillons) في الثانية"), 5, 100, 5);
     function setAll(o) { for (var k in o) { S[k] = o[k]; sl[k].set(o[k]); } init(); }
     var PRE = {
       normal: function () { setAll({ sigma: 0.5, lam: 1, amp: 6, N: 5, k: 1, db: 0.8 }); },
@@ -573,11 +573,11 @@
     K.button(TXT.normal, PRE.normal); K.button(TXT.edge, PRE.edge); K.button(TXT.fail, PRE.fail);
     K.button(TXT.run, function () { S.run = !S.run; }, true);
     K.button(TXT.reset, init);
-    var oN = K.out(L("Samples", "Échantillons", "القيم"));
+    var oN = K.out(L("Samples", "Échantillons", "القيم (Échantillons)"));
     var oS = K.out(L("Messages sent", "Messages envoyés", "ميساجات تبعثت"));
     var oSv = K.out(L("Saved", "Économisés", "وفّرنا"));
-    var oE = K.out(L("RMS error vs true signal", "Erreur RMS vs signal vrai", "الغلطة RMS مقارنة بالإشارة الحقيقية"));
-    var oEv = K.out(L("Events detected", "Événements détectés", "أحداث تشافت"));
+    var oE = K.out(L("RMS error vs true signal", "Erreur RMS vs signal vrai", "الغلطة RMS مقارنة بالإشارة الحقيقية (signal vrai)"));
+    var oEv = K.out(L("Events detected", "Événements détectés", "أحداث تشافت (Événements détectés)"));
     K.mountReadout();
     K.note(L("Pipeline on the edge node: sliding-window mean over N samples, then keep 1 sample of k, then send only if the value moved more than the deadband since the last message. The cloud holds the last received value.",
       "Chaîne sur le nœud edge : moyenne glissante sur N échantillons, puis garder 1 échantillon sur k, puis envoyer seulement si la valeur a bougé de plus que la bande morte depuis le dernier message. Le cloud garde la dernière valeur reçue.",
@@ -618,7 +618,7 @@
         line(st.rec, COL.orange, 2.5, null, true);
         g.fillStyle = COL.blue; st.sent.forEach(function (s, i) { if (s !== null) { g.beginPath(); g.arc(X(i), Y(s), 3.5, 0, 7); g.fill(); } });
       }
-      var lg = [[c.ink2, L("raw samples", "échantillons bruts", "القيم الخام")], [COL.green, L("true signal", "signal vrai", "الإشارة الحقيقية")], [COL.orange, L("value known by the cloud", "valeur connue du cloud", "القيمة عند الكلاود")], [COL.blue, L("message sent", "message envoyé", "ميساج تبعث")]];
+      var lg = [[c.ink2, L("raw samples", "échantillons bruts", "القيم الخام (échantillons bruts)")], [COL.green, L("true signal", "signal vrai", "الإشارة الحقيقية (signal vrai)")], [COL.orange, L("value known by the cloud", "valeur connue du cloud", "القيمة عند الكلاود")], [COL.blue, L("message sent", "message envoyé", "ميساج تبعث")]];
       lg.forEach(function (p, i) { var lx = 60 + i * 175; g.fillStyle = p[0]; g.fillRect(lx, cv.h - 14, 12, 8); K.text(g, K.tr(p[1]), lx + 18, cv.h - 10, "left", c.ink2, "11px system-ui"); });
       var n = st.i, saved = n ? 1 - st.nSent / n : 0;
       oN(n); oS(st.nSent); oSv(Math.round(saved * 100) + " %", saved > 0.8 ? COL.green : ""); oE(n ? fmt(Math.sqrt(st.se / n), 2) : "-");
@@ -642,10 +642,10 @@
     function init() { st = { t: 0, nodes: mkNodes(), pods: [], seq: 0, gen: 1, evicted: 0, schedAt: 0, script: [] }; }
     init();
     var cv = K.canvas(760, 330);
-    var sR = K.slider(L("Deployment replicas", "Répliques du Deployment", "عدد النسخ في الـ Deployment"), 0, 12, 1, S.replicas, function (v) { S.replicas = v; });
-    var sC = K.slider(L("CPU request per pod (millicores)", "Requête CPU par pod (millicores)", "طلب الـ CPU لكل Pod (m)"), 100, 2000, 100, S.cpu, function (v) { S.cpu = v; rollout(); }, function (v) { return v + "m"; });
-    var sM = K.slider(L("Memory request per pod (Mi)", "Requête mémoire par pod (Mi)", "طلب الذاكرة لكل Pod (Mi)"), 64, 2048, 64, S.mem, function (v) { S.mem = v; rollout(); }, function (v) { return v + " Mi"; });
-    var sT = K.slider(L("Eviction timeout after NotReady (s)", "Délai d'éviction après NotReady (s)", "وقت الإخلاء بعد NotReady (s)"), 10, 300, 10, S.timeout, function (v) { S.timeout = v; }, function (v) { return v + " s"; });
+    var sR = K.slider(L("Deployment replicas", "Répliques du Deployment", "عدد النسخ (Répliques) في الـ Deployment"), 0, 12, 1, S.replicas, function (v) { S.replicas = v; });
+    var sC = K.slider(L("CPU request per pod (millicores)", "Requête CPU par pod (millicores)", "طلب الـ CPU (Requête CPU) لكل Pod (m)"), 100, 2000, 100, S.cpu, function (v) { S.cpu = v; rollout(); }, function (v) { return v + "m"; });
+    var sM = K.slider(L("Memory request per pod (Mi)", "Requête mémoire par pod (Mi)", "طلب الذاكرة (Requête mémoire) لكل Pod (Mi)"), 64, 2048, 64, S.mem, function (v) { S.mem = v; rollout(); }, function (v) { return v + " Mi"; });
+    var sT = K.slider(L("Eviction timeout after NotReady (s)", "Délai d'éviction après NotReady (s)", "وقت الإخلاء (Délai d'éviction) بعد NotReady (s)"), 10, 300, 10, S.timeout, function (v) { S.timeout = v; }, function (v) { return v + " s"; });
     function rollout() { if (!st) return; st.gen++; st.pods.forEach(function (p) { p.gone = true; }); }
     function setAll(o) { S.replicas = o.r; sR.set(o.r); S.cpu = o.c; sC.set(o.c); S.mem = o.m; sM.set(o.m); S.timeout = o.t; sT.set(o.t); init(); }
     var PRE = {
@@ -744,7 +744,7 @@
         var px = cv.w / 2 - pend.length * 27 + i * 54; g.fillStyle = COL.orange; g.fillRect(px, 258, 46, 28);
         K.text(g, "pod-" + p.id, px + 23, 272, "center", "#000", "bold 10px system-ui");
       });
-      if (!st.nodes[0].up) K.text(g, K.tr(L("Control plane down: no scheduling, no eviction", "Control plane arrêté : ni planification ni éviction", "الـ Control Plane طاح: لا Scheduling لا إخلاء")), cv.w / 2, 310, "center", COL.verm, "bold 13px system-ui");
+      if (!st.nodes[0].up) K.text(g, K.tr(L("Control plane down: no scheduling, no eviction", "Control plane arrêté : ni planification ni éviction", "الـ Control Plane طاح: لا Scheduling لا إخلاء (éviction)")), cv.w / 2, 310, "center", COL.verm, "bold 13px system-ui");
       oT(Math.floor(st.t) + " s");
       oRun(st.pods.filter(function (p) { return p.state === "Running"; }).length);
       oPen(pend.length, pend.length ? COL.orange : "");
@@ -764,11 +764,11 @@
     var cv = K.canvas(760, 300);
     var sl = {};
     sl.sf = K.slider(L("Spreading factor SF", "Spreading factor SF", "الـ Spreading Factor SF"), 7, 12, 1, S.sf, function (v) { S.sf = v; }, function (v) { return "SF" + v; });
-    var sBW = K.select(L("Bandwidth", "Bande passante", "عرض النطاق"), [{ v: "125", t: L("125 kHz", "125 kHz", "125 kHz") }, { v: "250", t: L("250 kHz", "250 kHz", "250 kHz") }, { v: "500", t: L("500 kHz", "500 kHz", "500 kHz") }], "125", function (v) { S.bw = +v; });
+    var sBW = K.select(L("Bandwidth", "Bande passante", "عرض النطاق (Bande passante)"), [{ v: "125", t: L("125 kHz", "125 kHz", "125 kHz") }, { v: "250", t: L("250 kHz", "250 kHz", "250 kHz") }, { v: "500", t: L("500 kHz", "500 kHz", "500 kHz") }], "125", function (v) { S.bw = +v; });
     sl.cr = K.slider(L("Coding rate 4/(4+CR)", "Taux de codage 4/(4+CR)", "الـ Coding Rate 4/(4+CR)"), 1, 4, 1, S.cr, function (v) { S.cr = v; }, function (v) { return "4/" + (4 + v); });
     sl.pl = K.slider(L("Payload (bytes)", "Charge utile (octets)", "الـ Payload (بايت)"), 1, 222, 1, S.pl, function (v) { S.pl = v; }, function (v) { return v + " B"; });
     sl.pt = K.slider(L("Transmit power (dBm)", "Puissance d'émission (dBm)", "قوّة الإرسال (dBm)"), 2, 14, 1, S.pt, function (v) { S.pt = v; }, function (v) { return v + " dBm"; });
-    sl.n = K.slider(L("Path loss exponent n (2 = free space)", "Exposant de perte n (2 = espace libre)", "أُسّ الخسارة n (2 = فضاء حرّ)"), 2, 4, 0.1, S.n, function (v) { S.n = v; }, function (v) { return v.toFixed(1) + " (" + Math.round(v * 10) + " dB/dec)"; });
+    sl.n = K.slider(L("Path loss exponent n (2 = free space)", "Exposant de perte n (2 = espace libre)", "أُسّ الخسارة (Exposant de perte) n (2 = فضاء حرّ (espace libre))"), 2, 4, 0.1, S.n, function (v) { S.n = v; }, function (v) { return v.toFixed(1) + " (" + Math.round(v * 10) + " dB/dec)"; });
     sl.margin = K.slider(L("Fade margin (dB)", "Marge (dB)", "الهامش (dB)"), 0, 20, 1, S.margin, function (v) { S.margin = v; }, function (v) { return v + " dB"; });
     sl.mA = K.slider(L("Current while transmitting (mA)", "Courant en émission (mA)", "التيار وقت الإرسال (mA)"), 10, 120, 1, S.mA, function (v) { S.mA = v; }, function (v) { return v + " mA"; });
     sl.sleep = K.slider(L("Sleep current (microampere)", "Courant de veille (microampère)", "التيار وقت النوم (µA)"), 0, 50, 1, S.sleep, function (v) { S.sleep = v; }, function (v) { return v + " µA"; });
@@ -786,12 +786,12 @@
     K.button(TXT.reset, PRE.normal);
     var oR = K.out(L("Bit rate", "Débit", "الديبي"));
     var oToa = K.out(L("Time on air", "Temps d'émission", "وقت الإرسال (ToA)"));
-    var oS = K.out(L("Sensitivity", "Sensibilité", "الحساسية"));
-    var oD = K.out(L("Estimated range", "Portée estimée", "المدى التقريبي"));
+    var oS = K.out(L("Sensitivity", "Sensibilité", "الحساسية (Sensibilité)"));
+    var oD = K.out(L("Estimated range", "Portée estimée", "المدى التقريبي (Portée estimée)"));
     var oDc = K.out(L("Duty cycle", "Duty cycle", "الـ Duty Cycle"));
-    var oEn = K.out(L("Energy per message", "Énergie par message", "الطاقة لكل ميساج"));
+    var oEn = K.out(L("Energy per message", "Énergie par message", "الطاقة (Énergie) لكل ميساج"));
     var oDay = K.out(L("Per day", "Par jour", "في النهار"));
-    var oAut = K.out(L("Battery life", "Autonomie", "مدّة البطارية"));
+    var oAut = K.out(L("Battery life", "Autonomie", "مدّة البطارية (Autonomie)"));
     K.mountReadout();
     K.note(L("R = SF x BW / 2^SF x 4/(4+CR). Time on air from the Semtech formula (preamble 8 symbols, explicit header, CRC on, low data rate optimisation for SF11-12 at 125 kHz). Range from Pt - S - margin = L(1 km) + 10 n log10(d), with L(1 km) = 32.44 + 20 log10(868). Battery: E = V x I x t, capacity energy = V x mAh. The 3.7 V and 1000 mAh battery of the exam is used.",
       "R = SF x BW / 2^SF x 4/(4+CR). Temps d'émission par la formule Semtech (préambule 8 symboles, en-tête explicite, CRC, optimisation bas débit pour SF11-12 à 125 kHz). Portée à partir de Pt - S - marge = L(1 km) + 10 n log10(d), avec L(1 km) = 32,44 + 20 log10(868). Batterie : E = V x I x t, énergie stockée = V x mAh. La batterie 3,7 V et 1000 mAh de l'examen est utilisée.",
@@ -830,7 +830,7 @@
       K.text(g, "f", cx0 - 10, cy0 + 10, "center", c.ink2, "10px system-ui");
       /* bars per SF: range and bit rate */
       var bx0 = 420, bw = 320, by = 30;
-      K.text(g, K.tr(L("Range (km) and bit rate per SF", "Portée (km) et débit par SF", "المدى والديبي حسب SF")), bx0 + bw / 2, 15, "center", c.ink, "bold 12px system-ui");
+      K.text(g, K.tr(L("Range (km) and bit rate per SF", "Portée (km) et débit par SF", "المدى (Portée) والديبي (débit) حسب SF")), bx0 + bw / 2, 15, "center", c.ink, "bold 12px system-ui");
       var all = [7, 8, 9, 10, 11, 12].map(function (sf) { return calc(sf); }), dMax = Math.max.apply(null, all.map(function (x) { return x.d; }));
       all.forEach(function (x, i) {
         var sf = 7 + i, y = by + i * 25, wv = x.d / dMax * (bw - 120);
@@ -878,7 +878,7 @@
     }
     init();
     var cv = K.canvas(760, 320);
-    var sM = K.select(L("Objective function", "Fonction objectif", "دالّة الهدف"), [{ v: "hop", t: L("Hop count (rank = parent rank + 1)", "Nombre de sauts (rang = rang du parent + 1)", "عدد القفزات (الرتبة = رتبة الأب + 1)") }, { v: "etx", t: L("ETX (rank = parent rank + link ETX)", "ETX (rang = rang du parent + ETX du lien)", "ETX (الرتبة = رتبة الأب + ETX)") }], "hop", function (v) { S.mode = v; S.version++; init(); });
+    var sM = K.select(L("Objective function", "Fonction objectif", "دالّة الهدف (Fonction objectif)"), [{ v: "hop", t: L("Hop count (rank = parent rank + 1)", "Nombre de sauts (rang = rang du parent + 1)", "عدد القفزات (الرتبة (rang) = رتبة الأب (parent) + 1)") }, { v: "etx", t: L("ETX (rank = parent rank + link ETX)", "ETX (rang = rang du parent + ETX du lien)", "ETX (الرتبة (rang) = رتبة الأب (parent) + ETX)") }], "hop", function (v) { S.mode = v; S.version++; init(); });
     function setAll(mode, dead) { S.mode = mode; sM.set(mode); S.dead = {}; dead.forEach(function (d) { S.dead[d] = true; }); S.version++; init(); }
     var PRE = { normal: function () { setAll("hop", []); }, edge: function () { setAll("etx", []); }, fail: function () { setAll("hop", ["13", "23"]); } };
     K.button(TXT.normal, PRE.normal); K.button(TXT.edge, PRE.edge); K.button(TXT.fail, PRE.fail);
@@ -887,9 +887,9 @@
     K.button(TXT.reset, function () { S.version++; init(); });
     var oStep = K.out(L("DIO round", "Tour DIO", "دورة DIO"));
     var oDio = K.out(L("DIO messages sent", "Messages DIO envoyés", "ميساجات DIO تبعثت"));
-    var oJ = K.out(L("Nodes in the DODAG", "Nœuds dans le DODAG", "عقد في الـ DODAG"));
-    var oMax = K.out(L("Max rank", "Rang max", "أكبر رتبة"));
-    var oV = K.out(L("DODAG version", "Version du DODAG", "نسخة الـ DODAG"));
+    var oJ = K.out(L("Nodes in the DODAG", "Nœuds dans le DODAG", "عقد (Nœuds) في الـ DODAG"));
+    var oMax = K.out(L("Max rank", "Rang max", "أكبر رتبة (Rang)"));
+    var oV = K.out(L("DODAG version", "Version du DODAG", "نسخة (Version) الـ DODAG"));
     K.mountReadout();
     K.note(L("Click a node to switch it off or on: the root then starts a new DODAG version (global repair). Each round, nodes whose rank changed broadcast a DIO; a neighbour adopts the sender as preferred parent if it gives a strictly lower rank. Graph inspired by the 2024 exam figure (simplified rank, real RPL uses MinHopRankIncrease = 256).",
       "Cliquez sur un nœud pour l'éteindre ou le rallumer : la racine lance alors une nouvelle version du DODAG (réparation globale). À chaque tour, les nœuds dont le rang a changé diffusent un DIO ; un voisin adopte l'émetteur comme parent préféré s'il obtient un rang strictement plus petit. Graphe inspiré de la figure de l'examen 2024 (rang simplifié, le vrai RPL utilise MinHopRankIncrease = 256).",
@@ -952,9 +952,9 @@
         g.strokeStyle = c.ink2; g.lineWidth = 1.5; g.beginPath(); g.arc(q.x, q.y, 16, 0, 7); g.fill(); g.stroke();
         K.text(g, n, q.x, q.y, "center", dead || isJ || n === "LBR" ? "#fff" : c.ink, "bold 11px system-ui");
         if (dead) K.cross(g, q.x, q.y, 10, "#fff");
-        else K.text(g, isJ ? "R=" + r : (st.step ? K.tr(L("no rank", "sans rang", "بلا رتبة")) : ""), q.x + (rtl ? -30 : 30), q.y - 14, "center", isJ ? COL.blue : COL.verm, "bold 10px system-ui");
+        else K.text(g, isJ ? "R=" + r : (st.step ? K.tr(L("no rank", "sans rang", "بلا رتبة (rang)")) : ""), q.x + (rtl ? -30 : 30), q.y - 14, "center", isJ ? COL.blue : COL.verm, "bold 10px system-ui");
       }
-      if (st.done) K.text(g, K.tr(L("DODAG stable: no rank changed in the last round", "DODAG stable : aucun rang n'a changé au dernier tour", "الـ DODAG استقرّ: حتّى رتبة ما تبدّلت")), cv.w / 2, cv.h - 10, "center", COL.green, "bold 12px system-ui");
+      if (st.done) K.text(g, K.tr(L("DODAG stable: no rank changed in the last round", "DODAG stable : aucun rang n'a changé au dernier tour", "الـ DODAG استقرّ: حتّى رتبة (rang) ما تبدّلت")), cv.w / 2, cv.h - 10, "center", COL.green, "bold 12px system-ui");
       oStep(st.step); oDio(st.dio); oJ(joined + " / " + alive, joined < alive && st.done ? COL.verm : ""); oMax(mx); oV(S.version);
     });
   };
@@ -1003,11 +1003,11 @@
     var cv = K.canvas(760, 300);
     var sl = {};
     function S_(k, txt, mn, mx, stp, reinit) { sl[k] = K.slider(txt, mn, mx, stp, S[k], function (v) { S[k] = v; if (reinit) init(); }); }
-    S_("eps", L("Exploration epsilon", "Exploration epsilon", "الاستكشاف epsilon"), 0, 1, 0.05);
-    S_("alpha", L("Learning rate alpha", "Taux d'apprentissage alpha", "سرعة التعلّم alpha"), 0.01, 1, 0.01);
-    S_("gamma", L("Discount factor gamma", "Facteur d'actualisation gamma", "معامل التخفيض gamma"), 0, 0.99, 0.01);
-    S_("w", L("Weight of latency w (1 - w for energy)", "Poids de la latence w (1 - w pour l'énergie)", "وزن التأخير w (و 1 - w للطاقة)"), 0, 1, 0.05);
-    S_("noise", L("Latency noise sigma (ms)", "Bruit sur la latence sigma (ms)", "ضجيج التأخير sigma (ms)"), 0, 60, 1);
+    S_("eps", L("Exploration epsilon", "Exploration epsilon", "الاستكشاف (Exploration) epsilon"), 0, 1, 0.05);
+    S_("alpha", L("Learning rate alpha", "Taux d'apprentissage alpha", "سرعة التعلّم (Taux d'apprentissage) alpha"), 0.01, 1, 0.01);
+    S_("gamma", L("Discount factor gamma", "Facteur d'actualisation gamma", "معامل التخفيض (Facteur d'actualisation) gamma"), 0, 0.99, 0.01);
+    S_("w", L("Weight of latency w (1 - w for energy)", "Poids de la latence w (1 - w pour l'énergie)", "وزن (Poids) التأخير (latence) w (و 1 - w للطاقة (énergie))"), 0, 1, 0.05);
+    S_("noise", L("Latency noise sigma (ms)", "Bruit sur la latence sigma (ms)", "ضجيج (Bruit) التأخير (latence) sigma (ms)"), 0, 60, 1);
     S_("speed", L("Steps per frame", "Pas par image", "خطوات في كل تصويرة"), 1, 100, 1);
     function setAll(o) { for (var k in o) { S[k] = o[k]; sl[k].set(o[k]); } init(); }
     var PRE = {
@@ -1017,12 +1017,12 @@
     };
     K.button(TXT.normal, PRE.normal); K.button(TXT.edge, PRE.edge); K.button(TXT.fail, PRE.fail);
     K.button(TXT.run, function () { S.run = !S.run; }, true);
-    K.button(L("One episode", "Un épisode", "حلقة وحدة"), function () { for (var i = 0; i < EP_LEN; i++) learn(); });
+    K.button(L("One episode", "Un épisode", "حلقة (épisode) وحدة"), function () { for (var i = 0; i < EP_LEN; i++) learn(); });
     K.button(TXT.reset, init);
-    var oEp = K.out(L("Episodes", "Épisodes", "الحلقات"));
-    var oAvg = K.out(L("Mean reward, last episode", "Récompense moyenne, dernier épisode", "متوسّط المكافأة في آخر حلقة"));
-    var oOpt = K.out(L("Mean reward of the optimal policy", "Récompense moyenne de la politique optimale", "متوسّط المكافأة للسياسة المثلى"));
-    var oM = K.out(L("States where the policy is optimal", "États où la politique est optimale", "الحالات اللي السياسة فيها مثلى"));
+    var oEp = K.out(L("Episodes", "Épisodes", "الحلقات (Épisodes)"));
+    var oAvg = K.out(L("Mean reward, last episode", "Récompense moyenne, dernier épisode", "متوسّط المكافأة (Récompense moyenne) في آخر حلقة (épisode)"));
+    var oOpt = K.out(L("Mean reward of the optimal policy", "Récompense moyenne de la politique optimale", "متوسّط المكافأة (Récompense moyenne) للسياسة المثلى (politique optimale)"));
+    var oM = K.out(L("States where the policy is optimal", "États où la politique est optimale", "الحالات (États) اللي السياسة (politique) فيها مثلى (optimale)"));
     K.mountReadout();
     K.note(L("State = (edge queue low or high, channel good or bad). Reward r = -(w x latency/100 + (1 - w) x energy). Offloading to the edge makes a long edge queue more likely, so gamma matters. Update: Q(s,a) = Q(s,a) + alpha [r + gamma max Q(s',a') - Q(s,a)], action chosen epsilon-greedy.",
       "État = (file de l'edge courte ou longue, canal bon ou mauvais). Récompense r = -(w x latence/100 + (1 - w) x énergie). Délester vers l'edge rend une file edge longue plus probable, donc gamma compte. Mise à jour : Q(s,a) = Q(s,a) + alpha [r + gamma max Q(s',a') - Q(s,a)], action choisie en epsilon-greedy.",
@@ -1041,13 +1041,13 @@
       st.s = s2; st.step++; st.epSum += rw;
       if (st.step % EP_LEN === 0) { st.ep++; st.curve.push(st.epSum / EP_LEN); if (st.curve.length > 300) st.curve.shift(); st.epSum = 0; }
     }
-    var NAMES = [L("queue low, channel good", "file courte, bon canal", "طابور قصير، قناة باهية"), L("queue low, channel bad", "file courte, mauvais canal", "طابور قصير، قناة خايبة"),
-      L("queue high, channel good", "file longue, bon canal", "طابور طويل، قناة باهية"), L("queue high, channel bad", "file longue, mauvais canal", "طابور طويل، قناة خايبة")];
+    var NAMES = [L("queue low, channel good", "file courte, bon canal", "طابور (file) قصير، قناة (canal) باهية"), L("queue low, channel bad", "file courte, mauvais canal", "طابور (file) قصير، قناة (canal) خايبة"),
+      L("queue high, channel good", "file longue, bon canal", "طابور (file) طويل، قناة (canal) باهية"), L("queue high, channel bad", "file longue, mauvais canal", "طابور (file) طويل، قناة (canal) خايبة")];
     K.loop(function () {
       if (S.run) for (var i = 0; i < S.speed; i++) learn();
       var O = optimal(), g = cv.g, c = K.colors(), rtl = K.rtl(); K.clear(cv);
       var tx = rtl ? cv.w - 380 : 10, cw = 70, x0 = tx + 160, match = 0;
-      K.text(g, K.tr(L("Q-table", "Table Q", "جدول Q")), tx + 185, 14, "center", c.ink, "bold 12px system-ui");
+      K.text(g, K.tr(L("Q-table", "Table Q", "جدول Q (Q-table)")), tx + 185, 14, "center", c.ink, "bold 12px system-ui");
       ACT.forEach(function (a, j) { K.text(g, a, x0 + j * cw + cw / 2, 34, "center", c.ink2, "bold 11px system-ui"); });
       K.text(g, K.tr(L("optimal", "optimal", "الأمثل")), x0 + 3 * cw + 20, 34, "center", c.ink2, "bold 11px system-ui");
       for (var s = 0; s < 4; s++) {
@@ -1064,14 +1064,14 @@
       /* learning curve */
       var gx = rtl ? 20 : 420, gw = 330, gy = 30, gh = 220, lo = -1.2, hi = 0;
       g.strokeStyle = c.line; g.strokeRect(gx, gy, gw, gh);
-      K.text(g, K.tr(L("Mean reward per episode", "Récompense moyenne par épisode", "متوسّط المكافأة في كل حلقة")), gx + gw / 2, 14, "center", c.ink, "bold 12px system-ui");
+      K.text(g, K.tr(L("Mean reward per episode", "Récompense moyenne par épisode", "متوسّط المكافأة (Récompense moyenne) في كل حلقة (épisode)")), gx + gw / 2, 14, "center", c.ink, "bold 12px system-ui");
       function Y(v) { return gy + gh - (clamp(v, lo, hi) - lo) / (hi - lo) * gh; }
       [-1, -0.5, 0].forEach(function (v) { K.text(g, String(v), gx - 14 + (rtl ? gw + 28 : 0), Y(v), "center", c.ink2, "10px system-ui"); });
       g.save(); g.strokeStyle = COL.blue; g.setLineDash([6, 4]); g.beginPath(); g.moveTo(gx, Y(O.avg)); g.lineTo(gx + gw, Y(O.avg)); g.stroke(); g.restore();
       g.save(); g.strokeStyle = COL.orange; g.lineWidth = 2; g.beginPath();
       st.curve.forEach(function (v, i) { var x = gx + gw * i / 299; if (i === 0) g.moveTo(x, Y(v)); else g.lineTo(x, Y(v)); });
       g.stroke(); g.restore();
-      K.text(g, K.tr(L("dashed: optimal policy", "pointillé : politique optimale", "المتقطّع: السياسة المثلى")), gx + gw / 2, gy + gh + 16, "center", COL.blue, "11px system-ui");
+      K.text(g, K.tr(L("dashed: optimal policy", "pointillé : politique optimale", "المتقطّع: السياسة المثلى (politique optimale)")), gx + gw / 2, gy + gh + 16, "center", COL.blue, "11px system-ui");
       oEp(st.ep); oAvg(st.curve.length ? fmt(st.curve[st.curve.length - 1], 3) : "-"); oOpt(fmt(O.avg, 3));
       oM(match + " / 4", match === 4 ? COL.green : COL.orange);
     });

@@ -86,9 +86,9 @@
       ],
       presets: [
         { label: L("Normal: ShopFlow orders (I=0.4, A=0.2)", "Normal : ShopFlow orders (I=0,4, A=0,2)", "عادي: حزمة " + B("orders")), set: { Ca: 3, Ce: 2, Na: 2, Nc: 10 } },
-        { label: L("Edge: Ideal abstract core (I=0, A=1)", "Limite : Noyau abstrait idéal (I=0, A=1)", "مثالي: نواة مجرّدة"), set: { Ca: 6, Ce: 0, Na: 8, Nc: 8 } },
+        { label: L("Edge: Ideal abstract core (I=0, A=1)", "Limite : Noyau abstrait idéal (I=0, A=1)", "مثالي: نواة مجرّدة (Noyau abstrait)"), set: { Ca: 6, Ce: 0, Na: 8, Nc: 8 } },
         { label: L("Failure: Zone of Pain (persistence)", "Défaillance : Zone de douleur (persistence)", "خطر: منطقة الألم " + B("persistence")), set: { Ca: 2, Ce: 0, Na: 0, Nc: 9 } },
-        { label: L("Failure: Zone of Uselessness", "Défaillance : Zone d'inutilité", "خطر: منطقة عدم الفائدة"), set: { Ca: 0, Ce: 4, Na: 6, Nc: 6 } }
+        { label: L("Failure: Zone of Uselessness", "Défaillance : Zone d'inutilité", "خطر: منطقة عدم الفائدة (Zone d'inutilité)"), set: { Ca: 0, Ce: 4, Na: 6, Nc: 6 } }
       ],
       draw: function (g, w, h, s, rtl, ctx) {
         var Na = Math.min(s.Na, s.Nc);
@@ -136,17 +136,17 @@
         g.strokeStyle = "#fff"; g.lineWidth = 2; g.stroke();
 
         var diag = (I <= 0.3 && A <= 0.3)
-          ? L("Zone of Pain: stable and concrete -- hard to change without breaking dependents!", "Zone de douleur : stable et concret -- très coûteux à modifier !", "منطقة الألم: ثابت وملموس، أي تغيير فيه يكسّر الحزم اللي تعتمد عليه.")
+          ? L("Zone of Pain: stable and concrete -- hard to change without breaking dependents!", "Zone de douleur : stable et concret -- très coûteux à modifier !", "منطقة الألم (Zone de douleur): ثابت (stable) وملموس (concret)، أي تغيير فيه يكسّر الحزم اللي تعتمد عليه.")
           : (I >= 0.7 && A >= 0.7)
-          ? L("Zone of Uselessness: abstract but nobody depends on it (dead abstractions).", "Zone d'inutilité : abstrait mais personne n'en dépend.", "منطقة عدم الفائدة: واجهات مجرّدة ما يستعملها حدّ.")
+          ? L("Zone of Uselessness: abstract but nobody depends on it (dead abstractions).", "Zone d'inutilité : abstrait mais personne n'en dépend.", "منطقة عدم الفائدة (Zone d'inutilité): واجهات مجرّدة ما يستعملها حدّ.")
           : (D <= 0.25)
-          ? L("Healthy: close to the Main Sequence.", "Sain : proche de la séquence principale.", "ممتاز: قريب برشا من السلسلة الرئيسية.")
-          : L("Moderate deviation: consider adjusting abstraction or inverting dependencies (DIP).", "Écart modéré : ajuster l'abstraction ou inverser les dépendances (DIP).", "انحراف متوسّط: ثبّت كان لازم نزيدو تجريد ولا نطبقو عكس التبعية.");
+          ? L("Healthy: close to the Main Sequence.", "Sain : proche de la séquence principale.", "ممتاز: قريب برشا من السلسلة الرئيسية (séquence principale).")
+          : L("Moderate deviation: consider adjusting abstraction or inverting dependencies (DIP).", "Écart modéré : ajuster l'abstraction ou inverser les dépendances (DIP).", "انحراف متوسّط: ثبّت كان لازم نزيدو تجريد (abstraction) ولا نطبقو عكس التبعية (DIP).");
 
         return { html: [
-          ctx.tr(L("Instability", "Instabilité", "عدم الاستقرار")) + ': <b dir="ltr">I = ' + s.Ce + ' / (' + s.Ca + ' + ' + s.Ce + ') = ' + f2(I, 2) + '</b>',
-          ctx.tr(L("Abstraction", "Abstraction", "التجريد")) + ': <b dir="ltr">A = ' + Na + ' / ' + s.Nc + ' = ' + f2(A, 2) + '</b>',
-          ctx.tr(L("Distance to Main Sequence", "Distance à la séquence principale", "المسافة عن السلسلة")) + ': <b dir="ltr">D = |' + f2(A, 2) + ' + ' + f2(I, 2) + ' - 1| = ' + f2(D, 2) + '</b>',
+          ctx.tr(L("Instability", "Instabilité", "عدم الاستقرار (Instabilité)")) + ': <b dir="ltr">I = ' + s.Ce + ' / (' + s.Ca + ' + ' + s.Ce + ') = ' + f2(I, 2) + '</b>',
+          ctx.tr(L("Abstraction", "Abstraction", "التجريد (Abstraction)")) + ': <b dir="ltr">A = ' + Na + ' / ' + s.Nc + ' = ' + f2(A, 2) + '</b>',
+          ctx.tr(L("Distance to Main Sequence", "Distance à la séquence principale", "المسافة (Distance) عن السلسلة (séquence principale)")) + ': <b dir="ltr">D = |' + f2(A, 2) + ' + ' + f2(I, 2) + ' - 1| = ' + f2(D, 2) + '</b>',
           ctx.tr(L("Diagnosis", "Diagnostic", "التشخيص")) + ': <b>' + ctx.tr(diag) + '</b>'
         ].join("<br>") };
       }
@@ -186,21 +186,21 @@
     frame(host, ctx, {
       h: 310,
       controls: [
-        { k: "thresh", v: 3, min: 1, max: 8, step: 1, label: L("Failure threshold (Closed -> Open)", "Seuil d'échecs (Closed -> Open)", "عتبة الأعطال للفتح") },
-        { k: "timeout", v: 5, min: 2, max: 15, step: 1, label: L("Open timeout (s)", "Délai Open (s)", "مهلة الانتظار بالثواني") },
+        { k: "thresh", v: 3, min: 1, max: 8, step: 1, label: L("Failure threshold (Closed -> Open)", "Seuil d'échecs (Closed -> Open)", "عتبة الأعطال (Seuil d'échecs) للفتح (Open)") },
+        { k: "timeout", v: 5, min: 2, max: 15, step: 1, label: L("Open timeout (s)", "Délai Open (s)", "مهلة الانتظار (Délai Open) بالثواني") },
         { k: "halfReq", v: 2, min: 1, max: 4, step: 1, label: L("Successes to close (Half-Open)", "Succès pour refermer (Half-Open)", "النجاحات للغلق من جديد") },
         { k: "failPct", v: 10, min: 0, max: 100, step: 10, label: L("Remote failure probability (%)", "Probabilité de panne distante (%)", "احتمال عطل الخدمة " + B("%")) }
       ],
       presets: [
         { label: L("Normal: healthy (10%)", "Normal : sain (10%)", "عادي: خدمة لاباس"), set: { thresh: 3, timeout: 5, halfReq: 2, failPct: 10 } },
-        { label: L("Edge: degraded (50%)", "Limite : dégradé (50%)", "حدّ: خدمة متعبة"), set: { thresh: 3, timeout: 5, halfReq: 2, failPct: 50 } },
-        { label: L("Failure: outage (100%)", "Défaillance : panne totale (100%)", "انهيار: عطل كامل"), set: { thresh: 3, timeout: 5, halfReq: 2, failPct: 100 } }
+        { label: L("Edge: degraded (50%)", "Limite : dégradé (50%)", "حدّ: خدمة متعبة (dégradé)"), set: { thresh: 3, timeout: 5, halfReq: 2, failPct: 50 } },
+        { label: L("Failure: outage (100%)", "Défaillance : panne totale (100%)", "انهيار: عطل كامل (panne totale)"), set: { thresh: 3, timeout: 5, halfReq: 2, failPct: 100 } }
       ],
       actions: [
         { label: L("Send OK request", "Envoyer requête OK", "ابعث طلب ناجح"), fn: function (s) { stepReq(s, false); } },
         { label: L("Send FAIL request", "Envoyer requête ÉCHEC", "ابعث طلب فاشل"), fn: function (s) { stepReq(s, true); } },
         { label: L("Send 5 random", "Envoyer 5 aléatoires", "ابعث 5 عشوائيّين"), fn: function (s) { for (var i = 0; i < 5; i++) stepReq(s); } },
-        { label: L("Advance timeout (-> Half-Open)", "Avancer délai (-> Half-Open)", "عدّي المهلة لنصف مفتوح"), fn: function () { if (cb.mode === "OPEN") { cb.mode = "HALF_OPEN"; cb.timer = 0; cb.succ = 0; } } }
+        { label: L("Advance timeout (-> Half-Open)", "Avancer délai (-> Half-Open)", "عدّي المهلة لنصف مفتوح (Half-Open)"), fn: function () { if (cb.mode === "OPEN") { cb.mode = "HALF_OPEN"; cb.timer = 0; cb.succ = 0; } } }
       ],
       onReset: resetCB,
       draw: function (g, w, h, s, rtl, ctx) {
@@ -240,8 +240,8 @@
 
         return { html: [
           ctx.tr(L("Current state", "État actuel", "الحالة الحالية")) + ': <b dir="ltr">' + cb.mode + '</b> | ' +
-          ctx.tr(L("Consecutive failures", "Échecs consécutifs", "الأخطاء المتتالية")) + ': <b dir="ltr">' + cb.fails + '/' + s.thresh + '</b>',
-          ctx.tr(L("Passed / Failed / Fail-Fast Blocked", "Réussies / Échecs / Bloquées (Fail-Fast)", "ناجحة / فاشلة / مقطوعة بسرعة")) +
+          ctx.tr(L("Consecutive failures", "Échecs consécutifs", "الأخطاء المتتالية (Échecs consécutifs)")) + ': <b dir="ltr">' + cb.fails + '/' + s.thresh + '</b>',
+          ctx.tr(L("Passed / Failed / Fail-Fast Blocked", "Réussies / Échecs / Bloquées (Fail-Fast)", "ناجحة / فاشلة / مقطوعة بسرعة (Fail-Fast)")) +
           ': <b dir="ltr">' + cb.passed + ' / ' + cb.failed + ' / ' + cb.blocked + '</b> (' +
           ctx.tr(L("total", "total", "المجموع")) + ' <b dir="ltr">' + cb.total + '</b>)'
         ].join("<br>") };
@@ -257,12 +257,12 @@
         { k: "rate", v: 40, min: 10, max: 120, step: 5, label: L("Producer rate (orders/s)", "Débit producteur (commandes/s)", "سرعة المنتج (طلب/ث)") },
         { k: "cap", v: 50, min: 10, max: 120, step: 5, label: L("Consumer capacity (orders/s)", "Capacité consommateur (commandes/s)", "قدرة المستهلك (طلب/ث)") },
         { k: "down", v: 30, min: 0, max: 60, step: 5, label: L("Payment outage duration (s)", "Durée panne Paiement (s)", "مدّة عطل الخلاص (ث)") },
-        { k: "buf", v: 1500, min: 200, max: 4000, step: 100, label: L("Broker buffer limit (events)", "Taille tampon Broker (événements)", "سعة طابور الوسيط") }
+        { k: "buf", v: 1500, min: 200, max: 4000, step: 100, label: L("Broker buffer limit (events)", "Taille tampon Broker (événements)", "سعة طابور (tampon) الوسيط (Broker)") }
       ],
       presets: [
-        { label: L("Normal: 30s outage, EDA absorbs", "Normal : panne 30s, EDA absorbe", "عادي: عطل 30 ث والوسيط يستوعب"), set: { rate: 40, cap: 60, down: 30, buf: 1500 } },
-        { label: L("Edge: peak load near buffer limit", "Limite : pic proche du tampon", "حدّ: ضغط قريب من امتلاء الطابور"), set: { rate: 50, cap: 55, down: 30, buf: 1500 } },
-        { label: L("Failure: slow consumer (rate > cap)", "Défaillance : consommateur trop lent", "انهيار: مستهلك أبطأ من المنتج"), set: { rate: 90, cap: 40, down: 30, buf: 1200 } }
+        { label: L("Normal: 30s outage, EDA absorbs", "Normal : panne 30s, EDA absorbe", "عادي: عطل 30 ث والوسيط (EDA) يستوعب"), set: { rate: 40, cap: 60, down: 30, buf: 1500 } },
+        { label: L("Edge: peak load near buffer limit", "Limite : pic proche du tampon", "حدّ: ضغط قريب من امتلاء الطابور (tampon)"), set: { rate: 50, cap: 55, down: 30, buf: 1500 } },
+        { label: L("Failure: slow consumer (rate > cap)", "Défaillance : consommateur trop lent", "انهيار: مستهلك (consommateur) أبطأ من المنتج"), set: { rate: 90, cap: 40, down: 30, buf: 1200 } }
       ],
       draw: function (g, w, h, s, rtl, ctx) {
         var syncLost = s.rate * s.down;
@@ -306,13 +306,13 @@
         g.fillText("Queue", 6, y0 + 12);
 
         var bpMsg = overflow > 0 || !isFinite(recoveryS)
-          ? L("Backpressure REQUIRED: buffer overflows or consumer cannot catch up!", "Backpressure INDISPENSABLE : le tampon déborde ou le consommateur ne rattrape pas !", "الضغط العكسي لازم: الطابور يتعبّى ولا المستهلك ما يلحقش!")
-          : L("EDA absorbs the 30s outage with 0 lost orders; eventual consistency reached after recovery.", "EDA absorbe la panne avec 0 commande perdue ; cohérence à terme après rattrapage.", "الوسيط يستوعب العطل بـ 0 خسارة والنظام يرجع متناسق بعد التعافي.");
+          ? L("Backpressure REQUIRED: buffer overflows or consumer cannot catch up!", "Backpressure INDISPENSABLE : le tampon déborde ou le consommateur ne rattrape pas !", "الضغط العكسي (Backpressure) لازم: الطابور (tampon) يتعبّى ولا المستهلك (consommateur) ما يلحقش!")
+          : L("EDA absorbs the 30s outage with 0 lost orders; eventual consistency reached after recovery.", "EDA absorbe la panne avec 0 commande perdue ; cohérence à terme après rattrapage.", "الوسيط (EDA) يستوعب العطل بـ 0 خسارة والنظام يرجع متناسق (cohérence à terme) بعد التعافي.");
 
         return { html: [
-          ctx.tr(L("Sync REST lost orders during outage", "Commandes perdues en REST synchrone", "الطلبات الضايعة في المتزامن")) + ': <b dir="ltr">' + syncLost + '</b>',
-          ctx.tr(L("EDA peak queued events / overflow", "Pic en file EDA / débordement", "الذروة في الطابور / الفائض")) + ': <b dir="ltr">' + edaQueued + ' / ' + overflow + '</b>',
-          ctx.tr(L("EDA recovery time after service returns", "Temps de rattrapage EDA au retour", "وقت التعافي بعد رجوع الخدمة")) + ': <b dir="ltr">' + (isFinite(recoveryS) ? f2(recoveryS, 1) + ' s' : 'NEVER (rate >= cap)') + '</b>',
+          ctx.tr(L("Sync REST lost orders during outage", "Commandes perdues en REST synchrone", "الطلبات الضايعة في المتزامن (REST synchrone)")) + ': <b dir="ltr">' + syncLost + '</b>',
+          ctx.tr(L("EDA peak queued events / overflow", "Pic en file EDA / débordement", "الذروة في الطابور (file EDA) / الفائض (débordement)")) + ': <b dir="ltr">' + edaQueued + ' / ' + overflow + '</b>',
+          ctx.tr(L("EDA recovery time after service returns", "Temps de rattrapage EDA au retour", "وقت التعافي (Temps de rattrapage EDA) بعد رجوع الخدمة")) + ': <b dir="ltr">' + (isFinite(recoveryS) ? f2(recoveryS, 1) + ' s' : 'NEVER (rate >= cap)') + '</b>',
           '<b>' + ctx.tr(bpMsg) + '</b>'
         ].join("<br>") };
       }

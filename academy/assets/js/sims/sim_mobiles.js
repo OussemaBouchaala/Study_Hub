@@ -71,7 +71,7 @@
         { k: "mu", v: 1, min: 0, max: 4, step: 1, label: L("Numerology mu", "Numérologie mu", "الترقيم الطيفي " + B("mu")), fmt: function (v) { return "mu=" + v + " (" + (15 * Math.pow(2, v)) + " kHz)"; } },
         { k: "bw", v: 100, min: 10, max: 400, step: 10, label: L("Channel bandwidth (MHz)", "Bande passante (MHz)", "عرض الحزمة " + B("MHz")) },
         { k: "mimo", v: 4, min: 1, max: 8, step: 1, label: L("MIMO layers", "Couches MIMO", "طبقات " + B("MIMO")) },
-        { k: "mod", v: 3, min: 0, max: 3, step: 1, label: L("Modulation", "Modulation", "التعديل"), fmt: function (v) { return MODS[v].name; } },
+        { k: "mod", v: 3, min: 0, max: 3, step: 1, label: L("Modulation", "Modulation", "التعديل (Modulation)"), fmt: function (v) { return MODS[v].name; } },
         { k: "tdd", v: 75, min: 20, max: 90, step: 5, label: L("TDD downlink share (%)", "Part descendante TDD (%)", "نسبة النازل " + B("TDD %")) }
       ],
       presets: [
@@ -146,11 +146,11 @@
           : L("Balanced C-band eMBB (30-60 kHz)", "eMBB équilibré en bande C (30-60 kHz)", "توازن " + B("eMBB") + " في حزمة " + B("C")));
 
         return { html: [
-          tr(L("Subcarrier spacing & slot", "Espacement sous-porteuses et slot", "التباعد ومدّة الخانة")) + ": <b dir=\"ltr\">Delta f = " + scs + " kHz, T_slot = " + f2(slotMs, 4) + " ms (" + slotsPerMs + " slots/ms)</b>",
-          tr(L("Typical frequency range", "Bande de fréquences typique", "نطاق التردّد المعتاد")) + ": <b dir=\"ltr\">" + band + "</b>",
+          tr(L("Subcarrier spacing & slot", "Espacement sous-porteuses et slot", "التباعد (Espacement sous-porteuses) ومدّة الخانة (slot)")) + ": <b dir=\"ltr\">Delta f = " + scs + " kHz, T_slot = " + f2(slotMs, 4) + " ms (" + slotsPerMs + " slots/ms)</b>",
+          tr(L("Typical frequency range", "Bande de fréquences typique", "نطاق التردّد (Bande de fréquences) المعتاد")) + ": <b dir=\"ltr\">" + band + "</b>",
           tr(L("Active PRBs (12 subcarriers each)", "PRB actifs (12 sous-porteuses chacun)", "عدد " + B("PRB") + " المستعملة")) + ": <b dir=\"ltr\">" + nPrb + (overLimit ? " (capped from " + rawPrb + ")" : "") + "</b>",
-          tr(L("Approximate peak DL throughput", "Débit crête DL estimé", "الصبّ الأقصى التقديري")) + ": <b dir=\"ltr\">" + (rateMbps >= 1000 ? f2(rateMbps / 1000, 2) + " Gbit/s" : f2(rateMbps, 1) + " Mbit/s") + "</b>",
-          tr(L("Best fit", "Cas d'usage adapté", "الاستعمال الأنسب")) + ": <b>" + tr(useCase) + "</b>"
+          tr(L("Approximate peak DL throughput", "Débit crête DL estimé", "الصبّ الأقصى (Débit crête DL) التقديري")) + ": <b dir=\"ltr\">" + (rateMbps >= 1000 ? f2(rateMbps / 1000, 2) + " Gbit/s" : f2(rateMbps, 1) + " Mbit/s") + "</b>",
+          tr(L("Best fit", "Cas d'usage adapté", "الاستعمال (Cas d'usage) الأنسب")) + ": <b>" + tr(useCase) + "</b>"
         ].join("<br>") };
       }
     });
@@ -171,7 +171,7 @@
       presets: [
         { label: L("Normal: Isolated + MEC Edge", "Normal : isolé + Edge MEC", "عادي: معزول + " + B("Edge")), set: { embbLoad: 60, urllcRes: 25, mmtcRes: 15, isolated: 1, edgeUpf: 1 } },
         { label: L("Stress: eMBB surge with isolation", "Pic eMBB avec isolation", "ضغط " + B("eMBB") + " مع عزل"), set: { embbLoad: 130, urllcRes: 25, mmtcRes: 15, isolated: 1, edgeUpf: 1 } },
-        { label: L("Failure: eMBB surge WITHOUT slicing", "Défaillance : pic eMBB SANS slicing", "انهيار: ضغط بلا تقطيع"), set: { embbLoad: 130, urllcRes: 25, mmtcRes: 15, isolated: 0, edgeUpf: 0 } }
+        { label: L("Failure: eMBB surge WITHOUT slicing", "Défaillance : pic eMBB SANS slicing", "انهيار (Défaillance): ضغط (pic eMBB) بلا تقطيع (slicing)"), set: { embbLoad: 130, urllcRes: 25, mmtcRes: 15, isolated: 0, edgeUpf: 0 } }
       ],
       draw: function (g, w, h, s) {
         var embbCap = Math.max(10, 100 - s.urllcRes - s.mmtcRes);
@@ -252,7 +252,7 @@
 
         return { html: [
           tr(L("UPF location (CUPS)", "Emplacement UPF (CUPS)", "موقع " + B("UPF"))) + ": <b dir=\"ltr\">" + (s.edgeUpf ? "MEC Edge (0.4 ms transport)" : "Central Core (18 ms transport)") + "</b>",
-          tr(L("URLLC end-to-end latency", "Latence URLLC de bout en bout", "زمن استجابة " + B("URLLC"))) + ": <b dir=\"ltr\">" + f2(urllcLat, 2) + " ms</b> (" + tr(urllcOk ? L("SLA met", "SLA respecté", "العقد محترم") : L("SLA violated!", "SLA violé !", "العقد مكسور!")) + ")",
+          tr(L("URLLC end-to-end latency", "Latence URLLC de bout en bout", "زمن استجابة " + B("URLLC"))) + ": <b dir=\"ltr\">" + f2(urllcLat, 2) + " ms</b> (" + tr(urllcOk ? L("SLA met", "SLA respecté", "العقد (SLA) محترم") : L("SLA violated!", "SLA violé !", "العقد (SLA) مكسور!")) + ")",
           tr(L("Lesson", "Leçon", "الخلاصة")) + ": " + tr(urllcOk
             ? L("Both CUPS/MEC edge placement AND slice isolation are needed to protect critical URLLC traffic during an eMBB surge.", "Il faut à la fois un UPF en périphérie (CUPS/MEC) ET l'isolation des tranches pour protéger l'URLLC lors d'un pic eMBB.", "لازم الزوز مع بعضهم: " + B("UPF") + " في الطرف " + B("MEC") + " وعزل الشرائح باش نحميو " + B("URLLC") + " وقت ضغط " + B("eMBB") + ".")
             : L("Without both slice isolation and an Edge UPF, either transport distance or eMBB congestion breaks the URLLC latency SLA.", "Sans isolation des tranches et sans UPF en périphérie, la distance ou la congestion eMBB détruit la latence URLLC.", "بلا عزل وبلا " + B("UPF") + " في الطرف، البعد ولا ضغط الفيديو يفسدو زمن الاستجابة متاع " + B("URLLC") + "."))

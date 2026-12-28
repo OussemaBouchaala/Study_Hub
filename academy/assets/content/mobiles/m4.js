@@ -73,7 +73,7 @@
       "تقطيع الشبكة يقسم بنية 5G فيزيائية وحدة لعدّة شبكات فرعية افتراضية معزولة من الطرف للطرف. كل شريحة مخصّصة لحاجة و SLA معيّن: فيديو YouTube ما ينجّمش يبطّئ جهاز سبيطار متّصل، والعكس صحيح (slide 106)."
     ]),
     SL("g2/p014_1.webp", "Futurs Réseaux Mobiles Part 2 · Slide 100", ["Slide 100: customising slices by omitting unnecessary 5G core functions (e.g. no voice function in an IoT slice).", "Slide 100 : personnalisation des tranches en omettant les fonctions inutiles (ex. pas de voix sur une tranche IoT).", "الـ slide 100: تخصيص الشرائح وحذف الوظائف غير اللازمة لتوفير طاقة الحساب."]),
-    SV(svgSlice, ["Three isolated logical slices running simultaneously over one shared physical 5G infrastructure.", "Trois tranches logiques isolées fonctionnant en parallèle sur une seule infrastructure physique 5G.", "ثلاث شرائح منطقية معزولة تخدم مع بعضها على نفس البنية الفيزيائية."]),
+    SV(svgSlice, ["Three isolated logical slices running simultaneously over one shared physical 5G infrastructure.", "Trois tranches logiques isolées fonctionnant en parallèle sur une seule infrastructure physique 5G.", "ثلاث شرائح منطقية معزولة <bdi dir=\"ltr\">(tranches logiques isolées)</bdi> تخدم مع بعضها على نفس البنية الفيزيائية <bdi dir=\"ltr\">(infrastructure physique)</bdi>."]),
     H(["2. How SBA + CUPS make Network Slicing concrete", "2. Comment SBA + CUPS concrétisent le Network Slicing", "2. كيفاش SBA و CUPS يحقّقو تقطيع الشبكة"]),
     P([
       "CUPS (Control and User Plane Separation) decouples control-plane functions (AMF, SMF, PCF, NSSF) from user-plane forwarding (UPF). Combined with SBA's modular microservices, an operator can share one centralised AMF/UDM across slices while deploying independent SMF + UPF instances per slice: a high-capacity central UPF for eMBB, a local Edge UPF right at the factory/hospital for URLLC, and a minimal lightweight UPF for mMTC.",
@@ -85,7 +85,7 @@
     C("example", ["Orange/Ericsson validation (Slide 107)", "Validation Orange/Ericsson (Slide 107)", "نتيجة تجربة Orange/Ericsson"], [
       "Slice A (Intelligent Transport / autonomous car control) was tuned for ultra-low latency. Slice B (Passenger entertainment) was tuned for high downlink throughput (smooth video and audio streaming). Both ran simultaneously on the same physical network without either slice stealing resources from the other.",
       "Tranche A (transport intelligent) : paramétrée pour une très faible latence. Tranche B (divertissement passagers) : paramétrée pour de forts débits descendants (vidéo/audio fluides). Les deux ont fonctionné simultanément sans interférence de ressources.",
-      "الشريحة الأولى للنقل الذكي مبرمجة لأقلّ زمن استجابة، والشريحة الثانية لترفيه الركّاب مبرمجة لصبّ نازل عالي (فيديو وصوت). الزوز خدمو في نفس الوقت بلا ما وحدة تاخذ موارد الأخرى."
+      "الشريحة <bdi dir=\"ltr\">(tranche)</bdi> الأولى للنقل الذكي مبرمجة لأقلّ زمن استجابة <bdi dir=\"ltr\">(latence)</bdi>، والشريحة الثانية لترفيه الركّاب مبرمجة لصبّ نازل عالي (فيديو وصوت). الزوز خدمو في نفس الوقت بلا ما وحدة تاخذ موارد الأخرى."
     ]),
     Q(["Quick check: Network Slicing and CUPS", "Vérification rapide : Network Slicing et CUPS", "تثبّت بسرعة: تقطيع الشبكة و CUPS"], [
       { q: ["Why does Network Slicing improve compute efficiency in the 5G Core (Slide 100)?", "Pourquoi le Network Slicing améliore-t-il l'efficacité de calcul du coeur 5G (Slide 100) ?", "علاش تقطيع الشبكة يحسّن استغلال طاقة الحساب في قلب 5G؟"],

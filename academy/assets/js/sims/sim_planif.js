@@ -41,7 +41,7 @@
     function draw() {
       spec.controls.forEach(function (c) { labels[c.k].innerHTML = ctx.tr(c.label); vals[c.k].textContent = (c.fmt ? c.fmt(state[c.k]) : state[c.k]); });
       btns.forEach(function (x) { x[0].innerHTML = ctx.tr(x[1]); });
-      rb.innerHTML = ctx.tr(L("Reset", "Réinitialiser", "رجّع كيف ما كان"));
+      rb.innerHTML = ctx.tr(L("Reset", "Réinitialiser", "رجّع كيف ما كان (Reset)"));
       var dpr = window.devicePixelRatio || 1, w = cv.clientWidth || 640, h = spec.h || 320;
       cv.width = w * dpr; cv.height = h * dpr;
       var g = cv.getContext("2d"); g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, w, h);
@@ -94,12 +94,12 @@
         var need = erlInvB(s.A, s.pb / 100), wait = s.A < s.N ? pC * s.tau / (s.N - s.A) : Infinity;
         var occ = s.A * (1 - pB) / s.N;
         var lines = [
-          [L("Blocking E_N(A)", "Blocage E_N(A)", "الحجب"), f2(pB * 100, 3) + " %"],
+          [L("Blocking E_N(A)", "Blocage E_N(A)", "الحجب (Blocage)"), f2(pB * 100, 3) + " %"],
           [L("Channels needed for target", "Canaux nécessaires pour la cible", "القنوات اللازمة للهدف"), String(need)],
-          [L("Carried traffic A(1 − E)", "Trafic écoulé A(1 − E)", "الحركة المسرّبة"), f2(s.A * (1 - pB), 2) + " E"],
-          [L("Occupancy per channel", "Taux d'occupation par canal", "نسبة انشغال القناة"), f2(occ * 100, 1) + " %"],
+          [L("Carried traffic A(1 − E)", "Trafic écoulé A(1 − E)", "الحركة المسرّبة (Trafic écoulé)"), f2(s.A * (1 - pB), 2) + " E"],
+          [L("Occupancy per channel", "Taux d'occupation par canal", "نسبة انشغال القناة (Taux d'occupation par canal)"), f2(occ * 100, 1) + " %"],
           [L("Erlang C: probability to wait", "Erlang C : probabilité d'attendre", "احتمال الانتظار"), s.A < s.N ? f2(pC * 100, 2) + " %" : "100 %"],
-          [L("Erlang C: mean wait", "Erlang C : attente moyenne", "معدّل الانتظار"), isFinite(wait) ? f2(wait, 2) + " s" : ctxTr(L("unstable queue (A ≥ N)", "file instable (A ≥ N)", "طابور ما يوقفش"))]
+          [L("Erlang C: mean wait", "Erlang C : attente moyenne", "معدّل الانتظار (Attente moyenne)"), isFinite(wait) ? f2(wait, 2) + " s" : ctxTr(L("unstable queue (A ≥ N)", "file instable (A ≥ N)", "طابور ما يوقفش (File instable)"))]
         ];
         function ctxTr(v) { return SHSimsTr(v); }
         return { html: lines.map(function (r) { return SHSimsTr(r[0]) + ": <b dir=\"ltr\">" + r[1] + "</b>"; }).join("<br>") };
@@ -130,7 +130,7 @@
         { k: "i", v: 2, min: 0, max: 4, label: L("Shift i", "Décalage i", "الإزاحة " + B("i")) },
         { k: "j", v: 1, min: 0, max: 4, label: L("Shift j", "Décalage j", "الإزاحة " + B("j")) },
         { k: "R", v: 500, min: 100, max: 3000, step: 50, label: L("Cell radius R (m)", "Rayon R (m)", "الشعاع " + B("R")) },
-        { k: "Nc", v: 63, min: 12, max: 124, label: L("Available carriers", "Porteuses disponibles", "الحوامل المتوفّرة") }
+        { k: "Nc", v: 63, min: 12, max: 124, label: L("Available carriers", "Porteuses disponibles", "الحوامل المتوفّرة (Porteuses disponibles)") }
       ],
       presets: [
         { label: L("Normal: K = 7", "Normal : K = 7", "عادي: " + B("K = 7")), set: { i: 2, j: 1 } },
@@ -154,10 +154,10 @@
         var D = Math.sqrt(3 * K) * s.R, per = Math.floor(s.Nc / K);
         var q6 = Math.sqrt(3 * K), ci4 = 1 / (6 * Math.pow(q6 - 1, -4));
         return { html: [
-          SHSimsTr(L("Cluster size", "Taille du motif", "حجم الموتيف")) + ": <b dir=\"ltr\">K = " + i + "² + " + i + "·" + j + " + " + j + "² = " + K + "</b>",
-          SHSimsTr(L("Reuse distance", "Distance de réutilisation", "مسافة الإعادة")) + ": <b dir=\"ltr\">D = √(3K)·R = " + f2(D / 1000, 3) + " km (q = D/R = " + f2(q6, 2) + ")</b>",
-          SHSimsTr(L("Carriers per cell", "Porteuses par cellule", "الحوامل في الخلية")) + ": <b dir=\"ltr\">" + s.Nc + " / " + K + " = " + per + "</b>",
-          SHSimsTr(L("C/I, first ring, α = 4", "C/I, première couronne, α = 4", "النسبة C/I مع الحلقة الأولى")) + ": <b dir=\"ltr\">" + f2(10 * Math.log10(ci4), 1) + " dB</b>",
+          SHSimsTr(L("Cluster size", "Taille du motif", "حجم الموتيف (Taille du motif)")) + ": <b dir=\"ltr\">K = " + i + "² + " + i + "·" + j + " + " + j + "² = " + K + "</b>",
+          SHSimsTr(L("Reuse distance", "Distance de réutilisation", "مسافة الإعادة (Distance de réutilisation)")) + ": <b dir=\"ltr\">D = √(3K)·R = " + f2(D / 1000, 3) + " km (q = D/R = " + f2(q6, 2) + ")</b>",
+          SHSimsTr(L("Carriers per cell", "Porteuses par cellule", "الحوامل في الخلية (Porteuses par cellule)")) + ": <b dir=\"ltr\">" + s.Nc + " / " + K + " = " + per + "</b>",
+          SHSimsTr(L("C/I, first ring, α = 4", "C/I, première couronne, α = 4", "النسبة C/I مع الحلقة الأولى (Première couronne)")) + ": <b dir=\"ltr\">" + f2(10 * Math.log10(ci4), 1) + " dB</b>",
           SHSimsTr(L("Red segment: from a cell to its co-channel cell (i steps then j steps after a 60° turn).", "Segment rouge : d'une cellule à sa co-cellule (i pas puis j pas après un virage de 60°).", "الخطّ الأحمر من خلية للخلية اللي عندها نفس التردّد."))
         ].join("<br>") };
       }
@@ -172,7 +172,7 @@
       controls: [
         { k: "alpha", v: 4, min: 2, max: 5, step: 0.1, label: L("Path loss exponent α", "Indice du milieu α", "معامل الوسط " + B("α")) },
         { k: "th", v: 9, min: 3, max: 20, step: 0.5, label: L("Required C/I (dB)", "C/I requis (dB)", "النسبة المطلوبة " + B("C/I")) },
-        { k: "rings", v: 1, min: 1, max: 2, step: 1, label: L("Interfering rings", "Couronnes de brouilleurs", "حلقات المشوّشين") }
+        { k: "rings", v: 1, min: 1, max: 2, step: 1, label: L("Interfering rings", "Couronnes de brouilleurs", "حلقات المشوّشين (Couronnes de brouilleurs)") }
       ],
       presets: [
         { label: L("Normal: GSM 9 dB", "Normal : GSM 9 dB", "عادي: " + B("GSM 9 dB")), set: { alpha: 4, th: 9, rings: 1 } },
@@ -194,7 +194,7 @@
         });
         g.strokeStyle = COL.orange; g.setLineDash([6, 4]); g.beginPath(); g.moveTo(x0, Y(s.th)); g.lineTo(x1, Y(s.th)); g.stroke(); g.setLineDash([]);
         return { html: [
-          SHSimsTr(L("Smallest cluster meeting the threshold", "Plus petit motif respectant le seuil", "أصغر موتيف يحقّق العتبة")) + ": <b dir=\"ltr\">" + (best === null ? "none" : "K = " + best) + "</b>",
+          SHSimsTr(L("Smallest cluster meeting the threshold", "Plus petit motif respectant le seuil", "أصغر موتيف يحقّق العتبة (Seuil)")) + ": <b dir=\"ltr\">" + (best === null ? "none" : "K = " + best) + "</b>",
           SHSimsTr(L("C/I for K = 7", "C/I pour K = 7", "النسبة C/I لـ K = 7")) + ": <b dir=\"ltr\">" + f2(ci(7), 2) + " dB</b>",
           SHSimsTr(L("Formula: C/I = 1 / [6(q − 1)^−α (+ 12(√3 q − 1)^−α)], q = √(3K).", "Formule : C/I = 1 / [6(q − 1)^−α (+ 12(√3 q − 1)^−α)], q = √(3K).", "القانون: " + B("C/I = 1 / [6(q − 1)^−α + 12(√3q − 1)^−α]")))
         ].join("<br>") };
@@ -213,15 +213,15 @@
         { k: "Lf", v: 3, min: 0, max: 6, step: 0.5, label: L("BTS feeder loss Lf (dB)", "Perte câble Lf (dB)", "خسارة الكابل " + B("Lf")) },
         { k: "Ga", v: 14, min: 0, max: 21, step: 0.5, label: L("BTS antenna gain Ga (dBi)", "Gain antenne BTS Ga (dBi)", "ربح هوائي المحطّة " + B("Ga")) },
         { k: "Gd", v: 5, min: 0, max: 6, step: 0.5, label: L("BTS diversity gain Gd (dB)", "Gain de diversité Gd (dB)", "ربح التنوّع " + B("Gd")) },
-        { k: "Gm", v: 0, min: -4, max: 3, step: 0.5, label: L("MS antenna gain (dBi)", "Gain antenne MS (dBi)", "ربح هوائي التليفون") },
-        { k: "SB", v: -104, min: -112, max: -95, step: 0.5, label: L("BTS sensitivity (dBm)", "Sensibilité BTS (dBm)", "حساسية المحطّة") },
-        { k: "SM", v: -102, min: -110, max: -95, step: 0.5, label: L("MS sensitivity (dBm)", "Sensibilité MS (dBm)", "حساسية التليفون") },
-        { k: "M", v: 0, min: 0, max: 10, step: 0.5, label: L("Common margin (fading/interference, dB)", "Marge commune (fading/interférences, dB)", "الهامش المشترك") }
+        { k: "Gm", v: 0, min: -4, max: 3, step: 0.5, label: L("MS antenna gain (dBi)", "Gain antenne MS (dBi)", "ربح هوائي التليفون (Gain antenne MS)") },
+        { k: "SB", v: -104, min: -112, max: -95, step: 0.5, label: L("BTS sensitivity (dBm)", "Sensibilité BTS (dBm)", "حساسية المحطّة (Sensibilité BTS)") },
+        { k: "SM", v: -102, min: -110, max: -95, step: 0.5, label: L("MS sensitivity (dBm)", "Sensibilité MS (dBm)", "حساسية التليفون (Sensibilité MS)") },
+        { k: "M", v: 0, min: 0, max: 10, step: 0.5, label: L("Common margin (fading/interference, dB)", "Marge commune (fading/interférences, dB)", "الهامش المشترك (Marge commune)") }
       ],
       presets: [
         { label: L("Normal: TD2 Ex2 case PIRE 33", "Normal : TD2 Ex2 cas PIRE 33", "عادي: " + B("TD2")), set: { PeB: 39, PeM: 33, Lc: 0, Lf: 3, Ga: 14, Gd: 5, Gm: 0, SB: -104, SM: -103, M: 0 } },
         { label: L("Edge: MS PIRE 30 (3 dB gap)", "Limite : PIRE MS 30 (écart 3 dB)", "حدّ: فرق 3 " + B("dB")), set: { PeB: 39, PeM: 30, Lc: 0, Lf: 3, Ga: 14, Gd: 5, Gm: 0, SB: -104, SM: -103, M: 0 } },
-        { label: L("Failure: BTS far too strong", "Défaillance : BTS bien trop forte", "انهيار: المحطّة قويّة برشا"), set: { PeB: 47, PeM: 30, Lc: 0, Lf: 0, Ga: 18, Gd: 0, Gm: -4, SB: -104, SM: -102, M: 0 } }
+        { label: L("Failure: BTS far too strong", "Défaillance : BTS bien trop forte", "انهيار (Défaillance): المحطّة قويّة برشا"), set: { PeB: 47, PeM: 30, Lc: 0, Lf: 0, Ga: 18, Gd: 0, Gm: -4, SB: -104, SM: -102, M: 0 } }
       ],
       draw: function (g, w, h, s) {
         var pireD = s.PeB - s.Lc - s.Lf + s.Ga, eM = s.SM + s.M - s.Gm, lpD = pireD - eM;
@@ -238,7 +238,7 @@
         return { html: [
           "DL: <b dir=\"ltr\">PIRE = " + f2(pireD, 2) + " dBm, E = " + f2(eM, 2) + " dBm, Lp = " + f2(lpD, 2) + " dB</b>",
           "UL: <b dir=\"ltr\">PIRE = " + f2(pireU, 2) + " dBm, E = " + f2(eB, 2) + " dBm, Lp = " + f2(lpU, 2) + " dB</b>",
-          SHSimsTr(L("Verdict", "Verdict", "النتيجة")) + ": <b>" + SHSimsTr(verdict) + "</b>; " + SHSimsTr(d > 0 ? L("the uplink limits the cell", "la liaison montante limite la cellule", "الاتجاه الطالع هو اللي يحدّد") : L("the downlink limits the cell", "la liaison descendante limite la cellule", "الاتجاه النازل هو اللي يحدّد")),
+          SHSimsTr(L("Verdict", "Verdict", "النتيجة")) + ": <b>" + SHSimsTr(verdict) + "</b>; " + SHSimsTr(d > 0 ? L("the uplink limits the cell", "la liaison montante limite la cellule", "الاتجاه الطالع (Liaison montante) هو اللي يحدّد") : L("the downlink limits the cell", "la liaison descendante limite la cellule", "الاتجاه النازل (Liaison descendante) هو اللي يحدّد")),
           SHSimsTr(L("Radius with L = 137 + 35.2 log10(R)", "Rayon avec L = 137 + 35,2 log10(R)", "الشعاع بالقانون " + B("L = 137 + 35.2 log10 R"))) + ": <b dir=\"ltr\">R = " + f2(R, 2) + " km</b>"
         ].join("<br>") };
       }
@@ -284,7 +284,7 @@
         for (var f2_ = 0; f2_ < T; f2_++) g.fillText(String(f2_ + 1), x0 + f2_ * cw + 4, y0 + rows.length * rh + 14);
         return { html: [
           SHSimsTr(L("Cells show the MALIST index used at each frame: index = (s − 1 + MAIO) mod N.", "Chaque case montre l'index MALIST utilisé à chaque trame : index = (s − 1 + MAIO) mod N.", "كل خانة فيها الرقم في القائمة: " + B("(s − 1 + MAIO) mod N"))),
-          SHSimsTr(L("Co-channel collisions (red)", "Collisions co-canal (rouge)", "تصادمات نفس القناة")) + ": <b dir=\"ltr\">" + coll + "</b>; " + SHSimsTr(L("adjacent-channel hits (yellow)", "voisinages en canal adjacent (jaune)", "قنوات مجاورة")) + ": <b dir=\"ltr\">" + adj + "</b>",
+          SHSimsTr(L("Co-channel collisions (red)", "Collisions co-canal (rouge)", "تصادمات نفس القناة (Collisions co-canal)")) + ": <b dir=\"ltr\">" + coll + "</b>; " + SHSimsTr(L("adjacent-channel hits (yellow)", "voisinages en canal adjacent (jaune)", "قنوات مجاورة (Canal adjacent)")) + ": <b dir=\"ltr\">" + adj + "</b>",
           SHSimsTr(L("Largest MAIO", "Plus grand MAIO", "أكبر " + B("MAIO"))) + ": <b dir=\"ltr\">" + maxMaio + "</b> (" + SHSimsTr(L("must be at most N − 1; the sim wraps it modulo N", "doit être au plus N − 1 ; le simulateur le ramène modulo N", "لازم ما يفوتش " + B("N − 1"))) + ")"
         ].join("<br>") };
       }
