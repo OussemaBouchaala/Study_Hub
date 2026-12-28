@@ -1,6 +1,7 @@
 """Gemini workers: generate images and narration audio for the academy, several jobs in parallel.
 
-The API key is read from C:/Users/LeMonde/Desktop/Study_Hub_secrets/gemini.key (outside the repo). It is never printed.
+API keys are read from C:/Users/LeMonde/Desktop/Study_Hub_secrets/ (gemini.key and gemini_keys.txt, one per line),
+outside the repo. They are never printed. Jobs rotate over the keys; a key that hits its quota (429) is skipped.
 
 Usage
   python gemini_workers.py models                       list the models this key can use (pick image + TTS models)
@@ -17,7 +18,7 @@ Each finished task is logged in scripts/gemini_done.json so a rerun skips it.
 import base64, concurrent.futures as cf, io, json, os, struct, sys, threading, time, urllib.request, urllib.error
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-KEY_FILE = "C:/Users/LeMonde/Desktop/Study_Hub_secrets/gemini.key"
+SECRETS = "C:/Users/LeMonde/Desktop/Study_Hub_secrets"
 API = "https://generativelanguage.googleapis.com/v1beta"
 IMAGE_MODEL = os.environ.get("SH_IMAGE_MODEL", "gemini-3.1-flash-image")
 TTS_MODEL = os.environ.get("SH_TTS_MODEL", "gemini-3.8-flash-tts")
@@ -26,24 +27,45 @@ DONE = os.path.join(ROOT, "scripts", "gemini_done.json")
 lock = threading.Lock()
 
 
-def key():
-    with open(KEY_FILE, encoding="utf-8") as f:
-        return f.read().strip()
+def load_keys():
+    ks = []
+    for name in ("gemini.key", "gemini_keys.txt"):
+        fp = os.path.join(SECRETS, name)
+        if os.path.exists(fp):
+            ks += [l.strip() for l in open(fp, encoding="utf-8") if l.strip() and l.strip() not in ks]
+    return ks
+
+
+KEYS = load_keys()
+_next = [0]
+_dead = set()
+
+
+def pick_key():
+    with lock:
+        live = [k for k in KEYS if k not in _dead] or KEYS
+        k = live[_next[0] % len(live)]
+        _next[0] += 1
+        return k
 
 
 def call(path, payload=None):
     url = f"{API}/{path}"
     data = json.dumps(payload).encode() if payload is not None else None
-    req = urllib.request.Request(url, data=data, headers={"Content-Type": "application/json", "x-goog-api-key": key()})
-    for attempt in range(5):
+    for attempt in range(6):
+        k = pick_key()
+        req = urllib.request.Request(url, data=data, headers={"Content-Type": "application/json", "x-goog-api-key": k})
         try:
             with urllib.request.urlopen(req, timeout=180) as r:
                 return json.loads(r.read())
         except urllib.error.HTTPError as e:
-            body = e.read().decode("utf-8", "replace")[:300]
-            if e.code in (429, 500, 503) and attempt < 4:
-                time.sleep(8 * (attempt + 1)); continue
-            raise RuntimeError(f"HTTP {e.code}: {body}")
+            body = e.read().decode("utf-8", "replace")[:3000]
+            if e.code == 429 and "PerDay" in body:
+                with lock:
+                    _dead.add(k)          # daily quota used up on this key: stop using it
+            if e.code in (429, 500, 503) and attempt < 5:
+                time.sleep(4 * (attempt + 1)); continue
+            raise RuntimeError(f"HTTP {e.code}: {body[:300]}")
 
 
 def models():
