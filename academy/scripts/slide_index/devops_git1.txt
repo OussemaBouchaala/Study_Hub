@@ -1,0 +1,3 @@
+# Initiation à Git et GitHub dans le contexte de DevOps v2 (1).pdf  (2 pages)  -> assets/img/cours/devops/git1/pNNN_k.webp
+p001_1.webp | Git et GitHub Dans un Contexte DevOps Partie 1 - Initiation 1. Introduction: Ce TP a pour objectif de vous initier aux concepts de base de Git et GitHub, essentiels pour les ingénieurs DevOps. Vous allez apprendre à utiliser Git pour gérer efficacement les versions de votre code, ainsi qu'à utiliser
+p002_1.webp | 2. Cliquez sur le bouton "New" pour créer un nouveau repository. 3. Donnez un nom à votre repository, choisissez les options de visibilité souhaitées et créez-le. 4. Suivez les instructions de GitHub pour ajouter un repository distant à votre repository local. 5. Utilisez la commande `git remote -v`

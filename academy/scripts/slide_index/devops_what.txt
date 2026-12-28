@@ -1,0 +1,21 @@
+# What is DevOps_ A Deep Dive into Principles, Practices, and Roles.pdf  (15 pages)  -> assets/img/cours/devops/what/pNNN_k.webp
+p001_1.webp | What is DevOps? A Deep Dive into Principles, Practices, and Roles Understanding the Intersection of Development and Operations
+p002_1.webp | traditional software release process. To truly understand DevOps, we must first look at the process it aims to improve: delivering an application from an idea to the end user.
+p002_2.webp | 
+p003_1.webp | The Traditional Application Release Process The core goal is always the same: create an application and deliver it to end users. This journey involves several key stages. 1 1. Idea & Coding Define the application's features and write the initial code. 2 2. Testing Ensure the coded application works 
+p004_1.webp | The Journey Doesn't End at Launch After the initial launch, the work continues in a constant cycle of monitoring, maintenance, and improvement. Post-Launch Activities Monitor if the application is running fine. Identify and fix bugs missed during testing. Ensure the application can handle high user 
+p005_1.webp | 
+p006_1.webp | Challenge 1: The 'Wall of Confusion' The biggest roadblock is the miscommunication and lack of collaboration between development and operations teams, who traditionally work in separate silos. Developers Responsible for coding. Often code without considering how or where the application will be depl
+p007_1.webp | 
+p007_2.webp | 
+p008_1.webp | Slow and Inefficient Manual work is time-consuming and creates bottlenecks.
+p008_2.webp | Error-Prone Human error can easily introduce bugs and issues into production.
+p008_3.webp | Poor Knowledge Sharing Knowledge is siloed with individuals and relies on often- outdated documentation.
+p008_4.webp | Hard to Recover Replicating a server's exact state after a failure is nearly impossible.
+p009_1.webp | The DevOps Solution: Breaking Down Barriers DevOps aims to remove these roadblocks by defining a combination of cultural philosophies, practices, and tools. Foster better communication and collaboration between teams. Create fully automated, streamlined processes for release cycles. Remove manual, i
+p010_1.webp | While DevOps began as a high-level philosophy, it has evolved into a concrete role: the DevOps Engineer. This person is responsible for creating, automating, and maintaining the streamlined release process, effectively bridging the gap between development and operations.
+p011_1.webp | The Heart of DevOps: The CI/CD Pipeline The central responsibility of a DevOps engineer is to build and manage the Continuous Integration and Continuous Delivery (CI/CD) pipeline. This automates the entire process from code commit to deployment. 1. Code Developer commits code to a Git repository. 2.
+p012_1.webp | The DevOps Engineer's Toolkit A DevOps engineer uses a wide range of tools and technologies to build and manage this automated ecosystem. You typically need to learn one popular tool from each category. Foundations Linux & CLI Networking Basics Scripting (Python, Bash) Automation & Cloud CI/CD Tools
+p013_1.webp | Where Does SRE Fit In? Site Reliability Engineering (SRE) is a discipline that provides a specific, prescriptive implementation of DevOps principles. It answers the 'how' to DevOps' 'what'. Shared goal: Release high-quality code fast by balancing speed with stability. DevOps: A broader, high-level c
+p014_1.webp | DevOps vs. SRE: Two Sides of the Same Coin In practice, DevOps and SRE are seen as complementary, with slightly different focuses that work together. DevOps Focus Emphasizes the speed of delivery. Concentrates on the CI/CD pipeline and workflow automation. SRE Focus Emphasizes reliability and stabil
+p015_1.webp | Key Takeaways DevOps is a culture and practice designed to shorten the software development lifecycle by removing friction between teams. It solves the core challenges of miscommunication, conflicting goals, and slow manual processes. The heart of DevOps in practice is the automated CI/CD pipeline, 

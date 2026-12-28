@@ -1,0 +1,87 @@
+# ri3_k8s_101.pdf  (51 pages)  -> assets/img/cours/devops/k8s101/pNNN_k.webp
+p001_1.webp | Centre de Calcul de l’Institut National de Physique Nucléaire et de Physique des Particules
+p002_1.webp | ➜Ressources ➜Intégration Pour aller plus loin
+p002_2.webp | Some random office space
+p003_1.webp | Centre de Calcul de l’Institut National de Physique Nucléaire et de Physique des Particules
+p003_2.webp | 
+p003_3.webp | I - Conteneurs neuf avec du vieux
+p004_1.webp | • On n’a pas de système d’exploitation invité • On utilise directement le kernel de l’hôte C’est juste un processus 
+p004_2.webp | 
+p004_3.webp | 
+p005_1.webp | 19/02/2020 Introduction à Kubernetes Quelques fonctionnalités présentes dans le kernel • Cgroups: qu’est-ce que mon processus peut consommer ? • Namespaces: qu’est-ce que mon processus peut voir et donc faire? Et tout un tas d’autres choses: • Capabilities: gestion fine des permissions • SELinux/App
+p006_1.webp | 
+p006_2.webp | 
+p006_3.webp | © Sascha Grunert
+p007_1.webp | Centre de Calcul de l’Institut National de Physique Nucléaire et de Physique des Particules
+p007_2.webp | 
+p007_3.webp | Kubernetes rincipes de base
+p008_1.webp | Automatisation du cycle ➜Déploiement ➜Configuration ➜Dimensionnement
+p009_1.webp | 
+p009_2.webp | 
+p009_3.webp | 
+p010_1.webp | 
+p010_2.webp | 
+p010_3.webp | 
+p010_4.webp | 
+p010_5.webp | 
+p011_1.webp | 
+p011_2.webp | 
+p011_3.webp | « Managed » ou pas … Google Amazon Microsoft IBM Redhat VMWare HP …
+p012_1.webp | apiVersion: "v1" kind: "PersistentVolumeClaim" metadata: name: "prometheus-data" spec: accessModes: - "ReadWriteOnce" resources: requests: storage: 5Gi storageClassName: regular
+p012_2.webp | 
+p013_1.webp | Introduction à Kubernetes $ kubectl explain pod.spec KIND: Pod VERSION: v1 RESOURCE: spec <Object> DESCRIPTION: Specification of the desired behavior of the pod. More info: https://git.k8s.io/community/contributors/devel/api-conventions.md#spec-and-status PodSpec is a description of a pod. FIELDS: a
+p014_1.webp | Centre de Calcul de l’Institut National de Physique Nucléaire et de Physique des Particules
+p014_2.webp | 
+p014_3.webp | Kubernetes Ressources
+p015_1.webp | 9/02/2020 Introductio $ cat web3.yaml apiVersion: extensions/v1beta1 kind: Deployment metadata: labels: app: web3 name: web3 spec: selector: matchLabels: app: web3 template: metadata: labels: app: web3 spec: containers: - image: nginx name: web3 $ kubectl create -f web3.yaml
+p015_2.webp | $ kubectl get deploy NAME READY UP-TO-DATE AVAILABLE AGE web 1/1 1 1 2m web2 1/1 1 1 2m web3 1/1 1 1 2m Quelques différences: • Labels associés (ie. « run » vs « app ») • Noms de ressources • Valeurs par défaut
+p016_1.webp | 
+p017_1.webp | 
+p018_1.webp | 
+p019_1.webp | 
+p020_1.webp | 
+p021_1.webp | 
+p022_1.webp | 
+p023_1.webp | 
+p024_1.webp | 
+p025_1.webp | 
+p026_1.webp | 
+p027_1.webp | 
+p028_1.webp | 
+p029_1.webp | 
+p030_1.webp | 
+p031_1.webp | 
+p032_1.webp | 
+p033_1.webp | 
+p034_1.webp | 
+p035_1.webp | $ kubectl scale --replicas=3 deploy/web deployment.extensions/web scaled $ kubectl get deploy -l run=web NAME READY UP-TO-DATE AVAILABLE AGE web 3/3 3 3 3d5h $ kubectl get pods -l run=web NAME READY STATUS RESTARTS AGE web-59765d756f-chfpq 1/1 Running 0 29s web-59765d756f-tw2c4 1/1 Running 0 3d5h we
+p036_1.webp | $ kubectl patch deploy/web \ -p '{"spec":{"template":{"spec":{"containers":[{"name":"web","image":"nginx:latest"}]}}}}' deployment.extensions/web patched $ kubectl get deploy -l run=web NAME READY UP-TO-DATE AVAILABLE AGE web 3/3 1 3 3d5h $ kubectl get rs –l run=web NAME DESIRED CURRENT READY AGE we
+p037_1.webp | Le deployment définit la stratégie de déploiement $ k get deploy/web -o yaml apiVersion: extensions/v1beta1 kind: Deployment metadata: labels: run: web name: web spec: […] strategy: rollingUpdate: maxSurge: 25% maxUnavailable: 25% type: RollingUpdate template: […] RollingUpdate On attend que tuer n
+p037_2.webp | opérationnel avant de
+p038_1.webp | $ kubectl expose deployment web --port 8443 service/web exposed $ kubectl get svc NAME TYPE CLUSTER-IP EXTERNAL-IP PORT(S) AGE web ClusterIP 10.97.246.71 <none> 8443/TCP 3s
+p039_1.webp | KubeProxy est capable de mettre en place quelques règles iptables pour ça (SNAT FTW!) • Bien pour débuguer $ kubectl proxy --port=8080
+p039_2.webp | 
+p040_1.webp | nœud du cluster Forward des trames depuis n’importe quel nœud vers le service
+p040_2.webp | 
+p040_3.webp | C’est simple et ça marche • Mais ça reste du NAT • Il faut utiliser un port >
+p040_4.webp | 
+p041_1.webp | 19/02/2020 Introduction à Kubernetes Le plus logique et efficace • Comme une VIP classique • Supporte tous les protocoles, tous les ports • Aussi performant que l’implémentation utilisée • Nécessite un service de loadbalancer (LBaaS) Mais aussi le plus couteux: • Un service = une adresse IP • LBaaS 
+p042_1.webp | • Je suis un hacker, je veux faire de l’UDP sur un port chelou ! Attention, Ingress n’est pas un type de service ;)
+p042_2.webp | 
+p042_3.webp | 
+p042_4.webp | © Ahmet Alp Balkan
+p043_1.webp | Centre de Calcul de l’Institut National de Physique Nucléaire et de Physique des Particules
+p043_2.webp | 
+p043_3.webp | Kubernetes Intégration
+p044_1.webp | Dans un volume ! • Non, c’est local au nœud :/ Système de stockage externe au cluster • PersistentVolumeClaim: j’ai besoin de tant • PersistentVolume: je peux stocker tant PV + PVC = stockage pour le pod
+p044_2.webp | 
+p045_1.webp | 19/02/2020 Introduction à Kubernetes 45 Les images de conteneurs doivent être le plus générique possible • Que faire des éléments de configuration ? • Que faire des secrets (mots de passe, clés, certificats, etc) ? ConfigMap pour le premier et Secret pour le second. • Stocké dans etcd (et chiffré po
+p046_1.webp | C’est bien mais ça scale pas très bien tout • Centralisation des logs $ kubectl logs -f pod/web-59765d756f-chfpq
+p046_2.webp | 
+p047_1.webp | 19/02/2020 Introduction à Kubernetes 47 Plusieurs niveaux de sécurité: Utilisateur (AAI): • Role Based Access Control (RBAC) • IdentityProvider • ServiceAccount Conteneur: • NetworkPolicy (iptables, netfilter …) • PodSecurityPolicy (capabilities, SELinux, AppArmor …) Images: • Private registries 
+p048_1.webp (duplicate, skipped) | Centre de Calcul de l’Institut National de Physique Nucléaire et de Physique des Particules
+p048_2.webp | 
+p048_3.webp | plus loin… Au boulot!
+p049_1.webp | 19/02/2020 Introduction à Kubernetes 49 Le site officiel https://kubernetes.io est la référence incontournable. Pour commencer: Minikube, un cluster « single node all-in-one » • Sur son laptop (Linux, MacOS, Win10: pas d’excuse) • Sur une machine physique ou virtuelle • Dans le cloud (GKE, AKS, EKS 
+p050_1.webp | 19/02/2020 Introduction à Kubernetes 50 • Advanced deployment schemes • Templates (ie. Helm charts) • Sidecar containers • CI/CD • Ingress/Egress • Storage classes • Network policies • Custom resource definitions • Operator framework • Service meshes • … Certains de ces éléments seront abordés aujou
+p051_1.webp | 19/02/2020 Introduction à Kubernetes The end 51

@@ -1,0 +1,3 @@
+# Introduction à Docker Dans un Contexte DevOps (1).pdf  (2 pages)  -> assets/img/cours/devops/docker/pNNN_k.webp
+p001_1.webp | Introduction à Docker Dans un Contexte DevOps 1. Introduction : L'objectif de ce TP est de fournir une introduction pratique à Docker pour les débutants en ingénierie DevOps. Docker est une technologie populaire utilisée pour la conteneurisation des applications, offrant une approche portable et eff
+p002_1.webp | - Tester l’Application SpringBoot Fournie et vérifier qu’elle accède à la Base Correctement en utilisant JUnit et Postman. 6. Containerisation de l’Application - Lancer un container avec l’image officielle mongo - Lancer le container de l’appication SpringBoot founie et vérifier qu’ils communiquent 

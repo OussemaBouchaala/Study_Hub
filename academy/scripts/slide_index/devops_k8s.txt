@@ -1,0 +1,3 @@
+# Kubernetes dans un Contexte DevOps.pdf  (2 pages)  -> assets/img/cours/devops/k8s/pNNN_k.webp
+p001_1.webp | Kubernetes dans un Contexte DevOps Objectif général : Ce TP vise à familiariser les ingénieurs DevOps avec Kubernetes en leur permettant de mettre en pratique divers concepts et fonctionnalités de Kubernetes, allant du niveau débutant à avancé. Les participants seront amenés à déployer, gérer et met
+p002_1.webp | - Vérifiez que l'application peut être accessible depuis l'extérieur du cluster en utilisant l'adresse IP attribuée. 6. Gestion des mises à jour : - Mettez à jour l'image de conteneur utilisée par l'application. - Vérifiez que la nouvelle version de l'application est correctement déployée sans inter
