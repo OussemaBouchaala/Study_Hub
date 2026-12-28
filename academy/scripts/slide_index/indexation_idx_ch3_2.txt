@@ -1,0 +1,70 @@
+# Chap3-2 - Description locale.pdf  (46 pages)  -> assets/img/cours/indexation/idx_ch3_2/pNNN_k.webp
+p001_1.webp | 1
+p002_1.webp | Chapitre 3 - 2 Description locale 2 2
+p003_1.webp | 
+p004_1.webp | 
+p004_2.webp | 
+p005_1.webp | 
+p005_2.webp | 
+p006_1.webp | Solution Description par le contenu de zones de l’image (régions, points d’intérêts) partition de l'image en régions significatives en se basant sur la segmentation extraction de points d'intérêt sans segmentation • Extraction de primitives invariants à de nombreuses transformations géométriques 
+p007_1.webp | 
+p008_1.webp |  Objectif o Extraction de zones saillantes exhibant les structures dominantes de l’image o Les zones obtenues sont proposées comme requête à l’utilisateur  Principe o Segmentation de l’image en régions (choisir une méthode de segmentation) o Pour être discriminantes, ces régions doivent présenter 
+p009_1.webp | Images originales Images segmentées Couleurs dominantes
+p010_1.webp | Défis: • Segmenter automatiquement un grand nombre d’images • Choix d’une méthode de segmentation qui soit valide pour toutes les images de la base. • Réaliser une segmentation qui corresponde précisément aux objets que l'on souhaitera reconnaître • La sémantique 10 Description de l’image par un ens
+p011_1.webp | 
+p012_1.webp | 
+p012_2.webp | 
+p012_3.webp | 
+p013_1.webp | Principe 1. A partir des niveaux de gris de l’image, trouver un opérateur qui est maximal aux points d’intérêt Avantages: • Sources d’informations plus fiable que les contours car plus de contraintes sur la fonction d’intensité. • Robuste aux changements affines, de point de vue, et au changement d'
+p014_1.webp | 
+p014_2.webp | 
+p014_3.webp | 
+p015_1.webp | 
+p016_1.webp | 
+p016_2.webp | 
+p016_3.webp | 
+p017_1.webp | 17 Approche Locale par points d’intérêts Détecteur de Harris - Stephens  Moravec
+p018_1.webp |  Harris Le détecteur de Harris-Stephens est une amélioration du détecteur de Moravec. 18 Approche Locale par points d’intérêts Détecteur de Harris - Stephens
+p019_1.webp | 
+p020_1.webp | 
+p021_1.webp | 
+p021_2.webp | 
+p022_1.webp | 22 Approche Locale par points d’intérêts Détecteur de Harris - Stephens  Harris
+p023_1.webp | 
+p023_2.webp | 
+p024_1.webp | Invariance à la rotation ►l’ellipse tourne ►mais la forme reste identique ►les valeurs propres restent identiques
+p025_1.webp | 
+p025_2.webp | 
+p026_1.webp | 
+p026_2.webp | Les points sélectionnés par SIFT sont les maxima et les minima locaux de la fonction Lk(x,y), à la fois dans l’échelle courante et dans les échelles adjacentes (voir ci-contre).
+p027_1.webp | 27 3. Localisation des points d'intérêt Les points d'intérêts font partie des extrema locaux de l'ensemble des DoG. Pour les trouver, on compare chaque pixel d'une DoG à ses 8 voisins, mais également à ses 9 voisins dans les DoG au-dessus et en-dessous : Si la valeur du pixel est inférieure ou supér
+p028_1.webp | Qu’est qu’un bon descripteur ►invariant ►discriminant ►compact Types de descripteurs • Descripteurs basiques
+p028_2.webp | 
+p029_1.webp | 
+p029_2.webp | 
+p030_1.webp | 
+p031_1.webp | • Invariants différentiels Les invariants différentiels de Hilbert ( Invariants obtenus à l’ordre 3) : 31 Approche Locale par points d’intérêts Descripteurs locaux
+p032_1.webp | 
+p032_2.webp | 
+p033_1.webp | 
+p033_2.webp | 
+p034_1.webp | Description de la région autour des points d'intérêt : • Sélectionner une région carré autour du point d’intérêt ( 8x8, 16x16 pixels) • Calculer l’amplitude du gradient et l’orientation en chaque point de la région, • Diviser en blocs de taille 4x4 et calculer l’histogramme d’orientation pour chaque
+p035_1.webp | 
+p035_2.webp | 
+p035_3.webp | points distinctifs 3. Extraire et normaliser région 2. Définir une région autour de chaque point
+p036_1.webp | 36 Approche Locale par points d’intérêts Comparaison de descripteurs
+p037_1.webp | 37 • Avoir un outil quantitatif pour répondre à la question Est-ce que deux entités X et Y se ressemblent ? • Lorsqu’on désire comparer des entités, on cherche à obtenir un scalaire indiquant la proximité de ces entités • Une distance d sur un ensemble E est une application de E x E dans R+ vérifian
+p038_1.webp | 38 x = (x1,…,xi,…,xn) dans Rn • Distance Euclidienne (ou distance L2) • Distance de Manhattan (ou distance L1) • Distance de Minkowski (ou p-distance) • Distance de Tchebychev ou distance ∞ Approche Locale par points d’intérêts Comparaison de descripteurs
+p039_1.webp |  Avantages 1. Recherche de parties d’images ou d’objets (élimination de l’arrière plan) 2. Description plus précise 3. Sélection dynamique de la requête (partielle) 4. Robuste à la plupart des transformations de l’image, aux occultations  Inconvénients • Couteuse en temps de recherche • souvent la
+p040_1.webp | 40 1. Évaluation directe avec les utilisateurs • Coûteuse • Complexe à mettre en place 2. Évaluation à partir d’une vérité-terrain • En général, la base est partitionnée en classes de même effectif, mutuellement exclusives • Notations : N images, C classes, m (= N/C) images par classe • Mesures de p
+p041_1.webp | 41 On teste les résultats d’un système par rapport aux réponses idéales attendues. Les critères essentiels sont: le rappel: capacité du système à fournir en réponse tous les documents pertinents la précision: capacité du système à ne fournir que les documents pertinents en réponse Evaluation des s
+p042_1.webp | 
+p043_1.webp | 43 Evaluation des systèmes CBIR
+p044_1.webp | 
+p044_2.webp | 
+p044_3.webp | 
+p044_4.webp | 
+p044_5.webp | 
+p045_1.webp | 45 - Représente l’évolution de la précision et du rappel avec des résultats triés - Méthode Pour chaque document retrouvé, on calcule la précision et le rappel obtenus en considérant seulement le premier document comme réponse, puis les deux premiers, puis les trois premiers, etc, jusqu’à la réponse
+p046_1.webp | 
+p046_2.webp | Images retournées (k=5) Images retournées pertinentes

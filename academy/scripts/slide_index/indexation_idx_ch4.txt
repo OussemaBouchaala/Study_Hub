@@ -1,0 +1,24 @@
+# Part2-Chap4 - Evaluation.pdf  (18 pages)  -> assets/img/cours/indexation/idx_ch4/pNNN_k.webp
+p001_1.webp | 1
+p002_1.webp | Chapitre 4 Mesures de similarité et évaluation 2 2
+p003_1.webp | e de similarité
+p004_1.webp | e de similarité un outil quantitatif pour répondre à la question Est-ce que deux entités X et Y se ressemblent ? u’on désire comparer des entités, on cherche à obtenir un e indiquant la proximité de ces entités istance d sur un ensemble E est une application de E x E R+ vérifiant les axiomes suivant
+p005_1.webp | e de similarité s usuelles sur Rn ,xi,…,xn) dans Rn ce Euclidienne (ou distance L2) ce de Manhattan (ou distance L1) ce de Minkowski (ou p-distance) ce de Tchebychev ou distance ∞
+p006_1.webp | e de similarité distances du (khi-deux ou chi-square distance) pour comparer deux ns (histogrammes) es variations dans les petites composantes d'un histogramme
+p007_1.webp | e de similarité/dissimilarité
+p008_1.webp | le de pertinence etrouver un ensemble d’images pertinentes par rapport à la en cours affinement itératif exploitant les réponses de l’utilisateur t être vu comme une recherche avec reformulation de requête s de chaque itération : ystème montre des images candidates à l’utilisateur sateur marque cert
+p009_1.webp | 
+p009_2.webp | 
+p010_1.webp | 
+p010_2.webp | 
+p011_1.webp | ation des systèmes CBIR on directe avec les utilisateurs euse plexe à mettre en place on à partir d’une vérité-terrain énéral, la base est partitionnée en classes de même effectif, ellement exclusives tions : N images, C classes, m (= N/C) images par classe ures de performances Courbes de précision/
+p012_1.webp | èmes CBIR
+p012_2.webp | 
+p012_3.webp | 
+p013_1.webp | ation des systèmes CBIR résultats d’un système par rapport aux réponses idéales attendues. essentiels sont: appel: capacité du système à fournir en réponse tous les documents tinents précision: capacité du système à ne fournir que les documents tinents en réponse
+p014_1.webp | bre de docum convenant b d d
+p015_1.webp | es systèmes CBIR appel/précision
+p016_1.webp | ation des systèmes CBIR es de Rappel/précision
+p017_1.webp | ation des systèmes CBIR es de Rappel/précision e l’évolution de la précision et du rappel avec des résultats triés ue document retrouvé, on calcule la précision et le rappel obtenus en nt seulement le premier document comme réponse, puis les deux puis les trois premiers, etc, jusqu’à la réponse tota
+p018_1.webp | CBIR Images retou Images retou
+p018_2.webp | écision pour ch

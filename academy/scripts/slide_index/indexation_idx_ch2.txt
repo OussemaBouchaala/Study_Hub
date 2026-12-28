@@ -1,0 +1,74 @@
+# Chap2 - Descripteurs visuels.pdf  (38 pages)  -> assets/img/cours/indexation/idx_ch2/pNNN_k.webp
+p001_1.webp | 1
+p002_1.webp | Chapitre 2 Descripteurs visuels 2 2
+p003_1.webp | onnée une image requête, ret e grande base visuelle
+p003_2.webp | 
+p004_1.webp | erche d’images par contenu visuel la base pour ne pas avoir à la parcourir entièrement à cherche, comme dans un dictionnaire ation de la base de décrire le contenu avec des index (structure de multidimensionnelle permettant de structurer la base pour efficace aux données). 4
+p005_1.webp | notion de proximité et de similarité entre images ou vidéos ment, la requête est exprimée sous la forme d’un ou de vecteurs dans un espace multidimensionnel. nition d’une distance (ou mesure de similarité) sur cet espace herche des objets dont la distance est minimale urs sont extraits du contenu de
+p006_1.webp | e pertinence de mettre l’interaction au cœur du système s réponses, le système identifie ce qu’il trouve intéressant nage de la requête par l’utilisateur 6
+p007_1.webp | 
+p007_2.webp | 
+p007_3.webp | 
+p008_1.webp | 
+p009_1.webp | pour l'image in é de la signat images au se
+p010_1.webp | ture d’un système CBIR és d’un système idéal de recherche d’images t permettre eposer (uniquement) sur des annotations manuelles ssus de requête est interactif ssus de requête peut utiliser plusieurs modes de représentation e, puis image) éder deux modes du contenu (ajout, modification des objets pr
+p011_1.webp | aramètres à définir? = {Xi = f (Ii ); 1 ≤i ≤n} et X0 = f(I0) les signatures des la base et de l'image requête I0 , respectivement. une mesure de similarité (exp: la distance euclidienne) scripteurs d(Xi ; X0). est : R = {Ii / d(Xi ; X0) < ε }. 11
+p012_1.webp | ) g eur de l’image -de données, + de ge dans cet esp
+p013_1.webp | aramètres à définir? mage e d’extraction du contenu visuel de l’image de similarité associée histogramme de couleur et intersection d’histogrammes age numérique représentant le contenu visuel de l’image e: 1 vecteur de dimension 256 pour l’histogramme couleur cription des images = 1 ou plusieurs poi
+p014_1.webp | ion
+p014_2.webp | 
+p015_1.webp | és
+p015_2.webp | 
+p016_1.webp | ontraintes fondamentales la description ce possible à slation, rotation image gement de point de vue gement d´échelle gement d’illumination (interne, externe) ltations re-plans différents es de mauvaise qualité (codage JPEG, etc.) r les contraintes liées à l’application : forts changements d’échelle
+p017_1.webp | ndamentales
+p017_2.webp | 
+p017_3.webp | 
+p017_4.webp | 
+p017_5.webp | 
+p018_1.webp | ontraintes fondamentales e la description on de la signature / Nombre de signatures par image mple 1 : 500 000 images décrites par un histogramme couleur it par un vecteur de dimension 256 ) recherche dans un espace mension 256 contenant 500 000 points mple 2 : 500 000 images décrites par 20 régions
+p019_1.webp | s grand publ s
+p019_2.webp | 
+p019_3.webp | 
+p019_4.webp | rogène (bases s d’images
+p019_5.webp | 
+p020_1.webp | n domaine d’application es d’images
+p020_2.webp | ogène (visages, empreintes digit
+p020_3.webp | 
+p020_4.webp | 
+p021_1.webp | visuels els : caractéristiques de l’image, au sens de notre d’humain, que l’on cherche à utiliser pour la tâche ndices visuels ur e re ns ement (pour la vidéo) 21
+p022_1.webp | sémantique
+p022_2.webp | es) nce Caractéristiques Bas-Niveau
+p023_1.webp | suel: couleur catif pour la catégorisation (= trouver la classe d’objet) ou king (suivre des objets) visuel ayant reçu beaucoup d’attention de nombreux descripteurs (globaux ou locaux) choix de la représentation de la couleur ? distance entre couleurs ? nt à la position et l’orientation des objets d
+p024_1.webp | suel: texture épétitives de l’intensité tent de propriétés physiques des surfaces 3D (herbe, u de propriétés photométriques de surface (zèbre, tissu à euses parties des images/vidéos peuvent être caractérisées tures. econnait facilement les textures, mais difficile à définir (et senter): transition 
+p025_1.webp | 
+p025_2.webp | 
+p025_3.webp | 
+p025_4.webp | 
+p025_5.webp | u e
+p025_6.webp | 
+p025_7.webp | 
+p025_8.webp | 
+p026_1.webp | suel: forme ux algorithmes d’extraction de formes tion des contours e de points de contours ou approximation polygonale en correspondance de graphes s e d’extraction des contours est souvent instable er la forme du fond est difficile (problème de segmentation) ral, ces algorithmes mènent à une descr
+p027_1.webp | on spatiale de gions (taille, co régions (ciel en
+p027_2.webp | g ( tations
+p027_3.webp | 
+p027_4.webp | pte la répartit nsèques aux ré ales entre ces
+p027_5.webp | uit et aux occu
+p027_6.webp | 
+p028_1.webp | 
+p029_1.webp | e des descripteurs d’images globale de l’image ntation de l’image dans son ensemble sous la forme d’un vecteur de on approximative de toute l’image ontente le plus souvent d’exploiter un indice visuel unique (Couleur, Forme) e similarité définie sur l’espace de ces descripteurs : histogramme de coul
+p030_1.webp | 
+p030_2.webp | 
+p030_3.webp | 
+p031_1.webp | 
+p032_1.webp | e des descripteurs d’images ocale de l’image tation de l’image à décrire par un ensemble de descripteurs lés localement pour différentes parties de l’image plusieurs descripteurs par image re de similarité nécessite la mise en correspondance (appariement) scripteurs entation en régions, détection de
+p033_1.webp | e l’image
+p034_1.webp | p g ’exemple local
+p034_2.webp | 
+p035_1.webp | mages trie)
+p035_2.webp | eux, sourcils
+p035_3.webp | urs d im en biomé
+p035_4.webp | intérêt s
+p036_1.webp | ntation globale ou locale e la représentation globale nvariances sont faciles à obtenir alcul plus faible son plus simple : comparaison des entités avec un vecteur unique, mise en correspondance géométrique cription locale, chaque information individuelle n’est pas très e de la représentation locale
+p037_1.webp | on 37 Primitives Image uelles Visuelles (bas-niveau) et metadata: ots clés; e création; fichier; on de prise de photo ion, flash…). Caractéristiques calculées à partir de l’image (pixels) : −Descripteurs couleurs; −Descripteurs de texture; −Descripteurs de forme;
+p038_1.webp | au Locale crit une p image: −Voisinages d’intérêts; −… thode d’ext nts caractéri finition du vo

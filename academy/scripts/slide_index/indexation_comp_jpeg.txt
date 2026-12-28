@@ -1,0 +1,79 @@
+# Compression JPEG.pdf  (41 pages)  -> assets/img/cours/indexation/comp_jpeg/pNNN_k.webp
+p001_1.webp | Chapitre 4 Compression JPEG
+p002_1.webp | 2 ression JPEG EG : Joint Photographic Expert Group ssue de l’Organisation des Standards Internationaux (ISO) éfinir une norme de format pour la compression d’une mérique activité≈1982 ejoint par le CCITT lection de la DCT (TCD : transformée en Cosinus Discrets) : JPEG est un standard international 
+p003_1.webp | 
+p003_2.webp | ment compressée en J 300*225 pixels 6 ko 2s à débit 28 kb/s
+p003_3.webp | 
+p004_1.webp | 4 général
+p005_1.webp | 5 général
+p006_1.webp | 6 général nt d'espace couleur et sous-échantillonnage de la ce e de chaque plan YCbCr en blocs de 8x8 pixels de la TCD sur chaque bloc on : les coefficients les moins significatifs sont représentés de précision, voire éliminés. férentiel des coefficients DC, Codage RLE des coefficients ours zigzag t
+p007_1.webp | B YCbCr uleur RGB →YCrC nance ominance rouge arominance Bleu
+p007_2.webp | 
+p008_1.webp | RGB YCbCr sensible aux détails d ux de l'intensité (lumin chantillonner les comp ualité Sous échantillonnage de la luminance
+p009_1.webp | 
+p009_2.webp | 
+p009_3.webp | 
+p009_4.webp | Cr
+p009_5.webp | 
+p009_6.webp | 
+p009_7.webp | GB Y chantillonna (Y) ce rouge (C ce bleue (C (Y) ce rouge (C ce bleue (C (Y)
+p009_8.webp | antillons (C e ligne sur
+p010_1.webp | par blocs alement très redondantes xels d’une image sont souvent celles de leurs voisins, ce qui n considère des pixels de plus mages par blocs 8x8
+p011_1.webp | p
+p011_2.webp | 
+p012_1.webp | 12 age par blocs et TCD onnées fortement corrélées : 10, 12, 10, 8, 11) C = (28.6, 0.6, 0.5, 1.8, 3.2, -1.7, 0.2, -0.3) 2, 3, -2, 0, 0) p’ = (11.2, 9.6, 7.7, 9.6, 12.3, 10, 8.1, 10.7) imum une erreur de 6% seulement onnées non corrélées 24, -181, 209, 57.8, 3, -184, -250) 17.8, -240.8, 126.9, 121.
+p013_1.webp | sformée du bloc
+p013_2.webp | 
+p013_3.webp | 64 co
+p014_1.webp | Multiplication du bloc par la f somme des 64 valeurs obtenu
+p015_1.webp | 
+p015_2.webp | 
+p016_1.webp | 16 ormée en Cosinus Discrète
+p017_1.webp | 17 ormée en Cosinus Discrète sante continue ( au coin en haut à gauche) fréquences (en haut à gauche) fréquences ( en bas à droite)
+p018_1.webp | 
+p018_2.webp | 
+p018_3.webp | 
+p018_4.webp | cs par TCD
+p019_1.webp | 
+p019_2.webp | 
+p019_3.webp | 
+p019_4.webp | cs par TCD
+p019_5.webp | 
+p020_1.webp | 20 fication antité d'information des hautes fréquences. est plus sensible aux basses fréquences. ration destructive dans JPEG. que coefficient de la matrice DCT par un nombre (quantum), puis le plus proche. sont donnés dans une matrice de quantification Q. PEG fournit une matrice pour la luminance e
+p021_1.webp | 21 fication : n v) = 45[décimal] =101101[binaire] => 6 bits v) = 4 v) = ent[F(u,v) / q(u,v)] v) = ent[45/ 4]= ent[11.25]= 11 [décimal] =1011[binaire] => 4 bits = F'(u, v) × q(u, v) × 4 = 44[décimal] => F"(u, v) ≈ F(u, v) e quantification (perte d’information)
+p022_1.webp | 22 fication x8 original Bloc 8x8 après TCD quantification Bloc 8x8 quantifié
+p023_1.webp | 23 fication des coefficients de la DCT es tables de quantification par défaut, dont les valeurs sont ombreuses mesures réalisées par le comité. ification de la luminance Quantification de la chrominance
+p024_1.webp | 
+p025_1.webp | 
+p025_2.webp | processus principalement dation de l'image.
+p026_1.webp | 26 fication
+p027_1.webp | 
+p027_2.webp | 
+p028_1.webp | nts DC moyenne du bloc
+p028_2.webp | Ima valeurs
+p028_3.webp | 
+p029_1.webp | e à droite, et de h
+p029_2.webp | 
+p029_3.webp | nergie, balayage de
+p029_4.webp | DC du bloc et
+p030_1.webp | nts relatifs aux bas i d b l
+p031_1.webp | 31 des coefficients AC parition de longues plages de 0 après quantification e ces plages («Run Length Coding») semble de paires (Nb. de 0 , Coeff.) un bloc : paire (0, 0) : e Hauffman des paires (Nb. de 0 , Coeff.)
+p032_1.webp | 32 des coefficients
+p033_1.webp | 
+p034_1.webp | 
+p035_1.webp | 
+p036_1.webp | 
+p037_1.webp | us visibles que le taux de compressio
+p038_1.webp | 38 de la compression JPEG hode assez efficace et bien maîtrisée (JPEG) MAIS effets de bloc
+p039_1.webp | n basé sur la tr ransformée de F ur l’analyse mult générale (basse
+p039_2.webp | 
+p039_3.webp | 
+p040_1.webp | 
+p040_2.webp | 
+p040_3.webp | 
+p040_4.webp | 
+p040_5.webp | 
+p041_1.webp | G 2000 mage originale (pas on pour une même q vec ou sans perte
+p041_2.webp | p
+p041_3.webp | 
+p041_4.webp | 

@@ -1,0 +1,91 @@
+# Chap3-1 - Description globale.pdf  (55 pages)  -> assets/img/cours/indexation/idx_ch3_1/pNNN_k.webp
+p001_1.webp | 1
+p002_1.webp | Chapitre 3 - 1 Description globale 2 2
+p003_1.webp | n n globale de l’image eurs de couleur eurs de texture eurs de forme 3
+p004_1.webp | tion: Qu’est ce qu’une image? e est avant tout un signal 2D ette image représente une scène 3D vue mathématique ge est une matrice de nombres représentant un signal s outils permettent de manipuler ce signal vue humain ge contient plusieurs informations sémantiques erpréter l’information au-delà de 
+p005_1.webp | ce de N x M quantification d'u
+p005_2.webp | 
+p005_3.webp | 
+p006_1.webp | 
+p006_2.webp | 
+p007_1.webp | tion globale est une représentation de l’image dans son us la forme d’un vecteur de taille fixe ente le plus souvent d’exploiter un indice visuel unique ques pe de vecteur de description par objet ure de (dis-)similarité définie sur l’espace de ces descripteurs 7 tion: Description globale
+p008_1.webp | 
+p009_1.webp | 
+p010_1.webp | buts primaires le es partagent d ut être similaire orange, jaune)
+p010_2.webp | 
+p010_3.webp | èmes de représe oments de couleu
+p011_1.webp | eurs de couleur n espace de représentation des couleurs ces colorimétriques sont mieux adaptés à la recherche d’images faut que deux couleurs proches en distance le soient aussi on de la distribution des couleurs r moyenne amme des couleurs ts 11
+p012_1.webp | eurs de couleur space de couleur e, vert, bleu. e couleur additif e plus couramment utilisé posantes R,V et B sont dépendantes les unes des autres ux changements d’illumination Saturation, Value, ) décrit la couleur (rouge, vert, ..), la saturation l’intensité de la aleur (Value) décrit la luminosit
+p013_1.webp | eurs de couleur space de couleur paces Lab, Luv et de Munsell erceptuellement uniformes e euclidienne entre 2 couleurs correspond à la différence perçue umain 13
+p014_1.webp | me d’une imag ensité c le no
+p014_2.webp | e on représente ences d'apparitio me des nivea on des couleurs
+p015_1.webp | 
+p016_1.webp | 
+p016_2.webp | 
+p016_3.webp | 
+p016_4.webp | 
+p017_1.webp | eurs de couleur e couleur s histogrammes : le et rapide. à plusieurs transformations géométriques comme la , la rotation, le changement d'échelle et le point de vue de ment, il représente bien le contenu de l'image. s mesures de similarité peuvent y être appliquées. 17
+p018_1.webp | 
+p018_2.webp | e couleur
+p018_3.webp | es
+p018_4.webp | 
+p019_1.webp | rents peuven
+p019_2.webp | ifférentes !
+p020_1.webp | eurs de couleur e couleur contenus visuels différents peuvent avoir des histogrammes ermet pas de distinguer des surfaces couleurs de tailles mais de répartitions différentes ! mme des couleurs n'est pas invariant à l'illumination (espace mme des couleurs a une grande dimension: 256 3 cases 20
+p021_1.webp | eurs de couleur e couleur : histogrammes pondérés pe: tenir compte de la répartition spatiale des couleurs, tout rdant une signature de même taille du critère de pondération w(i , j) lisation des informations de contours α <0 et k>0 (régions uniformes) α >0 et k>0 (contours) obabilités 21
+p022_1.webp | r érés
+p022_2.webp | ouleur stogrammes pond
+p023_1.webp | dimension rs (quanti es couleurs rs différente amme de n
+p024_1.webp | eurs de couleur e couleur Au lieu de calculer la distribution complète, on calcule seulement s caractéristiques de couleur tels que l’espérance, la variance et nts.. ne, moment d'ordre un : e, moment centré d'ordre deux : e sa racine carrée l‘écart type : ent d'asymétrie, moment centré réduit d'ordr
+p025_1.webp | eurs de couleur couleur moyenne (dans l'espace RGB): somme des valeurs RGB de xels, normalisé par le nombre de pixels son de deux images x et y par la couleur moyenne en distance euclidienne 25
+p026_1.webp | de couleu
+p026_2.webp | r et comp un filtre po nce la mo
+p027_1.webp | s de couleur eur cher des images surtout jaunes moyennes rouge, bleu ou verte
+p028_1.webp | eurs de couleur similarité entre Histogrammes d’histogrammes 28
+p029_1.webp | eurs de couleur similarité entre Histogrammes e Minkowski t h2 deux histogrammes de Minkowski avec le paramètre r: e entre une image rouge et une image rouge vif est la même que mage rouge et image bleu le cas de changements de couleur parce que toutes les colonnes arées individuellement 29
+p030_1.webp | eurs de couleur similarité entre Histogrammes 30
+p031_1.webp | eurs de couleur similarité entre Histogrammes uadratique r la relation entre les différentes couleurs ne matrice qui exprime la similarité des paires entre la couleur i et eur j (ai,i = 1 et ai,j = aj,i ): es: la distance de Mahalanobis, Chi2 31
+p032_1.webp | ion globale de l’image 32
+p033_1.webp | urs de texture ne texture? est une une répétition spati rections de l'espace. plusieurs qualités: grossiè marbrée, régulière, irrégulière
+p034_1.webp | f de base à partir chelle de l’observa patiale de ces prim
+p035_1.webp | eurs de texture u’une texture? stinguer 2 types de texture: acro-textures ou Textures régulières: la périodicité du motif dente (mur, tissu, grille,..) icro-textures ou textures irrégulières : la distribution des tés n’est l’objet d’aucune régularité (sable, herbe, nuage,..). osées de primitives mic
+p036_1.webp | eurs de texture e description une région de l'image qui a des caractéristiques cohérentes et eut impliquer des variations locales d'échelle, d'orientation, ou téristiques géométriques et optiques des éléments répétitifs. atistiques (textures aléatoires); ces approches étudient les un pixel et ses vo
+p037_1.webp | eurs de texture cooccurrence déterminer la fréquence d’apparition d’un motif formé par éparés par une distance d dans une direction θ. mètres: a distance entre les 2 pixels (pas) angle de de la droite reliant ces 2 pixels (direction) énéralement utilisées: 1 0°, θ=45° , θ=90°, θ=135° est de taille N
+p038_1.webp | 
+p038_2.webp | rice de cooc
+p039_1.webp | , ccurrence est:
+p039_2.webp | 
+p039_3.webp | el de valeur 1 de d
+p040_1.webp | ooccurrenc e la moyen être calcu
+p041_1.webp | eurs de texture pectrale e de Fourier discrète nsformation de Fourier à deux dimensions, sa définition discrète de grande granularité ont une énergie spectrale concentrée aux basses alors que les textures plus fines concentrent leur énergie es hautes. aractérisées par des pics dans la représentation
+p042_1.webp | crète
+p042_2.webp | 
+p042_3.webp | 
+p042_4.webp | ctrale de Fourier dis
+p042_5.webp | 
+p042_6.webp | 
+p042_7.webp | 
+p043_1.webp | eurs de texture pectrale ée de Fourier discrète des signaux périodiques ou quasi-périodiques, mais trouve sa pour des signaux plus complexes, présentant de fortes és! compositions ont été utilisées, ex: Gabor, ondelettes 43
+p044_1.webp | eurs de texture pectrale 44
+p045_1.webp | 
+p045_2.webp | érie de fonctions, pa coefficients:
+p046_1.webp | 
+p046_2.webp | 
+p046_3.webp | 
+p046_4.webp | 
+p046_5.webp | 
+p046_6.webp | abor
+p046_7.webp | 
+p046_8.webp | 
+p047_1.webp | eurs de texture pectrale Gabor 47 de la moyenne et variance des coefficients de la transformation ents invariants aux rotations et mise à l’échelle es de Gabor sont couramment utilisés, du fait de leur pertinence en du système visuel humain ules du cortex humain pouvaient être modélisées par des fon
+p048_1.webp | ion globale de l’image 48
+p049_1.webp | eurs de forme ation des objets contenus dans l'image : actéristiques internes : description de la région occupée par et (surface, ...) actéristiques externes : description du contour de l'objet résenté par le périmètre, circularité, rectangularité, ... cription est invariante en rotation, translatio
+p050_1.webp | ructurelle du co nt le codage de
+p051_1.webp | s: enveloppes con rface, compacité
+p052_1.webp | ontours de l’image rences des orientations ge aire de la reconnaissanc
+p052_2.webp | g
+p052_3.webp | 
+p052_4.webp | 
+p053_1.webp | eurs de forme ation Histogram (EOH) étape: ion de l’image en 16 blocs chaque bloc, calcul du gradient horizontal Gx et vertical masque de dérivation horizontal et vertical) étape: calcul de l’orientation parmi les 5 angles (0°, 90°, (non-directionnel)); étape : Construction de l’histogramme gramme d
+p054_1.webp | eurs de forme ation Histogram (EOH) 54
+p055_1.webp | eurs de forme ométriques de régions 55 géométriques de forme permettent de distinguer les différents e que peuvent prendre les objets d’une scène. ne segmentation en région préalable de l’image. s sur les différentes régions de l’image. ce relative d’une région eur de contour de la région acité de l

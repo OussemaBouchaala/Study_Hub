@@ -1,0 +1,64 @@
+# Compression MPEG.pdf  (36 pages)  -> assets/img/cours/indexation/comp_mpeg/pNNN_k.webp
+p001_1.webp | Chapitre 5 Compression Vidéo
+p002_1.webp | 2 ion umérique est une succession d’images numériques ses à une certaine cadence.
+p003_1.webp | 
+p003_2.webp | pide)
+p004_1.webp | images au contenu très proche
+p005_1.webp | 5 ion ession vidéo: calcul simple: Débit nécessaire pour un affichage vidéo érique couleur en 1024x768: mbre d’images/sec : 25 e d’une image: 1024x768x3x8 = 2,25 Mo it nécessaire: 2,25 x 25 = 56,25 Mo/sec e d’un film de 2h : 56,25 x 7200 = 395,5 Go compression est obligatoire !
+p006_1.webp | 6 de la compression vidéo éduire autant que possible les redondances s dans les données, sans que cela ne soit visible pour spatiale: des pixels voisins (dans une même trame) sont très milaires. de compressions d’images (JPEG, JPEG2000, etc) temporelle: ec peu de changements ou presque fixes entre i
+p007_1.webp | 7 e spatiale et redondance temporelle: de la compression vidéo
+p008_1.webp | p
+p008_2.webp | 
+p009_1.webp | p e:
+p009_2.webp | 
+p010_1.webp | 10 n compresse de manière indépendante chacune des ituant le flux vidéo. cession d’images codées en JPEG rmat MJPEG (Motion JPEG), e codage JPEG age de l’image en blocs 8x8 mation de chaque bloc par DCT et quantification sans perte (RLE, Huffmann) des coefficients retenus ge M-JPEG: Motion JPEG
+p011_1.webp | 11 iquement la redondance spatiale de l’information codage : -codage car utilise uniquement l’image courante s les studio de montage vidéo pide atoire à la séquence efficace car il n’utilise pas le fait que les images es se ressemblent ge M-JPEG: Motion JPEG
+p012_1.webp | es qui se suiven s (redondance te s 2 types de red e ce qui est mod
+p012_2.webp | 
+p013_1.webp | 13 s d'images sont définies: s “intra, I” qui exploiteront la redondance spatiale age intra est codée comme une image fixe s “inter, P” (images prédites) qui exploiteront la ce temporelle ages seront codées en relation à d’autres era la différence entre ces images et les autres (images rence) puisqu
+p014_1.webp | 14 nne la séquence vidéo en: p of Pictures: Séquence d’images commençant par une e en intra avec des images inter jusqu’à la prochaine ge MPEG Un macrobloc couvre 16x16 pixels dans l’espace de luminance et 8x8 pixels dans l’espace de chrominance
+p015_1.webp | 15 ages complètes codées selon l’algorithme JPEG. , une image I est intercalée dans le flux toutes les 10 à st à dire qu’on trouve 2 à 3 images I par seconde dans ur objectif : qu’en cas d’erreur, il soit possible quand même de lecture. Il faut pour cela attendre la prochaine image I. propagation d’
+p016_1.webp | 16 sont codées par rapport à l’image précédente. Elles donc que la différence bloc par bloc de l’image Codage temporel de l’information P exigent de trouver le vecteur de déplacement d’un mage à l’autre te donc une étape d’estimation et compensation nt. es P
+p017_1.webp | mouvement : teur de mouvement d’une image c age de référence ent en macro-blocs pour une meille & compensation de mo
+p017_2.webp | 
+p018_1.webp | 18 e mouvement : G ne spécifie pas comment faire la recherche de blocs 2 images. Il existe différentes méthodes de recherche nt utilisées: locs (block matching), radients (gradient matching), hase (phase correlation) n & compensation de mouvement
+p019_1.webp | 
+p019_2.webp | e mouvement: Block matching & compensation de mo
+p019_3.webp | 
+p020_1.webp | 
+p021_1.webp | 
+p021_2.webp | 
+p022_1.webp | ment: Champ de Mouvement esti mpensation de mouveme
+p022_2.webp | 
+p022_3.webp | 
+p023_1.webp | nt: Champ de Mouvement estim ensation de mouveme
+p023_2.webp | 
+p024_1.webp | 
+p024_2.webp | 
+p024_3.webp | uvement: Champ ompensatio
+p024_4.webp | 
+p024_5.webp | 
+p025_1.webp | 
+p025_2.webp | 
+p025_3.webp | uvement: Champ ompensation
+p025_4.webp | 
+p025_5.webp | 
+p026_1.webp | mage n est pas une bonne m de mouvement : e référence IR, cteur mouvement estimé D(x te (compensée) IC= IR (x-dx,
+p026_2.webp | inter- image Erreur
+p027_1.webp | e mouvement: uvement mpensation de la référence ement et de l’erreur de prédi
+p027_2.webp | 
+p028_1.webp | ées à partir de l’imag rreur de prédiction l
+p028_2.webp | plus compact
+p028_3.webp | 
+p029_1.webp | édictif de bloc
+p030_1.webp | e le bloc par un bloc FUTU
+p030_2.webp | 
+p030_3.webp | 
+p031_1.webp | 
+p032_1.webp | 32 mages: I, P et B Images clés (Intra Pictures) s références à coder totalement ression JPEG P: Images prédites (Predicted Pictures) s codées en inter par rapport à une image précédente I tion & compensation de mouvement : Images bidirectionnelles (Bidirectionnal Pictures) s codées en inter par rap
+p033_1.webp | une imag nologique
+p033_2.webp | 
+p033_3.webp | on est différent de
+p034_1.webp | 34 e de la norme ment de MPEG g Picture Coding Experts : Vidéo, Audio et Système G1 HS sur un CD-ROM (stockage) s de 1.5 M bit/s (image 352x288 + audio) éatoire dans la séquence G2 sion de la vidéo (application télévisuelle) plus utilisée, depuis les DVD Vidéo jusqu’à la télévision finition (HDTV), 
+p035_1.webp | 35 e de la norme 2 G4 (aussi appelé H.264) hui utilisé pour la visioconférence et le multimédia mobile. 5 k bit/s à 5 M bit/s pour la vidéo 2 k bit/s à 64 k bit/s pour l ’audio e: méthode orientée objet: une scène devient une sitions d’objets hiérarchisés, chaque objet étant décomposé rents paramètr
+p036_1.webp | 36 e de la norme G7 mplifier et optimiser la recherche de fichiers multimédia spécifier une description standard des différents types n. en plusieurs niveaux : e, couleur, texture, mouvement, etc ur, date de création genre, etc , durée, méthode de codage, d’application : bases de données multimédia,

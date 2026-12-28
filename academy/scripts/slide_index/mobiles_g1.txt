@@ -1,0 +1,85 @@
+# Futurs Réseauxmobiles 5G_FirstPart.pdf  (37 pages)  -> assets/img/cours/mobiles/g1/pNNN_k.webp
+p001_1.webp | Futu la 1
+p001_2.webp | urs Réseaux mobiles : de 4G à la 5G et Beyond Par: Dr.Mériem AFIF Filière : RT5 Semestre 1 --- Année Universitaire 2026/2027
+p001_3.webp | Plan du cours  Les réseaux 4G (< 1/4 du cours)  Technologies 5G (> 3/4 du cours 2026/2027 2
+p001_4.webp | 
+p002_1.webp | Lon 2026/2027 3
+p002_2.webp | Evolution Advanced INSAT-Mériem Afif
+p002_3.webp | TE) vers la LTE)
+p002_4.webp | 4 Architecture 3G/ 2026/2027
+p002_5.webp | 4G INSAT-Mériem Afif
+p003_1.webp | 5 Architecture LTE  L’E-UTRAN : constitué des eNodeBs (eNBs) interconnectées entre elles par une interface.  eNBs sont connectées au EPC (Evolved Packet Core) par l’interface S1 2026/2027 INSAT-Mériem Afif
+p003_2.webp | 6 SAE - System Architecture Evolution  Le réseau LTE a une autre spécificité, qui est d'être natif IP et fonctionne en commutation de paquet.  La signalisation est séparée du trafic, on parle d'un réseau de transport DATA et un réseau de transport de signalisation séparé.  L'élément principal de 
+p004_1.webp | 7 Architecture LTE : EPC  Evolved Paquet Core (EPC) : est constitué des entités suivantes :  eNodeB  Mobility Management Entity (MME)  Serving Gateway  Packet Data Network Gateway (PDN GW)  Home Subscriber Server (HSS)  Policy and Charging Rules Function (PCRF) 2026/2027 INSAT-Mériem Afif
+p004_2.webp | 8 LTE- Ar 2026/2027
+p004_3.webp | rchitectur
+p004_4.webp | rotocolaire(1) INSAT-Mériem Afif
+p005_1.webp | 2026/2027 INSAT-Mériem Afif 9
+p005_2.webp | LTE- Architecture protocolaire(2) La couche NAS (Non Access Stratum) a deux rôles essentiels :  Gestion des sessions (et des appels pour la 3G)  Gestion de la mobilité. Le NAS représente un ensemble de protocoles qui s’établit entre l’UE et le réseau coeur. Le NAS permet l’échange d’information de
+p006_1.webp | Pour le LTE, les protocoles se nomment :  ESM : EPS Session Management  EMM : EPS Mobility Management. 2026/2027 INSAT-Mériem Afif 11
+p006_2.webp | LTE- Architecture protocolaire(3)  La gestion de la connexion EMM est effectuée via la fonction EPS Connection Management (ECM),  et une connexion ECM consiste en une connexion RRC (Radio Resource Control) sur l'interface radio et une connexion de signalisation S1 sur l'interface S1-MME. 2026/2027
+p007_1.webp | 13 LTE- Architecture protocolaire(4) Pile protocolaire du plan usager et du plan contrôle de l’interface radio 2026/2027 INSAT-Mériem Afif
+p007_2.webp | 14 LTE- Architecture protocolaire(5)  Ces deux plans sont matérialisés par des piles protocolaires qui partagent un tronc commun (la partie inférieure) et qui se distinguent notamment dans les interactions avec les couches supérieures  La signalisation NAS (Non Access Stratum) est véhiculée par le
+p008_1.webp | 15 LTE- Architecture protocolaire(6)  Pile protocolaire de l’interface radio en UMTS et en LTE 2026/2027 INSAT-Mériem Afif
+p008_2.webp | 16 LTE- Architecture protocolaire(7)  La principale différence réside dans le rôle de la couche PDCP (Packet Data Convergence Protocol) :  En UMTS, son unique rôle est de réaliser une compression d’en-tête des paquets IP. Ce protocole n’est pratiquement pas utilisé sur les réseaux UMTS actuels.  
+p009_1.webp | Setting Up Data Service in 4G User Equipment 4G BS MME RRC Connection Request RRC Connection Setup RRC Connection Complete 4G- RRC 4G- RRC 4G- MM Attach Request Authentication Request Authentication Response Attach Accept Attach Complete 4G- MM Public Data Network Connectivity Request Activate Beare
+p009_2.webp | Setting Up Data Service in 4G User Equipment 4G BS MME 4G- RRC 4G- RRC 4G- MM 4G- MM 4G- CM 4G- CM (1) Setup radio connection (2) Registration (attach) (3) Authentication (4) Setup Connectivity Context (e.g., IP, routing path, QoS) Others (HSS, GWs) HSS P- Gw (5) data-plane delivery Control-Plane Fu
+p010_1.webp | 19 Configuration d’allocation de bande passante en LTE 2026/2027 INSAT-Mériem Afif
+p010_2.webp |  LTE-Advanced :  L’agrégation de porteuse  L’introduction du SU-MIMO en voie montante  L’extension du MIMO : la configuration 8X8 et plus en voie descendante  L’amélioration du MU-MIMO en voie descendante  Les relais  L’eICIC : Enhanced Inter-Cell Interference Coordination 20 LTE-Advanced 202
+p011_1.webp | LTE-Advanced  Le LTE-Advanced apporte des améliorations au LTE, notamment afin d'offrir une capacité de cellule supérieure et des débits utilisateur plus élevés.  Le LTE-Advanced est compatible avec le LTE, ce qui signifie qu'un UE LTE-Advanced peut fonctionner dans un réseau LTE Release 8 et qu'u
+p011_2.webp | 22 LTE-Advanced Critères de conception du LTE-Advanced, selon le 3GPP et l'UIT-R[3GPP 36.913, 2008] [3GPP 36.912, 2010] 2026/2027 INSAT-Mériem Afif
+p012_1.webp | Rôle de l’ordonnancement et principes  L’allocation des ressources ou scheduling vise à partager des ressources radios communes entre les UEs  La transmission de données en LTE repose sur les canaux partagés : accès géré dynamiquement en fonction des paramètres de QoS et particulièrement de la qua
+p012_2.webp |  La fonction d’ordonnancement est hébergée par la couche MAC de l’eNodeB : en exploitant les mesures effectuées par la couche physique des UEs (resp de l’eNodeB) optimisation de l’allocation des ressources en DL (resp en UL)  L’ordonnancement entre ainsi dans la classe des fonctions conçues selon
+p013_1.webp |  Le LTE introduit une dimension supplémentaire à exploiteur par l’ordonnanceur  Dimension fréquentielle : l’ordonnanceur peut tirer parti des variations du canal dans la dimension fréquentielle en allouant à chaque utilisateur des PRB bénéficiant de conditions radio favorables : un ordonnancement
+p013_2.webp |  La gestion des transmissions MIMO impose à l’ordonnanceur de prendre en compte une dimension supplémentaire :  La dimension spatiale : en émission qui entre en jeu via l’opération de précodage spatial qui donne une propriété spatiale à la transmission : exp. en formant un faisceau pointant vers u
+p014_1.webp | 2026/2027 INSAT-Mériem Afif 27
+p014_2.webp | Entrées sorties d’un ordonnanceur  L’algorithme d’ordonnancement n’est pas normalisé car il ne requiert pas d’interfonctionnement avec d’autres équipements: vise à maximiser un critère de performance sous un certain nombre de contraintes  Des algorithmes de références :  RR Round Robin : à tour d
+p015_1.webp |  En effet :  à débits moyens similaires , l’UE avec la meilleure qualité de canal instantanée sera sélectionné en priorité  À qualités instantanées du canal similaires, l’UE ayant reçu le débit le plus faible jusque-là sera sélectionné en priorité  Les algorithmes d’ordonnancement doivent intégr
+p015_2.webp | 30 Entrées sorties d’un ordonnanceur Information d’entrée pour la voie montante : • Remontée par l’UE • Puissance disponible : PHR • État des buffers: BSR • Reçues des eNodeB voisins • Indicateur de surcharge : OI • Indicateur d’interférence élevée : HII • Internes à l’ eNodeB Information d’entrée p
+p016_1.webp | 31 Entrées sorties 2026/2027
+p016_2.webp | d’un ordonnanceur Ordonnanceur Décisions : • UE à servir : • Flux de données • Processus HARQ • PRB à utiliser • Nombre de couches et précodage (DL uniquement) • Puissance d’émission INSAT-Mériem Afif
+p016_3.webp | n LTE
+p016_4.webp | L’algorithme Icic: InterCell Interference Coordination  En OFDMA l’interférence Intercellulaire est considérée comme étant une collision entre les blocs de ressources.  En effet, la performance de l’ensemble du système est déterminée par la probabilité de collision et l’impact de la collision sur 
+p017_1.webp |  L’interférence intercellulaire est l’un des principaux facteurs limitant la capacité des réseaux mobiles.  En GSM : un motif de réutilisation de fréquences afin que des cellules voisines n’utilisent pas les mêmes fréquences interférence inter-cellules réduite  En UMTS et HSPA : chaque cellule r
+p017_2.webp |  Le principe général de l’ICIC est de protéger certaines ressources temps-fréquences de l’interférence intercellulaire : par application de certaines restrictions sur la puissance d’émission sur ces ressources de manière coordonnée avec les cellules voisines.  Ces ressources protégées sont destiné
+p018_1.webp | On distingue : 1. La coordination statique : les ressources protégées restent fixes au cours du temps, ou varient avec une périodicité très longue (de l’ordre de la journée) 2. La coordination semi-statique : des messages de coordination peuvent être échangés avec une latence de l’ordre de la dizain
+p018_2.webp | L’algorithme Icic: 36 2026/2027 INSAT-Mériem Afif
+p019_1.webp |  Ces ressources protégées qu’elles soient créées de façon statique/semi-statique ou dynamique, il est de la responsabilité du scheduler de les allouer aux UE qui en ont besoin ICIC est étroitement lié au scheduling  Deux grandes familles de techniques ICIC : 1. La réutilisation fractionnaire de f
+p019_2.webp | 2026/2027 38
+p019_3.webp (duplicate, skipped) | 
+p020_1.webp | Qu’est-ce que la 5G ?  Le réseau sans fil de cinquième génération abordera l'évolution au-delà de l'internet mobile vers l'IoT (Internet des objets).  La principale évolution par rapport à la 4G et la 4.5G (LTE Advanced) d'aujourd'hui est qu'au-delà de l'amélioration de la vitesse de transmission 
+p020_2.webp | Les anciens réseaux mobiles, vont-ils disparaître ?  Non, les anciens réseaux mobiles existeront toujours.  La 5G va même, dans un premier temps, s’appuyer sur le réseau 4G, c’est le déploiement non-Stand-Alone. Dans ce type de déploiement, les antennes de la 5G (gNodeB) viennent s’accoster au cœu
+p021_1.webp | Les anciens réseaux mobiles, vont-ils disparaître ?  Contrairement à d’autres technologies de réseaux mobiles, la 5G est une technologie de rupture. Dès le début de sa conception, elle a été prévue afin de répondre à une multitude de cas d’usage, sur un périmètre large, adressant non seulement le g
+p021_2.webp | La prochaine génération de réseaux mobiles 5G (1)  5G ou IMT-2020 : World Radio Communication Conference 2015 (WRC15)  Les principaux défis de cette nouvelle technologie sont : 1. Très Haut Débit 2. Des connexions massives 3. Très faible latence  Malgré son nom, la 5G ne consiste pas en une améli
+p022_1.webp | La prochaine génération mobiles 5G (2) 2026/2027 INSAT-Mériem Afif 43
+p022_2.webp | de réseaux
+p022_3.webp | La prochaine génération de réseaux mobiles 5G (3) 2026/2027 INSAT-Mériem Afif 44
+p023_1.webp | La prochaine génération de réseaux mobiles 5G (4)  Jusqu'à 10 Gbit/s de débit de données de 10 à 100 fois plus que les réseaux 4G et 4.5G  Latence de 1 milliseconde  1 000 fois plus de bande passante par unité de surface  Jusqu'à 100 fois plus d'appareils connectés par unité de surface (par rap
+p023_2.webp | La prochaine génération de réseaux mobiles 5G (5) 2026/2027 INSAT-Mériem Afif 46
+p024_1.webp | 5G  La 5G ne consiste pas en une amélioration des normes précédentes de télécommunications.  Plutôt c’est une innovation de rupture qui va révolutionner les télécommunications et qui est susceptible d’apporter des changements radicaux dans les modèles commerciaux ayant cours chez les opérateurs. 
+p024_2.webp | 5G  des drones navigueront en 5G, notamment dans les cas où les autorités devront faire face à une catastrophe naturelle.  La 5G promet des communications suffisamment fiables pour être utilisées dans le domaine de la santé, y compris pour relier à distance des médecins à des robots chirurgicaux, 
+p025_1.webp | 5G  L’utilisation de plusieurs technologies clés distingue la 5G des normes précédentes :  L’utilisation de plus hautes fréquences (« mmWaves ») ;  La réutilisation du spectre électromagnétique ;  Le déploiement d’une nouvelle génération d’antennes « intelligentes » ;  Le déploiement d’un résea
+p025_2.webp | 2026/2027 INSAT-Mériem Afif 50
+p026_1.webp | 2026/2027 INSAT-Mériem Afif 52
+p027_1.webp | Les avancés de la 5G  La 5G-Advanced (Releases 17 & 18) : Gelée définitivementle cœur de la partie "Beyond 5G". 5G RedCap (Reduced Capability) : Évolution majeure de la Rel-17 pour l'IoT de milieu de gamme (wearables, capteurs industriels), qui remplace avantageusement le mMTC initial trop lourd.
+p027_2.webp | Architectures 5G  Phase 1.1 : lancement rapide des services de 5G : 5G-Non Standalone networking Architecture NSA + EPC et utilise la technologie MSA (Multiple Stream Aggregation)afin de favoriser la collaboration entre les deux modes.  MSA : le terminal peut utiliser plusieurs stations de base d
+p028_1.webp | 2026/2027 55
+p028_2.webp | AT-Mériem Afif
+p028_3.webp | Architectures 5G  Phase 1.2 : lancement d’une architecture 5G indépendante : Standalone SA, NR+NGC (NGC: Next Generation Core) 2026/2027 INSAT-Mériem Afif 56
+p029_1.webp | Specification de la 5g-NR (release 15)  Standalone (les fonctions de plan de contrôle et de plan de données sont fournies dans NR) et NR Non-Standalone (les fonctions du plan de contrôle de LTE et LTE-A sont utilisées comme point d'ancrage pour NR)  Spectre inférieur et supérieur à 6 GHz  Enhance
+p029_2.webp | 5G phase one (release 15)  Fonctionne dans n'importe quelle bande de fréquence, y compris les bandes basses, moyennes et hautes.  Prend en charge à la fois LTE et 5G NR, y compris la double connectivité avec laquelle les appareils ont connexions simultanées à LTE et NR.  Une architecture système 
+p030_1.webp | 5G phase one (release 15)  Numérologies de 2N X 15 kHz pour un espacement des sous-porteuses jusqu'à 120 kHz ou 240 kHz.  L'approche OFDM évolutive prend en charge à la fois les canaux radio étroits (par exemple, 1 MHz), ou larges (jusqu'à 400 MHz par porteuse composante).  Phase 1 susceptible de
+p030_2.webp | 5G phase one (release 15)  Correction d'erreurs par codes de parité a faible densité (LDPC : low-density parity codes) pour la transmission de données, qui sont plus efficaces sur le plan informatique que les turbo- codes utilisés en LTE à des hauts débits de données  Utilisation des codes polaire
+p031_1.webp | 5G phase Two (release 16)  URLLC.  Exploitation du spectre sans licence en dessous de 7 GHz, probablement sur la base des approches LTE actuelles telles que LAA (Licensed-Assisted Access – Wifi Bands)  Accès et backhaul intégrés  NR basée sur C-V2X (Cellular-Vehicle to Everything)  NR pour les 
+p031_2.webp | Bande de fréquences pour 5G  Frequency range : FR 1  La bande sub-6GHz : la bande sub-3 (cellular band)  La bande sub-6GHz: la bande C (3.4-3.6GHz)  Frequency range : FR 2 : les ondes millimétriques : mmWave  24.25-27.5 ; 37-40.5 ; 42.5-43.5 ; 45.5-47 ; 47.2-50.2 ; 50.4-52.6 ; 66-76, 81-86 GHz 
+p032_1.webp | Bandes de fréquences en 5G 2026/2027 INSAT-Mériem Afif 63
+p032_2.webp | Bandes de fréquences en 5G 2026/2027 INSAT-Mériem Afif 64
+p033_1.webp | Bandes de fréquences en 5G  La bande 3,5GHz, ou bande C est la bande de base pour 5G  3,5 GHz (16 % du nombre total d'essais)  26/28 GHz (19 % du nombre total d'essais)  Les premiers essais et l'introduction des services 5G envisagent des parties de la bande 3300 – 4200 MHz et 4400 – 4990MHz : 
+p033_2.webp | Premiers déploiements potentiels de bandes hautes en 5G 2026/2027 INSAT-Mériem Afif 66
+p034_1.webp |  Autres bandes d’intérêts :  600 MHz, 700 MHz, 800 MHz, 900 MHz, 1,5 GHz, 2,1 GHz, 2,3 GHz et 2,6 GHz pour des applications usuelles et nouvelles applications non habituelles et sont essentielles pour fournir la couverture5G haut débit nécessaire pour des applications telles que l'Internet des obj
+p034_2.webp | Triple-layer concept 2026/2027 INSAT-Mériem Afif 68
+p035_1.webp | En quoi la 5G fait-elle la différence ?  La 5G fournit la capacité, la fiabilité, l’étendue et la vitesse nécessaires pour connecter des appareils dans tous les secteurs de l’industrie, permettant ainsi l’automatisation croissante de processus tels que les voitures sans conducteur et une meilleure 
+p035_2.webp | Cas d’utilisation de la 5G : Massive Internet of Things (Internet des objets massif) MIoT 2026/2027 INSAT-Mériem Afif 70 Graphique : Cellular networks for Massive IoT, livre blanc d’Ericsson (01/16)
+p036_1.webp | Cas d’utilisation de la 5G : Massive Internet of Things (Internet des objets massif) MIoT  Grâce à ses diverses possibilités d’application, la 5G peut jouer un rôle dans la quasi-totalité des secteurs.  La technologie 5G dispose du potentiel nécessaire pour faire partie de chaque futur processus d
+p036_2.webp | Cas d’utilisation de la 5g : Mission Critical Services (services essentiels) 2026/2027 INSAT-Mériem Afif 72 Source : DotEcon Ltd, rapport « Study on Implications of 5G Development on Future Business Models » (3/18)
+p037_1.webp | Cas d’utilisation de la 5g : Mission Critical Services (services essentiels) 2026/2027 INSAT-Mériem Afif 73 Ces cas d’utilisation exigent une latence très faible, une densité et une mobilité de connexion élevées, une grande fiabilité et des débits de données très rapides que la 5G est capable de fo

@@ -1,0 +1,77 @@
+# Chap1 - Intro.pdf  (41 pages)  -> assets/img/cours/indexation/idx_ch1/pNNN_k.webp
+p001_1.webp | 1
+p002_1.webp | rs et motivations n par le texte n par le contenu suels n globale n locale système de recherche e similarité pertinence de performances 2 2
+p003_1.webp | Chapitre 1 Introduction 3 3
+p004_1.webp | 4 4 niveau : duction de contenu multimédia numérique e d'outils de publication et de partage de contenu a ns de photos ajoutées sur Flickr chaque jour!, : plus de 100 millions d'images/jour ns d’images indexées par Google
+p005_1.webp | 
+p006_1.webp | rtout : Origine
+p007_1.webp | 7 7 volumes de données multimédia à explorer et à exploiter : ages, vidéos et son de gestion de bases de données: ockage Compression nsmission cherche d’information
+p008_1.webp | 8 8 n’est pas la disponibilité de l’information MAIS son identification ! r à trouver au bon moment l’information utile
+p009_1.webp | 9 9 une information a un coût sse (en moyenne) 35% de son temps à rechercher des andes entreprises (US) perdent jusqu’à $2.5 milliards par an eur incapacité à récupérer les bonnes informations é de développer des systèmes automatisés efficaces nt de Collecter, Organiser, Rechercher, Sélectionner on
+p010_1.webp | 1010 s données disponibles soient exploitables, il faut qu’elles e consultées efficacement tème de recherche d’information est obligatoire besoin d'un système permettant : erche rapide d'un contenu erche précise d'un contenu
+p011_1.webp | ropose, dans un p un ensemble de de urer la ressemblan
+p012_1.webp | mantique s niveau) dia la comparer à toutes les don
+p013_1.webp | 1313 ion textuelle des images on par la couleur, la forme et la texture e en utilisant la similarité des images e par images exemplaires et mesure de la pertinence nce feedback) issage sémantique et adaptation à l’utilisateur s : Deep learning in computer vision, Convolutional Neural isual Recogniti
+p014_1.webp | 
+p014_2.webp | 
+p014_3.webp | 
+p014_4.webp | égétation, êt t
+p014_5.webp | 
+p014_6.webp | ntifiques évolution de des feux d treetview) basée navigation
+p014_7.webp | 
+p015_1.webp | e
+p015_2.webp | 
+p015_3.webp | 
+p015_4.webp | on automatiq
+p015_5.webp | eintes iris)
+p015_6.webp | 
+p015_7.webp | 
+p016_1.webp | 
+p016_2.webp | 
+p016_3.webp | que pour é par une ces, ssus, ..
+p016_4.webp | s), gramme, ersonnage
+p017_1.webp | stèmes de Recherche Multimédia 1717 ndustriels (Query by Image Content, IBM, depuis 1995) : wqbic.almaden.ibm.com premier système commercialisé ise les couleurs, la texture, la forme et les mots clés . inder (Attrasoft) : http://www.attrasoft.com Virage Technologies, 1996) : http://www.virage.com ey
+p018_1.webp | stèmes de Recherche Multimédia 1818 cadémiques (INRIA) : http://www-rocq.inria.fr/imedia/ (projet Européen) : http://milos.isti.cnr.it:8080/milos/album/ : http://www.tiltomo.com sa, Lyon),…
+p019_1.webp | he Multim
+p019_2.webp | 
+p019_3.webp | 
+p019_4.webp | 
+p019_5.webp | Recherch Google
+p019_6.webp | 
+p019_7.webp | 
+p019_8.webp | 
+p019_9.webp | es de R ges par G
+p019_10.webp | 
+p020_1.webp | 
+p020_2.webp | ex
+p020_3.webp | ar Yande
+p021_1.webp | e d’images 2121 classiques de recherche d’images peuvent être classés en s: ystèmes textuels de recherche d’images ystèmes de recherche d’images par le contenu visuel hacun deux phases: hase d’indexation hase de recherche
+p022_1.webp | ndexation 2222 de représentation de l’information est le processus permettant de construire un ensemble d’éléments mettant de caractériser le contenu d’un document / retrouver ce n réponse à une requête xtraire une information synthétique des données multimédia ter l'accès à leur contenu n = élément
+p023_1.webp | se de donnée multiméd : texte, annotation, mot schéma ar l’exemple): récupére u vidéo) requête
+p023_2.webp | 
+p024_1.webp | e par le co
+p024_2.webp | 
+p025_1.webp | rche
+p025_2.webp | 
+p025_3.webp | 
+p026_1.webp | 2626 peut être ue : on attache des descripteurs de niveau conceptuel ment. eur d'indexation attache au document des données de eau relatifs à la signification du contenu de l'objet. Les associées sont en général des mots, désignant un objet, on, le nom d'un personnage ou d'un événement. :on attache 
+p027_1.webp | 2727 mantique me xture uleur, brillance Carctéristiques bas-niveau / caractéristiques visuelles (signatures, descriptors) Caractéristiques textuelles / metadata
+p028_1.webp | 2828 extuelle le : couteuse, subjective atique : partir du nom, de la légende ou du texte entourant (métadonnées) e des informations sémantiques visuelle rs, formes, textures ation, régions d’intérêt, segmentation le contenu visuel de l’image, mais extraction de la tique difficile !
+p029_1.webp | 2929 assique consiste à attacher au document des index s un vocabulaire restreint, les caractéristiques principales ables du contenu du document xer : mots-clés, métadonnées, ... ées : type d’image, titre d’une chanson, Date de création, n tableau, conditions de prises de vue,… st indexé par son tex
+p030_1.webp | : tils d’indexation textuelle, prise en compte plus aisée des ntiques. nts : mage peut avoir plusieurs annotations différentes, vité té de l'annotation ance du contexte ance de la langue d'annotation manuel est très important (temps) aire limité 30 extuelle
+p031_1.webp | 
+p031_2.webp | 
+p032_1.webp | l'annotation
+p033_1.webp | Vacances ? Ski ? neige ? Montagne ? eurs ? Soleil ? Ciel ?
+p034_1.webp | or pendant les vacances d en pré minceur pour l'été
+p035_1.webp | t B d I
+p036_1.webp | d’un système CBIR 3636 Extraction de primitives Base de données Extraction de primitives comparaison resultat mage quête Relevance feedback
+p037_1.webp | 3737 rimitives bas-niveau descripteurs permettant de représenter l’image comparer ces descripteurs ? s les grandes dimensions indexer des quantités importantes de données de grandes ? e pour présenter les résultats de recherche visualiser les résultats ?
+p038_1.webp | omatique de descript s pour la recherche d lection.
+p039_1.webp | du contenu visuel ossible du fossé sém
+p039_2.webp | 
+p040_1.webp | 
+p040_2.webp | eurs similair eurs différen
+p040_3.webp | een the infor pretation tha ers et al., 20
+p041_1.webp | plines
+p041_2.webp | 

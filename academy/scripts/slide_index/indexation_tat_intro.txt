@@ -1,0 +1,33 @@
+# Introduction au Tatouage.pdf  (26 pages)  -> assets/img/cours/indexation/tat_intro/pNNN_k.webp
+p001_1.webp | 1
+p002_1.webp | 
+p003_1.webp | 
+p004_1.webp | • Cryptographie : la science des messages secrets Chiffrement: Transformation d’un texte pour en cacher le sens Déchiffrement: Transformation d’un texte en connaissant les clés pour en retrouver le sens • La cryptographie permet d'assurer : Authentification : comment être sûr que la personne avec la
+p005_1.webp | Pourquoi doit-on crypter ses données ? Pour minimiser les risques : • Pirate : tester la sécurité, voler des données • Homme d’affaires : connaître les plans de son concurrent • Ex-employé : se venger de son licenciement • Comptable : détourner de l’argent • Espion : connaitre le potentiel militair
+p006_1.webp | Chiffrement de César: décalage de 3 lettres Le nombre 3 est appelé clé secrète, utilisée pour le chiffrement et le déchiffrement Clé secrète: seule donnée inconnue d’un adversaire 6 Cryptographie
+p007_1.webp | La cryptographie ne résout pas tous les problèmes. • Comment envoyer un message sans que l'adversaire puisse se rendre compte qu'il y a eu transmission ? Solution La stéganographie : l'art de camoufler une information dans un support. Exemple de stéganographie: Histiaeus propose secrètement à Arista
+p008_1.webp | 
+p008_2.webp | 
+p008_3.webp | 
+p008_4.webp | 
+p008_5.webp | 
+p009_1.webp | 9 Tatouage d’images La cryptographie ne résout pas tous les problèmes. • Comment s'assurer de la persistance du message dans le canal de transmission utilise ? Solution Le tatouage (watermarking) : insertion robuste du message dans le contenu hôte (résistante aux manipulations).
+p010_1.webp | La cryptographie La cryptographie est l’art de rendre indéchiffrable un message et ceci au sus de tout le monde. La stéganographie la stéganographie est l’art de dissimuler au sein d’un support anodin une information qui bien souvent est sans rapport avec le support. Cette dissimulation se fait de s
+p011_1.webp | 11 Techniques de protection des données
+p012_1.webp | 
+p012_2.webp | 
+p013_1.webp | Classification Selon la robustesse Tatouage Fragile Il est utilisé pour la protection de l’intégrité, qui doit être très sensible au changement de signal. Selon l’état du tatouage, on peut prédire si les données originales ont été falsifiées ou non. Tatouage Semi-Fragile Il est capable de tolérer un
+p014_1.webp | 
+p014_2.webp | 
+p015_1.webp | Classification Selon le type de domaine Tatouage spatial Ce domaine consiste à modifier un ou deux sous-ensembles de l’image, choisis au hasard, pour le chargement direct des données brutes dans les pixels. La complexité de calcul dans le domaine spatial est faible. Exemple d’algorithme utilisés dan
+p016_1.webp | Classification Selon le processus d’extraction 16
+p017_1.webp | Classification Selon le processus d’extraction 17
+p018_1.webp | Classification Selon les clés secrètes 18 Tatouage Asymétrique Pour incorporer et détecter le filigrane, différentes clés sont utilisées. Tatouage Symétrique Ici, nous utilisons les mêmes clés pour incorporer et détecter le filigrane.
+p019_1.webp | Propriétés et caractéristiques d’un tatouage 19 Imperceptibilité (pas le même niveau pour le streaming web et HD), Robustesse (dépend de l’application), Capacité (importante pour l’enrichissement de contenu), Sécurité : le principe de Kerckhoff (la sécurité repose uniquement sur la clé secrète), Com
+p020_1.webp | L’imperceptibilité fait référence à la qualité du support après tatouage par l’observation visuelle. Par conséquent, l’imperceptibilité dépend du système visuel humain. De toute évidence, le contenu filigrané numérique serait déformé par le processus d’incorporation. Il est donc souhaitable qu’un al
+p021_1.webp | Maximum du Rapport signal sur bruit Le PSNR est un meilleur test pour vérifier les distorsions entre l’image d’origine et l’image en filigrane, car il utilise également l’erreur quadratique moyenne. Les valeurs typiques du PSNR pour des images de bonne qualité varient entre 30 et 40 dB. Le PSNR est 
+p022_1.webp | • C’est une propriété de vérifier la résistance contre toute attaque externe. • On vérifie la robustesse d’une image en filigrane en attaquant des images, ce qui permet de mesurer la force de la robustesse. • Les attaques peuvent être des attaques occasionnelles ou peut-être involontaires qui sont u
+p023_1.webp | Métriques de mesure de robustesse La distance de Hamming, le taux de correction des bits (BCR) et le taux d’erreur sur les bits (BER) sont utilisés pour les images binaires. Ces mesures peuvent être utilisées pour mesurer la précision du filigrane récupéré de manière quantitative. Distance de Hammin
+p024_1.webp | • Le bit le moins significatif (Least significant bit) • Méthode d’incorporation aléatoire de pixels (Random pixel embedding method) • Différence de valeur de pixel (Pixel value differencing) • Méthode d’intégration des données basée sur les bords (Edges based data • embedding method) • Méthode basé
+p025_1.webp | 25 Tatouage dans le domaine spatial • Tatouage par substitution du bit de poids faible (LSB)
+p026_1.webp | ge Tatouage numérique 28 Septembre 2018 30

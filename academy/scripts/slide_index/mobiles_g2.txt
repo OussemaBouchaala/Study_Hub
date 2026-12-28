@@ -1,0 +1,47 @@
+# Futurs Réseauxmobiles 5G_SecondPart.pdf  (19 pages)  -> assets/img/cours/mobiles/g2/pNNN_k.webp
+p001_1.webp | 2026/2027 74
+p001_2.webp | cture 5G
+p001_3.webp | 5G : Architecture système (ETSI-2018)  Pour exploiter tout le potentiel de ce que 5G-NR peut offrir, le réseau central doit évoluer du Enhanced Packet Core (EPS) de la 4G au Next Generation Core Network (NGCN) de la 5G.  En fait , pas moins de 12 options potentielles de migration architecturale on
+p002_1.webp | 5G : Ar 2026/2027 76
+p002_2.webp | rchitecture système (ETSI-2018) INSAT-Mériem Afif  The 4G system • The 5G system
+p002_3.webp | 5G : Architecture systèm 2026/2027 77
+p002_4.webp | me (ETSI-2018) INSAT-Mériem Afif
+p003_1.webp | 2026/2027 INSAT-Mériem Afif 78
+p003_2.webp | 5G : Architecture systèm 2026/2027 79
+p003_3.webp | me (ETSI-2018) INSAT-Mériem Afif
+p004_1.webp | 5G : Architecture systèm 2026/2027 80
+p004_2.webp | me (ETSI-2018) INSAT-Mériem Afif
+p004_3.webp | 5G : Architecture système (ETSI-2018) 2026/2027 INSAT-Mériem Afif 81
+p005_1.webp | 5G : Architecture systèm 2026/2027 82
+p005_2.webp | me (ETSI-2018) INSAT-Mériem Afif
+p005_3.webp | 5G : Architecture système (ETSI-2018)  Stand-alone (Autonome) (SA) et Non-Stand-Alone (non autonome) (NSA)  NSA : les mobiles NR se connectent à la station de base NR (gNB) et les liaisons gNB via une station de base LTE (eNB) vers le réseau central EPC.  SA : les mobiles NR se connectent au NR g
+p006_1.webp | 5G : Architecture système (ETSI-2018)  Les options NSA « assistées par LTE » (3a, 4a, 7a, 8a) permettent au trafic du plan utilisateur du mobile de passer directement du NR à l'EPC.  Le trafic du plan de contrôle passe toujours via le réseau d'accès radio LTE. 2026/2027 INSAT-Mériem Afif 84
+p006_2.webp | 5G : Architecture système (ETSI-2018)  Le 3GPP a décidé de se concentrer dans un premier temps sur l'option NSA 3, la plus facile à déployer par les opérateurs disposant de réseaux LTE existants.  Le cahier des charges de ces derniers a été finalisé en décembre 2017. 2026/2027 INSAT-Mériem Afif 85
+p007_1.webp | 5G : Architecture système (ETSI-2018)  Les spécifications SA ont été complétées en deux étapes : juin 2018 (la plupart des architectures restantes) et décembre 2018 (options 4 et 7).  Les réseaux de technologie d'accès radio LTE et NR évolués coexisteront dans un avenir prévisible, avec LTE évolué
+p007_2.webp | SA- Architecture réseau  Un réseau 5G se compose des entités suivantes :  Wireless Network : NR (New RAN)  Core network NGC (Next Generation Core)  Le réseau radio 5G inclut les interfaces suivantes :  Xn  NG-C (Control plane)  NG-U (User plane)  Uu (interface radio) 2026/2027 INSAT-Mériem A
+p008_1.webp | SA- Architecture réseau  Les fonctions réseaux conçues pour le NGC sont héritées de la conception réseau de l’EPC. La majorité des entités fonctionnelles du NGC ont leurs correspondants dans EPC :  Les principales entités réseaux du NGC sont :  Fonction du plan utilisateur (UPF)  Réseau de donné
+p008_2.webp | SA- Architecture réseau  Fonction de gestion de session (SMF)  Fonction de sélection de tranche de réseau (NSSF  Fonction d'exposition réseau (NEF)  Fonction de référentiel NF (NRF)  Fonction de contrôle des politiques (PCF)  Gestion unifiée des données (UDM)  Fonction d'application (AF) 2026
+p008_3.webp | 
+p009_1.webp | SA- Architecture réseau  AMF ( Access and Mobility Function ): Gère le contrôle d’accès et la mobilité. L’AMF inclura également une fonctionnalité de sélection de tranches de réseau. En mode d’accès fixe, la gestion de la mobilité ne sera pas nécessaire au sein de l’AMF  SMF (Session Management Fu
+p009_2.webp | 5G-architecture  La 5G a été conçue dès le départ et les fonctions réseau sont réparties par service.  C'est pourquoi cette architecture est également appelée architecture basée sur les services (SBA) 5G. 2026/2027 INSAT-Mériem Afif 91 Source: Techplayon
+p010_1.webp | 2026/2027 INSAT-Mériem Afif 92
+p010_2.webp | Service oriented core ne architecture 2026/2027 INSAT-Mériem Afif 93 Source : 2019 Huawei technologies
+p010_3.webp | twork
+p011_1.webp | Une connexion 5g 1. Les équipements utilisateur (UE) tels que les smartphones 5G ou les appareils cellulaires 5G se connectent via le nouveau réseau d'accès radio 5G au noyau 5G et aux réseaux de données (DN) (exp : Internet). 2. La fonction de gestion d'accès et de mobilité (AMF) agit comme un poin
+p011_2.webp | On peut constater que l'architecture du réseau 5G est plus complexe dans les coulisses, mais cette complexité est nécessaire pour fournir un meilleur service pouvant être adapté au large éventail de cas d'utilisation de la 5G. 2026/2027 INSAT-Mériem Afif 95
+p012_1.webp | 4G/5G  Lorsque la 4G a évolué à partir de son prédécesseur 3G, seuls de petits changements incrémentiels ont été apportés à l'architecture du réseau. 2026/2027 INSAT-Mériem Afif 96 Source: 3GPP
+p012_2.webp | NGC/EPC 2026/2027 INSAT-Mériem Afif 97 Source : 2019 Huawei technologies
+p013_1.webp | Différences entre les architectures 4g et 5g  Dans une architecture de réseau 4G LTE, le LTE RAN et l'eNodeB sont généralement proches les uns des autres, souvent à la base ou à proximité de la tour de téléphonie mobile fonctionnant sur du matériel spécialisé.  L'EPC monolithique, quant à lui, est
+p013_2.webp | Différences entr et 5g 2026/2027 99 Source : Techmania
+p013_3.webp | architectures 4g INSAT-Mériem Afif
+p014_1.webp | Différences entre les architectures 4g et 5g : Network Slicing  Un autre avantage de ces composants de base 5G plus petits et plus spécialisés fonctionnant sur du matériel commun est que les réseaux peuvent désormais être personnalisés via le découpage du réseau : Slicing  Le découpage du réseau p
+p014_2.webp | Network Slicing 2026/2027 INSAT-Mériem Afif 101 Source : SDX Central
+p015_1.webp | 2026/2027 INSAT-Mériem Afif 102
+p015_2.webp | Architecture 5G orientée service 2026/2027 INSAT-Mériem Afif 103
+p016_1.webp | 2026/2027 INSAT-Mériem Afif 104 Source : https://www.5gworldpro.com/5g-knowledge/what-is-cu-and-du-in-5g.html
+p016_2.webp | Récapitulatif : slicing technology  Le network slicing consiste à découper virtuellement un réseau, pour mieux répondre aux différents besoins des utilisateurs  Le network slicing permet d’optimiser la gestion des flux sur le réseau mobile.  Les opérateurs peuvent, grâce à cette méthode, adapter 
+p017_1.webp | Récapitulatif : slicing technology  Le network slicing au service d’une qualité de réseau plus constante  Le network slicing permet d’éviter que des usages de données massifs ne viennent détériorer la qualité de service globale.  Par exemple, si un hôpital doit utiliser un appareil de médecine co
+p017_2.webp |  Orange avait conduit une expérimentation avec son partenaire Ericsson. Un réseau expérimental avait été déployé sur une piste de test automobile, dans l’est de la France, pour tester des cas d’usage en situation réelle.  Des tranches avaient été allouées au transport intelligent de la voiture,  
+p018_1.webp | Différences entre les architectures 4g et 5g : Cloud et Edge  Edge computing au sein de l'architecture réseau 5G :  Un autre concept qui distingue l'architecture réseau 5G de son prédécesseur 4G est celui de l'informatique de périphérie ou du calcul de périphérie mobile.  Dans ce scénario, on peu
+p018_2.webp | Différences entre les architectures 4g et 5g : Cloud et Edge  L'utilisateur diffuse ce contenu à partir d'un support de stockage en périphérie plutôt que d'avoir à diffuser et à transférer ces informations et à les transporter pour 100 personnes à partir de l'emplacement central sur le cloud.  Au 
+p019_1.webp | Différences entre les architectures 4g et 5g : Cloud et Edge  Dans la structure de réseau 5G, ces réseaux périphériques peuvent également être utilisés pour des services fournis en périphérie.  Comme il est possible de virtualiser ces fonctions de base 5G, on peut les faire fonctionner sur un serv

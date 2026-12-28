@@ -1,0 +1,138 @@
+# Généralités-Compression avec et sans pertes .pdf  (86 pages)  -> assets/img/cours/indexation/comp_gen/pNNN_k.webp
+p001_1.webp | Partie 1 mpression de données multimédia
+p002_1.webp | 2 ours s sur la compression de données ssion sans pertes age entropique age de Huffman age par dictionnaire ssion avec pertes ansformée en cosinus discrète (DCT) ompression JPEG ssion vidéo ompression MPEG
+p003_1.webp | Chapitre 1 Généralités
+p004_1.webp | 4 ns ques de transmissions ne cessent d’évoluer (ADSL, ues, etc.) ques de stockage sont de plus en plus performantes s volumes et des espaces mémoire de plus en plus Mais!!!! nce des données multimédia (images, vidéos, ..) plus vite que les capacités de stockage et plus vite de passante des réseaux 
+p005_1.webp | 5 ns LA COMPRESSION PERMET DE : mer des données en une représentation plus ccupant moins d’espace qu’avant compression. a taille des données multimédia ux insuffisances des capacités de stockage en des vitesse de transmission sur les réseaux
+p006_1.webp | 6 ns URQUOI EST-IL POSSIBLE DE COMPRIMER ? dance statistique des données ogénéité des images itude entre images successives dance psycho visuelle ibilité aux basses fréquences s de masquage imites du système visuel humain éthode de compression (ou codage) doit exploiter au um la redondance des donné
+p007_1.webp | 7 odes de compression ns perte (lossless) truction parfaite (X=X’) sur la redondance statistique aux de compression ec perte (lossy) econstruite ≠image originale (X ≠X’) rs applications n’exigent pas une compression sans perte ance psychovisuelle : “visually lossless” t de compression élevé omis ent
+p008_1.webp | 8 de performances algorithmes de compression sont basés sur les critères de compression rapport du volume de données compressé sur la u volume de données original té de compression u avec pertes (avec le % de perte) orsion du signal comprimé se de compression et de décompression plexité du système: 
+p009_1.webp | 9 de performances as suffisant pout évaluer un algorithme de compression avec ut déterminer la distorsion de l’image reconstruite.
+p010_1.webp | 10 de performances objectifs sont des fonctions mathématiques de l’image de l’image reconstruite après compression atique moyenne (MSE) : al sur bruit PSNR: 2 , 1 0 1 0 , ) ˆ ( 1 D m n N n M m m n I I N M − × =  − = − = ) 255 ( 10 2 D log PSNR 10 = Iˆ
+p011_1.webp | 11 de performances subjectifs sont basés sur l’évaluation de la qualité des ar des humaines é de créer un bon modèle du SVH de qualité perceptuelles, SSIM e expérimentale, analyse statistique des résultats ions longues, difficiles et coûteuses souvent on se limite à utiliser les critères objectifs: 
+p012_1.webp | 12 de performances é d’un algorithme de codage peut être limitée par : ntes liées à l’application (temps réel) du matériel (hardware) onomique sensibilité de l’algorithme de compression/ n à de petites altérations du code comprimé (erreurs on)
+p013_1.webp | 13 de performances s contradictoire (compromis) : ⇓Débit ⇑Qualité ⇓Complexité ⇑Robustesse compromis entre la performance de la compression ité) et les contraintes logicielles (ex : temps-réel) et
+p014_1.webp | 14 algorithmes de compression consacrés à des usages ont: ssion du son : Audio MPEG 1(MP3).. ssion des images fixes : JPEG, JPEG 2000.. ssion des images animées : MPEG, HEVC,… mes de compression
+p015_1.webp | Chapitre 2 Compression sans pertes
+p016_1.webp | 16 ion on sans pertes les données sont compressées et ensuite es, l’information contenue dans les données a été née n’a été perdue, modifiée ou oubliée. u’on veut garder une grande précision (domaine ivage)
+p017_1.webp | 17 ion de compression sans pertes : es à base de redondances (RLE) es statistiques (Huffman, …) es à base de dictionnaires (LZW, …)
+p018_1.webp | 18 RLE (Run Length Encoding) h encoding RLE ou codage par plage code la répétition de ntiques en donnant le nombre de répétitions et la valeur du péter. ée d apparaît n fois consécutivement, remplacer les n ar la paire (n, d).
+p019_1.webp | 19 RLE (Run Length Encoding) t supprimer les redondances en les codant sous une forme acte répétée est appelée un passage (run) et est typiquement c deux bits: le premier représente le nombre de caractères ssage et est appelé le compteur de passage (run count) et représente la valeur du caractère da
+p020_1.webp | un Length Encodin s s monochrome s : N (0) & B (1) 0001111 ... eur de départ est le uniquement en xels N ou B
+p020_2.webp | 
+p021_1.webp | Run Lengt fois le même 0...00011 00x n d’un 0 tous 2 (d) = 00 04 mages en nive t une profonde 35, 76, 112, 67 76 112 67 4 8
+p021_2.webp | 
+p022_1.webp | 22 RLE (Run Length Encoding) ge a 255 niveaux de gris (0 254), le 256ème (255) servant ant chaque octet correspondant a une longueur de chaine 2, 12, 12, 35, 76, 112, 67, 87, 87, 87, 87 ... 5, 12, 35, 76, 112, 67, 255, 4, 87 ...
+p023_1.webp | (Run Length Encoding ir l’image?
+p023_2.webp | 
+p023_3.webp | 
+p024_1.webp | 24 RLE (Run Length Encoding) sé par la plupart des formats de fichiers bitmaps tels que mpresser n’importe quel type de donnée sans tenir compte n qu’elle contient. e compression et décompression très simples et rapides. ment pour de nombreuses et longues plages constantes. es de synthèse simples (p
+p025_1.webp | 25 e l’information par Shannon en 1948 e mesure quantitative de l’information. 2 heu Définition probabiliste de l’information Alphabet {a1,a2,a3, …, am} 1 ) ( avec de é probabilit ) ( i = → i i i a p a a p par apportée n informatio d' quantité ) ( log ) 2 i i i a a p → − = source la par produite mo
+p026_1.webp | 26 e l’information vec P(a)=1/8, P(b)=1/4, P(c)=5/8 *3+1/4*2+5/8*.678=1.3 bits/symbol vec P(a)=1/3, P(b)=1/3, P(c)=1/3 g2(1/3) =1.6 bits/symbol vec P(a)=1, P(b)=0, P(c)=0 g2(1) =0 bits/symbol source la par produite moyenne n informatio d' quantité log 2 → i i p p
+p027_1.webp | 27 de Huffman ouleurs de pixels reviennent plus souvent que d’autres. ocier aux symboles les moins fréquents le plus de bits, et t. ace pour des images <= 256 couleurs. 0 Go
+p028_1.webp | an n (ex pour un te e nouveau so ettres, soit 30 uence des ca
+p029_1.webp | 
+p030_1.webp | 30 de Huffman uit un arbre pour donner le code binaire de chaque de l’arbre de Huffman symboles par ordre décroissant de fréquences s 2 symboles les moins probables pi et pj artir de ces 2 symboles, un nœud dont la probabilité est la étape 2 jusqu’à obtenir un seul nœud de probabilité 1
+p031_1.webp | ur donner le c
+p031_2.webp | 
+p032_1.webp | n met un 1 su e gauche.
+p032_2.webp | 
+p033_1.webp | ode est donné à chaq ccès à la feuille corr 0 la branche de gau
+p033_2.webp | 
+p034_1.webp | 34 de Huffman la phrase de départ, on obtient 2 bits au lieu de 240 au départ, soit un taux de de 43%.:.
+p035_1.webp | 35 de Huffman al à longueur variable produisant la longueur moyenne L ode la plus faible e codage très souvent utilisée dans d’autres méthodes de ex: images TIFF, JPEG, ou MPEG, ...) e nécessite la connaissance préalable des probabilités s symboles de source. mi-adaptatif de Huffman : e fois l’image
+p036_1.webp | 36 s par dictionnaire es ont été introduites par A. Lempel et J. Ziv dans les parle aujourd’hui couramment de méthodes LZW. ssions de caractères se retrouvent plus souvent que n les remplace par un nouveau caractère, en construisant mesure un dictionnaire pale est de remplacer le symbole à coder par
+p037_1.webp | 37 s par dictionnaire ompression en 2 passes : : lecture octet par octet de l’intégralité du fichier à t construction d’une liste contenant l’ensemble des octets niveaux de gris) ainsi que leur fréquence d’apparition. : relecture du fichier pour en effectuer la compression. est remplacé par son inde
+p038_1.webp | ctionnaire mple
+p038_2.webp | 
+p039_1.webp | 
+p039_2.webp | ctionnaire
+p039_3.webp | 
+p040_1.webp | 
+p040_2.webp | ctionnaire
+p040_3.webp | 
+p041_1.webp | 
+p041_2.webp | ctionnaire
+p041_3.webp | 
+p042_1.webp | 
+p042_2.webp | ar dictionnaire
+p042_3.webp | 
+p043_1.webp | 43 s par dictionnaire en 1977 d’avoir à effectuer 2 passes (ce qui peut être très est d’utiliser un dictionnaire qui se construit au fur et à é sur les symboles apparus précédemment dans le , nous allons appliquer cette méthode à du texte (cela se plus ... visuelle !)
+p044_1.webp | 44 s par dictionnaire en 1977 la chaîne de caractère suivante à compresser “ceci e idée”. de caractère va passer dans une fenêtre glissante, un buffer de recherche et d’un buffer de lecture
+p045_1.webp | 45 s par dictionnaire dologie ue nous en soyons à coder “ cette idée”. Le va regarder lettre par lettre si une occurrence du ou es à coder a déjà été traitée. ci, puisque la chaîne “ ce” apparaît dans le buffer de caractères en amont. Le compresseur remplace donc e pointeur (8,2,”t”), indiquant que 
+p046_1.webp | ar dictionnaire ogie
+p047_1.webp | 47 s par dictionnaire dologie la forme (offset, longueur, “caractère”) set est constitué typiquement de 10 à 12 bits, ngueur est constitué de quelques bits, aractère” est typiquement constitué de 8 bits. eur occupe typiquement une place d’environ 24 bits = 3 s variantes utilisent cependant des longu
+p048_1.webp | 48 s par dictionnaire en 1978 a plus aucun buffer ni fenêtre glissante, mais seulement un nstruit au fur et à mesure de la lecture. e dictionnaire est complètement vide. Le compresseur sort stitué d’un index du dictionnaire et d’un caractère : re est lu et comparé aux différentes entrées du dictionn
+p049_1.webp | tionnaire e est vide.
+p050_1.webp | dictionnaire 78 nnaire est vide.
+p050_2.webp | 
+p051_1.webp | 51 s par dictionnaire ante LZW l’usage de l’algorithme LZ78 ne s’est répandu que r des questions de brevets, devenus publiques depuis lus utilisée aujourd’hui est la méthode LZW (Lempel-Ziv- en 1984. La sortie du compresseur n’est constituée que tionnaire, initialisé par un alphabet au démarrage. LZ
+p052_1.webp | 52 on éthodes de compression sans pertes surtout utilisables sur des images comportant peu de 256 couleurs). ompression dépendant du contenu des images mais mportant. méthodes de compression ont été mises au point, aux images comportant beaucoup de couleurs (16 rmettant des taux de compression très 
+p053_1.webp | Chapitre 3 Compression avec pertes
+p054_1.webp | 54 on visuel humain t représentations sion d’images ncipe nsformée en cosinus discrète Plan
+p055_1.webp | 55 eut être compressée une image? ssion RLE marche bien pour des images binaires. odes statistiques donnent de bons résultats lorsque les compresser possèdent différentes probabilités d’apparition. pté aux images avec de lentes variations de couleur. des par dictionnaire donnent de bons résultats si
+p056_1.webp | 56 ues de compression avec pertes sont basées sur le fait que de gris des pixels voisins sont fortement corrélés. On parle ondance spatiale. n des informations les moins indispensables pour l’œil mpression plus élevé que la compression sans pertes. de compression est élevé, plus le niveau de pertes 
+p057_1.webp | pertes
+p057_2.webp | 
+p057_3.webp | n d’imag
+p057_4.webp | 
+p057_5.webp | 
+p057_6.webp | 
+p058_1.webp | main (SVH) est le se erveau. humain
+p058_2.webp | 
+p059_1.webp | 
+p059_2.webp | ère entrante
+p060_1.webp | deux types de pteurs): (120 millions) une vision en noir ment en faible t beaucoup plus té lumineuse. ns) au centre de la e sensibilité plus sés pour la vision el humain
+p060_2.webp | té entre les cônes
+p061_1.webp | Les cônes et le transforment la traversé le crista impulsions élect Ces impulsions conduites jusqu long du nerf opt Le cerveau reco main
+p061_2.webp | couleur par cou
+p062_1.webp | ) sensibles au Bleu (4 ensibilité en fonction de la longu
+p063_1.webp | isuel humain ne discrimine pas avec la même efficacité leurs. Trois phénomènes sont observés uniformité de la perception aux écarts de luminance uniformité de la perception aux écarts de teinte amérisme humaine approche psychophysique
+p064_1.webp | ux écarts d 1834 ion humain nance (faib
+p064_2.webp | 
+p065_1.webp | ux écarts d Pitt en 193 érent selon
+p065_2.webp | 
+p066_1.webp | 66 eprésentation st une surface 2D, dont chaque point absorbe la lumière ueur d’onde particulière (couleur) umérique: d’un nombre fini de points codant l’information lumineuse e gamme finie de longueurs d’onde de 2 opérations: Echantillonnage 2D et Quantification
+p067_1.webp | 
+p067_2.webp | 
+p067_3.webp | 
+p067_4.webp | 
+p068_1.webp | 
+p068_2.webp | 
+p068_3.webp | 
+p068_4.webp | 
+p069_1.webp | ris
+p070_1.webp | 
+p070_2.webp | 
+p070_3.webp | ris.
+p070_4.webp | 
+p071_1.webp | 71 ouleurs de base (RGB) peuvent être transcodées en de luminance (sensibilité élevée) et de chrominance le) nce minance bleu minance rouge uat pour la compression on RGB – YCrCb * R) + (0.504 * G) + (0.098 * B) +16 0.439 * R) - (0.368 * G) - (0.071 * B)+128 (0.148 * R) - (0.291 * G) + (0.439 * B) +
+p072_1.webp | 
+p072_2.webp | 
+p072_3.webp | 
+p072_4.webp | 
+p073_1.webp | ges avec pertes s gnore simplement ce (grande perte de d sée.
+p073_2.webp | ois moins de pixels
+p073_3.webp | 
+p074_1.webp | ages avec pertes es es niveaux de gris de l
+p074_2.webp | 32 niveaux de gris
+p074_3.webp | 
+p075_1.webp | s échant age et qua
+p076_1.webp | sion d’images avec perte couleur et sous-échantillonnage umaine: manque de sensibilité couleurs et forte sensibilité s des intensités lumineuses sentation RVB n'est pas la plus adaptée YUV ou YCrCb sépare la luminosité du pixel, de ces tingue pas bien la différence de couleurs entre pixels voisins h
+p077_1.webp | sion d’images avec perte on rer la compression et préparer l’étape de quantification, e l’image dans un nouvel espace où l’information est en un petit nombre de points, dans une zone bien ne transformation orthogonale (application linéaire) qui a redondance de l’image, les données entre parties impo
+p078_1.webp | n choisir ?
+p078_2.webp | te (DWT, JP
+p078_3.webp | uelle transfo
+p078_4.webp | n Ondelettes
+p079_1.webp | sion d’images avec perte n uer la représentation des coefficient obtenus après compression très important ource de pertes d’information opique ession de la redondance obtenue après quantification compression sans pertes: e de Huffman rithmétique basées sur le dictionnaire
+p080_1.webp | onctions de base e ation de l’informa plus utilisée en com
+p081_1.webp | 81 mée en cosinus discrète CT: ombre de coefficients suffit pour représenter l’image
+p082_1.webp | D: d à concentrer toute l’i Ces coefficients représent sont liées aux basses fréq fficients sont nuls ou qua quences.
+p082_2.webp | 
+p083_1.webp | s discrète
+p084_1.webp | ce), la tra s).
+p084_2.webp | inus d N×M) en ( F en (u,v)
+p085_1.webp | ée en cosinus discrète ase:
+p086_1.webp | esser en des blocs Cosinus Discrète d n n’a encore été pe
+p086_2.webp | 
+p086_3.webp | ts de a C et e l’information a plus la destruction
