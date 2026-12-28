@@ -1,0 +1,60 @@
+# ChapIII_IDE et Multinationales.pdf  (32 pages)  -> assets/img/cours/eco/c3/pNNN_k.webp
+p001_1.webp | C H A P I T R E I I I IDE, délocalisations et multinationales Environnement économique international Anissa Tarchouna INSAT · 2026-2027 · version actualisée, octobre 2026 IDE FMN Dunning B-READY Cas LEONI
+p002_1.webp | INTRODUCTION Plan du chapitre 1 Les IDE Formes, flux mondiaux, Tunisie 2 Les FMN Définition, filiales, indice de transnationalité 3 Stratégies Modes d'entrée, délocalisation, modèle de Dunning 4 Localisation Critères, climat des affaires : B-READY 5 Impacts et cas Pays d'accueil et d'origine, cas LE
+p003_1.webp | 1 600 Md$ d'IDE dans le monde en 2025 après 1 500 Md$ en 2024
+p003_2.webp | « Moins penser à un commerce entre nations, et davantage à un commerce transnational entre filiales. »
+p004_1.webp | 1 · LES IDE IDE ou investissement de portefeuille ? IDE : un intérêt durable • ≥ 10 % des droits de vote • Influence réelle sur la gestion • Capital, savoir-faire, technologie • Flux stable, engagement de long terme Portefeuille : un placement • < 10 % des droits de vote • Recherche de rendement et 
+p005_1.webp | 3 composantes Capitaux propres création ou prise de participation Bénéfices réinvestis profits des filiales gardés sur place Prêts intragroupe financement mère ↔ filiales
+p005_2.webp | Greenfield Création ex nihilo d'une unité TSMC en Arizona, BYD en Hongrie IDE horizontal Même activité, autre pays : marché. Toyota aux États-Unis
+p005_3.webp | Brownfield (fusion- acquisition) Rachat d'une firme existante Nippon Steel–US Steel, Luxshare–LEONI IDE vertical Une étape de la chaîne à l'étranger. LEONI et Yazaki en Tunisie
+p006_1.webp | 901 723 ays en développement Pays développé
+p006_2.webp | IDE mondiaux en 2025 (1 600 Md$) ; +4 % hors flux de transit > 80 % des flux reçus par seulement 20 pays hôtes À nuancer : hausse portée par des opérations ponctuelles et des flux financiers, pas par un rebond de l'investissement productif.
+p007_1.webp | 1 · LES IDE Qui reçoit, qui investit ? Top 10 (2024) Destinations (IDE entrants) États-Unis 279 Singapour 143 Hong Kong 126 Chine 116 Luxembourg 106 Canada 64 Brésil 59 Australie 53 Égypte 47 Émirats arabes unis 46 Sources (IDE sortants) États-Unis 266 Japon 204 Chine 163 Luxembourg 109 Hong Kong 87
+p008_1.webp | 16%
+p008_2.webp | 
+p008_3.webp | économies dotées d'un filtrage des (21 en 2016) : la sécurité nationale s'invite
+p009_1.webp | FR · DE · IT France 1re, suivie de l'Allemagne et de l'Italie
+p009_2.webp | Lecture critique : 60 % dans l'industrie ne prouve pas la montée en gamme. Regarder la valeur ajoutée locale, la sous-traitance et le contenu technologique.
+p010_1.webp | à 2019) 2025 : net rebond, ≈ ×2,6 vs 2021 Dinars courants : inflation et dépréciation faussent la comparaison Intentions ≠ réalisations (objectif FIPA 2026 : 4 Md TND)
+p011_1.webp | Flux des IDE vers la Tunisie 1 · LES IDE
+p012_1.webp | Selon la CNUCED Entreprise qui contrôle, directement ou indirectement, des actifs dans au moins un différent de celui de son siège.
+p012_2.webp | Société mère pays d'origine
+p012_3.webp | société transnationale
+p012_4.webp | Filiale A pays hôte 1
+p012_5.webp | Filiale B pays hôte 2
+p012_6.webp | Filiale C pays hôte 3
+p013_1.webp | 2 · LES FIRMES MULTINATIONALES Les formes de filiales selon la stratégie Commerciale Stockage, distribution, service après-vente. Apple Store, Decathlon Relais Produit et vend sur place, mêmes procédés que la mère. Usines locales de Danone Atelier Délocalise une étape ; la production repart vers la 
+p014_1.webp | Ventes étrangères Ventes totales × 100
+p014_2.webp | Emploi à l'étranger Emploi total × 100
+p014_3.webp | 3 TNI moyenne simple, de 0 à 100 %
+p015_1.webp | Biais sectoriel Le numérique et la sous-traitance (Apple) pèsent peu en actifs et en emploi étrangers.
+p015_2.webp | Bonne pratique : croiser le TNI avec la répartition régionale des ventes et la valeur ajoutée.
+p016_1.webp | 2 · LES FIRMES MULTINATIONALES Les nouveaux visages des FMN FMN numériques Alphabet, Amazon, Meta, Microsoft : fortes ventes à l'étranger, peu d'actifs physiques (« asset-light »). Fiscalité et TNI mal adaptés. FMN des émergents BYD, CATL, Huawei, Luxshare : la Chine est la 3e source d'IDE (163 Md$ 
+p017_1.webp | O Owernership L Localisation I Internalisation IDE
+p017_2.webp | O Avantage de propriété technologie, marque, savoir-faire, taille L Avantage de localisation marché, coûts, ressources, institutions du pays hôte I Avantage d'internalisation garder le contrôle plutôt que contracter (coûts de transaction) 4 motifs d'IDE : marché, ressources, efficience (coûts), acti
+p018_1.webp | 3 · STRATÉGIES D'IMPLANTATION Externaliser ou coopérer : les autres modalités Faire faire (contrats) • Sous-traitance : Foxconn pour Apple • Licence : ARM (puces), marques de mode • Franchise : McDonald's, IKEA Coopérer (partenariats) • Co-entreprise (Joint –venture contractuelle): Stellantis–CATL, 
+p019_1.webp | 3 · STRATÉGIES D'IMPLANTATION OLI : de l'avantage au mode d'entrée Mode d'entrée Propriété Localisation Internalisation Exemple Exportation ✔ ✘ ✔ Ferrari (voitures produites en Italie) Licence, franchise ✔ ✘ ✘ McDonald's, Coca-Cola, ARM Sous-traitance internationale ✔ ✔ ✘ Foxconn pour Apple IDE (fil
+p020_1.webp | 3 · STRATÉGIES D'IMPLANTATION Délocalisation : un vocabulaire à préciser Offshoring Produire ou faire produire à l'étranger, souvent pour le coût. Yazaki, LEONI en Tunisie Nearshoring Relocaliser dans un pays proche du marché final. Europe → Tunisie, Maroc Reshoring Rapatrier la production au pays d
+p021_1.webp | 3 · STRATÉGIES D'IMPLANTATION Dunning : la trajectoire d'investissement (IDP) Investissement net sortant selon le développement (schéma) Phase 1 Phase 2 Phase 3 Phase 4 Phase 5 1 Pays pauvre : ni IDE entrants, ni sortants. — 2 Les entrées montent, peu de sorties : importateur net. Tunisie, Maroc 3 L
+p022_1.webp | Centres financiers Luxembourg, Pays-Bas, Hong transit brouillent la mesure.
+p022_2.webp | au stade 3, ce sont les avantages de propriété qui émergent, pas seulement le faible coût du travail.
+p023_1.webp | Structurels taille du marché, coûts et qualité de la main d'œuvre, infrastructures, tissu industriel, énergie
+p023_2.webp | High tech : compétences, écosystème technique
+p023_3.webp | Socle commun stabilité politique et sociale, état de droit, ouverture, accords commerciaux
+p023_4.webp | 
+p024_1.webp | Un programme d’évaluation annuel qui mesure le climat des affaires et de la mondialisation dans le monade.
+p024_2.webp | Cadre réglementaire règles du jeu
+p024_3.webp | Services publics infrastructures, services
+p024_4.webp | Efficacité opérationnelle pratiques réelles
+p025_1.webp | 62,6 70,1 Cadre réglementaire
+p025_2.webp | 43,0 64,6 Services publics
+p025_3.webp | 52,5 55,7 Efficacité opérationnelle
+p025_4.webp | 87,0 / 100 Tunisie, thème « Entrée » : point fort 78,2 / 100 Corée du Sud (1re) ; monde : 60,1 Services publics et insolvabilité : les points faibles.
+p026_1.webp | 5 · IMPACTS Impacts sur les pays d'accueil Effets positifs • Emplois et devises (exportations) • Transfert de technologie et de compétences • Tissu local de fournisseurs • Recettes fiscales, apprentissage managérial Effets négatifs ou risques • Bénéfices rapatriés, optimisation fiscale • Enclave off
+p027_1.webp | 5 · IMPACTS Pays d'origine et risques pour les firmes Pays d'origine • Visible : pertes d'emplois directes, craintes de désindustrialisation • Diffus : baisse des prix, gains de compétitivité • Salaires : pression du « chantage » à la délocalisation • Réponses : relocalisation aidée (CHIPS Act, IRA)
+p028_1.webp | ÉTUDE DE CAS · LEONI LEONI : un équipementier entre trois pays Fiche d'identité • Origine : Allemagne • Métier : systèmes de câblage et câbles, surtout pour l'automobile • Actionnaire : Luxshare (Chine) à 74,9 % • En Tunisie : De 30 emplois en 1977(Sousse) à ≈ 30 000 emplois en 2026 ; Bizerte, Souss
+p029_1.webp | ÉTUDE DE CAS · LEONI LEONI : lecture par les concepts du cours Type d'IDE Vertical : filiale-atelier qui assemble des faisceaux pour les constructeurs européens (offshoring/nearshoring). OLI O : savoir-faire de câblage. L : proximité de l'Europe, main-d'œuvre, régime exportateur. I : qualité et déla
+p030_1.webp | Classer l'implantation de LEONI en Tunisie (IDE, filiale, objectif) et justifier avec OLI. Pourquoi la Tunisie ? Quels critères de localisation et quels points B- READY (entrée, services publics, insolvabilité) ? Quels effets pour la Tunisie : emplois, technologie, dépendance ? Que changerait un act
+p030_2.webp | À rendre Une fiche d'une page : • diagnostic • recommandation pour la Tunisie • indicateurs à suivre
+p031_1.webp | SYNTHÈSE Ce qu'il faut retenir IDE : intérêt durable (≥ 10 %), 1 600 Md$ en 2025, reprise fragile, secteurs stratégiques. FMN : contrôle d'actifs à l'étranger ; TNI = moyenne de 3 ratios, à lire avec prudence. Dunning : OLI explique le mode d'entrée ; IDP décrit la trajectoire d'un pays, sans déterm
+p032_1.webp | ANNEXE Sources principales CNUCED, World Investment Report 2026 (7 juillet 2026) et 2025 unctad.org Banque mondiale, B-READY 2024 et 2025 worldbank.org/en/businessready FIPA / TAP : bilan 2025 des IDE en Tunisie (20 mars 2026) businessnews.com.tn La Presse (24 août 2026) et Managers.tn : LEONI Tunis

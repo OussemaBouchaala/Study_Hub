@@ -1,0 +1,68 @@
+[
+  {
+    "kind": "image",
+    "out": "assets/img/gen/eco/hero.webp",
+    "aspect": "16:9",
+    "prompt": "Photorealistic editorial wide shot of a modern Mediterranean container port at golden hour with stacked colourful shipping containers, gantry cranes, and a cargo vessel heading to sea, warm amber and terracotta highlights, crisp architectural detail, no text, no logos, no watermark"
+  },
+  {
+    "kind": "image",
+    "out": "assets/img/gen/eco/m0_hero.webp",
+    "aspect": "16:9",
+    "prompt": "Photorealistic editorial wide shot of Tunisian olive oil glass bottles being loaded next to precision German industrial machinery components in a bright modern logistics warehouse, symbolizing comparative advantage and international trade, warm natural lighting, no text, no logos, no watermark"
+  },
+  {
+    "kind": "image",
+    "out": "assets/img/gen/eco/m0_trade_port.webp",
+    "aspect": "16:9",
+    "prompt": "Photorealistic aerial view of a busy Mediterranean commercial port with container ships docked along quays and organised freight yards, symbolizing free trade and customs logistics, crisp daylight, no text, no logos, no watermark"
+  },
+  {
+    "kind": "image",
+    "out": "assets/img/gen/eco/m1_hero.webp",
+    "aspect": "16:9",
+    "prompt": "Photorealistic studio macro view of disassembled smartphone components — microchips, optical camera lens, lithium battery, glass screen, circuit board — arranged neatly on a warm slate workbench symbolizing a global value chain, soft editorial lighting, no text, no logos, no watermark"
+  },
+  {
+    "kind": "image",
+    "out": "assets/img/gen/eco/m1_shipping_chokepoint.webp",
+    "aspect": "16:9",
+    "prompt": "Photorealistic aerial photograph of large container vessels sailing in single file through a narrow desert maritime canal flanked by arid coastline, symbolizing global maritime chokepoints and logistics resilience, bright Mediterranean sun, no text, no logos, no watermark"
+  },
+  {
+    "kind": "image",
+    "out": "assets/img/gen/eco/m2_hero.webp",
+    "aspect": "16:9",
+    "prompt": "Photorealistic wide shot of a modern Tunisian automotive wiring harness and copper cable manufacturing plant with gleaming copper wire spools and automated precision testing benches, warm industrial lighting, no text, no logos, no watermark"
+  },
+  {
+    "kind": "image",
+    "out": "assets/img/gen/eco/m2_rades_port.webp",
+    "aspect": "16:9",
+    "prompt": "Photorealistic wide view of the commercial port of Rades in Tunisia at sunset with orange cranes, roll-on roll-off ferries and freight trucks lined up for export to Europe, warm golden light, no text, no logos, no watermark"
+  },
+  {
+    "kind": "image",
+    "out": "assets/img/gen/eco/m3_hero.webp",
+    "aspect": "16:9",
+    "prompt": "Photorealistic architectural wide shot of a contemporary industrial technology park in Tunisia with glass-fronted engineering buildings, solar panels, and clean manufacturing facilities surrounded by Mediterranean trees, daylight, no text, no logos, no watermark"
+  },
+  {
+    "kind": "image",
+    "out": "assets/img/gen/eco/m3_fdi_factory.webp",
+    "aspect": "16:9",
+    "prompt": "Photorealistic interior of a clean high-tech electronics and automotive cable assembly floor with robotics and precision testing stations, bright modern lighting, no identifiable faces, no text, no logos, no watermark"
+  },
+  {
+    "kind": "image",
+    "out": "assets/img/gen/eco/m4_hero.webp",
+    "aspect": "16:9",
+    "prompt": "Photorealistic editorial wide shot of a grand circular international conference hall with wooden desks, microphones, and warm architectural lighting representing global economic governance institutions, empty seats, no flags, no text, no logos, no watermark"
+  },
+  {
+    "kind": "image",
+    "out": "assets/img/gen/eco/m4_central_bank.webp",
+    "aspect": "16:9",
+    "prompt": "Photorealistic architectural photograph of a dignified neoclassical stone financial institution facade with columns and warm afternoon sunlight representing monetary policy and international finance, no text, no logos, no watermark"
+  }
+]
