@@ -15,6 +15,7 @@ window.SH_UI.fr = {
   flip: "Retourner la carte", score: "Score : {ok} / {n}", question_n: "QUESTION {i} SUR {n}", "true": "Vrai", "false": "Faux",
   correct: "Correct", incorrect: "Pas tout à fait", retry: "Recommencer",
   complete_needs: "Répondez à toutes les questions et regardez chaque animation obligatoire d'abord.", breadcrumbs: "Fil d'Ariane",
+  listen: "Écouter l'introduction", read_aloud: "Lire cette page à voix haute", stop_voice: "Arrêter",
   locked_title: "Cette étape est verrouillée", locked_text: "Les étapes s'ouvrent l'une après l'autre pour ne rater aucune base.", go_current: "Aller à votre étape en cours",
   type_story: "Histoire", type_lesson: "Leçon", type_lab: "Labo", type_quiz: "QCM", type_exam: "Ancien examen", type_td: "TD / TP", type_hub: "Accueil",
   minutes: "{n} min", step_done: "Étape terminée.", complete_continue: "Terminer l'étape et continuer", well_done: "Étape terminée",

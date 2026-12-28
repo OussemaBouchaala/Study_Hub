@@ -190,8 +190,8 @@
         if (i >= due.length) { box.appendChild(el("p", null, T("review_done"))); var c = el("button", { "class": "btn primary", type: "button" }); c.textContent = T("close"); c.onclick = function () { shut(); location.reload(); }; box.appendChild(c); return; }
         var card = due[i];
         box.appendChild(el("p", { "class": "qn" }, T("review_count", { i: i + 1, n: due.length })));
-        box.appendChild(el("div", { "class": "card" }, I.tr(card.front)));
-        var ans = el("div", { "class": "card", style: "display:none;margin-block-start:.6rem" }, I.tr(card.back)); box.appendChild(ans);
+        box.appendChild(el("div", { "class": "card", dir: "ltr" }, I.tr(I.examText(card.front))));
+        var ans = el("div", { "class": "card", dir: "ltr", style: "display:none;margin-block-start:.6rem" }, I.tr(I.examText(card.back))); box.appendChild(ans);
         var row = el("div", { "class": "toolbar" }); box.appendChild(row);
         var sh = el("button", { "class": "btn primary", type: "button" }); sh.textContent = T("show_answer"); row.appendChild(sh);
         sh.onclick = function () {
@@ -273,6 +273,73 @@
     }
     return f;
   }
+  /* ---------- voice ----------
+     1. recorded narration: assets/data/audio.js lists the files made by scripts/narrate.py (key = page.block, value = languages)
+     2. "Read aloud": the voice installed on the device reads the lesson text (offline, no file needed) */
+  var voice = { audio: null, reading: false, btn: null };
+  function recorded(part) {
+    var k = PAGE_KEY + "." + part, l = (window.SHAudio || {})[k];
+    return l && l.split(" ").indexOf(I.lang) >= 0 ? "assets/audio/" + subjectId + "/" + k + "_" + I.lang + ".mp3" : null;
+  }
+  function stopVoice() {
+    if (voice.audio) { voice.audio.pause(); voice.audio = null; }
+    if (voice.reading) { voice.reading = false; speechSynthesis.cancel(); }
+    document.querySelectorAll(".voice-btn").forEach(function (b) { b.textContent = b._idle; });
+  }
+  function voiceBtn(label, start) {
+    var b = el("button", { "class": "btn voice-btn", type: "button" });
+    b._idle = label; b.textContent = label;
+    b.onclick = function () { var on = b.textContent !== b._idle; stopVoice(); if (!on) { b.textContent = T("stop_voice"); start(function () { b.textContent = b._idle; }); } };
+    return b;
+  }
+  function listenBar(src) {
+    var d = el("div", { "class": "toolbar" });
+    d.appendChild(voiceBtn(T("listen"), function (end) {
+      var a = voice.audio = new Audio(ROOT + src);
+      a.playbackRate = parseFloat(S.get("rate", 1)); a.onended = end; a.onerror = end;
+      a.play().catch(end);
+    }));
+    return d;
+  }
+  function deviceVoice() {
+    if (!window.speechSynthesis) return null;
+    var want = I.lang === "aeb" ? "ar" : I.lang;
+    var vs = speechSynthesis.getVoices().filter(function (v) { return v.localService && v.lang.toLowerCase().indexOf(want) === 0; });
+    return vs.filter(function (v) { return /zira|hazel|susan|jenny|aria|hortense|julie|denise|eloise|caroline|hoda|female|samantha|amelie/i.test(v.name); })[0] || vs[0] || null;
+  }
+  function pageSentences() {
+    var out = [];
+    contentEl.querySelectorAll(".blk h2, .blk h3, .blk p, .blk li, .callout > div").forEach(function (n) {
+      if (n.closest(".quiz, .exo, .flash, .comic, .scene, .sim, svg, .svgwrap, figure, pre, .ct")) return;
+      if (n.matches("div") && (n.classList.contains("ct") || n.querySelector("p, li, .blk"))) return;
+      if (n.matches("p") && n.closest("li")) return;
+      var c = n.cloneNode(true);
+      c.querySelectorAll(".katex-display, .title-en-paren").forEach(function (x) { x.remove(); });
+      c.querySelectorAll(".katex").forEach(function (x) { var a = x.querySelector("annotation"); x.replaceWith(" " + (a ? a.textContent.replace(/\\[a-zA-Z]+/g, function (m) { return " " + m.slice(1) + " "; }).replace(/[{}_^$]/g, " ") : "") + " "); });
+      (c.textContent.replace(/\s+/g, " ").match(/[^.!?;:\u061F\u061B]+[.!?;:\u061F\u061B]*/g) || []).forEach(function (s) { if (/[\p{L}\p{N}]/u.test(s)) out.push(s.trim()); });
+    });
+    return out;
+  }
+  function readAloud(end) {
+    var v = deviceVoice(), list = pageSentences(), i = 0;
+    if (!v || !list.length) { end(); return; }
+    voice.reading = true;
+    (function next() {
+      if (!voice.reading) return;
+      if (i >= list.length) { voice.reading = false; end(); return; }
+      var u = new SpeechSynthesisUtterance(list[i++]);
+      u.voice = v; u.lang = v.lang; u.rate = parseFloat(S.get("rate", 1));
+      u.onend = next; u.onerror = function () { if (voice.reading) next(); };
+      voice.utter = u; speechSynthesis.speak(u);
+    })();
+  }
+  function addReadButton(meta) {
+    if (!window.speechSynthesis) return;
+    function add() { if (meta.isConnected !== false && !meta.querySelector(".voice-btn") && deviceVoice() && pageSentences().length) meta.appendChild(voiceBtn(T("read_aloud"), readAloud)); }
+    setTimeout(add, 0); speechSynthesis.addEventListener("voiceschanged", add);
+  }
+  addEventListener("pagehide", stopVoice);
+
   var RENDER = {
     hero: function (b) {
       var w = el("div", { "class": "hero" });
@@ -349,7 +416,7 @@
       var f = el("div"); f.appendChild(pre); if (b.caption) f.appendChild(el("p", { "class": "page-sub", style: "font-size:.9rem" }, I.tr(b.caption)));
       return f;
     },
-    comic: function (b) {
+    comic: function (b, bi) {
       var w = el("div", { "class": "comic" });
       var cast = window.SHCast || {};
       (b.panels || []).forEach(function (p, i) {
@@ -362,6 +429,8 @@
         bb.appendChild(el("div", null, I.tr(p.say)));
         pn.appendChild(bb); w.appendChild(pn);
       });
+      var rec = recorded("c" + bi);
+      if (rec) w.insertBefore(listenBar(rec), w.firstChild);
       return w;
     },
     scene: function (b, bi) {
@@ -395,9 +464,9 @@
         stopAudio();
         if (!st.playing) return;
         var f = frames[st.i] || {};
-        var a = f.audio && f.audio[I.lang];
+        var a = (f.audio && f.audio[I.lang]) || recorded(key + "f" + st.i);
         var go = function () { if (!st.playing) return; if (st.i < frames.length - 1) { st.i++; draw(); step(); } else { st.playing = false; draw(); } };
-        if (a) { audio = new Audio(ROOT + a); audio.playbackRate = parseFloat(S.get("rate", 1)); audio.onended = go; audio.onerror = function () { timer = setTimeout(go, f.ms || 4200); }; audio.play().catch(function () { timer = setTimeout(go, f.ms || 4200); }); }
+        if (a) { stopVoice(); audio = new Audio(ROOT + a); voice.audio = audio; audio.playbackRate = parseFloat(S.get("rate", 1)); audio.onended = go; audio.onerror = function () { timer = setTimeout(go, f.ms || 4200); }; audio.play().catch(function () { timer = setTimeout(go, f.ms || 4200); }); }
         else timer = setTimeout(go, f.ms || 4200);
       }
       prev.onclick = function () { st.playing = false; stopAudio(); if (st.i > 0) st.i--; draw(); };
@@ -423,6 +492,7 @@
     },
     quiz: function (b, bi) { return renderQuiz(b, "q" + bi); },
     exercise: function (b) {
+      function T(k, v) { return I.t(k, v, I.examLang()); }
       var w = el("article", { "class": "exo" });
       var hd = el("div", { "class": "exo-head" });
       var t = el("b"); t.innerHTML = I.title(b.title || { en: "Exercise", fr: "Exercice", aeb: "تمرين" }); hd.appendChild(t);
@@ -475,14 +545,18 @@
   function renderBlock(b, bi) {
     var fn = RENDER[b.t];
     var node;
+    var exam = b.t === "quiz" || b.t === "exercise" || b.t === "flash";
+    if (exam) b = I.examText(b);
     try { node = fn ? fn(b, bi) : el("p", null, "[unknown block " + I.esc(b.t) + "]"); }
     catch (e) { node = el("p", null, "[block error: " + I.esc(e.message) + "]"); }
+    if (exam) { node.setAttribute("dir", "ltr"); node.setAttribute("lang", I.examLang()); }
     if (b.t !== "sim") { var w = el("div", { "class": "blk reveal" }); w.appendChild(node); return w; }
     var w2 = el("div", { "class": "blk" }); w2.appendChild(node); return w2;
   }
 
   /* ---------- quizzes ---------- */
   function renderQuiz(b, qkey) {
+    function T(k, v) { return I.t(k, v, I.examLang()); }
     var w = el("div", { "class": "quiz" });
     var st = state.quiz[qkey] || (state.quiz[qkey] = { answers: {} });
     var items = b.items || [];
@@ -521,8 +595,13 @@
         fb.appendChild(el("div", null, I.tr(it.explain)));
         bindGloss(fb);
         if (!good) {
-          var opt = it.type === "tf" ? (it.answer ? T("true") : T("false")) : I.tr((it.options || [])[it.answer]);
-          SRS.add((PAGE_KEY || "hub") + "." + qkey + "." + i, subjectId, it.q, "<b>" + I.esc(opt || "") + "</b><br>" + I.tr(it.explain));
+          var back = {};
+          ["en", "fr"].forEach(function (l) {
+            var pick = function (v) { return v == null ? "" : typeof v === "object" ? (v[l] || v.en || v.fr || "") : String(v); };
+            var opt = it.type === "tf" ? I.t(it.answer ? "true" : "false", null, l) : pick((it.options || [])[it.answer]);
+            back[l] = "<b>" + opt + "</b><br>" + pick(it.explain);
+          });
+          SRS.add((PAGE_KEY || "hub") + "." + qkey + "." + i, subjectId, it.q, back);
         }
       }
       labels.forEach(function (lab, k) {
@@ -575,6 +654,7 @@
   var mainEl, contentEl;
   function renderPage() {
     requirements = [];
+    stopVoice();
     contentEl.innerHTML = "";
     if (!page) { contentEl.appendChild(el("p", null, "Unknown page: " + I.esc(PAGE_KEY))); return; }
     var data = window.SHContent.pages[page.key] || {};
@@ -604,6 +684,7 @@
     if (page.min) { var mb = el("span", { "class": "badge type" }); mb.textContent = T("minutes", { n: page.min }); meta.appendChild(mb); }
     meta.appendChild(badge(st));
     contentEl.appendChild(meta);
+    addReadButton(meta);
     (data.blocks || []).forEach(function (b, i) { contentEl.appendChild(renderBlock(b, i)); });
 
     var cz = el("div", { "class": "complete-zone" + (isDone(page.key) ? " done" : "") });

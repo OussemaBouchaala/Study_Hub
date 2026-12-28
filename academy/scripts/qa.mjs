@@ -30,7 +30,8 @@ const subjects = C.subjects.filter((s) => !only || s.id === only);
 const tri = (v, where, required = true) => {
   if (v == null) { if (required) P1.push(`missing text: ${where}`); return; }
   if (typeof v === "string") return;
-  for (const l of ["en", "fr", "aeb"]) if (!v[l]) P1.push(`missing ${l}: ${where}`);
+  const exam = /\((quiz|exercise|flash)\)/.test(where); // these blocks are in English and French only
+  for (const l of exam ? ["en", "fr"] : ["en", "fr", "aeb"]) if (!v[l]) P1.push(`missing ${l}: ${where}`);
 };
 const texts = []; // [where, lang, string]
 function collect(v, where) {
@@ -38,7 +39,7 @@ function collect(v, where) {
   if (typeof v === "string") { texts.push([where, "*", v]); return; }
   if (Array.isArray(v)) { v.forEach((x, i) => collect(x, where + "[" + i + "]")); return; }
   if (typeof v === "object") {
-    if ("en" in v || "fr" in v || "aeb" in v) { for (const l of ["en", "fr", "aeb"]) if (typeof v[l] === "string") texts.push([where, l, v[l]]); return; }
+    if ("en" in v || "fr" in v || "aeb" in v) { for (const l of /\((quiz|exercise|flash)\)/.test(where) ? ["en", "fr"] : ["en", "fr", "aeb"]) if (typeof v[l] === "string") texts.push([where, l, v[l]]); return; }
     for (const k of Object.keys(v)) collect(v[k], where + "." + k);
   }
 }
@@ -57,6 +58,7 @@ function checkBlocks(blocks, where, s) {
         else if (!it.why) P2.push(`quiz without per-option why: ${w}.q${j}`);
       }
     });
+    if (b.t === "flash") { const ids = new Set(); (b.cards || []).forEach((c, j) => { tri(c.q, `${w}.c${j}.q`); tri(c.a, `${w}.c${j}.a`); if (c.id && ids.has(c.id)) P1.push(`duplicate flashcard id '${c.id}': ${w}`); ids.add(c.id); }); }
     if (b.t === "exercise") { if (!b.source) P1.push(`exercise without source: ${w}`); tri(b.statement, `${w}.statement`); if (b.solution && b.official == null) P1.push(`exercise official flag missing: ${w}`); }
     if (b.t === "comic") (b.panels || []).forEach((p, j) => { if (!sb.SHCast[p.who]) P0.push(`unknown cast member '${p.who}': ${w}.${j}`); tri(p.say, `${w}.panel${j}`); if (p.img) srcRefs.push([w, p.img, s]); });
     if (b.t === "slide") { if (!b.ref) P1.push(`slide without ref: ${w}`); }

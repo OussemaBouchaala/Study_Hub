@@ -15,6 +15,7 @@ window.SH_UI.aeb = {
   flip: "اقلب الكارطة", score: "النتيجة: {ok} / {n}", question_n: "السؤال {i} من {n}", "true": "صحيح", "false": "غالط",
   correct: "صحيح", incorrect: "موش هكّا", retry: "عاود",
   complete_needs: "جاوب على الأسئلة الكل وشوف الأنيماسيونات اللازمة قبل.", breadcrumbs: "وين إنت",
+  listen: "اسمع المقدّمة", read_aloud: "اقرا الصفحة بالصوت", stop_voice: "وقّف الصوت",
   locked_title: "الخطوة هذي مسكّرة", locked_text: "الخطوات تتحلّ وحدة بعد وحدة باش ما تفلّت حتّى أساس.", go_current: "امشي للخطوة متاعك توّا",
   type_story: "حكاية", type_lesson: "درس", type_lab: "تجربة", type_quiz: "QCM", type_exam: "امتحان قديم", type_td: "TD / TP", type_hub: "الدار",
   minutes: "{n} دقايق", step_done: "الخطوة كمّلت.", complete_continue: "كمّل الخطوة وامشي للّي بعدها", well_done: "برافو، كمّلت الخطوة",

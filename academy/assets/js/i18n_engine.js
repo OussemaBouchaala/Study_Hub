@@ -92,13 +92,23 @@
   /* Title rule: in aeb mode show the English title in parentheses beside the Arabic one. */
   function title(v) {
     var main = tr(v);
-    if (lang === "aeb" && v && typeof v === "object" && v.en && v.aeb && v.en !== v.aeb) {
+    if (lang === "aeb" && v && typeof v === "object" && v.en && v.aeb && v.en !== v.aeb && v.aeb !== v.fr) {
       return sanitizeHtml(main) + ' <bdi dir="ltr" class="title-en-paren">(' + sanitizeHtml(v.en) + ")</bdi>";
     }
     return sanitizeHtml(main);
   }
-  function t(key, vars) {
-    var d = (window.SH_UI && window.SH_UI[lang]) || {};
+  /* Quizzes, exercises and flashcards exist in English and French only: in Darija mode they are shown in French. */
+  function examLang() { return lang === "aeb" ? "fr" : lang; }
+  function examText(v) {
+    if (!v || typeof v !== "object") return v;
+    if (Array.isArray(v)) return v.map(examText);
+    var o = {}, k;
+    for (k in v) o[k] = examText(v[k]);
+    if (("en" in v || "fr" in v) && (v.fr != null || v.en != null)) o.aeb = o.fr != null && o.fr !== "" ? o.fr : o.en;
+    return o;
+  }
+  function t(key, vars, forced) {
+    var d = (window.SH_UI && window.SH_UI[forced || lang]) || {};
     var en = (window.SH_UI && window.SH_UI.en) || {};
     var s = d[key] != null ? d[key] : (en[key] != null ? en[key] : key);
     if (vars) s = s.replace(/\{(\w+)\}/g, function (_, k) { return vars[k] != null ? vars[k] : ""; });
@@ -143,7 +153,7 @@
   window.SHI18n = {
     LANGS: LANGS,
     get lang() { return lang; },
-    t: t, tr: tr, title: title, plural: plural, html: html, esc: esc,
+    t: t, tr: tr, title: title, plural: plural, html: html, esc: esc, examLang: examLang, examText: examText,
     sanitizeHtml: sanitizeHtml, renderMath: renderMath, withLang: withLang, setLang: setLang
   };
 })();

@@ -15,6 +15,7 @@ window.SH_UI.en = {
   flip: "Flip card", score: "Score: {ok} / {n}", question_n: "QUESTION {i} OF {n}", "true": "True", "false": "False",
   correct: "Correct", incorrect: "Not quite", retry: "Try again",
   complete_needs: "Answer every question and watch every required animation first.", breadcrumbs: "Breadcrumbs",
+  listen: "Listen to the introduction", read_aloud: "Read this page aloud", stop_voice: "Stop",
   locked_title: "This step is locked", locked_text: "Steps open one after another so you never miss a foundation.", go_current: "Go to your current step",
   type_story: "Story", type_lesson: "Lesson", type_lab: "Lab", type_quiz: "QCM", type_exam: "Past exam", type_td: "TD / TP", type_hub: "Hub",
   minutes: "{n} min", step_done: "Step completed.", complete_continue: "Complete step and continue", well_done: "Step completed",

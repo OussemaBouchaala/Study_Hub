@@ -104,7 +104,8 @@ Glossary hook: `<dfn data-g="erlang">Erlang</dfn>` (key must exist in your gloss
 
 ## 6. Languages
 
-- `en`, `fr`, `aeb` for every text, title, caption, quiz option and explanation. French follows the course vocabulary.
+- **Exception:** `quiz`, `exercise` and `flash` blocks are written in `en` and `fr` only (shown in French when the site is in Darija).
+- `en`, `fr`, `aeb` for every other text, title, caption, quiz option and explanation. French follows the course vocabulary.
 - **Tunisian Darija (`aeb`)**: authentic Tunisian in Arabic script (not MSA, not Egyptian/Levantine/Moroccan).
   Use: باش، شنوّة، كيفاش، علاش، برشا، توّا، موش، قدّاش، متاع، هكّا، نجمو، وقتاش، وين، شويّة، خاطر، لازم، ردّ بالك، ثبّت.
   Keep technical terms in English (Latin letters) wrapped as `<bdi dir="ltr">(Term)</bdi>`.

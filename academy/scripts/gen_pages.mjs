@@ -33,7 +33,7 @@ const CORE_HEAD = (r, title) => `<!DOCTYPE html>
 const CORE_SCRIPTS = (r) => [
   "assets/vendor/katex/katex.min.js", "assets/vendor/katex/contrib/auto-render.min.js",
   "assets/js/storage_adapter.js", "assets/i18n/i18n_en.js", "assets/i18n/i18n_fr.js", "assets/i18n/i18n_aeb.js",
-  "assets/js/i18n_engine.js", "assets/js/fsrs_srs.js", "assets/js/curriculum.js", "assets/data/cast.js", "assets/data/credits.js",
+  "assets/js/i18n_engine.js", "assets/js/fsrs_srs.js", "assets/js/curriculum.js", "assets/data/cast.js", "assets/data/credits.js", "assets/data/audio.js",
 ].filter(exists).map((s) => `<script src="${r}${s}"></script>`);
 
 function subjectAssets(s, r, withModule) {
