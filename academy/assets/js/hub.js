@@ -17,7 +17,7 @@
     var h1 = el("h1"); h1.textContent = T("home_title"); var hb = el("div", { "class": "home-brand" }); hb.insertAdjacentHTML("beforeend", A.logo(84)); hb.appendChild(h1); host.appendChild(hb);
     host.appendChild(el("p", { "class": "page-sub" }, T("home_sub")));
     var tr = el("div", { "class": "tint-row" }); tr.appendChild(el("b", null, I.esc(T("tint_choose")))); tr.appendChild(A.tintPicker()); host.appendChild(tr);
-    var vl = el("a", { "class": "btn primary home-videos", href: A.href("videos.html") }); vl.textContent = T("videos_home"); host.appendChild(vl);
+    var vl = el("a", { "class": "btn primary home-videos", href: A.href("videos.html") }); vl.textContent = T("videos_home"); var acts = el("div", { "class": "home-actions" }); acts.appendChild(vl); var gl = el("a", { "class": "btn primary home-videos", href: A.href("game.html") }); gl.textContent = T("game_home"); acts.appendChild(gl); host.appendChild(acts);
     var doneN = Object.keys(S.get("done", {})).length;
     var stats = el("div", { "class": "stats" });
     [[doneN, "stat_done"], [SRS.count(null), "stat_due"], [C.subjects.length, "stat_subjects"]].forEach(function (s) {
@@ -242,7 +242,7 @@
     var A = window.SHAcademy; var host = document.getElementById("hub"); if (!host) return;
     var kind = A.hub;
     host.innerHTML = "";
-    ({ index: renderIndex, map: renderMap, glossary: renderGlossary, cheat: renderCheat, credits: renderCredits, resources: renderResources, videos: renderVideos }[kind] || renderIndex)(host, A);
+    ({ index: renderIndex, map: renderMap, glossary: renderGlossary, cheat: renderCheat, credits: renderCredits, resources: renderResources, videos: renderVideos, game: window.SHGame && window.SHGame.render }[kind] || renderIndex)(host, A);
     A.bindGloss(host); A.observeReveal(host);
   }
   window.addEventListener("academyready", run);

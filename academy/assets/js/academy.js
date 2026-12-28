@@ -174,7 +174,7 @@
         li.appendChild(a); ol.appendChild(li);
       });
       sb.appendChild(ol);
-      [["index.html", "nav_home"], ["glossary.html", "nav_glossary"], ["cheatsheet.html", "nav_cheatsheet"], ["resources.html", "nav_resources"], ["videos.html", "nav_videos"], ["credits.html", "nav_credits"]].forEach(function (x) {
+      [["index.html", "nav_home"], ["glossary.html", "nav_glossary"], ["cheatsheet.html", "nav_cheatsheet"], ["resources.html", "nav_resources"], ["videos.html", "nav_videos"], ["game.html", "nav_game"], ["credits.html", "nav_credits"]].forEach(function (x) {
         var a = el("a", { href: href(x[0]), "class": "btn ghost", style: "margin:.2rem" }); a.textContent = T(x[1]); sb.appendChild(a);
       });
       return sb;

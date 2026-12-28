@@ -67,7 +67,7 @@ ${subjectAssets(s, r, m.id).join("\n")}
 }
 
 const HUBS = [["index.html", "index", "Study Hub Academy"], ["curriculum.html", "map", "Curriculum map"], ["glossary.html", "glossary", "Glossary"],
-  ["cheatsheet.html", "cheat", "Cheat sheet"], ["credits.html", "credits", "Credits"], ["resources.html", "resources", "Sources"], ["videos.html", "videos", "Videos"]];
+  ["cheatsheet.html", "cheat", "Cheat sheet"], ["credits.html", "credits", "Credits"], ["resources.html", "resources", "Sources"], ["videos.html", "videos", "Videos"], ["game.html", "game", "Exam race"]];
 for (const [file, kind, title] of HUBS) {
   const all = C.subjects.flatMap((s) => subjectAssets(s, "", null));
   const html = `${CORE_HEAD("", title + " | Study Hub Academy")}
@@ -75,7 +75,7 @@ for (const [file, kind, title] of HUBS) {
 <noscript>This academy needs JavaScript enabled.</noscript>
 <div id="hub"></div>
 ${CORE_SCRIPTS("").join("\n")}
-${all.join("\n")}${kind === "resources" ? '\n<script src="assets/data/resources.js"></script>\n<script src="assets/files/files.js"></script>' : ""}${kind === "videos" ? '\n<script src="assets/data/videos.js"></script>' : ""}
+${all.join("\n")}${kind === "resources" ? '\n<script src="assets/data/resources.js"></script>\n<script src="assets/files/files.js"></script>' : ""}${kind === "videos" ? '\n<script src="assets/data/videos.js"></script>' : ""}${kind === "game" ? '\n<script src="assets/data/game/index.js"></script>\n<script src="assets/vendor/qrcode/qrcode.js"></script>\n<script src="assets/js/game_config.js"></script>\n<script src="assets/js/game.js"></script>' : ""}
 <script src="assets/js/academy.js"></script>
 <script src="assets/js/hub.js"></script>
 </body>
