@@ -141,6 +141,8 @@ select.btn { padding-inline-end: .5rem; }
 
 main { padding: 1.2rem clamp(1rem, 4vw, 3rem) 5rem; min-inline-size: 0; }
 .content { max-inline-size: var(--maxw); margin-inline: auto; }
+/* wide screens: use the space instead of leaving large side margins */
+@media (min-width: 1300px) { .content { max-inline-size: min(100%, 1320px); } }
 .crumbs { font-family: var(--font-ui); font-size: .8rem; color: var(--ink-2); display: flex; flex-wrap: wrap; gap: .35rem; margin-block-end: .6rem; }
 .crumbs a { color: var(--ink-2); }
 .progress-top { position: fixed; inset-block-start: var(--topbar-h); inset-inline-start: 0; block-size: 3px; background: var(--accent); inline-size: 0; z-index: 41; transition: inline-size .2s linear; }
@@ -211,7 +213,8 @@ pre.code .kw { color: #8f3fb8; } pre.code .st { color: #1d7a46; } pre.code .cm {
 .scene .stage svg { max-inline-size: 100%; block-size: auto; direction: ltr; }
 .scene .stage .frame { inline-size: 100%; animation: fadeIn .45s ease; }
 .scene .stage .frame > svg { display: block; margin-inline: auto; }
-.scene .stage svg:not([width]) { inline-size: 100%; max-block-size: 72vh; }
+.scene .stage svg:not([width]) { inline-size: 100%; }
+.scene .stage svg { max-block-size: 56vh; }
 @keyframes fadeIn { from { opacity: 0; transform: scale(.98); } to { opacity: 1; transform: none; } }
 .scene .say { padding: .7rem 1rem; border-block-start: 1px solid var(--line); min-block-size: 3.2em; background: color-mix(in srgb, var(--accent) 5%, var(--surface)); }
 .scene .bar { display: flex; align-items: center; gap: .5rem; padding: .5rem .8rem; border-block-start: 1px solid var(--line); font-family: var(--font-ui); font-size: .8rem; flex-wrap: wrap; }

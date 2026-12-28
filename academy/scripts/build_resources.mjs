@@ -18,6 +18,9 @@ for (const s of g.SHCurriculum.subjects) {
       if (typeof o === "string") {
         // web addresses named as evidence in an answer or a caption
         for (const u of o.matchAll(/https?:\/\/[^\s"'<>)\]]+/g)) { const a = u[0].replace(/[.,;:]+$/, ""); if (!/^https?:\/\/$|w3\.org\/(2000|1999|1998)|localhost|jsonplaceholder|:\/\/\d|example\.|\$|\{/.test(a) && /:\/\/[^/]+\.[a-z]{2,}/.test(a) && key !== "code" && key !== "statement") (web[a] ??= new Set()).add(p.key); }
+        // "Internet source: title, www.site.org/page" written as plain text
+        for (const b of o.split(/(?=internet source|source internet|sources internet)/i).slice(1).concat(/^(internet source|sources? internet)/i.test(o) ? [o] : []))
+          for (const u of b.matchAll(/(?<![\w/.@-])(?:[a-z0-9-]+\.)+(?:com|org|io|net|fr|gov|edu|eu|tn|int|dev|uk|ch|de)\b(?:\/[^\s"'<>),;]*)?/gi)) (web["https://" + u[0].replace(/[.:]+$/, "")] ??= new Set()).add(p.key);
         return;
       }
       if (!o || typeof o !== "object") return;

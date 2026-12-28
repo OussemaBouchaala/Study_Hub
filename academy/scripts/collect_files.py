@@ -12,19 +12,20 @@ D2, SEC = "exams/drive2/", "exams/securite/"
 COMMON = {"Examens RT5 2026 (toutes matières).pdf": D2 + "examens 2026.pdf", "Examens RT5 2025 (toutes matières).pdf": D2 + "exams-rt5-2025.pdf",
           "Examens RT5 2023-2024 (toutes matières).pdf": "drive3_archive/RT5 2023-2024/examen-RT5-2023-2024.pdf",
           "Examens RT5 2021-2022 (toutes matières).pdf": "exams/rt5_folder/examens-RT5-2021_2022-fusionné-2.pdf"}
+MEGA, LILIA = "mega_archive/DSs-Exams/", D2 + "Examens Lilia/"
 ARCHI = "drive3_archive/RT5 2023-2024/Architecture reactives et microservices/"
 EXAMS = {
-    "planif": ["drive3_archive/examenAfif/2017afif.pdf", "drive3_archive/examenAfif/Afif_exam2021.pdf", "drive3_archive/examenAfif/Afif_exam2022.pdf", "drive3_archive/examenAfif/Anciens-Exams-1.pdf"],
-    "conduite": [D2 + "examen conduite 2026.pdf"], "iot": [D2 + "examen iot 2026.pdf"], "eco": [D2 + "eco - old exams.pdf", "exams/rt5_folder/corrigé _DS EEi 17-18.doc.pdf"],
+    "planif": ["drive3_archive/examenAfif/2017afif.pdf", "drive3_archive/examenAfif/Afif_exam2021.pdf", "drive3_archive/examenAfif/Afif_exam2022.pdf", "drive3_archive/examenAfif/Anciens-Exams-1.pdf", MEGA + "Planification-Exam.pdf", MEGA + "Planification-DS.pdf"],
+    "conduite": [D2 + "examen conduite 2026.pdf", MEGA + "Conduite-du-changement-Exam.pdf", MEGA + "Conduite-du-changement-DS.pdf"], "iot": [D2 + "examen iot 2026.pdf"], "eco": [D2 + "eco - old exams.pdf", "exams/rt5_folder/corrigé _DS EEi 17-18.doc.pdf"],
     "entrepreneuriat": [D2 + "examen creation entreprise 2025.pdf", D2 + "examen creation entreprise 2026.pdf"],
     "mobiles": [D2 + "examen futur rx 2026.pdf", "drive3_archive/RT5 2024-2025 (Chaima Raach)/Random exams/Examen-2024-5G.pdf"],
-    "arch": [ARCHI + "DS_Archi_2020.pdf", ARCHI + "DS_Archi_2021.pdf", ARCHI + "DS_Archi_2022.pdf"], "indexation": [], "apprentissage": [D2 + "examen dorsaf 2026 (option iva).pdf"],
-    "devops": [D2 + "examen devops 2025.pdf"], "ethical": [], "normes": ["courses/Securite/Normes_cybersecurite/TD 27002_03122026.pdf"],
+    "arch": [ARCHI + "DS_Archi_2020.pdf", ARCHI + "DS_Archi_2021.pdf", ARCHI + "DS_Archi_2022.pdf", LILIA + "examen 2026.pdf", LILIA + "Exam_Archi_23_24_RT_A.pdf", LILIA + "Correction_Exam_Archi_23_24_RT_A.pdf"], "indexation": [], "apprentissage": [D2 + "examen dorsaf 2026 (option iva).pdf"],
+    "devops": [D2 + "examen devops 2025.pdf"], "ethical": [], "normes": ["courses/Securite/Normes_cybersecurite/TD 27002_03122026.pdf", MEGA + "CyberSec-DS.pdf", MEGA + "CyberSec-Exam.pdf"],
     "cyberops": [D2 + "examen cybersec bassem 2026.pdf", SEC + "examen-bassem2022.pdf", SEC + "DS_CyberOps_2024.docx", SEC + "CyOps-QCM.pdf", SEC + "qcm-francais-tous-modules.pdf"],
 }
 data = json.loads(re.search(r"window\.SHResources = (.*);\s*$", open(os.path.join(ROOT, "assets/data/resources.js"), encoding="utf-8").read(), re.S).group(1))
 byname = {}
-for top in ("courses", "drive3_archive"):
+for top in ("courses", "drive3_archive", "mega_archive"):
     for d, _, fs in os.walk(os.path.join(SRC, top)):
         for f in fs: byname.setdefault(f, os.path.join(d, f))
 norm = lambda n: re.sub(r"\s*\((?:2023-24|cours, Dr\. Adlen Loukil|NIST CSF 2\.0, français)\)$", "", n)
