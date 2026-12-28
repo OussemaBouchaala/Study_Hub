@@ -33,7 +33,7 @@
 
   /* ---------- p01 story ---------- */
   pg("p01", ["Why software architecture is about the decisions that are hard to change", "Pourquoi l'architecture concerne les décisions difficiles à changer", "علاش الهندسة البرمجية تخصّ القرارات اللي صعيب نرجعو فيها"], [
-    { t: "hero", src: "assets/img/gen/arch/m2_hero.webp", title: X(["Architecture Foundations & Tactics", "Fondations d'architecture et tactiques", "أساسيات الهندسة والتكتيكات"]), text: X(["Functional features tell you WHAT the system does; architecture and quality attributes decide WHETHER it survives production.", "Les besoins fonctionnels disent CE QUE fait le système ; l'architecture et les qualités décident s'il survit en production.", "المتطلّبات الوظيفية تقول شنوّة يعمل النظام، أمّا الهندسة وصفات الجودة تقرّر كان يصمد في الإنتاج."]) },
+    { t: "hero", src: "assets/img/schem/arch/m2_hero.svg", title: X(["Architecture Foundations & Tactics", "Fondations d'architecture et tactiques", "أساسيات الهندسة والتكتيكات"]), text: X(["Functional features tell you WHAT the system does; architecture and quality attributes decide WHETHER it survives production.", "Les besoins fonctionnels disent CE QUE fait le système ; l'architecture et les qualités décident s'il survit en production.", "المتطلّبات الوظيفية تقول شنوّة يعمل النظام، أمّا الهندسة وصفات الجودة تقرّر كان يصمد في الإنتاج."]) },
     { t: "comic", panels: [
       { who: "youssef", say: X(["Dr. Karim, our university course-registration app passed every functional test in lab, then crashed 3 minutes after registration opened!", "Dr. Karim, notre app d'inscription universitaire a passé tous les tests fonctionnels au labo, puis a planté 3 minutes après l'ouverture !", "دكتور كريم، تطبيق تسجيل المواد نجح في كل اختبارات المخبر، وبعد طاح بعد 3 دقائق من فتح التسجيل!"]) },
       { who: "karim", say: X(["Because you verified Functional Requirements (FR) and ignored Non-Functional Requirements (NFR) -- scalability, latency, and availability.", "Parce que tu as vérifié les besoins fonctionnels (BF) et ignoré les besoins non fonctionnels (BNF) : scalabilité, latence et disponibilité.", "خاطر تثبّتّو في المتطلّبات الوظيفية برك ونسيتو غير الوظيفية: التوسّع، سرعة الاستجابة، والتوفّر."]) },
@@ -55,8 +55,22 @@
       [["3. Impact on NFRs", "3. Impact sur les BNF", "3. التأثير على الجودة"], ["Directly shapes latency, availability, security, scale.", "Impact fort sur latence, disponibilité, sécurité.", "يأثّر مباشرة في الأداء والتوفّر والأمان."], ["Minimal global impact.", "Impact global limité.", "تأثيرو محدود."]],
       [["4. Stakeholders", "4. Parties prenantes", "4. الأطراف المعنية"], ["Architects, ops, security, business, compliance.", "Architectes, ops, sécurité, métier, juridique.", "الكل: المعماريين، الأمان، الإدارة والعمل."], ["Developer / immediate team.", "Développeur / équipe locale.", "المطوّر وفريقو المباشر."]]
     ], ["The 4-criteria grid to classify Architecture vs Design decisions.", "Grille des 4 critères pour distinguer Architecture et Design.", "جدول المعايير الأربعة للتفريق بين الهندسة والتصميم."]),
-    SL("assets/img/cours/arch/intro/p001_1.webp", "Leçon 1-1 Intro Architecture · Slide 1", ["Introduction to Software Architecture.", "Introduction à l'architecture logicielle.", "مقدّمة في الهندسة البرمجية."]),
-    SL("assets/img/cours/arch/intro/p004_1.webp", "Leçon 1-1 Intro Architecture · Slide 4", ["What software architecture encompasses: structures, components, connectors and qualities.", "Ce que couvre l'architecture : structures, composants, connecteurs et qualités.", "محتوى الهندسة: المكوّنات والروابط وصفات الجودة."]),
+    {
+      t: "slide",
+      src: "assets/img/cours/arch/intro/p003_2.webp",
+      ref: "Leçon 1-1 Intro Architecture · Slide 3",
+      caption: { en: "The course definition: how the software is divided into subsystems, how they interact, and their interfaces.",
+        fr: "La définition du cours : comment le logiciel est divisé en sous-systèmes, comment ils interagissent, et leurs interfaces.",
+        aeb: "تعريف الدرس: كيفاش البرنامج يتقسم لأنظمة فرعية، كيفاش يتعاملوا مع بعضهم، والواجهات متاعهم." }
+    },
+    {
+      t: "slide",
+      src: "assets/img/cours/arch/intro/p010_2.webp",
+      ref: "Leçon 1-1 Intro Architecture · Slide 10",
+      caption: { en: "Architecture is where requirements and quality meet, under the eye of many stakeholders.",
+        fr: "L'architecture est l'endroit où se rencontrent exigences et qualité, sous l'oeil de nombreuses parties prenantes.",
+        aeb: "الهندسة المعمارية هي البلاصة اللي تتلاقى فيها المتطلبات والجودة، قدّام برشا أطراف معنيّة." }
+    },
     H(["2. Functional (FR/BF) vs Non-Functional (NFR/BNF) & MoSCoW", "2. Besoins Fonctionnels (BF) vs Non Fonctionnels (BNF) et MoSCoW", "2. المتطلّبات الوظيفية وغير الوظيفية و MoSCoW"]),
     P(["Functional Requirements (BF) describe WHAT the system does (e.g., 'register for a course', 'process a payment'). Non-Functional Requirements (BNF) describe HOW WELL it does it (performance, availability, security, modifiability). Because budgets and time are finite, requirements are prioritized with MoSCoW: Must have, Should have, Could have, Won't have (for now).", "Les Besoins Fonctionnels (BF) décrivent CE QUE fait le système ; les Besoins Non Fonctionnels (BNF) décrivent COMMENT il le fait (performance, disponibilité, sécurité). On les priorise avec MoSCoW : Must, Should, Could, Won't have.", "المتطلّبات الوظيفية BF تقول شنوّة يعمل النظام، وغير الوظيفية BNF تقول كيفاش وقدّاش يخدم مليح. ونرتّبو أولوياتهم بطريقة MoSCoW: لازم، يستحسن، ينجّم، موش توّا."]),
     C("intuition", ["The motorcycle analogy (DS 2021)", "L'analogie de la moto (DS 2021)", "مثال الموتور (فرض 2021)"], ["A motorcycle's functional requirement is 'move a person from A to B'. Its non-functional requirements are 'reach 170 mph without vibrating apart (performance/reliability), attach a sidecar (extensibility), and have an anti-theft lock (security)'. Architecture is driven primarily by NFRs!", "Le besoin fonctionnel d'une moto est d'aller d'un point A à un point B. Ses BNF sont la vitesse sans casser, la possibilité d'attacher un sidecar et l'antivol. C'est surtout les BNF qui dictent l'architecture !", "الوظيفة متاع الموتور هي توصّلك من نقطة لأخرى. أمّا السرعة بلا عطب وإمكانية زيادة عربة والأمان فهاذم صفات غير وظيفية وهي اللي تقود الهندسة!"]),
@@ -77,11 +91,25 @@
     H(["1. Key Quality Attributes and Availability Formula", "1. Principaux attributs de qualité et formule de disponibilité", "1. أهم صفات الجودة وقانون التوفّر"]),
     P(["Core quality attributes (ISO 25010 / Bass-Clements-Kazman) include Performance (latency, throughput), Scalability (handling growth), Availability (uptime), Reliability (correctness over time), Modifiability / Maintainability, Security (CIA: Confidentiality, Integrity, Availability), Interoperability, and Usability.", "Les principaux attributs de qualité sont : Performance (latence, débit), Scalabilité, Disponibilité, Fiabilité, Modifiabilité / Maintenabilité, Sécurité (Confidentialité, Intégrité, Disponibilité), Interopérabilité et Utilisabilité.", "أهم صفات الجودة هي: الأداء، القابلية للتوسّع، التوفّر، الموثوقية، القابلية للتعديل، الأمان، التوافقية، وسهولة الاستعمال."]),
     M("\\text{Availability} = \\frac{\\text{MTBF}}{\\text{MTBF} + \\text{MTTR}}", ["MTBF = Mean Time Between Failures; MTTR = Mean Time To Repair. Five nines (99.999%) allows only ~5.26 min downtime/year.", "MTBF = temps moyen entre pannes ; MTTR = temps moyen de réparation. 99,999 % tolère seulement ~5,26 min d'arrêt par an.", "التوفّر يتحسب من معدّل الوقت بين الأعطال ومعدّل وقت التصليح."]),
-    SL("assets/img/cours/arch/qa/p001_1.webp", "Leçon 1-2 Attributs Qualité · Slide 1", ["Quality Attributes overview.", "Vue d'ensemble des attributs de qualité.", "نظرة عامة على صفات الجودة."]),
+    {
+      t: "slide",
+      src: "assets/img/cours/arch/qa/p010_1.webp",
+      ref: "Leçon 1-2 Attributs Qualité · Slide 10",
+      caption: { en: "A requirement is either functional (it specifies a function) or a quality requirement (it specifies a constraint, checked by a metric).",
+        fr: "Une exigence est soit fonctionnelle (elle spécifie une fonction), soit de qualité (elle spécifie une contrainte, vérifiée par une métrique).",
+        aeb: "المتطلّب يا إمّا وظيفي (يحدّد وظيفة) يا إمّا متاع جودة (يحدّد قيد يتقاس بمقياس)." }
+    },
     H(["2. The 6-Element Quality Attribute Scenario", "2. Le scénario de qualité à 6 éléments", "2. سيناريو صفة الجودة بستّ عناصر"]),
     P(["To make any NFR unambiguous and testable, write a <dfn data-g=\"quality_scenario\">Quality Attribute Scenario</dfn> with 6 mandatory parts:", "Pour rendre un BNF mesurable et testable, on rédige un <dfn data-g=\"quality_scenario\">scénario d'attribut de qualité</dfn> en 6 éléments :", "باش نردّو أي صفة جودة واضحة وقابلة للاختبار، نكتبوها في سيناريو بستّ عناصر:"]),
     SV('<svg viewBox="0 0 560 130" xmlns="http://www.w3.org/2000/svg"><g font-size="11" fill="currentColor"><rect x="6" y="30" width="82" height="65" rx="6" fill="#2F669022" stroke="#2F6690"/><text x="14" y="52">1. Source</text><text x="12" y="72">1000 users</text><rect x="98" y="30" width="84" height="65" rx="6" fill="#56B4E922" stroke="#2F6690"/><text x="104" y="52">2. Stimulus</text><text x="104" y="72">burst reqs</text><rect x="192" y="30" width="84" height="65" rx="6" fill="#E69F0022" stroke="#E69F00"/><text x="198" y="52">3. Environ.</text><text x="198" y="72">peak load</text><rect x="286" y="30" width="84" height="65" rx="6" fill="#CC79A722" stroke="#CC79A7"/><text x="292" y="52">4. Artifact</text><text x="292" y="72">Order API</text><rect x="380" y="30" width="82" height="65" rx="6" fill="#009E7322" stroke="#009E73"/><text x="386" y="52">5. Response</text><text x="386" y="72">all served</text><rect x="472" y="30" width="82" height="65" rx="6" fill="#D55E0022" stroke="#D55E00"/><text x="478" y="52">6. Measure</text><text x="478" y="72">p95 &lt; 300ms</text></g><g stroke="currentColor" stroke-width="1.5" fill="none"><path class="flow" d="M88 62 L98 62"/><path class="flow" d="M182 62 L192 62"/><path class="flow" d="M276 62 L286 62"/><path class="flow" d="M370 62 L380 62"/><path class="flow" d="M462 62 L472 62"/></g></svg>', ["The 6-element Quality Attribute Scenario chain: always end with a numeric Response Measure.", "La chaîne du scénario de qualité à 6 éléments : toujours finir par une mesure chiffrée.", "سلسلة سيناريو الجودة بستّ عناصر: ديما تنتهي بمقياس رقمي."]),
-    SL("assets/img/cours/arch/qa/p009_1.webp", "Leçon 1-2 Attributs Qualité · Slide 9", ["Quality Attribute Scenario structure from the course.", "Structure du scénario de qualité issue du cours.", "بنية سيناريو الجودة من الدرس."]),
+    {
+      t: "slide",
+      src: "assets/img/cours/arch/qa/p044_2.webp",
+      ref: "Leçon 1-2 Attributs Qualité · Slide 44",
+      caption: { en: "The artifact of a security scenario: a service, data inside the system, a component, or data produced and consumed.",
+        fr: "L'artefact d'un scénario de sécurité : un service, des données du système, un composant, ou des données produites et consommées.",
+        aeb: "الـ <bdi dir=\"ltr\">artifact</bdi> في سيناريو الأمان: خدمة، معطيات داخل النظام، مكوّن، وإلا معطيات منتَجة ومستهلَكة." }
+    },
     C("intuition", ["There is no free lunch: architectural tradeoffs", "Pas de repas gratuit : les compromis architecturaux", "ما فمّاش حاجة ببلاش: المفاضلات المعمارية"], ["Improving one quality attribute often hurts another! Strong encryption & authentication boost Security but add latency (Performance). Adding abstraction layers improves Modifiability but increases call overhead (Performance). Replicating data boosts Availability but complicates Consistency. Always discuss tradeoffs explicitly on exams!", "Améliorer un attribut en dégrade souvent un autre : chiffrement fort -> +Sécurité, -Performance ; couches d'abstraction -> +Modifiabilité, -Performance ; réplication -> +Disponibilité, -Cohérence immédiate.", "تحسين صفة غالبا يضرّ صفة أخرى: التشفير القوي يزيد الأمان أمّا ينقّص شويّة من السرعة، والنسخ الاحتياطي يزيد التوفّر أمّا يصعّب التناسق الفوري."]),
     C("example", ["Worked example: Availability calculation", "Exemple numérique : calcul de disponibilité", "مثال حسابي: التوفّر"], ["A payment server runs for MTBF = 990 hours between failures and takes MTTR = 10 hours to recover. Availability = 990 / (990 + 10) = 990 / 1000 = 99.0% (about 3.65 days downtime/year). Cutting MTTR from 10 h to 0.5 h via automated failover raises Availability to 990 / 990.5 = 99.95%!", "Un serveur a MTBF = 990 h et MTTR = 10 h -> Disponibilité = 990/1000 = 99,0 %. Réduire MTTR à 0,5 h par basculement automatique monte la disponibilité à 99,95 % !", "خادم يخدم 990 ساعة بين الأعطال ويستحق 10 ساعات تصليح: توفّرو 99%. كان نقصو وقت التصليح لنصّ ساعة بالتحويل الأوتوماتيكي، يطلع التوفّر لـ 99.95%!"]),
     Q(["Quick check: Quality Scenarios & Tradeoffs", "Vérification rapide : Scénarios et compromis", "تثبّت بسرعة: السيناريوهات والمفاضلات"], [
@@ -98,7 +126,14 @@
 
   /* ---------- p04 lesson: Architectural Tactics ---------- */
   pg("p04", ["Concrete mechanisms to satisfy quality scenarios: Availability, Performance, Modifiability, Security", "Mécanismes concrets pour satisfaire les scénarios : Disponibilité, Performance, Modifiabilité, Sécurité", "الآليات العملية لتحقيق صفات الجودة"], [
-    { t: "photo", src: "assets/img/gen/arch/m2_tactics.webp", caption: X(["Architectural tactics are targeted building blocks; architectural patterns combine several tactics.", "Les tactiques sont des briques ciblées ; les patrons architecturaux combinent plusieurs tactiques.", "التكتيكات هي قطع مركّزة، والأنماط المعمارية تجمع برشا تكتيكات مع بعضها."]) },
+    {
+      t: "slide",
+      src: "assets/img/cours/arch/tac/p004_1.webp",
+      ref: "Leçon 3-1 Architectural Tactics · Slide 4",
+      caption: { en: "An availability tactic at work: a health check watches the active load balancer, and the floating IP moves to the passive one if it fails.",
+        fr: "Une tactique de disponibilité à l'oeuvre : un contrôle de santé surveille le répartiteur actif, et l'IP flottante passe au passif s'il tombe.",
+        aeb: "تكتيك توفّر على الواقع: <bdi dir=\"ltr\">health check</bdi> يراقب الموزّع النشيط، والـ <bdi dir=\"ltr\">IP</bdi> تتحوّل للاحتياطي كي يطيح." }
+    },
     H(["1. What is an Architectural Tactic?", "1. Qu'est-ce qu'une tactique architecturale ?", "1. شنوّة التكتيك المعماري؟"]),
     P(["An <dfn data-g=\"tactic\">Architectural Tactic</dfn> is a design decision that directly controls the response to a stimulus for ONE quality attribute. Patterns (like Microservices, Master-Worker, or Service Mesh) package multiple tactics together.", "Une <dfn data-g=\"tactic\">tactique architecturale</dfn> est une décision ciblée qui contrôle la réponse d'UN attribut de qualité. Les patrons combinent plusieurs tactiques.", "التكتيك المعماري هو قرار محدّد يتحكّم في صفة جودة وحدة، والأنماط المعمارية الكبيرة تجمع عدّة تكتيكات مع بعضها."]),
     TB([["Quality Attribute", "Attribut de qualité", "صفة الجودة"], ["Categories", "Catégories", "الفئات"], ["Concrete Tactics", "Tactiques concrètes", "أمثلة عملية"]], [
@@ -107,8 +142,22 @@
       [["Modifiability", "Modifiabilité", "القابلية للتعديل"], ["Reduce Size, Increase Cohesion, Reduce Coupling", "Réduire taille, Augmenter cohésion, Réduire couplage", "تقليص الحجم وزيادة التماسك وتقليل الترابط"], ["Split Module, Encapsulate, Use Intermediary (Adapter/Facade/Broker), Defer Binding.", "Découper module, Encapsuler, Intermédiaire (Adapter/Broker), Liaison tardive.", "تقسيم الوحدات، التغليف، والوسيط."]],
       [["Security", "Sécurité", "الأمان"], ["Detect, Resist, React, Recover", "Détecter, Résister, Réagir, Récupérer", "الكشف، المقاومة، الردّ، والتعافي"], ["Authentication (MFA), Authorization (RBAC), Encryption (TLS), Audit Trail, Input Validation.", "Authentification (MFA), Autorisation (RBAC), Chiffrement (TLS), Journal d'audit.", "المصادقة، الصلاحيات، التشفير وسجلّ المراجعة."]]
     ], ["Taxonomy of architectural tactics from Leçon 3-1.", "Taxonomie des tactiques architecturales (Leçon 3-1).", "تصنيف التكتيكات المعمارية من الدرس."]),
-    SL("assets/img/cours/arch/tac/p001_1.webp", "Leçon 3-1 Architectural Tactics · Slide 1", ["Architectural Tactics introduction.", "Introduction aux tactiques architecturales.", "مقدّمة في التكتيكات المعمارية."]),
-    SL("assets/img/cours/arch/tac/p006_1.webp", "Leçon 3-1 Architectural Tactics · Slide 6", ["Availability tactics: fault detection, recovery and prevention.", "Tactiques de disponibilité : détection, reprise et prévention des fautes.", "تكتيكات التوفّر: كشف الأعطال والتعافي والوقاية."]),
+    {
+      t: "slide",
+      src: "assets/img/cours/arch/tac/p009_1.webp",
+      ref: "Leçon 3-1 Architectural Tactics · Slide 9",
+      caption: { en: "Tactic or pattern? A tactic serves one quality attribute; a pattern is built from tactics and accepts trade-offs.",
+        fr: "Tactique ou patron ? Une tactique sert un seul attribut de qualité ; un patron est construit à partir de tactiques et accepte des compromis.",
+        aeb: "تكتيك وإلا نمط؟ التكتيك يخدم صفة جودة وحدة، والنمط مبني من تكتيكات ويقبل التنازلات." }
+    },
+    {
+      t: "slide",
+      src: "assets/img/cours/arch/tac/p007_1.webp",
+      ref: "Leçon 3-1 Architectural Tactics · Slide 7",
+      caption: { en: "The four families of modifiability tactics.",
+        fr: "Les quatre familles de tactiques de modifiabilité.",
+        aeb: "العائلات الأربعة متاع تكتيكات قابلية التعديل." }
+    },
     C("intuition", ["Ping/Echo vs Heartbeat", "Ping/Echo vs Heartbeat", "الفرق بين Ping/Echo و Heartbeat"], ["In Ping/Echo, the monitor asks 'Are you alive?' and waits for an answer within a timeout. In Heartbeat, the worker periodically sends 'I am alive!' without being asked; if a beat is missed, the monitor triggers failover.", "Dans Ping/Echo, le superviseur demande « Es-tu vivant ? ». Dans Heartbeat, le composant envoie périodiquement « Je suis vivant ! » ; un battement manqué déclenche la reprise.", "في Ping/Echo المراقب هو اللي يسأل، وفي Heartbeat الخادم يبعث نبضة وحدو كل ثانية باش يثبت إنّو حيّ."]),
     SV('<svg viewBox="0 0 560 150" xmlns="http://www.w3.org/2000/svg"><g font-size="12" fill="currentColor"><rect x="15" y="45" width="110" height="54" rx="8" fill="#2F669022" stroke="#2F6690"/><text x="35" y="75">Monitor</text><rect x="200" y="18" width="130" height="44" rx="8" fill="#009E7322" stroke="#009E73"/><text x="215" y="44">Active Node</text><rect x="200" y="88" width="130" height="44" rx="8" fill="#E69F0022" stroke="#E69F00"/><text x="212" y="114">Standby Node</text><rect x="400" y="45" width="140" height="54" rx="8" fill="#56B4E922" stroke="#2F6690"/><text x="415" y="68">Load Balancer</text><text x="422" y="86">+ Cache</text></g><g stroke="#2F6690" stroke-width="1.8" fill="none"><path class="flow" d="M200 40 L125 62"/><path stroke-dasharray="4 3" d="M125 82 L200 110"/><path class="flow" d="M400 65 L330 40"/><path stroke-dasharray="4 3" d="M400 82 L330 110"/></g></svg>', ["Combining Availability tactics (Heartbeat + Active/Passive Failover) with Performance tactics (Load Balancer + Cache).", "Combinaison de tactiques Disponibilité (Heartbeat + Redondance) et Performance (Load Balancer + Cache).", "تركيب تكتيكات التوفّر مع تكتيكات الأداء."]),
     C("example", ["Worked example: picking tactics for C-Registration (DS 2022)", "Exemple : choisir des tactiques pour C-Registration (DS 2022)", "مثال: اختيار تكتيكات لنظام التسجيل الجامعي"], ["1) Peak registration traffic -> Performance tactics: Read Cache for the legacy Course Catalog + Load Balancer + Connection Pool. 2) Legacy Billing/Catalog compatibility -> Modifiability tactic: Intermediary (Adapter/Gateway) so legacy formats stay isolated. 3) Remote dial-up unauthorized access -> Security tactics: Authentication + RBAC + TLS encryption.", "1) Pic d'inscriptions -> Performance : Cache du catalogue + Load Balancer. 2) Systèmes legacy -> Modifiabilité : Intermédiaire (Adapter). 3) Accès distants -> Sécurité : Authentification + RBAC + TLS.", "لذروة التسجيل نستعملو التخزين المؤقّت وتوزيع الحمل، وللنظام القديم نستعملو وسيط Adapter، وللدخول عن بعد نستعملو المصادقة والتشفير."]),
@@ -163,7 +212,72 @@
         e: ["A slow or crashing UI is unusable; tactics like async feedback, caching, and undo help multiple attributes.", "Une interface lente ou en panne est inutilisable ; les tactiques se recoupent.", "واجهة بطيئة ولا طايحة ما تتحمّلش، فتكتيكات السرعة والـ Undo يعاونو الزوز."] },
       { tf: false, q: ["An architectural tactic and an architectural pattern are identical concepts.", "Une tactique architecturale et un patron architectural sont identiques.", "التكتيك المعماري والنمط المعماري هما نفس الشي بالضبط."],
         e: ["A tactic targets ONE quality attribute; a pattern is a broader structural template combining multiple tactics and tradeoffs.", "Une tactique cible UN attribut ; un patron combine plusieurs tactiques et compromis.", "التكتيك يستهدف صفة وحدة، والنمط يجمع برشا تكتيكات مع بعضها."] }
-    ], true)
+    ], true),
+    { t: "h2", text: { en: "Flashcards", fr: "Cartes de révision", aeb: "بطاقات المراجعة" } },
+    {
+      t: "flash",
+      cards: [
+        {
+          id: "m2f1",
+          q: { en: "What four criteria separate architecture from detailed design?",
+            fr: "Quels sont les quatre critères qui séparent l'architecture de la conception détaillée ?" },
+          a: { en: "Scope, cost of change, impact on the non-functional requirements, stakeholders.",
+            fr: "Portée, coût du changement, impact sur les besoins non fonctionnels, parties prenantes." }
+        },
+        {
+          id: "m2f2",
+          q: { en: "Functional or non-functional: how do you tell?", fr: "Fonctionnel ou non fonctionnel : comment savoir ?" },
+          a: { en: "Functional says what the system does. Non-functional says how well it does it, with a measure.",
+            fr: "Fonctionnel dit ce que fait le système. Non fonctionnel dit à quel point il le fait bien, avec une mesure." }
+        },
+        {
+          id: "m2f3",
+          q: { en: "What are the six parts of a quality scenario?", fr: "Quelles sont les six parties d'un scénario de qualité ?" },
+          a: { en: "Source, stimulus, artifact, environment, response, response measure.",
+            fr: "Source, stimulus, artefact, environnement, réponse, mesure de la réponse." }
+        },
+        {
+          id: "m2f4",
+          q: { en: "What makes a quality scenario testable?", fr: "Qu'est-ce qui rend un scénario de qualité testable ?" },
+          a: { en: "The response measure: a number, for example \"95 % of requests under 400 ms\".",
+            fr: "La mesure de la réponse : un nombre, par exemple « 95 % des requêtes en moins de 400 ms »." }
+        },
+        {
+          id: "m2f5",
+          q: { en: "How is availability computed?", fr: "Comment calcule-t-on la disponibilité ?" },
+          a: { en: "$\\frac{MTBF}{MTBF + MTTR}$. With 990 h and 10 h: 99 %.", fr: "$\\frac{MTBF}{MTBF + MTTR}$. Avec 990 h et 10 h : 99 %." }
+        },
+        {
+          id: "m2f6",
+          q: { en: "Tactic or pattern?", fr: "Tactique ou patron ?" },
+          a: { en: "A tactic acts on one quality attribute. A pattern is a set of tactics and accepts trade-offs.",
+            fr: "Une tactique agit sur un seul attribut de qualité. Un patron réunit plusieurs tactiques et accepte des compromis." }
+        },
+        {
+          id: "m2f7",
+          q: { en: "Ping/echo or heartbeat?", fr: "Ping/echo ou heartbeat ?" },
+          a: { en: "Ping/echo: the monitor asks and waits. Heartbeat: the component announces by itself that it is alive.",
+            fr: "Ping/echo : le moniteur demande et attend. Heartbeat : le composant annonce de lui-même qu'il est vivant." }
+        },
+        {
+          id: "m2f8",
+          q: { en: "Name three performance tactics.", fr: "Cite trois tactiques de performance." },
+          a: { en: "Cache, load balancing, concurrency (also: queues, priorities).", fr: "Cache, équilibrage de charge, concurrence (aussi : files, priorités)." }
+        },
+        {
+          id: "m2f9",
+          q: { en: "Which tactic isolates a legacy system?", fr: "Quelle tactique isole un système existant ?" },
+          a: { en: "An intermediary (adapter, gateway, broker): a modifiability tactic that reduces coupling.",
+            fr: "Un intermédiaire (adaptateur, passerelle, broker) : une tactique de modifiabilité qui réduit le couplage." }
+        },
+        {
+          id: "m2f10",
+          q: { en: "Give one classic trade-off.", fr: "Donne un compromis classique." },
+          a: { en: "Security against performance: encryption and checks add delay. Or modifiability against performance: more layers, more calls.",
+            fr: "Sécurité contre performance : chiffrer et vérifier ajoute du délai. Ou modifiabilité contre performance : plus de couches, plus d'appels." }
+        }
+      ]
+    }
   ]);
 
   /* ---------- practice DS (GL4 course, RT5 archive) helpers ---------- */
@@ -233,18 +347,151 @@
       ],
       hint: X(["Map the 3 symptoms directly: heaviness -> Performance, scaling -> Scalability, adding features -> Modifiability.", "Fais correspondre les 3 symptômes : lourdeur -> Performance, mise à l'échelle -> Scalabilité, ajout de fonctions -> Modifiabilité.", "اربط الأعراض الثلاثة مباشرة: الثقل للأداء، التوسّع للسكالابيليتي، وإضافة الوظائف للقابلية للتعديل."]),
       solution: {
-        blocks: [
-          LI([
-            ["Q1 (1 pt): Performance (heaviness), Scalability (scaling), Modifiability / Extensibility (adding features easily).", "Q1 : Performance (lourdeur), Scalabilité (mise à l'échelle), Modifiabilité (ajout de fonctionnalités).", "1) الأداء، القابلية للتوسّع، والقابلية للتعديل."],
-            ["Q2 (3 pts): Use the 6-element format for each! E.g. Performance: 1000 concurrent users (Source) submit queries (Stimulus) at peak (Env) on API (Artifact) -> processed (Response) with p95 under 300 ms (Measure). Scalability: 5x traffic spike -> auto-scale instances in under 60 s with 0 error. Modifiability: developer adds a new report module -> integrated and tested in under 2 days with 0 changes to core.", "Q2 : Rédiger 2 scénarios à 6 éléments par attribut (Source, Stimulus, Environnement, Artefact, Réponse, Mesure chiffrée).", "2) لكل صفة نكتبو زوز سيناريوهات بالستّ عناصر ومقياس رقمي واضح."],
-            ["Q3 (2 pts): Tradeoffs: Modifiability (extra abstractions/indirections/modules) adds call/network overhead that hurts Performance. Horizontal Scalability (multiple instances) complicates shared state and consistency.", "Q3 : Compromis : la Modifiabilité (abstractions, découpage) ajoute un surcoût qui pénalise la Performance ; la Scalabilité horizontale complique la cohérence d'état.", "3) المفاضلات: كثرة التجريدات تزيد شويّة بطء، والتوسّع الأفقي يصعّب تناسق البيانات."],
-            ["Q4 (2 pts): Decompose by business domain / bounded context (DDD, high cohesion CCP, low coupling) rather than purely technical layers.", "Q4 : Découper par domaine métier (Bounded Context / DDD, forte cohésion CCP, faible couplage).", "4) التقسيم حسب المجالات المهنية بتماسك عالي وترابط ضعيف."],
-            ["Q5 (3 pts): (a) Very fine granularity: +independent scaling/teams, -network latency, distributed debugging, ops cost. (b) Few coarse modules: +simple deployment/ACID, -coupling, slower builds, scaling all at once. (c) Sophisticated middleware: +decoupling/routing/resilience, -single point of failure, vendor lock-in, latency and complexity.", "Q5 : (a) Fine : +autonomie, -latence/complexité. (b) Peu de modules : +simple/ACID, -couplage. (c) Middleware sophistiqué : +découplage, -SPOF/latence/complexité.", "5) التقسيم الدقيق يعطي استقلالية أمّا يزيد تعقيد الشبكة؛ الوحدات القليلة سهلة أمّا مترابطة؛ والوسيط المعقّد يفصل أمّا ينجّم يولي نقطة فشل."],
-            ["Q6-Q7 (4 pts): Usability = ease with which users learn, operate, and recover from errors. Overlapping attributes: Performance (fast UI response, async progress bars), Availability (system reachable), Security (safe undo/confirmation). Shared tactics: separate UI from logic (MVC/MVVM), async feedback, undo/checkpoint.", "Q6-Q7 : Utilisabilité = facilité d'apprentissage, d'usage et de reprise d'erreur. Attributs proches : Performance (retour rapide), Disponibilité, Sécurité. Solutions communes : séparation UI/métier, retour asynchrone, undo.", "6-7) سهولة الاستعمال تتقاطع مع الأداء والتوفّر؛ الحلول المشتركة فصل الواجهة عن المنطق والردّ غير المتزامن والتراجع."],
-            ["Q8-Q12 (5 pts): Q8 TRUE (architect stays close to code to avoid 'ivory tower' decisions). Q9 FALSE (experience helps, but structured methods, communication, and continuous learning are essential). Q10 FALSE (architecture evolves iteratively; big design up front fails). Q11 FALSE (hybrid architectures combining styles are standard). Q12 NUANCED/FALSE long-term (working now matters for MVP, but bad design causes rot and kills maintainability).", "Q8 VRAI (éviter l'architecte tour d'ivoire). Q9 FAUX (méthodes et veille aussi). Q10 FAUX (architecture itérative). Q11 FAUX (styles hybrides courants). Q12 NUANCÉ/FAUX à long terme (la dette tue l'évolution).", "8) صحّ، 9) غلط، 10) غلط، 11) غلط، 12) نسبي/غلط على المدى الطويل خاطر الدين التقني يطيّح المشروع."]
-          ])
-        ]
-      }
+      blocks: [
+        {
+          t: "p",
+          text: { en: "<b>Q1 (1 pt).</b> The statement names three problems; each one gives an attribute:<ul><li>heaviness -> <b>performance</b> (respect of time constraints);</li><li>scaling -> <b>scalability</b> (keep working when the number of users or the data grows);</li><li>difficulty of adding features -> <b>modifiability</b> (maintainability, extensibility).</li></ul>",
+            fr: "<b>Q1 (1 pt).</b> L'énoncé cite trois problèmes ; chacun donne un attribut :<ul><li>lourdeur -> <b>performance</b> (respect des contraintes de temps) ;</li><li>mise à l'échelle -> <b>scalabilité</b> (continuer à fonctionner quand le nombre d'utilisateurs ou les données augmentent) ;</li><li>difficulté à rajouter des fonctionnalités -> <b>modifiabilité</b> (maintenabilité, extensibilité).</li></ul>" }
+        },
+        {
+          t: "p",
+          text: { en: "<b>Q2 (3 pts).</b> Two scenarios per attribute, each with the 6 elements of the course. The figures are our choices: any realistic measurable figure is accepted.",
+            fr: "<b>Q2 (3 pts).</b> Deux scénarios par attribut, chacun avec les 6 éléments du cours. Les chiffres sont nos choix : toute valeur réaliste et mesurable convient." }
+        },
+        {
+          t: "table",
+          head: [
+            { en: "Attribute", fr: "Attribut" },
+            "1. Source",
+            "2. Stimulus",
+            { en: "3. Artifact", fr: "3. Artefact" },
+            { en: "4. Environment", fr: "4. Environnement" },
+            { en: "5. Response", fr: "5. Réponse" },
+            { en: "6. Measure", fr: "6. Mesure" }
+          ],
+          rows: [
+            [
+              "Performance 1",
+              { en: "Connected user", fr: "Utilisateur connecté" },
+              { en: "Opens the customer list", fr: "Ouvre la liste des clients" },
+              { en: "Server and database", fr: "Serveur et base de données" },
+              { en: "Normal operation", fr: "Fonctionnement normal" },
+              { en: "The page is displayed", fr: "La page est affichée" },
+              { en: "95% of requests in less than 2 s", fr: "95 % des requêtes en moins de 2 s" }
+            ],
+            [
+              "Performance 2",
+              { en: "Accounting department", fr: "Service comptable" },
+              { en: "Starts the monthly report", fr: "Lance le rapport mensuel" },
+              { en: "Reporting module", fr: "Module de rapports" },
+              { en: "Peak hours", fr: "Heures de pointe" },
+              { en: "The report is calculated in the background, the users keep working",
+                fr: "Le rapport est calculé en arrière-plan, les utilisateurs continuent à travailler" },
+              { en: "Report in less than 5 min; other requests slowed by less than 10%",
+                fr: "Rapport en moins de 5 min ; autres requêtes ralenties de moins de 10 %" }
+            ],
+            [
+              { en: "Scalability 1", fr: "Scalabilité 1" },
+              { en: "Users", fr: "Utilisateurs" },
+              { en: "Go from 200 to 2,000 simultaneous connections", fr: "Passent de 200 à 2 000 connexions simultanées" },
+              { en: "Application server", fr: "Serveur d'application" },
+              { en: "Overload", fr: "Surcharge" },
+              { en: "New instances are added behind a load balancer", fr: "De nouvelles instances sont ajoutées derrière un répartiteur de charge" },
+              { en: "Ready in less than 2 min, no request lost", fr: "Prêtes en moins de 2 min, aucune requête perdue" }
+            ],
+            [
+              { en: "Scalability 2", fr: "Scalabilité 2" },
+              { en: "Company activity", fr: "Activité de l'entreprise" },
+              { en: "The volume of data is multiplied by 10", fr: "Le volume de données est multiplié par 10" },
+              { en: "Database", fr: "Base de données" },
+              { en: "Normal operation", fr: "Fonctionnement normal" },
+              { en: "Data is partitioned, old data archived", fr: "Les données sont partitionnées, les anciennes archivées" },
+              { en: "Response time increases by less than 20%", fr: "Le temps de réponse augmente de moins de 20 %" }
+            ],
+            [
+              { en: "Modifiability 1", fr: "Modifiabilité 1" },
+              { en: "Developer", fr: "Développeur" },
+              { en: "Must add an online payment feature", fr: "Doit ajouter le paiement en ligne" },
+              { en: "Source code", fr: "Code source" },
+              { en: "Development", fr: "Développement" },
+              { en: "The feature is added in a new module, tested and deployed", fr: "La fonctionnalité est ajoutée dans un nouveau module, testée et déployée" },
+              { en: "Less than 5 days, no other module modified", fr: "Moins de 5 jours, aucun autre module modifié" }
+            ],
+            [
+              { en: "Modifiability 2", fr: "Modifiabilité 2" },
+              { en: "Operations team", fr: "Équipe d'exploitation" },
+              { en: "Changes the database system", fr: "Change de SGBD" },
+              { en: "Data access module", fr: "Module d'accès aux données" },
+              { en: "Maintenance", fr: "Maintenance" },
+              { en: "Only the data access module is rewritten", fr: "Seul le module d'accès aux données est réécrit" },
+              { en: "1 module modified, less than 10 days, no functional regression", fr: "1 module modifié, moins de 10 jours, aucune régression fonctionnelle" }
+            ]
+          ]
+        },
+        {
+          t: "p",
+          text: { en: "<b>Q3 (2 pts).</b> Yes: these attributes conflict.<ul><li><b>Modifiability against performance:</b> modules, interfaces and intermediaries make changes local, but each crossed layer or network call adds time.</li><li><b>Scalability against performance of one request:</b> several servers absorb more users, but a request crosses a load balancer and distributed data; a single machine with everything in memory is faster for one user.</li><li><b>Scalability against modifiability:</b> replicating and partitioning data makes consistency and changes harder; on the other hand, independent modules can be scaled separately, so the two also help each other.</li></ul>There is no architecture that is best for everything: we give priorities (here modifiability and scalability first, because the application no longer evolves), then measure performance and add a cache or a direct call only on the paths that are too slow.",
+            fr: "<b>Q3 (2 pts).</b> Oui, ces attributs sont en conflit.<ul><li><b>Modifiabilité contre performance :</b> modules, interfaces et intermédiaires rendent les changements locaux, mais chaque couche ou appel réseau traversé ajoute du temps.</li><li><b>Scalabilité contre performance d'une requête :</b> plusieurs serveurs absorbent plus d'utilisateurs, mais une requête traverse un répartiteur et des données distribuées ; une seule machine avec tout en mémoire est plus rapide pour un seul utilisateur.</li><li><b>Scalabilité contre modifiabilité :</b> répliquer et partitionner les données complique la cohérence et les changements ; en revanche des modules indépendants se mettent à l'échelle séparément, donc les deux s'aident aussi.</li></ul>Aucune architecture n'est la meilleure en tout : on fixe des priorités (ici modifiabilité et scalabilité d'abord, car l'application n'évolue plus), puis on mesure la performance et on ajoute un cache ou un appel direct seulement sur les chemins trop lents." }
+        },
+        {
+          t: "p",
+          text: { en: "<b>Q4 (2 pts).</b> Divide <b>by business capability</b> (customers, orders, invoicing, stock), not by technical layer: a request for change usually concerns one business capability, so it touches one module. Rules: group what changes together (strong cohesion), publish an interface and hide the inside (weak coupling), let each module own its data, forbid cycles. As the application is a legacy one, extract the modules one by one, starting with the one that changes most, and keep the old application running.",
+            fr: "<b>Q4 (2 pts).</b> Découper <b>par capacité métier</b> (clients, commandes, facturation, stock), et non par couche technique : une demande d'évolution porte en général sur une capacité métier et ne touche donc qu'un module. Règles : regrouper ce qui change ensemble (forte cohésion), publier une interface et cacher l'intérieur (faible couplage), donner à chaque module ses propres données, interdire les cycles. Comme l'application est héritée, extraire les modules un par un, en commençant par celui qui change le plus, et garder l'ancienne application en service." }
+        },
+        { t: "p", text: { en: "<b>Q5 (3 pts).</b>", fr: "<b>Q5 (3 pts).</b>" } },
+        {
+          t: "table",
+          head: [
+            { en: "Decision", fr: "Décision" },
+            { en: "Advantages", fr: "Avantages" },
+            { en: "Disadvantages", fr: "Inconvénients" }
+          ],
+          rows: [
+            [
+              { en: "(a) Very fine granularity", fr: "(a) Granularité très fine" },
+              { en: "Small modules that are easy to understand; one can be changed, deployed or scaled alone; reuse",
+                fr: "Petits modules faciles à comprendre ; on modifie, déploie ou met à l'échelle un seul module ; réutilisation" },
+              { en: "Many exchanges (slower), many dependencies, testing and debugging of the whole are difficult, high operating cost",
+                fr: "Beaucoup d'échanges (plus lent), beaucoup de dépendances, test et débogage de l'ensemble difficiles, exploitation coûteuse" }
+            ],
+            [
+              { en: "(b) Small number of modules", fr: "(b) Petit nombre de modules" },
+              { en: "Simple to deploy and test, fast internal calls, simple transactions",
+                fr: "Déploiement et tests simples, appels internes rapides, transactions simples" },
+              { en: "Large modules with several responsibilities; a change makes us retest everything; the whole block must be scaled",
+                fr: "Gros modules à plusieurs responsabilités ; un changement oblige à tout retester ; il faut mettre à l'échelle tout le bloc" }
+            ],
+            [
+              { en: "(c) Sophisticated middleware", fr: "(c) Middleware sophistiqué" },
+              { en: "Modules do not know each other; routing, format conversion, security and logs in one place",
+                fr: "Les modules ne se connaissent pas ; routage, conversion de formats, sécurité et journaux au même endroit" },
+              { en: "Single point of failure and bottleneck; added latency; business logic hides in it (the ESB case); dependence on the vendor and rare skills",
+                fr: "Point de défaillance unique et goulot ; latence ajoutée ; la logique métier s'y cache (cas de l'ESB) ; dépendance à l'éditeur et compétences rares" }
+            ]
+          ]
+        },
+        {
+          t: "p",
+          text: { en: "<b>Q6 (1 pt).</b> Usability is the efficiency of the users with the system and the ease of learning it: a user reaches the goal quickly, with few errors, and can correct them.",
+            fr: "<b>Q6 (1 pt).</b> L'utilisabilité est l'efficacité des utilisateurs avec le système et sa facilité d'apprentissage : l'utilisateur atteint son but vite, avec peu d'erreurs, et peut les corriger." }
+        },
+        {
+          t: "p",
+          text: { en: "<b>Q7 (3 pts).</b><ul><li><b>Performance:</b> a slow interface is not usable. Common solutions: cache, asynchronous processing with a progress bar, loading in pages.</li><li><b>Modifiability:</b> interfaces change often after user tests. Common solution: separate the interface from the business logic (MVC family).</li><li><b>Reliability / availability:</b> the user must not lose work. Common solutions: undo, automatic saving, clear error messages, retry.</li><li><b>Security</b> is close too, but often in conflict: a single sign-on helps both, while a password at each step reduces usability.</li></ul>",
+            fr: "<b>Q7 (3 pts).</b><ul><li><b>Performance :</b> une interface lente n'est pas utilisable. Solutions communes : cache, traitement asynchrone avec barre de progression, chargement par pages.</li><li><b>Modifiabilité :</b> l'interface change souvent après les tests utilisateurs. Solution commune : séparer l'interface de la logique métier (famille MVC).</li><li><b>Fiabilité / disponibilité :</b> l'utilisateur ne doit pas perdre son travail. Solutions communes : annuler (undo), sauvegarde automatique, messages d'erreur clairs, nouvelle tentative.</li><li><b>Sécurité :</b> proche aussi, mais souvent en conflit : l'authentification unique aide les deux, alors qu'un mot de passe à chaque étape réduit l'utilisabilité.</li></ul>" }
+        },
+        {
+          t: "p",
+          text: { en: "<b>Q8 to Q12 (1 pt each).</b> These are opinions: the marks go to the argument.<ul><li><b>Q8. Rather agree.</b> The architect validates choices with proofs of concept and supervises the teams, so must be able to code and unblock them. But it must not become the main job: the architect keeps the overall view.</li><li><b>Q9. Disagree.</b> Experience is necessary but not sufficient: the role also needs method (quality scenarios, comparison of alternatives), communication and negotiation between business and technique, and continuous learning.</li><li><b>Q10. Disagree.</b> The structuring decisions, expensive to change, must be taken early; the rest is refined with the implementation. A complete definition before any code is long and is wrong as soon as the needs change.</li><li><b>Q11. Disagree.</b> Each style favours some attributes, so different parts can need different styles: for example a client-server application whose server is layered, with events for notifications. The condition is to keep the mix limited and documented.</li><li><b>Q12. Both, with a nuance.</b> An application that does not work has no value; but a badly designed one works today and becomes rigid and costly tomorrow, which is exactly the case of the legacy application here. For a prototype, working first is reasonable; for a product that lasts, design is part of working.</li></ul>",
+            fr: "<b>Q8 à Q12 (1 pt chacune).</b> Ce sont des avis : c'est l'argument qui est noté.<ul><li><b>Q8. Plutôt d'accord.</b> L'architecte valide ses choix par des preuves de concept et encadre les équipes ; il doit donc savoir coder et les débloquer. Mais cela ne doit pas devenir son activité principale : il garde la vision globale.</li><li><b>Q9. Pas d'accord.</b> L'expérience est nécessaire mais pas suffisante : il faut aussi de la méthode (scénarios de qualité, comparaison d'alternatives), de la communication et de la négociation entre métier et technique, et un apprentissage continu.</li><li><b>Q10. Pas d'accord.</b> Les décisions structurantes, coûteuses à changer, se prennent tôt ; le reste s'affine avec l'implémentation. Une définition complète avant tout code est longue et devient fausse dès que les besoins changent.</li><li><b>Q11. Pas d'accord.</b> Chaque style favorise certains attributs ; des parties différentes peuvent demander des styles différents : par exemple une application client-serveur dont le serveur est en couches, avec des événements pour les notifications. Condition : garder un mélange limité et documenté.</li><li><b>Q12. Les deux, avec nuance.</b> Une application qui ne fonctionne pas n'a pas de valeur ; mais une application mal conçue fonctionne aujourd'hui et devient rigide et coûteuse demain, ce qui est exactement le cas de l'application héritée ici. Pour un prototype, faire fonctionner d'abord est raisonnable ; pour un produit durable, la conception fait partie du fonctionnement.</li></ul>" }
+        },
+        {
+          t: "p",
+          text: { en: "<i><b>Source:</b> Leçon 1-2 Attributs Qualité, slides 18 (maintainability), 21 (scalability), 25 (performance), 27 (usability), 40-41 (6-element scenario), 47-49 (no best architecture, conflicts); Leçon 3-1 Tactics, slides 7, 16 and 24; cours-Microservices, slides 8, 9 and 12 (cost of remote calls, smart endpoints and ESB); Résumé_DS.pdf, page 29 (tasks of the architect). Q8 to Q12 are personal arguments built on these pages.</i>",
+            fr: "<i><b>Source :</b> Leçon 1-2 Attributs Qualité, diapositives 18 (maintenabilité), 21 (scalabilité), 25 (performance), 27 (utilisabilité), 40-41 (scénario à 6 éléments), 47-49 (pas d'architecture idéale, conflits) ; Leçon 3-1 Tactics, diapositives 7, 16 et 24 ; cours-Microservices, diapositives 8, 9 et 12 (coût des appels distants, smart endpoints et ESB) ; Résumé_DS.pdf, page 29 (tâches de l'architecte). Q8 à Q12 sont des arguments personnels appuyés sur ces pages.</i>" }
+        }
+      ]
+    }
     }
   ]);
 
@@ -325,37 +572,129 @@
       ],
       hint: X(["For G1: Performance = speed for a given load; Scalability = keeping that speed as load grows. For Master-Worker: check the Master SPOF and communication latency!", "Pour G1 : Performance = vitesse à charge donnée ; Scalabilité = maintenir cette vitesse quand la charge augmente. Pour Master-Worker : attention au Master SPOF et à la latence !", "في المجموعة الأولى: الأداء هو السرعة لحمل معيّن، والتوسّع هو الحفاظ عليها كي يكبر الحمل. وفي Master-Worker ردّ بالك من نقطة الفشل الوحيدة في الـ Master."]),
       solution: {
-        blocks: [
-          H(["Exercise I: Non-functional attributes", "Exercice I : Attributs non fonctionnels", "التمرين الأوّل: الصفات غير الوظيفية"]),
-          LI([
-            ["Q1. Why NFRs are hard: they are often vaguely stated by clients ('make it fast'), cross-cutting across all modules (no single place in the code owns them), hard to test early on developer laptops (real load, real network), and mutually conflicting (trade-offs), so they are often postponed until production.", "Q1. Pourquoi les BNF sont difficiles : formulés vaguement par le client, transverses à tout le système (aucun module ne les « possède »), difficiles à mesurer tôt sur un poste de développement, et en conflit entre eux (compromis) ; on les repousse donc souvent jusqu'à la production.", "س1. علاش صعاب: غامضين في البداية، يمسّو النظام الكل، صعيب نقيسوهم بكري على PC المطوّر، ويتعارضو مع بعضهم، داكا علاش يتأجّلو للـ production."],
-            ["Q2 with G1. Definitions: Performance = response time (latency) and throughput for a given load; Scalability = ability to keep that performance when the load (users, data) grows, vertically (bigger machine) or horizontally (more instances).", "Q2 avec G1. Définitions : Performance = latence et débit pour une charge donnée ; Scalabilité = capacité à garder ces performances quand la charge augmente, verticalement (machine plus grosse) ou horizontalement (plus d'instances).", "س2 بالمجموعة G1. التعريفات: الأداء هو سرعة الردّ والـ throughput لحمل معيّن؛ القابلية للتوسّع هي القدرة باش نحافظو على الأداء هذا كي يكبر الحمل، عموديا ولا أفقيا."],
-            ["Common points: both depend on resource management and are measured by load tests. Conflict points: tactics for scalability (distribution, replication, network hops) add latency for a single request, and tuning a single node for raw speed (in-memory state) blocks horizontal scaling.", "Points communs : gestion des ressources, mesure par tests de charge. Points de conflit : la distribution et la réplication ajoutent de la latence ; l'optimisation d'un seul nœud (état en mémoire) empêche la mise à l'échelle horizontale.", "النقاط المشتركة: الزوز يتعلّقو بإدارة الموارد ويتقاسو بـ tests de charge. التعارض: التوزيع والنسخ يزيدو التأخير، والتحسين على machine وحدة يمنع التوسّع الأفقي."],
-            ["Advice: state measurable targets early (p95 latency, requests per second, target users), keep services stateless, cache, profile and load-test continuously in CI.", "Conseils : fixer tôt des cibles mesurables (latence p95, requêtes/s, nombre d'utilisateurs), services sans état, cache, profiling et tests de charge continus.", "نصائح: حدّد أهداف تتقاس من البداية، خلّي الخدمات stateless، استعمل cache، واعمل tests de charge بصفة مستمرّة."],
-            ["Scenarios: Performance: 500 users (source) send a search request (stimulus) in normal operation (environment) to the API (artifact); the result is returned (response) with p95 under 300 ms (measure). Scalability: traffic grows from 1,000 to 10,000 users (stimulus) during a campaign; new instances are added automatically (response) and p95 stays under 500 ms with no errors (measure).", "Scénarios : Performance : 500 utilisateurs envoient une recherche en fonctionnement normal à l'API ; réponse avec p95 inférieur à 300 ms. Scalabilité : le trafic passe de 1 000 à 10 000 utilisateurs pendant une campagne ; des instances sont ajoutées automatiquement et le p95 reste sous 500 ms sans erreur.", "السيناريوهات: الأداء: 500 مستعمل يبعثو بحث للـ API والردّ يجي في أقل من 300 ms في الـ p95. التوسّع: الحركة تطلع من 1000 لـ 10000 مستعمل، تتزاد instances وحدها والـ p95 يبقى تحت 500 ms بلا أخطاء."],
-            ["(If G3 is chosen) Reliability = probability of operating without failure over a period (MTBF); Availability = MTBF/(MTBF+MTTR); Maintainability = ease of fixing and evolving (low MTTR). Common point: good maintainability lowers MTTR and raises availability. Conflict: redundancy for availability adds components that must be maintained.", "(Si G3 est choisi) Fiabilité = probabilité de fonctionner sans panne (MTBF) ; Disponibilité = MTBF/(MTBF+MTTR) ; Maintenabilité = facilité à réparer (MTTR faible). Point commun : une bonne maintenabilité réduit le MTTR donc augmente la disponibilité. Conflit : la redondance ajoute des composants à maintenir.", "(كان اخترت G3) الموثوقية هي احتمال الخدمة بلا عطل، التوفّر هو MTBF/(MTBF+MTTR)، والصيانة السهلة تنقّص MTTR فترفع التوفّر؛ أمّا الـ redondance تزيد مكوّنات لازمها صيانة."]
-          ]),
-          H(["Exercise II: Master-Worker pattern", "Exercice II : Patron Master-Worker", "التمرين الثاني: نمط Master-Worker"]),
-          LI([
-            ["1. NFRs ensured: Performance and Scalability (parallel computation on N workers), Availability / Fault tolerance with respect to workers (first-result or majority strategy, timeouts), Accuracy / Correctness (at least three different implementations, average or majority), Modifiability through separation of concerns (coordination separated from work, isolated workers).", "1. BNF assurés : Performance et Scalabilité (calcul parallèle), Disponibilité / tolérance aux pannes des workers (stratégie premier résultat ou majorité, timeouts), Exactitude (au moins trois implémentations, moyenne ou majorité), Modifiabilité par séparation des préoccupations.", "1. المتطلّبات المضمونة: الأداء والتوسّع بالتوازي، التسامح مع أعطال الـ workers (أوّل نتيجة ولا الأغلبية مع timeouts)، الدقّة بثلاث implementations، وفصل الاهتمامات."],
-            ["2. NFRs degraded: Availability with respect to the master (single point of failure: failure of the master means the whole system fails), latency / real-time performance (master and workers live in different processes), resource cost (several workers compute the same job), and applicability (only decomposable problems).", "2. BNF dégradés : Disponibilité vis-à-vis du master (SPOF), latence et temps réel (processus différents), coût en ressources (travail dupliqué), applicabilité limitée aux problèmes décomposables.", "2. المتطلّبات اللي تتدهور: التوفّر من جهة الـ master (نقطة فشل وحيدة)، التأخير والزمن الحقيقي، كلفة الموارد، وما يخدمش كان على مشاكل قابلة للتقسيم."],
-            ["3. Test scenario (availability of the master): during a parallel matrix computation (environment: normal load), the master process is killed (stimulus, source: fault injection); expected response: a standby master takes over and the job is resumed; measure: recovery in under 10 s with no lost result. Without a standby master the measure fails, which proves the degradation.", "3. Scénario de test (disponibilité du master) : pendant un calcul matriciel parallèle, on tue le processus master (injection de panne) ; réponse attendue : un master de secours reprend le travail ; mesure : reprise en moins de 10 s sans perte de résultat. Sans master de secours, la mesure échoue.", "3. سيناريو اختبار: وقت حساب مصفوفة بالتوازي نقتلو الـ master؛ المنتظر master احتياطي يكمّل الخدمة في أقل من 10 s بلا ما تضيع نتيجة؛ من غير احتياطي السيناريو يفشل."],
-            ["4. Tactics implemented by the pattern: introduce concurrency and maintain multiple copies of computation (performance), redundancy with voting (majority) and timeouts / ping-echo for fault detection (availability), active redundancy with first-result selection, and separation of concerns / restricting dependencies between isolated workers (modifiability).", "4. Tactiques implémentées : introduire la concurrence et plusieurs copies de calcul (performance), redondance avec vote (majorité) et timeouts pour la détection de pannes (disponibilité), redondance active avec sélection du premier résultat, séparation des préoccupations entre workers isolés (modifiabilité).", "4. التكتيكات: التوازي ونسخ الحساب للأداء، الـ redondance مع التصويت والـ timeouts لكشف الأعطال للتوفّر، وفصل الاهتمامات بين workers معزولين للقابلية للتعديل."]
-          ])
-        ]
-      }
+      blocks: [
+        {
+          t: "p",
+          text: { en: "<b>Exercise I, question 1.</b> Because they are:<ul><li><b>less visible:</b> the customer describes functions, and non-functional needs seem less important and cannot be \"seen\" in a demonstration, so they are the first abandoned when time is short;</li><li><b>vague:</b> \"fast\" or \"secure\" cannot be tested until a measure is given;</li><li><b>spread over the whole system:</b> no single class owns performance or security;</li><li><b>contradictory:</b> improving one degrades another, so a choice must be made;</li><li><b>verified late:</b> real load and real failures only appear near production, when changing the architecture is expensive.</li></ul>",
+            fr: "<b>Exercice I, question 1.</b> Parce qu'ils sont :<ul><li><b>peu visibles :</b> le client décrit des fonctions ; les besoins non fonctionnels semblent moins importants et ne se « voient » pas en démonstration, donc ce sont les premiers abandonnés quand le temps manque ;</li><li><b>vagues :</b> « rapide » ou « sécurisé » ne se teste pas tant qu'aucune mesure n'est donnée ;</li><li><b>répartis dans tout le système :</b> aucune classe ne porte seule la performance ou la sécurité ;</li><li><b>contradictoires :</b> améliorer l'un dégrade l'autre, il faut donc arbitrer ;</li><li><b>vérifiés tard :</b> la vraie charge et les vraies pannes n'apparaissent que près de la production, quand changer l'architecture coûte cher.</li></ul>" }
+        },
+        {
+          t: "p",
+          text: { en: "<b>Question 2, group G1 (performance and scalability).</b><br><b>Definitions.</b> Performance: respect of the time constraints of the software (response time, throughput) for a given load. Scalability: ability to manage a wide variety of sizes of the system, for example 5 or 5,000 users, while keeping the required performance.<br><b>In common.</b> Both concern the use of resources, are measured with load tests, and depend on each other: scalability is measured by the load up to which performance stays acceptable.<br><b>In conflict.</b> Distributing the work over several machines raises the total capacity but adds network calls and synchronisation to each request; optimising one machine (session and data in local memory) makes requests fast but prevents adding a second machine.",
+            fr: "<b>Question 2, groupe G1 (performance et scalabilité).</b><br><b>Définitions.</b> Performance : respect des contraintes temporelles du logiciel (temps de réponse, débit) pour une charge donnée. Scalabilité : capacité à gérer une large variété de tailles de système, par exemple 5 ou 5 000 utilisateurs, en gardant la performance demandée.<br><b>En commun.</b> Les deux portent sur l'usage des ressources, se mesurent par des tests de charge et dépendent l'une de l'autre : la scalabilité se mesure par la charge jusqu'à laquelle la performance reste acceptable.<br><b>En conflit.</b> Répartir le travail sur plusieurs machines augmente la capacité totale mais ajoute des appels réseau et de la synchronisation à chaque requête ; optimiser une seule machine (session et données en mémoire locale) rend les requêtes rapides mais empêche d'en ajouter une deuxième." }
+        },
+        {
+          t: "p",
+          text: { en: "<b>Advice.</b> Give figures from the start (users today, expected growth, target response time), and state how they are measured; identify the tasks that are really time-sensitive; keep the servers stateless; put a cache on frequent reads and process long work asynchronously; test under load regularly.<br><b>Scenarios.</b>",
+            fr: "<b>Conseils.</b> Donner des chiffres dès le départ (utilisateurs actuels, croissance prévue, temps de réponse visé) et dire comment on les mesure ; repérer les tâches vraiment sensibles au temps ; garder des serveurs sans état ; mettre un cache sur les lectures fréquentes et traiter les travaux longs en asynchrone ; tester régulièrement en charge.<br><b>Scénarios.</b>" }
+        },
+        {
+          t: "table",
+          head: [
+            { en: "Attribute", fr: "Attribut" },
+            "1. Source",
+            "2. Stimulus",
+            { en: "3. Artifact", fr: "3. Artefact" },
+            { en: "4. Environment", fr: "4. Environnement" },
+            { en: "5. Response", fr: "5. Réponse" },
+            { en: "6. Measure", fr: "6. Mesure" }
+          ],
+          rows: [
+            [
+              "Performance",
+              { en: "500 users", fr: "500 utilisateurs" },
+              { en: "Send a search", fr: "Envoient une recherche" },
+              { en: "Search API", fr: "API de recherche" },
+              { en: "Normal operation", fr: "Fonctionnement normal" },
+              { en: "The results are returned", fr: "Les résultats sont renvoyés" },
+              { en: "95% in less than 300 ms", fr: "95 % en moins de 300 ms" }
+            ],
+            [
+              { en: "Scalability", fr: "Scalabilité" },
+              { en: "Marketing campaign", fr: "Campagne marketing" },
+              { en: "Users go from 1,000 to 10,000 in 10 min", fr: "Les utilisateurs passent de 1 000 à 10 000 en 10 min" },
+              { en: "Application servers", fr: "Serveurs d'application" },
+              { en: "Overload", fr: "Surcharge" },
+              { en: "Instances are added automatically", fr: "Des instances sont ajoutées automatiquement" },
+              { en: "95% in less than 500 ms, less than 0.1% errors", fr: "95 % en moins de 500 ms, moins de 0,1 % d'erreurs" }
+            ]
+          ]
+        },
+        {
+          t: "p",
+          text: { en: "<b>If G3 is chosen.</b> Reliability: probability of working without failure during a period. Availability: probability that the system can be used at a given time. Maintainability: ease (and time) of repairing or changing it. In common: a system repaired quickly is more available. In conflict: redundancy improves availability but adds parts to maintain, and a stop for maintenance reduces availability.<br><b>If G2 is chosen.</b> Portability: the software works in several environments. Compatibility: it coexists and exchanges with other systems in the same environment. In conflict: being compatible with one specific system can tie us to its environment.",
+            fr: "<b>Si l'on choisit G3.</b> Fiabilité : probabilité de fonctionner sans panne pendant une période. Disponibilité : probabilité que le système soit utilisable à un instant donné. Maintenabilité : facilité (et temps) de réparation ou de modification. En commun : un système réparé vite est plus disponible. En conflit : la redondance améliore la disponibilité mais ajoute des éléments à maintenir, et un arrêt de maintenance réduit la disponibilité.<br><b>Si l'on choisit G2.</b> Portabilité : le logiciel fonctionne dans plusieurs environnements. Compatibilité : il coexiste et échange avec d'autres systèmes dans le même environnement. En conflit : être compatible avec un système précis peut nous lier à son environnement." }
+        },
+        {
+          t: "p",
+          text: { en: "<i><b>Source:</b> Leçon 1-2 Attributs Qualité, slides 20, 21, 25 (definitions), 28 (why non-functional needs are neglected), 40-41 (scenario), 49 (conflicts). Internet source for availability, compatibility and the advice on figures: Nonfunctional Requirements in Software Engineering, AltexSoft, www.altexsoft.com/blog/non-functional-requirements/ (the article quoted by the exam, opened in December 2026).</i>",
+            fr: "<i><b>Source :</b> Leçon 1-2 Attributs Qualité, diapositives 20, 21, 25 (définitions), 28 (pourquoi les besoins non fonctionnels sont négligés), 40-41 (scénario), 49 (conflits). Source Internet pour la disponibilité, la compatibilité et les conseils de chiffrage : Nonfunctional Requirements in Software Engineering, AltexSoft, www.altexsoft.com/blog/non-functional-requirements/ (l'article cité par le sujet, ouvert en décembre 2026).</i>" }
+        },
+        {
+          t: "p",
+          text: { en: "<b>Exercise II, 1. Requirements ensured.</b><ul><li><b>Performance and scalability:</b> identical subtasks run in parallel; we add workers for more work.</li><li><b>Fault tolerance of the workers (availability, reliability):</b> the master still gives a valid result as long as not all workers fail.</li><li><b>Accuracy:</b> three different implementations and a majority or an average.</li><li><b>Modifiability:</b> coordination is separated from the work and workers are isolated, without shared state.</li></ul>",
+            fr: "<b>Exercice II, 1. Besoins assurés.</b><ul><li><b>Performance et scalabilité :</b> des sous-tâches identiques s'exécutent en parallèle ; on ajoute des workers pour plus de travail.</li><li><b>Tolérance aux pannes des workers (disponibilité, fiabilité) :</b> le master donne un résultat valide tant que tous les workers ne tombent pas.</li><li><b>Exactitude :</b> trois implémentations différentes et une majorité ou une moyenne.</li><li><b>Modifiabilité :</b> la coordination est séparée du travail et les workers sont isolés, sans état partagé.</li></ul>" }
+        },
+        {
+          t: "p",
+          text: { en: "<b>2. Requirements degraded.</b><ul><li><b>Availability with respect to the master:</b> its failure stops the whole system (single point of failure).</li><li><b>Latency, real time:</b> master and workers are in different processes, each exchange costs time.</li><li><b>Cost:</b> for fault tolerance, several workers do the same job.</li><li><b>Generality:</b> only decomposable problems can use it.</li></ul>",
+            fr: "<b>2. Besoins dégradés.</b><ul><li><b>Disponibilité du côté du master :</b> sa panne arrête tout le système (point de défaillance unique).</li><li><b>Latence, temps réel :</b> master et workers sont dans des processus différents, chaque échange coûte du temps.</li><li><b>Coût :</b> pour la tolérance aux pannes, plusieurs workers font le même travail.</li><li><b>Généralité :</b> seuls les problèmes décomposables peuvent l'utiliser.</li></ul>" }
+        },
+        {
+          t: "p",
+          text: { en: "<b>3. Test scenario</b> for one property of (2), the availability of the master:",
+            fr: "<b>3. Scénario de test</b> pour une propriété de (2), la disponibilité du master :" }
+        },
+        {
+          t: "table",
+          head: [
+            "1. Source",
+            "2. Stimulus",
+            { en: "3. Artifact", fr: "3. Artefact" },
+            { en: "4. Environment", fr: "4. Environnement" },
+            { en: "5. Response", fr: "5. Réponse" },
+            { en: "6. Measure", fr: "6. Mesure" }
+          ],
+          rows: [
+            [
+              { en: "Test team (fault injection)", fr: "Équipe de test (injection de panne)" },
+              { en: "Kills the master process", fr: "Tue le processus master" },
+              "Master",
+              { en: "Matrix computation in progress, normal load", fr: "Calcul matriciel en cours, charge normale" },
+              { en: "A standby master takes over and resumes the job", fr: "Un master de secours prend le relais et reprend le calcul" },
+              { en: "Resumed in less than 10 s, no result lost", fr: "Reprise en moins de 10 s, aucun résultat perdu" }
+            ]
+          ]
+        },
+        {
+          t: "p",
+          text: { en: "With the basic pattern this test fails (nothing restarts): it proves the weakness and justifies a redundant master.",
+            fr: "Avec le patron de base, ce test échoue (rien ne redémarre) : il prouve la faiblesse et justifie un master redondant." }
+        },
+        {
+          t: "p",
+          text: { en: "<b>4. Tactics implemented.</b> Performance: concurrency, and multiple copies of the computation. Availability: redundancy of the workers, voting (majority), failure detection by timeout. Modifiability: separate responsibilities, reduce coupling (no shared state).",
+            fr: "<b>4. Tactiques implémentées.</b> Performance : concurrence, et copies multiples des calculs. Disponibilité : redondance des workers, vote (majorité), détection de panne par délai (timeout). Modifiabilité : séparer les responsabilités, réduire le couplage (pas d'état partagé)." }
+        },
+        {
+          t: "p",
+          text: { en: "<i><b>Source:</b> the text of the exam itself (Open Universiteit extracts); Leçon 3-1 Tactics, slides 7 (modifiability), 17 (failure detection, voting) and 24 (performance, multiple copies of computations).</i>",
+            fr: "<i><b>Source :</b> le texte du sujet lui-même (extraits de l'Open Universiteit) ; Leçon 3-1 Tactics, diapositives 7 (modifiabilité), 17 (détection de panne, vote) et 24 (performance, copies multiples des calculs).</i>" }
+        }
+      ]
+    }
     }
   ]);
 
   /* ---------- p08 practice DS: March 2022 ---------- */
   var DS22ANNEX =
-        "<p><b>Software Application Specification</b></p>" +
-        "<p><b>1 Purpose</b><br>This document provides an overview of the system. It is intended to capture and convey the significant architectural needs which have been defined for the system.</p>" +
+        "<p><b>Software Application Specification<sup>1</sup></b></p>" +
+        "<p><b>Purpose</b><br>This document provides an overview of the system. It is intended to capture and convey the significant architectural needs which have been defined for the system.</p>" +
         "<p><b>Scope</b><br>This document provides an overview of the C-Registration System. The C-Registration System is being developed by Wylie College to support online course registration.</p>" +
         "<p><b>Architectural Goals and Constraints</b><br>There are some key requirements and system constraints that have a significant bearing on the architecture. They are:<br>1. The existing legacy Course Catalog System at Wylie College must be accessed to retrieve all course information for the current semester. The C-Registration System must support the data formats and DBMS of the legacy Course Catalog System.<br>2. The existing legacy Billing System at Wylie College must be interfaced with to support billing of students.<br>3. All student, professor, and Registrar functionality must be available from both local campus PCs and remote PCs with internet dial up connections.<br>4. The C-Registration System must ensure complete protection of data from unauthorised access. All remote accesses are subject to user identification and password control.<br>5. The C-Registration System will be implemented as a client-server system. The client portion resides on PCs and the server portion must operate on the Wylie College UNIX Server.<br>6. All performance and loading requirements, defined below, must be taken into consideration as the architecture is being developed.</p>" +
         "<p><b>Use Case View</b><br>A description of the use-case view of the software architecture. The Use Case View is an important input to the selection of the set of scenarios and/or use cases that are the focus of an iteration. It describes the set of scenarios and/or use cases that represent some significant, central functionality. It also describes the set of scenarios and/or use cases that have a substantial architectural coverage (that exercise many architectural elements) or that stress or illustrate a specific, delicate point of the architecture.</p>" +
         "<p>The C-Registration use cases are:<br>- Login<br>- Register for Courses<br>- Maintain Student Information<br>- Maintain Professor Information<br>- Select Courses to Teach<br>- Submit Grades<br>- View Report Card<br>- Close Registration.<br>These use cases are initiated by the student, professor, or the registrar actors. In addition, interaction with external actors; Course Catalog and Billing System occur.</p>" +
-        "<p><small>Inspired from: https://www.ecs.csun.edu/~rlingard/COMP684/Example2SoftArch.htm</small></p>" +
+        "<p><small>1. Inspired from: https://www.ecs.csun.edu/~rlingard/COMP684/Example2SoftArch.htm</small></p>" +
         "<p>[Use case diagram / diagramme de cas d'utilisation : see the figure below / voir la figure ci-dessous]</p>" +
         "<p><b>Close Registration</b><br>Brief Description:This use case allows a Registrar to close the registration process. Course offerings that do not have enough students are cancelled. Course offerings must have a minimum of three students in them. The billing system is notified for each student in each course offering that is not cancelled, so the student can be billed for the course offering. The main actor of this use case is the Registrar. The Billing System is an actor involved within this use case.</p>" +
         "<p><b>Login</b><br>Brief Description:This use case describes how a user logs into the Course Registration System. The actors starting this use case are Student, Professor, and Registrar.</p>" +
@@ -423,27 +762,266 @@
       ],
       hint: X(["Extract the drivers straight from the annex: Security (Constraint 4), Interoperability (Constraints 1-2), Performance/Scalability (Constraint 6 + Size and Performance), Availability/Reliability (24/7, 4% downtime, MTBF), Usability and Deployability (Quality section).", "Extrais les moteurs de l'annexe : Sécurité (contrainte 4), Interopérabilité (1-2), Performance/Scalabilité (6 + Size and Performance), Disponibilité/Fiabilité (24/7, 4 %, MTBF), Utilisabilité et Déployabilité (section Quality).", "استخرج الصفات من الملحق: الأمان، التوافقية مع الأنظمة القديمة، الأداء والتوسّع، التوفّر والموثوقية، سهولة الاستعمال وسهولة النشر."]),
       solution: {
-        blocks: [
-          TB([["Priority", "Priorité", "الأولوية"], ["Quality Attribute", "Attribut", "الصفة"], ["Tactics Applied to C-Registration", "Tactiques appliquées", "التكتيكات المطبّقة"]], [
-            [["1 (Must)", "1 (Must)", "1 (إجباري)"], ["Security", "Sécurité", "الأمان"], ["Authentication (Login + strong password/MFA), RBAC (Student vs Professor vs Registrar), TLS encryption for remote dial-up, Audit trail on grade submission.", "Authentification, RBAC (Étudiant/Prof/Registrar), chiffrement TLS à distance, journal d'audit sur Submit Grades.", "المصادقة، صلاحيات الأدوار، التشفير عن بعد، وسجلّ المراجعة للنقاط."]],
-            [["2 (Must)", "2 (Must)", "2 (إجباري)"], ["Interoperability", "Interopérabilité", "التوافقية"], ["Intermediary / Adapter wrappers isolating legacy Course Catalog DBMS formats and Billing System APIs.", "Intermédiaires / Adapters pour isoler les formats legacy du Catalogue et de la Facturation.", "وسطاء Adapter لعزل صيغ نظام الكتالوج والفوترة القديم."]],
-            [["3 (Must)", "3 (Must)", "3 (إجباري)"], ["Performance / Scalability", "Performance / Scalabilité", "الأداء والتوسّع"], ["Read-through Cache for Course Catalog during registration peaks, Load Balancer, Asynchronous queue for Billing notifications on Close Registration.", "Cache du catalogue au pic d'inscription, Load Balancer, file asynchrone vers Billing lors de Close Registration.", "تخزين مؤقّت للكتالوج، توزيع الحمل، وطابور غير متزامن للفوترة."]],
-            [["4 (Should)", "4 (Should)", "4 (مهمّ)"], ["Availability / Reliability", "Disponibilité / Fiabilité", "التوفّر والموثوقية"], ["Active/Passive UNIX server failover + Heartbeat + graceful retry when Billing is temporarily down (targets: 24/7, at most 4% downtime, MTBF over 300 h).", "Redondance active/passive du serveur UNIX + Heartbeat + reprise si Billing est indisponible (cibles : 24/7, au plus 4 % d'arrêt, MTBF supérieur à 300 h).", "خادم احتياطي مع Heartbeat وإعادة المحاولة (الهدف 24/7، توقّف أقل من 4%، MTBF فوق 300 ساعة)."]],
-            [["5 (Should)", "5 (Should)", "5 (مهمّ)"], ["Usability", "Utilisabilité", "سهولة الاستعمال"], ["Windows-compliant UI, built-in contextual online help, separate UI from logic so help and wizards evolve independently.", "Interface conforme Windows, aide en ligne contextuelle intégrée, séparation UI / logique.", "واجهة Windows، مساعدة online مدمجة، وفصل الواجهة على المنطق."]],
-            [["6 (Could)", "6 (Could)", "6 (ممكن)"], ["Deployability / Modifiability", "Déployabilité / Modifiabilité", "سهولة النشر والتعديل"], ["Versioned client packages downloadable from the UNIX server, automatic update check at Login, small client footprint (under 20 MB disk, 32 MB RAM).", "Paquets client versionnés téléchargeables depuis le serveur UNIX, vérification de mise à jour au Login, client léger.", "تحديثات الـ client تتنزّل من الـ UNIX Server ويتثبّت فيها وقت الـ Login."]]
-          ], ["C-Registration quality-to-tactic mapping (Q1 and Q3).", "Correspondance qualité -> tactiques pour C-Registration (Q1 et Q3).", "ربط صفات الجودة بالتكتيكات في C-Registration (س1 و س3)."]),
-          H(["Q2: quality scenarios (examples, two per attribute)", "Q2 : scénarios de qualité (exemples, deux par attribut)", "س2: سيناريوهات الجودة (زوز لكل صفة)"]),
-          LI([
-            ["Security: (1) A remote user (source) tries 5 wrong passwords (stimulus) on Login in normal operation; the account is locked and the attempt logged (response) within 1 s (measure). (2) A Student tries to call Submit Grades; access is denied by RBAC in 100% of cases and an audit entry is written.", "Sécurité : (1) un utilisateur distant tente 5 mots de passe erronés au Login ; compte verrouillé et tentative journalisée en moins de 1 s. (2) Un étudiant tente Submit Grades ; accès refusé par RBAC dans 100 % des cas, trace d'audit écrite.", "الأمان: (1) مستعمل بعيد يغلط 5 مرّات في كلمة السرّ، الحساب يتسكّر ويتسجّل في أقل من 1 s. (2) طالب يحاول Submit Grades، الـ RBAC يرفض 100% ويتكتب أثر."],
-            ["Interoperability: (1) Register for Courses requests the course list from the legacy Course Catalog DBMS; data is returned in the C-Registration format within 10 s (measure from the annex). (2) Close Registration sends billing records to the legacy Billing System; 100% of non-cancelled enrolments are billed, with retries if Billing is down.", "Interopérabilité : (1) Register for Courses lit le catalogue legacy ; données converties en moins de 10 s. (2) Close Registration envoie la facturation ; 100 % des inscriptions non annulées facturées, avec reprise si Billing est indisponible.", "التوافقية: (1) قراءة الكتالوج القديم في أقل من 10 s. (2) Close Registration يبعث الفوترة، 100% من التسجيلات تتفوتر مع إعادة المحاولة."],
-            ["Performance / Scalability: (1) 2000 simultaneous users on the central database during the registration peak; 80% of transactions complete within 2 minutes. (2) Load grows from 500 to 2000 users; a new server instance is added behind the load balancer and the latency target still holds.", "Performance / Scalabilité : (1) 2000 utilisateurs simultanés au pic ; 80 % des transactions terminées en 2 minutes. (2) La charge passe de 500 à 2000 ; une instance est ajoutée derrière le Load Balancer et la cible de latence tient.", "الأداء والتوسّع: (1) 2000 مستعمل في نفس الوقت و 80% من المعاملات تكمل في 2 دقائق. (2) الحمل يطلع من 500 لـ 2000 ونزيدو instance والهدف يبقى محترم."],
-            ["Availability / Reliability: (1) The primary UNIX server crashes during registration; the standby takes over in under 1 minute, keeping downtime under 4% per month. (2) Over a semester of normal operation, the measured MTBF exceeds 300 hours.", "Disponibilité / Fiabilité : (1) le serveur UNIX principal tombe pendant les inscriptions ; le serveur de secours reprend en moins d'une minute, arrêt mensuel inférieur à 4 %. (2) Sur un semestre, MTBF mesuré supérieur à 300 h.", "التوفّر والموثوقية: (1) الخادم يطيح، الاحتياطي يخدم في أقل من دقيقة والتوقّف تحت 4%. (2) الـ MTBF على سداسي يفوت 300 ساعة."],
-            ["Usability: (1) A new student with no training completes Register for Courses on the first try in under 10 minutes. (2) A user opens online help from any screen and gets step-by-step instructions in under 2 clicks.", "Utilisabilité : (1) un nouvel étudiant sans formation termine Register for Courses du premier coup en moins de 10 minutes. (2) L'aide en ligne est accessible depuis tout écran en moins de 2 clics.", "سهولة الاستعمال: (1) طالب جديد يكمّل التسجيل من أوّل مرّة في أقل من 10 دقائق. (2) المساعدة تتحلّ من أي شاشة في أقل من 2 clics."],
-            ["Deployability: (1) A new client version is published on the UNIX server; 95% of clients are updated at their next Login without manual installation. (2) A faulty update is rolled back to the previous version in under 30 minutes.", "Déployabilité : (1) une nouvelle version du client est publiée ; 95 % des postes sont mis à jour au prochain Login. (2) Une mise à jour défectueuse est annulée en moins de 30 minutes.", "سهولة النشر: (1) نسخة جديدة تتنشر و 95% من الـ clients يتحدّثو في الـ Login الجاي. (2) تحديث فاسد نرجعو فيه في أقل من 30 دقيقة."]
-          ]),
-          C("exam", ["Q4: Client-Server workarounds & tradeoffs", "Q4 : Contournements du Client-Server et compromis", "السؤال 4: تعديلات Client-Server والمفاضلات"], ["Base 2-tier Client-Server puts all load on a single UNIX server (SPOF + bottleneck). Workaround: evolve to 3-tier / N-tier by adding (a) an API Gateway / Load Balancer with TLS termination in front, (b) a Read Cache for the Course Catalog, (c) Adapter services + async message queue toward legacy Billing. Tradeoff: Cache boosts registration speed but introduces brief staleness on seat counts -> enforce atomic seat reservation on the write path. Encryption and authentication add latency that eats into the 2-minute transaction budget.", "Le client-serveur 2-tiers sature un serveur UNIX unique (SPOF). Contournement : passer en 3-tiers avec Load Balancer + TLS, Cache lecture pour le catalogue, Adapters + file asynchrone vers Billing. Compromis : le cache accélère mais peut être légèrement périmé -> garder une réservation atomique en écriture ; le chiffrement et l'authentification ajoutent de la latence.", "النظام الثنائي يضغط على خادم واحد. الحلّ نطوّروه لـ 3 طبقات مع موزع حمل و Cache للكتالوج و Adapters وطابور غير متزامن للفوترة، مع حجز ذرّي للمقاعد عند الكتابة؛ والتشفير يزيد شويّة تأخير."])
-        ]
-      }
+      blocks: [
+        { t: "p", text: { en: "<b>Q1 (4 pts). Attributes, explanation, priority.</b>", fr: "<b>Q1 (4 pts). Attributs, explication, priorité.</b>" } },
+        {
+          t: "table",
+          head: [
+            { en: "Priority", fr: "Priorité" },
+            { en: "Attribute", fr: "Attribut" },
+            { en: "Explanation", fr: "Explication" },
+            { en: "Where the text asks for it", fr: "Où le texte le demande" }
+          ],
+          rows: [
+            [
+              "1 (Must)",
+              { en: "Security", fr: "Sécurité" },
+              { en: "Only the right person reads or changes data; grades and personal data are sensitive",
+                fr: "Seule la bonne personne lit ou modifie les données ; notes et données personnelles sont sensibles" },
+              { en: "Goal 4: complete protection from unauthorised access, identification and password",
+                fr: "Objectif 4 : protection complète contre l'accès non autorisé, identification et mot de passe" }
+            ],
+            [
+              "1 (Must)",
+              { en: "Interoperability", fr: "Interopérabilité" },
+              { en: "Work with systems we do not control", fr: "Travailler avec des systèmes qu'on ne maîtrise pas" },
+              { en: "Goals 1 and 2: legacy Course Catalog (its formats, its DBMS) and Billing System",
+                fr: "Objectifs 1 et 2 : Course Catalog hérité (ses formats, son SGBD) et Billing System" }
+            ],
+            [
+              "2 (Must)",
+              { en: "Performance and scalability", fr: "Performance et scalabilité" },
+              { en: "Answer in time, even at the registration peak", fr: "Répondre à temps, même au pic des inscriptions" },
+              { en: "2000 users on the central database, 500 on the local servers, catalogue in 10 s at most, 80% of transactions within 2 min",
+                fr: "2000 utilisateurs sur la base centrale, 500 sur les serveurs locaux, catalogue en 10 s au plus, 80 % des transactions en 2 min" }
+            ],
+            [
+              "3 (Should)",
+              { en: "Availability and reliability", fr: "Disponibilité et fiabilité" },
+              { en: "Be usable at any time, fail rarely", fr: "Être utilisable à tout moment, tomber rarement en panne" },
+              { en: "24 hours a day, 7 days a week, at most 4% down time; MTBF above 300 h", fr: "24 h/24, 7 j/7, au plus 4 % d'arrêt ; MTBF supérieur à 300 h" }
+            ],
+            [
+              "3 (Should)",
+              { en: "Usability", fr: "Utilisabilité" },
+              { en: "Easy to learn and efficient", fr: "Facile à apprendre et efficace" },
+              { en: "Windows compliant, no training, online help step by step", fr: "Conforme à Windows, sans formation, aide en ligne pas à pas" }
+            ],
+            [
+              "4 (Could)",
+              { en: "Deployability, portability of the client", fr: "Déployabilité, portabilité du client" },
+              { en: "Install and update easily on small PCs", fr: "Installer et mettre à jour facilement sur de petits PC" },
+              { en: "Upgrades downloadable from the UNIX server; less than 20 MB of disk and 32 MB of RAM",
+                fr: "Mises à jour téléchargeables depuis le serveur UNIX ; moins de 20 Mo de disque et 32 Mo de RAM" }
+            ]
+          ]
+        },
+        {
+          t: "p",
+          text: { en: "The priorities are a reasoned proposal: a security hole or a missing link with the catalogue makes the system unusable, whereas 4% of down time (about 29 hours in a 30-day month) is a tolerant target.",
+            fr: "Les priorités sont une proposition argumentée : une faille de sécurité ou l'absence de lien avec le catalogue rend le système inutilisable, alors que 4 % d'arrêt (environ 29 heures par mois de 30 jours) est un objectif tolérant." }
+        },
+        {
+          t: "p",
+          text: { en: "<b>Q2 (6 pts). Two scenarios per attribute.</b> Measures in bold come from the annex; the others are proposed.",
+            fr: "<b>Q2 (6 pts). Deux scénarios par attribut.</b> Les mesures en gras viennent de l'annexe ; les autres sont proposées." }
+        },
+        {
+          t: "table",
+          head: [
+            { en: "Attribute", fr: "Attribut" },
+            "1. Source",
+            "2. Stimulus",
+            { en: "3. Artifact", fr: "3. Artefact" },
+            { en: "4. Environment", fr: "4. Environnement" },
+            { en: "5. Response", fr: "5. Réponse" },
+            { en: "6. Measure", fr: "6. Mesure" }
+          ],
+          rows: [
+            [
+              { en: "Security 1", fr: "Sécurité 1" },
+              { en: "Remote unknown person", fr: "Personne inconnue à distance" },
+              { en: "Tries 5 passwords", fr: "Essaie 5 mots de passe" },
+              "Login",
+              { en: "Normal", fr: "Normal" },
+              { en: "Account locked, attempt recorded", fr: "Compte bloqué, tentative enregistrée" },
+              { en: "Blocked at the 5th try, alert in less than 1 min", fr: "Bloqué au 5e essai, alerte en moins de 1 min" }
+            ],
+            [
+              { en: "Security 2", fr: "Sécurité 2" },
+              { en: "Connected student", fr: "Étudiant connecté" },
+              { en: "Calls Submit Grades", fr: "Appelle Submit Grades" },
+              { en: "Grades module", fr: "Module notes" },
+              { en: "Normal", fr: "Normal" },
+              { en: "Access refused, trace in the audit log", fr: "Accès refusé, trace dans le journal d'audit" },
+              { en: "100% of attempts refused and recorded", fr: "100 % des tentatives refusées et tracées" }
+            ],
+            [
+              { en: "Interoperability 1", fr: "Interopérabilité 1" },
+              { en: "Student", fr: "Étudiant" },
+              { en: "Opens the list of courses", fr: "Ouvre la liste des cours" },
+              "Course Catalog",
+              { en: "Registration period", fr: "Période d'inscription" },
+              { en: "Data read in the legacy format and converted", fr: "Données lues au format hérité et converties" },
+              { en: "<b>At most 10 s</b>", fr: "<b>10 s au plus</b>" }
+            ],
+            [
+              { en: "Interoperability 2", fr: "Interopérabilité 2" },
+              "Registrar",
+              "Close Registration",
+              "Billing System",
+              { en: "Billing temporarily stopped", fr: "Billing momentanément arrêté" },
+              { en: "Messages kept, sent again when it restarts", fr: "Messages conservés, renvoyés au redémarrage" },
+              { en: "Every non-cancelled registration billed exactly once", fr: "Chaque inscription non annulée facturée une seule fois" }
+            ],
+            [
+              "Performance 1",
+              { en: "Students", fr: "Étudiants" },
+              { en: "Register", fr: "S'inscrivent" },
+              { en: "Server and central database", fr: "Serveur et base centrale" },
+              { en: "Peak, <b>2000 simultaneous users</b>", fr: "Pic, <b>2000 utilisateurs simultanés</b>" },
+              { en: "Registrations processed", fr: "Inscriptions traitées" },
+              { en: "<b>80% within 2 min</b>", fr: "<b>80 % en 2 min</b>" }
+            ],
+            [
+              { en: "Scalability 2", fr: "Scalabilité 2" },
+              { en: "Users of a campus", fr: "Utilisateurs d'un campus" },
+              { en: "Go from 100 to <b>500</b>", fr: "Passent de 100 à <b>500</b>" },
+              { en: "Local server", fr: "Serveur local" },
+              { en: "Overload", fr: "Surcharge" },
+              { en: "Requests spread, catalogue served by the cache", fr: "Requêtes réparties, catalogue servi par le cache" },
+              { en: "Same response time, no refusal", fr: "Même temps de réponse, aucun refus" }
+            ],
+            [
+              { en: "Availability 1", fr: "Disponibilité 1" },
+              { en: "Hardware fault", fr: "Panne matérielle" },
+              { en: "The main server stops", fr: "Le serveur principal s'arrête" },
+              { en: "UNIX server", fr: "Serveur UNIX" },
+              { en: "Registration period", fr: "Période d'inscription" },
+              { en: "The standby takes over", fr: "Le serveur de secours prend le relais" },
+              { en: "Less than 5 min; <b>down time at most 4%</b>", fr: "Moins de 5 min ; <b>arrêt de 4 % au plus</b>" }
+            ],
+            [
+              { en: "Reliability 2", fr: "Fiabilité 2" },
+              { en: "Normal use", fr: "Usage normal" },
+              { en: "Continuous operation over a semester", fr: "Fonctionnement continu sur un semestre" },
+              { en: "Whole system", fr: "Tout le système" },
+              { en: "Normal", fr: "Normal" },
+              { en: "Failures recorded and corrected", fr: "Pannes enregistrées et corrigées" },
+              "<b>MTBF &gt; 300 h</b>"
+            ],
+            [
+              { en: "Usability 1", fr: "Utilisabilité 1" },
+              { en: "New student", fr: "Nouvel étudiant" },
+              { en: "Registers for the first time", fr: "S'inscrit pour la première fois" },
+              { en: "Client interface", fr: "Interface cliente" },
+              { en: "No training", fr: "Sans formation" },
+              { en: "Registration completed alone", fr: "Inscription terminée seul" },
+              { en: "90% in less than 10 min", fr: "90 % en moins de 10 min" }
+            ],
+            [
+              { en: "Usability 2", fr: "Utilisabilité 2" },
+              { en: "Professor", fr: "Professeur" },
+              { en: "Asks for help on Submit Grades", fr: "Demande de l'aide sur Submit Grades" },
+              { en: "Online help", fr: "Aide en ligne" },
+              { en: "Normal", fr: "Normal" },
+              { en: "Step-by-step instructions of this screen", fr: "Instructions pas à pas de cet écran" },
+              { en: "Reached in 2 clicks at most", fr: "Atteinte en 2 clics au plus" }
+            ],
+            [
+              { en: "Deployability 1", fr: "Déployabilité 1" },
+              { en: "Development team", fr: "Équipe de développement" },
+              { en: "Publishes a version", fr: "Publie une version" },
+              { en: "PC client", fr: "Client PC" },
+              { en: "In service", fr: "En service" },
+              { en: "Proposed and downloaded at login", fr: "Proposée et téléchargée à la connexion" },
+              { en: "95% of clients up to date in 7 days", fr: "95 % des clients à jour en 7 jours" }
+            ],
+            [
+              { en: "Deployability 2", fr: "Déployabilité 2" },
+              { en: "Student", fr: "Étudiant" },
+              { en: "Installs the client on an old PC", fr: "Installe le client sur un vieux PC" },
+              { en: "PC client", fr: "Client PC" },
+              { en: "Remote connection", fr: "Connexion à distance" },
+              { en: "Client installed and usable", fr: "Client installé et utilisable" },
+              { en: "<b>&lt; 20 MB of disk, 32 MB of RAM</b>", fr: "<b>&lt; 20 Mo de disque, 32 Mo de RAM</b>" }
+            ]
+          ]
+        },
+        {
+          t: "p",
+          text: { en: "<b>Q3 (5 pts). Tactics: name, explanation, application.</b>", fr: "<b>Q3 (5 pts). Tactiques : nom, explication, application.</b>" }
+        },
+        {
+          t: "table",
+          head: [
+            { en: "Tactic", fr: "Tactique" },
+            { en: "Principle", fr: "Principe" },
+            { en: "Application to C-Registration", fr: "Application à C-Registration" }
+          ],
+          rows: [
+            [
+              { en: "Authenticate and authorise users", fr: "Authentifier et autoriser les utilisateurs" },
+              { en: "Know who asks and what this role may do", fr: "Savoir qui demande et ce que son rôle permet" },
+              { en: "Login; roles Student, Professor, Registrar checked on the server", fr: "Login ; rôles Student, Professor, Registrar vérifiés côté serveur" }
+            ],
+            [
+              { en: "Encrypt, keep an audit trail", fr: "Chiffrer, garder une trace" },
+              { en: "Data unreadable on the network; causes can be found", fr: "Données illisibles sur le réseau ; on retrouve les causes" },
+              { en: "TLS for remote PCs; log of each Submit Grades", fr: "TLS pour les PC distants ; journal de chaque Submit Grades" }
+            ],
+            [
+              { en: "Intermediary (adapter)", fr: "Intermédiaire (adaptateur)" },
+              { en: "Hide the format of another system behind our interface", fr: "Cacher le format d'un autre système derrière notre interface" },
+              { en: "One adapter for Course Catalog, one for Billing", fr: "Un adaptateur pour Course Catalog, un pour Billing" }
+            ],
+            [
+              { en: "Multiple copies of data (cache)", fr: "Copies multiples des données (cache)" },
+              { en: "Read close to the user", fr: "Lire près de l'utilisateur" },
+              { en: "The catalogue of the semester changes little: cached on the server", fr: "Le catalogue du semestre change peu : mis en cache sur le serveur" }
+            ],
+            [
+              { en: "Prioritise and defer events", fr: "Prioriser et différer les événements" },
+              { en: "Do the urgent work first", fr: "Faire d'abord l'urgent" },
+              { en: "Registration immediately; billing sent through a queue", fr: "Inscription tout de suite ; facturation envoyée par une file" }
+            ],
+            [
+              { en: "Redundancy and heartbeat", fr: "Redondance et heartbeat" },
+              { en: "Detect the failure, replace the component", fr: "Détecter la panne, remplacer le composant" },
+              { en: "Standby UNIX server that listens to the heartbeat of the main one", fr: "Serveur UNIX de secours qui écoute le heartbeat du principal" }
+            ],
+            [
+              { en: "Separate the interface", fr: "Séparer l'interface" },
+              { en: "Change the screens without touching the rules", fr: "Changer les écrans sans toucher aux règles" },
+              { en: "Windows client and online help separated from the rules on the server",
+                fr: "Client Windows et aide en ligne séparés des règles sur le serveur" }
+            ]
+          ]
+        },
+        { t: "p", text: { en: "<b>Q4 (5 pts). Resulting building blocks.</b>", fr: "<b>Q4 (5 pts). Briques obtenues.</b>" } },
+        {
+          t: "svg",
+          svg: { en: "<svg viewBox=\"0 0 780 400\" width=\"780\" xmlns=\"http://www.w3.org/2000/svg\"><g font-size=\"14\" fill=\"currentColor\"><rect x=\"10\" y=\"20\" width=\"150\" height=\"60\" rx=\"8\" fill=\"#56B4E922\" stroke=\"#56B4E9\" stroke-width=\"1.6\"/><text x=\"85\" y=\"46\" text-anchor=\"middle\" font-weight=\"700\" font-size=\"12\">PC Student</text><text x=\"85\" y=\"64\" text-anchor=\"middle\" font-size=\"12\">&lt; 20 MB, 32 MB RAM</text><rect x=\"10\" y=\"110\" width=\"150\" height=\"50\" rx=\"8\" fill=\"#56B4E922\" stroke=\"#56B4E9\" stroke-width=\"1.6\"/><text x=\"85\" y=\"140\" text-anchor=\"middle\">PC Professor</text><rect x=\"10\" y=\"190\" width=\"150\" height=\"50\" rx=\"8\" fill=\"#56B4E922\" stroke=\"#56B4E9\" stroke-width=\"1.6\"/><text x=\"85\" y=\"220\" text-anchor=\"middle\">PC Registrar</text><text x=\"85\" y=\"280\" text-anchor=\"middle\" font-size=\"12\">Windows client,</text><text x=\"85\" y=\"297\" text-anchor=\"middle\" font-size=\"12\">online help</text><line x1=\"160\" y1=\"50\" x2=\"221.8\" y2=\"127.2\" stroke=\"#7a869a\" stroke-width=\"1.8\"/><polygon points=\"228,135 225.7,124.1 217.8,130.3\" fill=\"#7a869a\" stroke=\"#7a869a\"/><line x1=\"160\" y1=\"135\" x2=\"218\" y2=\"135\" stroke=\"#7a869a\" stroke-width=\"1.8\"/><polygon points=\"228,135 218,130 218,140\" fill=\"#7a869a\" stroke=\"#7a869a\"/><line x1=\"160\" y1=\"215\" x2=\"221.5\" y2=\"142.6\" stroke=\"#7a869a\" stroke-width=\"1.8\"/><polygon points=\"228,135 217.7,139.4 225.3,145.9\" fill=\"#7a869a\" stroke=\"#7a869a\"/><text x=\"195\" y=\"60\" text-anchor=\"middle\" font-weight=\"700\" font-size=\"12\">TLS</text><rect x=\"230\" y=\"85\" width=\"110\" height=\"100\" rx=\"8\" fill=\"#D55E0022\" stroke=\"#D55E00\" stroke-width=\"1.6\"/><text x=\"285\" y=\"122\" text-anchor=\"middle\" font-weight=\"700\" font-size=\"12\">Access point</text><text x=\"285\" y=\"140\" text-anchor=\"middle\" font-size=\"12\">login, roles</text><text x=\"285\" y=\"158\" text-anchor=\"middle\" font-size=\"12\">load balancing</text><rect x=\"385\" y=\"15\" width=\"210\" height=\"240\" rx=\"12\" fill=\"#009E7322\" stroke=\"#009E73\" stroke-width=\"1.6\"/><text x=\"490\" y=\"140\" text-anchor=\"middle\"></text><text x=\"490\" y=\"35\" text-anchor=\"middle\" font-weight=\"700\">Server (UNIX)</text><rect x=\"400\" y=\"50\" width=\"180\" height=\"42\" rx=\"8\" fill=\"#009E7322\" stroke=\"#009E73\" stroke-width=\"1.6\"/><text x=\"490\" y=\"76\" text-anchor=\"middle\">Registration</text><rect x=\"400\" y=\"102\" width=\"180\" height=\"42\" rx=\"8\" fill=\"#009E7322\" stroke=\"#009E73\" stroke-width=\"1.6\"/><text x=\"490\" y=\"128\" text-anchor=\"middle\">Grades + audit log</text><rect x=\"400\" y=\"154\" width=\"180\" height=\"42\" rx=\"8\" fill=\"#E69F0022\" stroke=\"#E69F00\" stroke-width=\"1.6\"/><text x=\"490\" y=\"180\" text-anchor=\"middle\">Course catalogue cache</text><rect x=\"400\" y=\"206\" width=\"180\" height=\"38\" rx=\"8\" fill=\"#009E7322\" stroke=\"#009E73\" stroke-width=\"1.6\"/><text x=\"490\" y=\"230\" text-anchor=\"middle\">Client updates</text><line x1=\"340\" y1=\"135\" x2=\"375\" y2=\"135\" stroke=\"#7a869a\" stroke-width=\"1.8\"/><polygon points=\"385,135 375,130 375,140\" fill=\"#7a869a\" stroke=\"#7a869a\"/><rect x=\"385\" y=\"280\" width=\"210\" height=\"50\" rx=\"8\" fill=\"#009E7322\" stroke=\"#009E73\" stroke-width=\"1.6\" stroke-dasharray=\"6 4\"/><text x=\"490\" y=\"310\" text-anchor=\"middle\">Standby server</text><line x1=\"490\" y1=\"255\" x2=\"490\" y2=\"270\" stroke=\"#7a869a\" stroke-width=\"1.8\"/><polygon points=\"490,280 495,270 485,270\" fill=\"#7a869a\" stroke=\"#7a869a\"/><polygon points=\"490,255 485,265 495,265\" fill=\"#7a869a\" stroke=\"#7a869a\"/><text x=\"530\" y=\"272\" text-anchor=\"middle\" font-size=\"12\">heartbeat</text><path d=\"M640,28 a65,8 0 0 1 130,0 v44 a65,8 0 0 1 -130,0 z M640,28 a65,8 0 0 0 130,0\" fill=\"#56B4E922\" stroke=\"#56B4E9\" stroke-width=\"1.6\"/><text x=\"705\" y=\"59\" text-anchor=\"middle\">Central DB</text><line x1=\"595\" y1=\"60\" x2=\"630.2\" y2=\"52.2\" stroke=\"#7a869a\" stroke-width=\"1.8\"/><polygon points=\"640,50 629.2,47.3 631.3,57.1\" fill=\"#7a869a\" stroke=\"#7a869a\"/><rect x=\"625\" y=\"120\" width=\"60\" height=\"44\" rx=\"8\" fill=\"#CC79A722\" stroke=\"#CC79A7\" stroke-width=\"1.6\"/><text x=\"655\" y=\"147\" text-anchor=\"middle\" font-size=\"12\">Adapter</text><line x1=\"595\" y1=\"175\" x2=\"617.3\" y2=\"156.4\" stroke=\"#7a869a\" stroke-width=\"1.8\"/><polygon points=\"625,150 614.1,152.6 620.5,160.2\" fill=\"#7a869a\" stroke=\"#7a869a\"/><line x1=\"685\" y1=\"142\" x2=\"695\" y2=\"142\" stroke=\"#7a869a\" stroke-width=\"1.8\"/><polygon points=\"705,142 695,137 695,147\" fill=\"#7a869a\" stroke=\"#7a869a\"/><rect x=\"705\" y=\"112\" width=\"70\" height=\"60\" rx=\"8\" fill=\"#7a869a22\" stroke=\"#7a869a\" stroke-width=\"1.6\"/><text x=\"740\" y=\"138\" text-anchor=\"middle\" font-size=\"12\">Course</text><text x=\"740\" y=\"156\" text-anchor=\"middle\" font-size=\"12\">Catalog</text><rect x=\"625\" y=\"205\" width=\"60\" height=\"36\" rx=\"8\" fill=\"#CC79A722\" stroke=\"#CC79A7\" stroke-width=\"1.6\"/><text x=\"655\" y=\"228\" text-anchor=\"middle\" font-size=\"12\">Queue</text><line x1=\"595\" y1=\"223\" x2=\"615\" y2=\"223\" stroke=\"#7a869a\" stroke-width=\"1.8\"/><polygon points=\"625,223 615,218 615,228\" fill=\"#7a869a\" stroke=\"#7a869a\"/><line x1=\"655\" y1=\"241\" x2=\"655\" y2=\"275\" stroke=\"#7a869a\" stroke-width=\"1.8\"/><polygon points=\"655,285 660,275 650,275\" fill=\"#7a869a\" stroke=\"#7a869a\"/><rect x=\"625\" y=\"285\" width=\"60\" height=\"44\" rx=\"8\" fill=\"#CC79A722\" stroke=\"#CC79A7\" stroke-width=\"1.6\"/><text x=\"655\" y=\"312\" text-anchor=\"middle\" font-size=\"12\">Adapter</text><line x1=\"685\" y1=\"307\" x2=\"695\" y2=\"307\" stroke=\"#7a869a\" stroke-width=\"1.8\"/><polygon points=\"705,307 695,302 695,312\" fill=\"#7a869a\" stroke=\"#7a869a\"/><rect x=\"705\" y=\"277\" width=\"70\" height=\"60\" rx=\"8\" fill=\"#7a869a22\" stroke=\"#7a869a\" stroke-width=\"1.6\"/><text x=\"740\" y=\"303\" text-anchor=\"middle\" font-size=\"12\">Billing</text><text x=\"740\" y=\"321\" text-anchor=\"middle\" font-size=\"12\">System</text><text x=\"400\" y=\"375\" text-anchor=\"middle\" font-size=\"12\">Violet: adapters and queue that isolate the two legacy systems. Orange: cache. Dashed: redundancy.</text></g></svg>",
+            fr: "<svg viewBox=\"0 0 780 400\" width=\"780\" xmlns=\"http://www.w3.org/2000/svg\"><g font-size=\"14\" fill=\"currentColor\"><rect x=\"10\" y=\"20\" width=\"150\" height=\"60\" rx=\"8\" fill=\"#56B4E922\" stroke=\"#56B4E9\" stroke-width=\"1.6\"/><text x=\"85\" y=\"46\" text-anchor=\"middle\" font-weight=\"700\" font-size=\"12\">PC Student</text><text x=\"85\" y=\"64\" text-anchor=\"middle\" font-size=\"12\">&lt; 20 MB, 32 MB RAM</text><rect x=\"10\" y=\"110\" width=\"150\" height=\"50\" rx=\"8\" fill=\"#56B4E922\" stroke=\"#56B4E9\" stroke-width=\"1.6\"/><text x=\"85\" y=\"140\" text-anchor=\"middle\">PC Professor</text><rect x=\"10\" y=\"190\" width=\"150\" height=\"50\" rx=\"8\" fill=\"#56B4E922\" stroke=\"#56B4E9\" stroke-width=\"1.6\"/><text x=\"85\" y=\"220\" text-anchor=\"middle\">PC Registrar</text><text x=\"85\" y=\"280\" text-anchor=\"middle\" font-size=\"12\">Client Windows,</text><text x=\"85\" y=\"297\" text-anchor=\"middle\" font-size=\"12\">aide en ligne</text><line x1=\"160\" y1=\"50\" x2=\"221.8\" y2=\"127.2\" stroke=\"#7a869a\" stroke-width=\"1.8\"/><polygon points=\"228,135 225.7,124.1 217.8,130.3\" fill=\"#7a869a\" stroke=\"#7a869a\"/><line x1=\"160\" y1=\"135\" x2=\"218\" y2=\"135\" stroke=\"#7a869a\" stroke-width=\"1.8\"/><polygon points=\"228,135 218,130 218,140\" fill=\"#7a869a\" stroke=\"#7a869a\"/><line x1=\"160\" y1=\"215\" x2=\"221.5\" y2=\"142.6\" stroke=\"#7a869a\" stroke-width=\"1.8\"/><polygon points=\"228,135 217.7,139.4 225.3,145.9\" fill=\"#7a869a\" stroke=\"#7a869a\"/><text x=\"195\" y=\"60\" text-anchor=\"middle\" font-weight=\"700\" font-size=\"12\">TLS</text><rect x=\"230\" y=\"85\" width=\"110\" height=\"100\" rx=\"8\" fill=\"#D55E0022\" stroke=\"#D55E00\" stroke-width=\"1.6\"/><text x=\"285\" y=\"122\" text-anchor=\"middle\" font-weight=\"700\" font-size=\"12\">Point d'accès</text><text x=\"285\" y=\"140\" text-anchor=\"middle\" font-size=\"12\">login, rôles</text><text x=\"285\" y=\"158\" text-anchor=\"middle\" font-size=\"12\">répartition</text><rect x=\"385\" y=\"15\" width=\"210\" height=\"240\" rx=\"12\" fill=\"#009E7322\" stroke=\"#009E73\" stroke-width=\"1.6\"/><text x=\"490\" y=\"140\" text-anchor=\"middle\"></text><text x=\"490\" y=\"35\" text-anchor=\"middle\" font-weight=\"700\">Serveur (UNIX)</text><rect x=\"400\" y=\"50\" width=\"180\" height=\"42\" rx=\"8\" fill=\"#009E7322\" stroke=\"#009E73\" stroke-width=\"1.6\"/><text x=\"490\" y=\"76\" text-anchor=\"middle\">Inscription</text><rect x=\"400\" y=\"102\" width=\"180\" height=\"42\" rx=\"8\" fill=\"#009E7322\" stroke=\"#009E73\" stroke-width=\"1.6\"/><text x=\"490\" y=\"128\" text-anchor=\"middle\">Notes + journal d'audit</text><rect x=\"400\" y=\"154\" width=\"180\" height=\"42\" rx=\"8\" fill=\"#E69F0022\" stroke=\"#E69F00\" stroke-width=\"1.6\"/><text x=\"490\" y=\"180\" text-anchor=\"middle\">Cache du catalogue</text><rect x=\"400\" y=\"206\" width=\"180\" height=\"38\" rx=\"8\" fill=\"#009E7322\" stroke=\"#009E73\" stroke-width=\"1.6\"/><text x=\"490\" y=\"230\" text-anchor=\"middle\">Mises à jour client</text><line x1=\"340\" y1=\"135\" x2=\"375\" y2=\"135\" stroke=\"#7a869a\" stroke-width=\"1.8\"/><polygon points=\"385,135 375,130 375,140\" fill=\"#7a869a\" stroke=\"#7a869a\"/><rect x=\"385\" y=\"280\" width=\"210\" height=\"50\" rx=\"8\" fill=\"#009E7322\" stroke=\"#009E73\" stroke-width=\"1.6\" stroke-dasharray=\"6 4\"/><text x=\"490\" y=\"310\" text-anchor=\"middle\">Serveur de secours</text><line x1=\"490\" y1=\"255\" x2=\"490\" y2=\"270\" stroke=\"#7a869a\" stroke-width=\"1.8\"/><polygon points=\"490,280 495,270 485,270\" fill=\"#7a869a\" stroke=\"#7a869a\"/><polygon points=\"490,255 485,265 495,265\" fill=\"#7a869a\" stroke=\"#7a869a\"/><text x=\"530\" y=\"272\" text-anchor=\"middle\" font-size=\"12\">heartbeat</text><path d=\"M640,28 a65,8 0 0 1 130,0 v44 a65,8 0 0 1 -130,0 z M640,28 a65,8 0 0 0 130,0\" fill=\"#56B4E922\" stroke=\"#56B4E9\" stroke-width=\"1.6\"/><text x=\"705\" y=\"59\" text-anchor=\"middle\">BDD centrale</text><line x1=\"595\" y1=\"60\" x2=\"630.2\" y2=\"52.2\" stroke=\"#7a869a\" stroke-width=\"1.8\"/><polygon points=\"640,50 629.2,47.3 631.3,57.1\" fill=\"#7a869a\" stroke=\"#7a869a\"/><rect x=\"625\" y=\"120\" width=\"60\" height=\"44\" rx=\"8\" fill=\"#CC79A722\" stroke=\"#CC79A7\" stroke-width=\"1.6\"/><text x=\"655\" y=\"147\" text-anchor=\"middle\" font-size=\"12\">Adapter</text><line x1=\"595\" y1=\"175\" x2=\"617.3\" y2=\"156.4\" stroke=\"#7a869a\" stroke-width=\"1.8\"/><polygon points=\"625,150 614.1,152.6 620.5,160.2\" fill=\"#7a869a\" stroke=\"#7a869a\"/><line x1=\"685\" y1=\"142\" x2=\"695\" y2=\"142\" stroke=\"#7a869a\" stroke-width=\"1.8\"/><polygon points=\"705,142 695,137 695,147\" fill=\"#7a869a\" stroke=\"#7a869a\"/><rect x=\"705\" y=\"112\" width=\"70\" height=\"60\" rx=\"8\" fill=\"#7a869a22\" stroke=\"#7a869a\" stroke-width=\"1.6\"/><text x=\"740\" y=\"138\" text-anchor=\"middle\" font-size=\"12\">Course</text><text x=\"740\" y=\"156\" text-anchor=\"middle\" font-size=\"12\">Catalog</text><rect x=\"625\" y=\"205\" width=\"60\" height=\"36\" rx=\"8\" fill=\"#CC79A722\" stroke=\"#CC79A7\" stroke-width=\"1.6\"/><text x=\"655\" y=\"228\" text-anchor=\"middle\" font-size=\"12\">File</text><line x1=\"595\" y1=\"223\" x2=\"615\" y2=\"223\" stroke=\"#7a869a\" stroke-width=\"1.8\"/><polygon points=\"625,223 615,218 615,228\" fill=\"#7a869a\" stroke=\"#7a869a\"/><line x1=\"655\" y1=\"241\" x2=\"655\" y2=\"275\" stroke=\"#7a869a\" stroke-width=\"1.8\"/><polygon points=\"655,285 660,275 650,275\" fill=\"#7a869a\" stroke=\"#7a869a\"/><rect x=\"625\" y=\"285\" width=\"60\" height=\"44\" rx=\"8\" fill=\"#CC79A722\" stroke=\"#CC79A7\" stroke-width=\"1.6\"/><text x=\"655\" y=\"312\" text-anchor=\"middle\" font-size=\"12\">Adapter</text><line x1=\"685\" y1=\"307\" x2=\"695\" y2=\"307\" stroke=\"#7a869a\" stroke-width=\"1.8\"/><polygon points=\"705,307 695,302 695,312\" fill=\"#7a869a\" stroke=\"#7a869a\"/><rect x=\"705\" y=\"277\" width=\"70\" height=\"60\" rx=\"8\" fill=\"#7a869a22\" stroke=\"#7a869a\" stroke-width=\"1.6\"/><text x=\"740\" y=\"303\" text-anchor=\"middle\" font-size=\"12\">Billing</text><text x=\"740\" y=\"321\" text-anchor=\"middle\" font-size=\"12\">System</text><text x=\"400\" y=\"375\" text-anchor=\"middle\" font-size=\"12\">Violet : adaptateurs et file qui isolent les deux systèmes hérités. Orange : cache. Pointillé : redondance.</text></g></svg>" },
+          caption: { en: "Client-server architecture after applying the tactics.", fr: "Architecture client-serveur après application des tactiques." }
+        },
+        {
+          t: "p",
+          text: { en: "<b>Trade-offs.</b><ul><li><b>Security against performance and usability:</b> encryption, role checks and logging take time on slow connections and ask one more step of the user. We encrypt everything but authenticate once per session.</li><li><b>Performance against consistency:</b> the cache can show an old number of seats. We accept it for display and check the seat in the central database at the moment of registration.</li><li><b>Availability against cost and simplicity:</b> a second server must be bought and synchronised; accepted because the registration peak is critical.</li><li><b>Interoperability against performance:</b> adapters add a conversion; the cache compensates.</li></ul>",
+            fr: "<b>Compromis.</b><ul><li><b>Sécurité contre performance et utilisabilité :</b> chiffrement, contrôle des rôles et journalisation prennent du temps sur une connexion lente et demandent une étape de plus. On chiffre tout, mais on n'authentifie qu'une fois par session.</li><li><b>Performance contre cohérence :</b> le cache peut afficher un ancien nombre de places. On l'accepte pour l'affichage et on vérifie la place dans la base centrale au moment de l'inscription.</li><li><b>Disponibilité contre coût et simplicité :</b> un second serveur doit être acheté et synchronisé ; accepté car le pic d'inscription est critique.</li><li><b>Interopérabilité contre performance :</b> les adaptateurs ajoutent une conversion ; le cache compense.</li></ul>" }
+        },
+        {
+          t: "p",
+          text: { en: "<b>Workarounds to the basic pattern.</b> In plain client-server, clients talk to one server that does everything: bottleneck and single point of failure. We (1) put an access point in front, (2) duplicate the server, (3) add a cache, (4) reach the legacy systems only through adapters, (5) make billing asynchronous. It remains client-server, but the server side becomes several tiers.",
+            fr: "<b>Contournements du patron de base.</b> En client-serveur simple, les clients parlent à un serveur qui fait tout : goulot et point de défaillance unique. On (1) place un point d'accès devant, (2) double le serveur, (3) ajoute un cache, (4) ne joint les systèmes hérités que par des adaptateurs, (5) rend la facturation asynchrone. Cela reste du client-serveur, mais le côté serveur devient multi-niveaux." }
+        },
+        {
+          t: "p",
+          text: { en: "<i><b>Source:</b> annex of the exam (Goals, Size and Performance, Quality); Leçon 1-2 Attributs Qualité, slides 3 (MoSCoW), 18 to 27 (attributes), 40-44 (scenarios), 48-49 (trade-offs); Leçon 3-1 Tactics, slides 7, 17, 20-25 (modifiability, failure detection, intermediaries, performance, security, usability).</i>",
+            fr: "<i><b>Source :</b> annexe du sujet (Goals, Size and Performance, Quality) ; Leçon 1-2 Attributs Qualité, diapositives 3 (MoSCoW), 18 à 27 (attributs), 40-44 (scénarios), 48-49 (compromis) ; Leçon 3-1 Tactics, diapositives 7, 17, 20-25 (modifiabilité, détection de panne, intermédiaires, performance, sécurité, utilisabilité).</i>" }
+        }
+      ]
+    }
     }
   ]);
 })();

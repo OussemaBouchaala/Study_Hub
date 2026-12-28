@@ -8,7 +8,7 @@ window.SH_UI.en = {
   zoom: "Zoomed image", close: "Close", review_title: "Daily review", review_empty: "Nothing to review today. Come back tomorrow.",
   review_done: "Review finished for today.", review_count: "Card {i} of {n}", show_answer: "Show answer",
   grade_again: "Again", grade_hard: "Hard", grade_good: "Good", grade_easy: "Easy",
-  from_course: "FROM YOUR COURSE", callout_intuition: "Intuition", callout_definition: "Definition", callout_warning: "Watch out",
+  from_course: "FROM YOUR COURSE", callout_info: "Good to know", callout_intuition: "Intuition", callout_definition: "Definition", callout_warning: "Watch out",
   callout_exam: "Exam focus", callout_tip: "Tip", callout_example: "Worked example", callout_prof: "What the professor said",
   scene_required: "Watch to the end to continue", prev_step: "Previous step", next_step: "Next step", play: "Play", pause: "Pause",
   hint: "Hint", solution: "Correction", official_solution: "Official correction", own_solution: "Proposed correction (written for this academy, not official)",

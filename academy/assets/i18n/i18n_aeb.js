@@ -8,7 +8,7 @@ window.SH_UI.aeb = {
   zoom: "تصويرة مكبّرة", close: "سكّر", review_title: "مراجعة اليوم", review_empty: "ما ثمّا شي تراجعو اليوم. ارجع غدوة.",
   review_done: "كمّلت مراجعة اليوم.", review_count: "الكارطة {i} من {n}", show_answer: "ورّيني الجواب",
   grade_again: "عاود", grade_hard: "صعيبة", grade_good: "باهي", grade_easy: "ساهلة",
-  from_course: "من الكور متاعك", callout_intuition: "الفكرة ببساطة", callout_definition: "التعريف", callout_warning: "ردّ بالك",
+  from_course: "من الكور متاعك", callout_info: "باش تعرف", callout_intuition: "الفكرة ببساطة", callout_definition: "التعريف", callout_warning: "ردّ بالك",
   callout_exam: "للامتحان", callout_tip: "نصيحة", callout_example: "مثال محلول", callout_prof: "شنوّة قالت الأستاذة",
   scene_required: "شوف لين التالي باش تكمّل", prev_step: "الخطوة اللي قبل", next_step: "الخطوة اللي بعد", play: "شغّل", pause: "وقّف",
   hint: "تلميح", solution: "الإصلاح", official_solution: "إصلاح رسمي", own_solution: "إصلاح مقترح (كتبناه للأكاديمية، موش رسمي)",

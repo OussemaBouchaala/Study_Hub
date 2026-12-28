@@ -31,7 +31,7 @@
 
   /* ---------- p01 story ---------- */
   pg("p01", ["Protecting a Tunisian photographer's work once it is decrypted and shared", "Protéger une photo tunisienne une fois déchiffrée et partagée en ligne", "حماية تصويرة مصوّر تونسي بعد ما تتشارك في الأنترنات"], [
-    { t: "hero", src: "assets/img/gen/indexation/m6_hero.webp", title: X(["Cryptography and Image Watermarking", "Cryptographie et tatouage d'images", "التشفير والعلامة المائية للصور"]), text: X(["Encryption protects data in transit, but once decrypted anyone can copy it. Digital watermarking embeds an invisible, persistent mark right inside the image.", "Le chiffrement protège le transit, mais une fois déchiffrée, l'image peut être copiée. Le tatouage insère une marque persistante au cœur du média.", "التشفير يحمي الصورة وقت الإرسال، أمّا كي تتفكّ أي حد ينجّم ينسخها. العلامة المائية تزرع بصمة مخفية ودائمة داخل التصويرة بيدها."]) },
+    { t: "hero", src: "assets/img/schem/indexation/m6_hero.svg", title: X(["Cryptography and Image Watermarking", "Cryptographie et tatouage d'images", "التشفير والعلامة المائية للصور"]), text: X(["Encryption protects data in transit, but once decrypted anyone can copy it. Digital watermarking embeds an invisible, persistent mark right inside the image.", "Le chiffrement protège le transit, mais une fois déchiffrée, l'image peut être copiée. Le tatouage insère une marque persistante au cœur du média.", "التشفير يحمي الصورة وقت الإرسال، أمّا كي تتفكّ أي حد ينجّم ينسخها. العلامة المائية تزرع بصمة مخفية ودائمة داخل التصويرة بيدها."]) },
     { t: "comic", panels: [
       { who: "youssef", say: X(["Dr. Karim, my sister is a photographer in Carthage. She encrypted her gallery on HTTPS, yet someone downloaded a photo, recompressed it in JPEG, and reposted it without credit!", "Dr. Karim, ma sœur photographe protège son site en HTTPS, mais quelqu'un a téléchargé une photo, l'a recompressée en JPEG et republiée sans crédit !", "دكتور كريم، أختي مصوّرة حطّت تصاورها على موقع محمي بـ HTTPS، أمّا فمّا شكون تيليشارجا تصويرة وضغطها بـ JPEG وعاود نشرها باسمو!"]) },
       { who: "karim", say: X(["That shows the exact limit of cryptography (Slide 9): encryption protects the channel during transmission, NOT the image after the user decrypts and views it!", "C'est exactement la limite de la cryptographie (Slide 9) : elle protège la transmission, mais plus rien une fois l'image déchiffrée !", "هذا بالضبط حدّ التشفير (السلايد 9): يحمي الإرسال في القناة، أمّا بمجرّد ما الصورة تتحلّ ما عادش يحميها!"]) },
@@ -147,6 +147,74 @@
       { q: ["Why is LSB watermarking unsuitable for copyright protection on social media?", "Pourquoi LSB ne convient-il pas aux droits d'auteur sur les réseaux sociaux ?", "علاش LSB ما يصلحش لحقوق الملكية على مواقع التواصل؟"], o: [["Social media platforms recompress images in JPEG, wiping out LSB bits", "Les plateformes recompressent en JPEG, détruisant les bits LSB", "خاطر مواقع التواصل تعاود تضغط الصور بـ JPEG وتمسح بتّات LSB"], ["LSB is too slow", "LSB est trop lent", "بطيء برشا"], ["LSB is visibly ugly", "LSB est trop visible", "يتشاف بالعين"]], a: 0, w: [OK, ["LSB is extremely fast.", "LSB est très rapide.", "سريع برشا."], ["LSB is visually invisible.", "LSB est invisible.", "ما يتشافش."]], e: ["LSB is fragile against lossy compression.", "LSB est très fragile face à la compression.", "الـ LSB هشّ قدّام الضغط بالخسارة."] },
       { q: ["In Patchwork with n pairs (a_i + 1, b_i - 1), the expected sum Sum(a_i' - b_i') on a watermarked image is:", "En Patchwork avec n paires (a_i+1, b_i-1), la somme attendue sur une image tatouée vaut :", "في Patchwork بـ n زوج، المجموع المتوقّع في صورة موسومة هو:"], o: [["0", "0", "0"], ["n", "n", "n"], ["2n", "2n", "2n"]], a: 2, w: [["0 is for an unwatermarked image.", "0 pour une image non tatouée.", "الصفر لصورة غير موسومة."], ["Each pair shifts by (+1) - (-1) = +2.", "Chaque paire apporte (+1) - (-1) = +2.", "كل زوج يزيد 2 موش 1."], OK], e: ["n pairs x (+2) = 2n.", "n paires x (+2) = 2n.", "المجموع n x 2 = 2n."] },
       { q: ["In 8x8 DCT watermarking, why do we avoid modifying the DC and very low-frequency coefficients?", "En tatouage DCT 8x8, pourquoi évite-t-on de modifier le DC et les très basses fréquences ?", "في علامة DCT 8x8، علاش نتفاداو تغيير DC والترددات الواطية برشا؟"], o: [["Modifications there cause visible artifacts (poor imperceptibility)", "Les modifications y deviennent visibles (mauvaise imperceptibilité)", "خاطر التغيير غادي يبان للعين ويفسد جودة الصورة"], ["They are destroyed by JPEG", "Elles sont détruites par JPEG", "يتفسّخو بـ JPEG"], ["They are always zero", "Elles sont toujours nulles", "ديما أصفار"]], a: 0, w: [OK, ["High frequencies are destroyed by JPEG, not low ones.", "Ce sont les hautes fréquences qui sont détruites.", "العالية هي اللي تتفسّخ."], ["DC carries the largest energy.", "DC porte la plus grande énergie.", "الـ DC فيه أكبر طاقة."]], e: ["Low frequencies carry main image brightness/structure -> visible distortion.", "Les basses fréquences portent l'essentiel du signal visuel.", "الترددات الواطية تحمل البنية الأساسية للصورة."] }
-    ], true)
+    ], true),
+    { t: "h2", text: { en: "Flashcards", fr: "Cartes de révision", aeb: "بطاقات المراجعة" } },
+    {
+      t: "flash",
+      cards: [
+        {
+          id: "m6f1",
+          q: { en: "Cryptography, steganography, watermarking: the difference?", fr: "Cryptographie, stéganographie, tatouage : la différence ?" },
+          a: { en: "Cryptography makes the message unreadable. Steganography hides that it exists. Watermarking attaches a mark to the medium itself.",
+            fr: "La cryptographie rend le message illisible. La stéganographie cache son existence. Le tatouage attache une marque au support lui-même." }
+        },
+        {
+          id: "m6f2",
+          q: { en: "What does Kerckhoffs' principle say?", fr: "Que dit le principe de Kerckhoffs ?" },
+          a: { en: "Security must depend only on the key, not on the secrecy of the algorithm.",
+            fr: "La sécurité ne doit dépendre que de la clé, pas du secret de l'algorithme." }
+        },
+        {
+          id: "m6f3",
+          q: { en: "Encrypt for Bob, sign as Alice: which keys?", fr: "Chiffrer pour Bob, signer en tant qu'Alice : quelles clés ?" },
+          a: { en: "Encrypt: Bob's public key. Sign: Alice's private key.", fr: "Chiffrer : la clé publique de Bob. Signer : la clé privée d'Alice." }
+        },
+        {
+          id: "m6f4",
+          q: { en: "RSA with p = 3, q = 11, e = 3: find n, z and d.", fr: "RSA avec p = 3, q = 11, e = 3 : trouve n, z et d." },
+          a: { en: "n = 33, z = 2 x 10 = 20, d = 7 because 3 x 7 = 21 = 20 + 1.", fr: "n = 33, z = 2 x 10 = 20, d = 7 car 3 x 7 = 21 = 20 + 1." }
+        },
+        {
+          id: "m6f5",
+          q: { en: "Which three properties compete in watermarking?", fr: "Quelles trois propriétés se concurrencent en tatouage ?" },
+          a: { en: "Imperceptibility, robustness, capacity. Improving one costs on the others.",
+            fr: "Imperceptibilité, robustesse, capacité. Améliorer l'une coûte sur les autres." }
+        },
+        {
+          id: "m6f6",
+          q: { en: "Fragile or robust watermark?", fr: "Tatouage fragile ou robuste ?" },
+          a: { en: "Fragile: it breaks at the first change, so it proves integrity. Robust: it survives, so it protects copyright.",
+            fr: "Fragile : il casse au moindre changement, donc il prouve l'intégrité. Robuste : il survit, donc il protège le droit d'auteur." }
+        },
+        {
+          id: "m6f7",
+          q: { en: "What is a blind extraction?", fr: "Qu'est-ce qu'une extraction aveugle ?" },
+          a: { en: "The mark is read without the original image.", fr: "On lit la marque sans avoir l'image originale." }
+        },
+        {
+          id: "m6f8",
+          q: { en: "How does LSB work, and what is its weakness?", fr: "Comment marche LSB, et quelle est sa faiblesse ?" },
+          a: { en: "The last bit of each pixel is replaced by a bit of the mark. Invisible, large capacity, but JPEG or noise destroys it.",
+            fr: "On remplace le dernier bit de chaque pixel par un bit de la marque. Invisible, grande capacité, mais JPEG ou un bruit la détruit." }
+        },
+        {
+          id: "m6f9",
+          q: { en: "Patchwork: which sum do you test?", fr: "Patchwork : quelle somme teste-t-on ?" },
+          a: { en: "$\\sum (a_i - b_i)$ over n secret pairs: about 0 without a mark, about 2n with it.",
+            fr: "$\\sum (a_i - b_i)$ sur n paires secrètes : environ 0 sans marque, environ 2n avec." }
+        },
+        {
+          id: "m6f10",
+          q: { en: "Why embed in the middle frequencies of the DCT?", fr: "Pourquoi insérer dans les moyennes fréquences de la DCT ?" },
+          a: { en: "In the low ones it is visible, in the high ones JPEG erases it. The middle is the compromise.",
+            fr: "Dans les basses, cela se voit ; dans les hautes, JPEG l'efface. Le milieu est le compromis." }
+        },
+        {
+          id: "m6f11",
+          q: { en: "4 wrong bits out of 64: BER and BCR?", fr: "4 bits faux sur 64 : BER et BCR ?" },
+          a: { en: "BER = 4/64 = 6.25 %, BCR = 93.75 %.", fr: "BER = 4/64 = 6,25 %, BCR = 93,75 %." }
+        }
+      ]
+    }
   ]);
 })();

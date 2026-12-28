@@ -31,11 +31,95 @@
     }) };
   };
   var OK = ["Correct.", "Correct.", "صحيح."];
-  var pg = function (id, sub, blocks) { SHContent.page("arch.m1." + id, { subtitle: X(sub), blocks: blocks }); };
+  /* narrated video kit start */
+  /* ---------- narrated video: drawing kit (viewBox 0 0 800 450) ---------- */
+  var VK = (function () {
+    var K = { ink: "#1B2430", soft: "#8794A5", line: "#C9D3DF", b: "#0072B2", o: "#B87800", g: "#00805F", v: "#C44F00", p: "#A3487C", lb: "#CFE3F1", lo: "#FBE6BE", lg: "#CDE9E0", lv: "#F5D9C8", lp: "#F0DAE6", w: "#FFFFFF" };
+    K.T = function (x, y, s, c, z, a) { return '<text x="' + x + '" y="' + y + '" font-family="Segoe UI, Arial, sans-serif" font-size="' + (z || 20) + '" font-weight="600" fill="' + (c || K.ink) + '" text-anchor="' + (a || "middle") + '"' + (!a && /[\u0600-\u06FF]/.test(s) ? ' direction="rtl"' : "") + '>' + s + "</text>"; };
+    K.R = function (x, y, w, h, f, st, r, sw) { return '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="' + (r == null ? 8 : r) + '" fill="' + f + '"' + (st ? ' stroke="' + st + '" stroke-width="' + (sw || 2.5) + '"' : "") + "/>"; };
+    K.C = function (x, y, r, f, st, sw) { return '<circle cx="' + x + '" cy="' + y + '" r="' + r + '" fill="' + f + '"' + (st ? ' stroke="' + st + '" stroke-width="' + (sw || 2.5) + '"' : "") + "/>"; };
+    K.L = function (d, c, w, dash, cl) { return '<path d="' + d + '" fill="none" stroke="' + c + '" stroke-width="' + (w || 3) + '" stroke-linecap="round" stroke-linejoin="round"' + (dash ? ' stroke-dasharray="' + dash + '"' : "") + (cl ? ' class="' + cl + '"' : "") + "/>"; };
+    K.A = function (x1, y1, x2, y2, c, w, cl) {
+      var a = Math.atan2(y2 - y1, x2 - x1), f = function (r, d) { return (x2 - r * Math.cos(a + d)).toFixed(1) + " " + (y2 - r * Math.sin(a + d)).toFixed(1); };
+      return K.L("M" + x1 + " " + y1 + "L" + f(10, 0), c, w, null, cl) + '<polygon points="' + x2 + " " + y2 + " " + f(16, 0.42) + " " + f(16, -0.42) + '" fill="' + c + '"/>';
+    };
+    K.B = function (x, y, w, h, s, f, st, z, c) { return K.R(x, y, w, h, f, st) + K.T(x + w / 2, y + h / 2 + (z || 20) * 0.35, s, c, z); };
+    /* travels along a path for ever */
+    K.M = function (path, c, dur, r, begin) { return '<circle r="' + (r || 8) + '" fill="' + c + '" stroke="#FFFFFF" stroke-width="2"><animateMotion dur="' + (dur || 2.5) + 's" begin="-' + (begin || 0) + 's" repeatCount="indefinite" path="' + path + '"/></circle>'; };
+    /* a new object appears softly and stays (d: delay in seconds) */
+    K.N = function (s, d) { return "<g>" + '<animate attributeName="opacity" values="0.35;0.35;1" keyTimes="0;' + (d ? (d / (d + 0.8)).toFixed(3) : 0) + ';1" dur="' + ((d || 0) + 0.8) + 's" fill="freeze"/>' + s + "</g>"; };
+    /* slides from (dx, dy) to its place */
+    K.S = function (s, dx, dy, dur) { return '<g><animateTransform attributeName="transform" type="translate" from="' + dx + " " + dy + '" to="0 0" dur="' + (dur || 1.6) + 's" fill="freeze"/>' + s + "</g>"; };
+    K.G = function (s, o) { return '<g opacity="' + (o || 0.25) + '">' + s + "</g>"; };
+    K.H = function (x, y, w, h, c) { return '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="10" fill="none" stroke="' + c + '" stroke-width="4"><animate attributeName="stroke-width" values="3;8;3" dur="1.6s" repeatCount="indefinite"/></rect>'; };
+    K.X = function (x, y, s, c) { return K.L("M" + (x - s) + " " + (y - s) + "L" + (x + s) + " " + (y + s) + "M" + (x + s) + " " + (y - s) + "L" + (x - s) + " " + (y + s), c, 6); };
+    K.V = function (x, y, s, c) { return K.L("M" + (x - s) + " " + y + "L" + (x - s * 0.25) + " " + (y + s * 0.75) + "L" + (x + s) + " " + (y - s * 0.75), c, 6); };
+    /* title [en, fr, aeb]; draw(n, L): frame n from 1, L([en, fr, aeb]) picks the language; says: [[en, fr, aeb], ...] */
+    K.film = function (title, draw, says) {
+      var split = function (s) { return s.replace(/>([^<>]+)</g, function (m, t) { return ">" + t.replace(/[A-Za-z]{3,}/g, function (w) { return w.replace(/(..)(?=.)/g, "$1<tspan></tspan>"); }) + "<"; }); };
+      return { title: { en: title[0], fr: title[1], aeb: title[2] }, frames: says.map(function (y, k) {
+        var s = [0, 1, 2].map(function (i) { var o = '<svg viewBox="0 0 800 450" xmlns="http://www.w3.org/2000/svg"><desc>' + title[i].replace(/<[^>]+>/g, "") + '</desc><rect width="800" height="450" rx="14" fill="#F7F9FC"/>' + draw(k + 1, function (a) { return Array.isArray(a) ? a[i] : a; }) + "</svg>"; return i === 2 ? split(o) : o; });
+        return { svg: { en: s[0], fr: s[1], aeb: s[2] }, say: { en: y[0], fr: y[1], aeb: y[2] }, ms: Math.max(6500, y[1].length * 72) };
+      }) };
+    };
+    return K;
+  })();
+  /* narrated video kit end */
+  /* narrated video p05 start */
+  var VID_p05 = VK.film(["Is this package dangerous to change? I, A and D", "Ce paquet est-il dangereux à changer ? I, A et D", "الحزمة هاذي خطيرة كي نبدّلوها؟ الأرقام الثلاثة"], function (n, L) {
+    var K = VK, s = "", i, cy = [60, 145, 230];
+    // left: the dependency graph
+    var nm = [L(["Orders", "Commandes", "الطلبات"]), L(["Payment", "Paiement", "الدفع"]), L(["Invoices", "Factures", "الفاتورات"])];
+    for (i = 0; i < 3; i++) {
+      s += K.B(16, cy[i] - 23, 118, 46, nm[i], n === 1 ? K.lv : K.lb, n === 1 ? K.v : K.b, 18);
+      s += K.A(136, cy[i], 198, 118 + i * 27, n === 2 || n === 8 ? K.b : K.soft, n === 2 ? 5 : 3, n === 2 ? "flow" : null);
+    }
+    s += K.R(200, 60, 210, 180, n === 1 ? K.lv : K.w, n === 1 ? K.v : K.ink, 10, 3) + K.T(305, 86, L(["Persistence", "Persistance", "التخزين"]), K.ink, 20);
+    for (i = 0; i < 4; i++) {
+      var ab = n >= 7 && i < 3, bx = 214 + (i % 2) * 94, by = 104 + Math.floor(i / 2) * 64, cell = K.R(bx, by, 86, 52, ab ? K.lg : K.lo, ab ? K.g : K.o, 5) + K.T(bx + 43, by + 32, ab ? L(["interface", "interface", "واجهة"]) : L(["class", "classe", "كلاس"]), ab ? K.g : K.o, 18);
+      s += n === 7 && ab ? K.N(cell, 0.4 + i * 0.5) : cell;
+    }
+    s += K.A(305, 242, 305, 300, n === 3 || n === 8 ? K.v : K.soft, n === 3 ? 5 : 3, n === 3 ? "flow" : null) + K.B(235, 302, 140, 44, "JDBC", K.lp, K.p, 20);
+    if (n === 1) s += K.H(194, 54, 222, 192, K.v);
+    if (n === 5) s += K.H(207, 97, 196, 130, K.o);
+    // right: the (I, A) plane
+    var px = 520, py = 330, u = 250, X = function (v) { return px + v * u; }, Y = function (v) { return py - v * u; };
+    var pl = K.R(px, py - u, u, u, K.w, K.line, 0, 2) + K.L("M" + X(0) + " " + Y(1) + "L" + X(1) + " " + Y(0), K.g, 5) + K.L("M" + px + " " + (py - u - 14) + "V" + py + "H" + (px + u + 14), K.ink, 3) + K.T(X(1) + 8, py + 26, "I = 1", K.ink, 18) + K.T(px - 4, py + 26, "0", K.ink, 18) + K.T(px - 8, Y(1) + 4, "A = 1", K.ink, 18, "end");
+    if (n < 6) s += K.G(pl, 0.18) + K.T(X(0.5), Y(0.42), "?", K.soft, 70);
+    else {
+      s += '<path d="M' + X(0) + " " + Y(0) + "V" + Y(0.42) + "A" + 0.42 * u + " " + 0.42 * u + " 0 0 1 " + X(0.42) + " " + Y(0) + 'Z" fill="' + K.lv + '"/>' + '<path d="M' + X(1) + " " + Y(1) + "H" + X(0.58) + "A" + 0.42 * u + " " + 0.42 * u + " 0 0 0 " + X(1) + " " + Y(0.58) + 'Z" fill="' + (n >= 8 ? K.lp : K.w) + '"/>' + pl.replace('fill="#FFFFFF"', 'fill="none"');
+      s += K.T(X(0) - 8, Y(0.16), L(["pain", "douleur", "وجيعة"]), K.v, 18, "end");
+      if (n >= 8) s += K.T(X(0.99) - 4, Y(0.86), L(["useless", "inutile", "بلا فايدة"]), K.p, 18, "end");
+      if (n === 6) s += K.L("M" + X(0.25) + " " + Y(0) + "V" + Y(0.75), K.v, 4, "7 7", "flow") + '<g class="pulse">' + K.C(X(0.25), Y(0), 11, K.v, K.w) + "</g>" + K.T(X(0.25) + 14, Y(0.2), "D = 0.75", K.v, 20, "start");
+      else s += K.L("M" + X(0.25) + " " + Y(0) + "V" + Y(0.75), K.line, 3, "6 6") + (n === 7 ? K.S(K.C(X(0.25), Y(0.75), 12, K.g, K.w), 0, 0.75 * u, 2.4) : K.C(X(0.25), Y(0.75), 12, K.g, K.w));
+    }
+    // bottom: the numbers
+    var num = function (x, t, c, k) { return (n === k ? K.N : function (q) { return q; })(K.T(x, 415, t, c, 24)); };
+    if (n >= 2) s += num(62, "Ca = 3", K.b, 2);
+    if (n >= 3) s += num(160, "Ce = 1", K.v, 3);
+    if (n >= 4) s += num(330, "I = 1 / (3 + 1) = 0.25", K.ink, 4);
+    if (n === 5 || n === 6) s += num(530, "A = 0 / 4 = 0", K.o, 5);
+    if (n >= 7) s += num(545, "A = 3 / 4 = 0.75", K.g, 7);
+    if (n >= 6) s += num(715, n === 6 ? "D = 0.75" : "D = 0", n === 6 ? K.v : K.g, n === 7 ? 7 : 6);
+    if (n === 4 || n === 8) s += K.H(212, 386, 236, 44, n === 8 ? K.v : K.b);
+    return s;
+  }, [
+    ["You change one line in the persistence package, and three other packages break. Could you have known it before? Yes, and it is enough to count arrows.", "Tu changes une seule ligne dans le paquet persistance, et trois autres paquets cassent. Pouvait-on le prévoir ? Oui, et il suffit de compter des flèches.", "تبدّل سطر واحد في الباكاج متاع التخزين، وثلاثة باكاجات أخرين يتكسّرو. كان ينجّم يتعرف من قبل؟ إيه، ويكفي نحسبو الأسهم."],
+    ["First count the arrows that come in. Three packages depend on it, so Ca is three. The bigger this number, the more a change hurts.", "Compte d'abord les flèches qui arrivent. Trois paquets dépendent de lui : Ca vaut trois. Plus ce nombre est grand, plus un changement fait mal.", "أوّل حاجة نحسبو الأسهم اللي داخلين. ثلاثة باكاجات يعتمدو عليه، يعني Ca تساوي ثلاثة. كل ما يكبر العدد هذا، التبديل يوجّع أكثر."],
+    ["Then count the arrows that go out. Our package itself depends on only one other, the JDBC library. So Ce is one.", "Compte ensuite les flèches qui sortent. Notre paquet, lui, ne dépend que d'un seul autre, la bibliothèque JDBC. Donc Ce vaut un.", "من بعد نحسبو الأسهم اللي خارجين. الباكاج متاعنا يعتمد كان على واحد، المكتبة JDBC. يعني Ce تساوي واحد."],
+    ["The instability I is Ce divided by all the arrows. One over four, that is zero point twenty-five. Close to zero, so it is called stable: many others lean on it.", "L'instabilité I, c'est Ce divisé par toutes les flèches. Un sur quatre, soit zéro virgule vingt-cinq. Proche de zéro, on le dit stable : beaucoup s'appuient sur lui.", "عدم الاستقرار I هو Ce مقسومة على الأسهم الكل. واحد على أربعة، يعني صفر فاصل خمسة وعشرين. قريب للصفر، نقولو عليه مستقر، خاطر برشة متكّين عليه."],
+    ["Now look inside: four classes, and no interface at all. The abstraction A is the share of abstract classes. Zero out of four gives zero.", "Regarde maintenant à l'intérieur : quatre classes, et aucune interface. L'abstraction A est la part de classes abstraites. Zéro sur quatre, cela donne zéro.", "توّة شوف الداخل: أربعة كلاسات، وحتى واجهة ما فمّاش. التجريد A هو النسبة متاع الكلاسات المجرّدة. صفر على أربعة يعطي صفر."],
+    ["Put the point on the plane. The green line is the main sequence, where A plus I equals one. Our package is far from it, at zero point seventy-five, on the side of the zone of pain.", "Place le point sur le plan. La ligne verte est la séquence principale, là où A plus I égale un. Notre paquet en est loin, à zéro virgule soixante-quinze, du côté de la zone de douleur.", "حط النقطة في الرسم. الخط الأخضر هو السلسلة الرئيسية، وين A زايد I تساوي واحد. الباكاج متاعنا بعيد عليها بصفر فاصل خمسة وسبعين، من جهة منطقة الوجيعة."],
+    ["Let us treat it. The details move to another package, and three interfaces and one class remain. A goes up to zero point seventy-five, and the distance falls to zero.", "Soignons-le. Les détails partent dans un autre paquet, et il reste trois interfaces et une classe. A monte à zéro virgule soixante-quinze, et la distance tombe à zéro.", "هيا نداويوه. التفاصيل يمشيو لباكاج آخر، ويقعدو ثلاثة واجهات وكلاس وحدة. A تطلع لصفر فاصل خمسة وسبعين، والمسافة تطيح للصفر."],
+    ["The exam trap is to put Ca on top of the fraction. On top it is Ce, the arrows that go out. And the opposite corner, all abstract with no client, is the zone of uselessness.", "Le piège de l'examen, c'est de mettre Ca en haut de la fraction. En haut, c'est Ce, les flèches qui sortent. Et le coin opposé, abstrait et sans client, c'est la zone d'inutilité.", "الفخ متاع الامتحان هو إنك تحط Ca الفوق في الكسر. الفوق نحطّو Ce، الأسهم اللي خارجين. والركن المقابل، مجرّد وما يستعمل فيه حد، هو منطقة اللافائدة."],
+    ["Keep one sentence in mind: the more a package is used by the others, the more it must be made of abstractions.", "Retiens une seule phrase : plus un paquet est utilisé par les autres, plus il doit être fait d'abstractions.", "احفظ جملة وحدة برك: كل ما الباكاج يستعملوه الباكاجات الأخرين أكثر، كل ما يلزم يكون فيه التجريد أكثر."]
+  ]);
+  /* narrated video p05 end */
+  var pg = function (id, sub, blocks, video) { SHContent.page("arch.m1." + id, { subtitle: X(sub), video: video, blocks: blocks }); };
 
   /* ---------- p01 story ---------- */
   pg("p01", ["How clean code turns into a tangled mess -- and how to measure it", "Comment un code propre devient un plat de spaghettis -- et comment le mesurer", "كيفاش كود نظيف يولي متشابك وكيفاش نقيسوه بالأرقام"], [
-    { t: "hero", src: "assets/img/gen/arch/m1_hero.webp", title: X(["SOLID, Cohesion and Coupling", "SOLID, cohésion et couplage", "مبادئ SOLID وتماسك وترابط الحزم"]), text: X(["Design principles are not rigid dogmas; they are compasses that keep your software able to change without collapsing.", "Les principes de conception ne sont pas des dogmes rigides, mais des boussoles pour changer sans s'effondrer.", "مبادئ التصميم موش قوانين جامدة، هي بوصلة تخلي البرمجية تتطوّر من غير ما تطيح."]) },
+    { t: "hero", src: "assets/img/schem/arch/m1_hero.svg", title: X(["SOLID, Cohesion and Coupling", "SOLID, cohésion et couplage", "مبادئ SOLID وتماسك وترابط الحزم"]), text: X(["Design principles are not rigid dogmas; they are compasses that keep your software able to change without collapsing.", "Les principes de conception ne sont pas des dogmes rigides, mais des boussoles pour changer sans s'effondrer.", "مبادئ التصميم موش قوانين جامدة، هي بوصلة تخلي البرمجية تتطوّر من غير ما تطيح."]) },
     { t: "comic", panels: [
       { who: "youssef", say: X(["Dr. Karim, at ShopFlow every small request -- adding crypto payment or a tax rule -- now takes two weeks and breaks unrelated screens!", "Dr. Karim, chez ShopFlow chaque petite demande -- ajouter un paiement crypto ou une règle fiscale -- prend maintenant deux semaines et casse d'autres écrans !", "دكتور كريم، في ShopFlow أي طلب صغير كيف زيادة خلاص ولا قانون ضرائب ولّى ياخذ جمعتين ويكسّر شاشات ما عندهاش علاقة!"]) },
       { who: "karim", say: X(["You just described Rigidity and Fragility -- the first two of the 7 symptoms of software rot.", "Tu viens de décrire la Rigidité et la Fragilité : les deux premiers des 7 symptômes du code qui pourrit.", "هذا بالضبط الصلابة والهشاشة، أوّل عرضين من أعراض تدهور الكود السبعة."]) },
@@ -108,7 +192,14 @@
 
   /* ---------- p04 lesson: Package Cohesion & Coupling ---------- */
   pg("p04", ["Organizing classes into packages: REP, CCP, CRP and ADP, SDP, SAP", "Organiser les classes en packages : REP, CCP, CRP et ADP, SDP, SAP", "تنظيم الكلاسات في حزم: مبادئ التماسك والترابط"], [
-    { t: "photo", src: "assets/img/gen/arch/m1_packages.webp", caption: X(["Package principles scale SOLID from individual classes to deployable modules.", "Les principes de packages étendent SOLID des classes aux modules déployables.", "مبادئ الحزم تطبّق روح SOLID على مستوى الوحدات الكاملة."]) },
+    {
+      t: "slide",
+      src: "assets/img/cours/arch/oo/p042_1.webp",
+      ref: "Chapitre 2 Conception OO · Slide 42",
+      caption: { en: "The tension between REP, CCP and CRP: you respect two of them and pay the price written on the opposite side.",
+        fr: "La tension entre REP, CCP et CRP : on en respecte deux et on paie le prix écrit sur le côté opposé.",
+        aeb: "التوتّر بين <bdi dir=\"ltr\">REP</bdi> و <bdi dir=\"ltr\">CCP</bdi> و <bdi dir=\"ltr\">CRP</bdi>: تحترم زوز منهم وتخلّص الثمن المكتوب في الجهة المقابلة." }
+    },
     H(["1. The 3 Package Cohesion principles (what goes inside a package)", "1. Les 3 principes de cohésion (que mettre ensemble dans un package)", "1. مبادئ تماسك الحزم الثلاثة"]),
     LI([
       ["<dfn data-g=\"rep\">REP (Reuse/Release Equivalence)</dfn>: classes reused together must be grouped in a versioned release (semver, changelog).", "<dfn data-g=\"rep\">REP (Équivalence réutilisation/livraison)</dfn> : ce qui est réutilisé ensemble doit être versionné et livré ensemble.", "مبدأ REP: الكلاسات اللي نعاودو نستعملوها مع بعضها لازم تتنشَر مع بعضها برقم إصدار واضح."],
@@ -164,7 +255,7 @@
         a: 1, w: [["Zone of Pain is near (0, 0).", "La zone de douleur est près de (0, 0).", "منطقة الألم قريبة من (0, 0)."], OK, ["On the Main Sequence, A + I = 1 (here A + I = 1.9, D = 0.9).", "Sur la séquence principale A + I = 1 (ici D = 0,9).", "على السلسلة الرئيسية المجموع 1، وهنا 1.9."]],
         e: ["Near (1, 1) means abstract interfaces that almost nobody uses.", "Près de (1, 1) : des abstractions dont presque personne ne dépend.", "قريب من (1, 1) معناه واجهات مجرّدة ما يستعملها حدّ."] }
     ])
-  ]);
+  ], VID_p05);
 
   /* ---------- p06 lab ---------- */
   pg("p06", ["Experiment with Ca, Ce, Na, Nc and watch the package move across the (I, A) plane", "Expérimente avec Ca, Ce, Na, Nc et observe le déplacement dans le plan (I, A)", "جرّب تبدّل المقاييس وشوف الحزمة تتحرّك في المخطّط"], [
@@ -211,45 +302,545 @@
         e: ["ISP groups methods used together by the same client, not blindly one method per interface.", "ISP regroupe les méthodes utilisées ensemble par un même client.", "مبدأ ISP يجمّع الدوال اللي يستعملها نفس الكليون مع بعضها."] },
       { tf: false, q: ["A package with I = 0 is maximally unstable.", "Un package avec I = 0 est maximalement instable.", "حزمة فيها I = 0 تكون غير مستقرة بالكل."],
         e: ["I = 0 means Ce = 0 (depends on nothing) and Ca > 0 (others depend on it): maximally STABLE.", "I = 0 signifie Ce = 0 : maximalement STABLE.", "العكس: الصفر معناه ثابت برشا والواحد هو غير المستقر."] }
-    ], true)
+    ], true),
+    { t: "h2", text: { en: "Flashcards", fr: "Cartes de révision", aeb: "بطاقات المراجعة" } },
+    {
+      t: "flash",
+      cards: [
+        {
+          id: "m1f1",
+          q: { en: "Rigidity or fragility?", fr: "Rigidité ou fragilité ?" },
+          a: { en: "Rigidity: one small change forces many other changes. Fragility: one change breaks something unrelated.",
+            fr: "Rigidité : un petit changement en impose beaucoup d'autres. Fragilité : un changement casse autre chose, sans rapport." }
+        },
+        {
+          id: "m1f2",
+          q: { en: "What does SRP say?", fr: "Que dit SRP ?" },
+          a: { en: "One class has only one reason to change.", fr: "Une classe n'a qu'une seule raison de changer." }
+        },
+        {
+          id: "m1f3",
+          q: { en: "What does OCP say, and how do you respect it?", fr: "Que dit OCP, et comment le respecter ?" },
+          a: { en: "Open for extension, closed for modification. A new case is a new class behind an interface, not a new branch of a switch.",
+            fr: "Ouvert à l'extension, fermé à la modification. Un nouveau cas est une nouvelle classe derrière une interface, pas une branche de plus dans un switch." }
+        },
+        {
+          id: "m1f4",
+          q: { en: "CashPayment throws an exception in recurringCharge(). Which principles are broken?",
+            fr: "CashPayment lève une exception dans recurringCharge(). Quels principes sont violés ?" },
+          a: { en: "LSP: the subtype does not keep the contract. ISP: the interface is too fat. Split it by client need.",
+            fr: "LSP : le sous-type ne tient pas le contrat. ISP : l'interface est trop grosse. On la découpe selon le besoin des clients." }
+        },
+        {
+          id: "m1f5",
+          q: { en: "In DIP, who owns the interface?", fr: "Dans DIP, à qui appartient l'interface ?" },
+          a: { en: "The high-level module. The low-level class (SQL, email) implements it, so the dependency arrow is reversed.",
+            fr: "Au module de haut niveau. La classe de bas niveau (SQL, email) l'implémente, donc la flèche de dépendance s'inverse." }
+        },
+        {
+          id: "m1f6",
+          q: { en: "What are Ca and Ce?", fr: "Que sont Ca et Ce ?" },
+          a: { en: "Ca: incoming dependencies (who depends on me). Ce: outgoing dependencies (who I depend on).",
+            fr: "Ca : dépendances entrantes (qui dépend de moi). Ce : dépendances sortantes (de qui je dépends)." }
+        },
+        {
+          id: "m1f7",
+          q: { en: "Give the formulas of I, A and D.", fr: "Donne les formules de I, A et D." },
+          a: { en: "$I = \\frac{C_e}{C_a + C_e}$, $A = \\frac{N_a}{N_c}$, $D = |A + I - 1|$",
+            fr: "$I = \\frac{C_e}{C_a + C_e}$, $A = \\frac{N_a}{N_c}$, $D = |A + I - 1|$" }
+        },
+        {
+          id: "m1f8",
+          q: { en: "Ca = 15, Ce = 0, Na = 0, Nc = 10. Diagnosis?", fr: "Ca = 15, Ce = 0, Na = 0, Nc = 10. Diagnostic ?" },
+          a: { en: "I = 0, A = 0, D = 1: zone of pain. Many packages depend on it and it is fully concrete.",
+            fr: "I = 0, A = 0, D = 1 : zone de douleur. Beaucoup de paquets en dépendent et il est entièrement concret." }
+        },
+        {
+          id: "m1f9",
+          q: { en: "ADP, SDP, SAP: one idea for each.", fr: "ADP, SDP, SAP : une idée pour chacun." },
+          a: { en: "ADP: no cycle. SDP: depend on something more stable than you. SAP: what is stable must be abstract.",
+            fr: "ADP : pas de cycle. SDP : dépendre de plus stable que soi. SAP : ce qui est stable doit être abstrait." }
+        },
+        {
+          id: "m1f10",
+          q: { en: "REP, CCP, CRP: one idea for each.", fr: "REP, CCP, CRP : une idée pour chacun." },
+          a: { en: "REP: what is reused together is released together. CCP: what changes together stays together. CRP: do not impose classes that the user does not need.",
+            fr: "REP : ce qui se réutilise ensemble se livre ensemble. CCP : ce qui change ensemble reste ensemble. CRP : ne pas imposer des classes dont l'utilisateur n'a pas besoin." }
+        },
+        {
+          id: "m1f11",
+          q: { en: "Two ways to break a cycle between two packages?", fr: "Deux façons de casser un cycle entre deux paquets ?" },
+          a: { en: "Apply DIP (an interface in one, implemented in the other), or create a third package that both depend on.",
+            fr: "Appliquer DIP (une interface dans l'un, implémentée dans l'autre), ou créer un troisième paquet dont les deux dépendent." }
+        }
+      ]
+    }
   ]);
 
   /* ---------- p08 TD: TP2 ShopFlow ---------- */
   pg("p08", ["Complete solved audit of ShopFlow (TP2: SOLID + Package Metrics)", "Audit complet corrigé de ShopFlow (TP2 : SOLID + Métriques de packages)", "الحلّ الكامل لتطبيق ShopFlow: إعادة هيكلة SOLID وتدقيق الحزم"], [
     {
+      t: "callout",
+      kind: "warning",
+      title: { en: "No official correction", fr: "Pas de correction officielle", aeb: "ما فمّاش إصلاح رسمي" },
+      text: { en: "The statement below is the full text of the TP2 PDF (4 pages). No teacher correction was found, so the answers are proposed ones. One ambiguity: the course defines Ca and Ce by counting <b>classes</b>, but the TP only gives the arrows between <b>packages</b>, so here each arrow counts for one.",
+        fr: "L'énoncé ci-dessous est le texte complet du PDF du TP2 (4 pages). Aucune correction de l'enseignante n'a été trouvée : les réponses sont proposées. Une ambiguïté : le cours définit Ca et Ce en comptant des <b>classes</b>, mais le TP ne donne que les flèches entre <b>packages</b> ; ici, chaque flèche compte donc pour un.",
+        aeb: "النصّ اللي لوطة هو النصّ الكامل متاع <bdi dir=\"ltr\">TP2</bdi> (4 صفحات). ما لقيناش إصلاح متاع الأستاذة، يعني الإجابات مقترحة. حاجة موش واضحة: الدرس يحسب <bdi dir=\"ltr\">Ca</bdi> و <bdi dir=\"ltr\">Ce</bdi> بعدد الكلاسات، أمّا التمرين يعطي كان الأسهم بين الحزم، على هذاكا كل سهم يتحسب واحد." }
+    },
+    {
       t: "exercise",
-      title: X(["TP2 ShopFlow: SOLID Refactoring & Package Cohesion/Coupling Audit", "TP2 ShopFlow : Refactoring SOLID et audit cohésion/couplage", "التطبيق TP2 ShopFlow: تدقيق SOLID ومقاييس الحزم"]),
-      source: "TP2_SOLID_Cohesion_Couplage.pdf (RT5 INSAT, Dr. Asma Ben Hassouna)",
+      title: { en: "TP2, Part 1 (1.1): SOLID, diagnosis", fr: "TP2, partie 1 (1.1) : SOLID, diagnostic" },
+      source: "TP2_SOLID_Cohesion_Couplage.pdf · INSAT, Chapitre 2",
       official: false,
-      statement: X([
-        "Part 1 (SOLID): Audit `OrderProcessor.process(order, paymentType, notifType)` (which computes totals + VIP 10% discount, runs a `switch(paymentType)`, instantiates `new MySqlDatabase(...)`, and sends Email/SMS via `new SmtpClient()` / `new SmsGateway()`), plus `PaymentMethod` (with `pay`, `refund`, `recurringCharge` where `CashPayment` throws `UnsupportedOperationException`). Refactor cleanly so adding `CryptoPayment` and `PushNotifier` modifies 0 lines in `OrderProcessor`.\n\nPart 2 (Packages): ShopFlow has 5 packages: `ui` (Nc=12, Na=0 -> orders, notifications), `orders` (Nc=10, Na=2 -> billing, persistence), `billing` (Nc=8, Na=1 -> orders, persistence), `notifications` (Nc=6, Na=0 -> orders), `persistence` (Nc=9, Na=0 -> none). Compute Ca, Ce, I, A, D for each package, diagnose ADP/SDP/SAP, propose the corrected dependency graph, and classify Scenarios A (new tax law hits 3 packages), B (Mobile Calculator imports `core` for `MoneyUtils` and drags SQL drivers), and C (`orders` used without version numbers by Mobile team).",
-        "Partie 1 (SOLID) : Auditer `OrderProcessor.process` (calcul + remise VIP, `switch(paymentType)`, `new MySqlDatabase`, `SmtpClient`/`SmsGateway`) et `PaymentMethod` (`CashPayment.recurringCharge` lève une exception). Refactorer pour que l'ajout de `CryptoPayment` et `PushNotifier` ne modifie aucune ligne d'`OrderProcessor`.\n\nPartie 2 (Packages) : Calculer Ca, Ce, I, A, D pour `ui` (12, 0 -> orders, notifications), `orders` (10, 2 -> billing, persistence), `billing` (8, 1 -> orders, persistence), `notifications` (6, 0 -> orders), `persistence` (9, 0 -> aucun). Diagnostiquer ADP, SDP, SAP, dessiner le graphe corrigé et analyser les scénarios A (loi fiscale), B (Calculatrice Mobile -> core) et C (orders sans version).",
-        "الجزء الأوّل: تدقيق وإعادة هيكلة `OrderProcessor` و `PaymentMethod` حسب مبادئ SOLID باش نزيدو `CryptoPayment` و `PushNotifier` بلا تعديل في `OrderProcessor`. الجزء الثاني: حساب Ca و Ce و I و A و D لحزم ShopFlow الخمسة، تشخيص ADP و SDP و SAP، رسم المخطّط المصلّح، وتحليل السيناريوهات A و B و C."
-      ]),
-      hint: X(["Verify sum(Ca) = sum(Ce) = 7 arrows. Look for the cycle orders <-> billing and check persistence (I=0, A=0, D=1).", "Vérifie somme(Ca) = somme(Ce) = 7 flèches. Repère le cycle orders <-> billing et persistence (D=1).", "تثبّت إنّو مجموع Ca ومجموع Ce يساوي 7 أسهم، وفتّش على الدورة بين orders و billing وحالة persistence."]),
+      statement: { en: "<p><i>Translation (the original is in French).</i></p><p><b>TP2: SOLID refactoring and package analysis. Chapter 2: rules of object-oriented software design.</b></p><p><b>Context</b></p><p>You are an engineer in the ShopFlow team, a two-year-old e-commerce application. Each evolution (new means of payment, new notification channel, new tax rule) costs more and more. You are asked for a design audit, then a targeted refactoring.</p><p>Guiding principle: apply the golden rules without over-engineering. Each abstraction introduced must be justified by a real need (YAGNI).</p><p><b>Part 1: SOLID. Existing code</b></p>",
+        fr: "<p><b>TP2 : Refactoring SOLID et analyse de packages. Chapitre 2 : Règles de conception logicielle orientée objet</b></p><p><b>Contexte</b></p><p>Vous êtes ingénieur(e) dans l'équipe ShopFlow, une application de commerce en ligne vieille de deux ans. Chaque évolution (nouveau moyen de paiement, nouveau canal de notification, nouvelle règle fiscale) coûte de plus en plus cher. On vous demande un audit de conception, puis un refactoring ciblé.</p><p>Principe directeur : appliquer les règles d'or sans sur-ingénierie. Chaque abstraction introduite doit être justifiée par un besoin réel (YAGNI).</p><p><b>Partie 1 : SOLID. Code existant</b></p>" },
+      blocks: [
+        {
+          t: "code",
+          lang: "java",
+          code: "public class OrderProcessor {\n    public double process(Order order, String paymentType, String notifType) {\n        double total = 0;\n        for (Item i : order.getItems()) total += i.getPrice() * i.getQty();\n        if (order.getCustomerType().equals(\"VIP\")) total *= 0.9;\n\n        switch (paymentType) {\n            case \"CREDIT_CARD\": System.out.println(\"Débit CB : \" + total); break;\n            case \"PAYPAL\":      System.out.println(\"PayPal : \" + total);   break;\n            case \"CASH\":        System.out.println(\"Espèces : \" + total);  break;\n            default: throw new IllegalArgumentException(paymentType);\n        }\n\n        MySqlDatabase db = new MySqlDatabase(\"jdbc:mysql://localhost/shop\");\n        db.save(order, total);\n\n        if (notifType.equals(\"EMAIL\"))\n            new SmtpClient().send(order.getEmail(), \"Commande validée\");\n        else if (notifType.equals(\"SMS\"))\n            new SmsGateway().send(order.getPhone(), \"Commande validée\");\n        return total;\n    }\n}"
+        },
+        {
+          t: "code",
+          lang: "java",
+          code: "public interface PaymentMethod {\n    void pay(double amount);\n    void refund(double amount);\n    void recurringCharge(double amount);   // abonnements\n}\n\npublic class CashPayment implements PaymentMethod {\n    public void pay(double a)             { /* encaissement */ }\n    public void refund(double a)          { /* remboursement */ }\n    public void recurringCharge(double a) { throw new UnsupportedOperationException(); }\n}"
+        },
+        {
+          t: "p",
+          text: { en: "<b>1.1 Diagnosis.</b> Complete the table for OrderProcessor and PaymentMethod:",
+            fr: "<b>1.1 Diagnostic.</b> Complétez le tableau pour OrderProcessor et PaymentMethod :" }
+        },
+        {
+          t: "table",
+          head: [
+            { en: "Symptom (rigidity, fragility, immobility, viscosity, repetition, opacity, complexity)",
+              fr: "Symptôme (rigidité, fragilité, immobilité, viscosité, répétition, opacité, complexité)" },
+            { en: "Line or area concerned", fr: "Ligne ou zone concernée" },
+            { en: "SOLID principle violated", fr: "Principe SOLID violé" }
+          ],
+          rows: [["...", "...", "..."]]
+        }
+      ],
       solution: {
         blocks: [
-          H(["Part 1: SOLID Refactoring", "Partie 1 : Refactoring SOLID", "الجزء الأوّل: إعادة الهيكلة بـ SOLID"]),
-          LI([
-            ["SRP + OCP + DIP: inject `DiscountPolicy`, `OrderRepository`, and `Notifier` into `OrderProcessor`'s constructor, and pass `PaymentMethod` to `process(order, payment)`.", "SRP + OCP + DIP : injecter `DiscountPolicy`, `OrderRepository`, `Notifier` par constructeur et passer `PaymentMethod` à `process`.", "نحقنو الواجهات في بنّاء `OrderProcessor` ونمرّرو طريقة الخلاص كمعامل."],
-            ["LSP + ISP: split `PaymentMethod` by client into `Payable`, `Refundable`, and `RecurringBillable`. `CashPayment` implements `Payable` and `Refundable` only.", "LSP + ISP : découper `PaymentMethod` en `Payable`, `Refundable` et `RecurringBillable`. `CashPayment` n'implémente que les deux premières.", "نقسّمو الواجهة لـ `Payable` و `Refundable` و `RecurringBillable` حسب حاجة كل كليون."],
-            ["Validation: adding `CryptoPayment` and `PushNotifier` adds 2 files, modifies 0 lines in `OrderProcessor`, and touches at most 1 wiring/composition root.", "Validation : +2 fichiers ajoutés, 0 ligne modifiée dans `OrderProcessor`, au plus 1 point de câblage.", "التثبّت: نزيدو ملفّين و 0 تعديل في منطق `OrderProcessor`."]
-          ]),
-          H(["Part 2: ShopFlow Package Metrics", "Partie 2 : Métriques des packages ShopFlow", "الجزء الثاني: مقاييس حزم ShopFlow"]),
-          TB([["Package", "Package", "الحزمة"], ["Ca", "Ca", "Ca"], ["Ce", "Ce", "Ce"], ["I", "I", "I"], ["A", "A", "A"], ["D", "D", "D"]], [
-            [["ui", "ui", "ui"], ["0", "0", "0"], ["2", "2", "2"], ["1.00", "1,00", "1.00"], ["0.00", "0,00", "0.00"], ["0.00", "0,00", "0.00"]],
-            [["orders", "orders", "orders"], ["3", "3", "3"], ["2", "2", "2"], ["0.40", "0,40", "0.40"], ["0.20", "0,20", "0.20"], ["0.40", "0,40", "0.40"]],
-            [["billing", "billing", "billing"], ["1", "1", "1"], ["2", "2", "2"], ["0.67", "0,67", "0.67"], ["0.125", "0,125", "0.125"], ["0.21", "0,21", "0.21"]],
-            [["notifications", "notifications", "notifications"], ["1", "1", "1"], ["1", "1", "1"], ["0.50", "0,50", "0.50"], ["0.00", "0,00", "0.00"], ["0.50", "0,50", "0.50"]],
-            [["persistence", "persistence", "persistence"], ["2", "2", "2"], ["0", "0", "0"], ["0.00", "0,00", "0.00"], ["0.00", "0,00", "0.00"], ["1.00", "1,00", "1.00"]]
-          ], ["Check: sum(Ca) = 0+3+1+1+2 = 7 = sum(Ce).", "Vérification : somme(Ca) = 7 = somme(Ce).", "تثبّت: مجموع Ca = 7 يساوي مجموع Ce."]),
-          H(["Coupling & Cohesion Diagnosis", "Diagnostic couplage et cohésion", "التشخيص والتصليح"]),
-          LI([
-            ["ADP: cycle `orders <-> billing`. Fix with DIP: define `BillingPort` interface inside `orders` and have `billing` implement it (now `billing -> orders` only).", "ADP : cycle `orders <-> billing`. Correction DIP : `BillingPort` dans `orders`, implémentée par `billing`.", "كسر دورة `orders <-> billing` بـ DIP عبر واجهة `BillingPort` داخل `orders`."],
-            ["SDP: `orders` (I=0.40) -> `billing` (I=0.67) points to a less stable package. Fixed automatically once the cycle is inverted.", "SDP : `orders` (0,40) -> `billing` (0,67) pointe vers moins stable. Corrigé par l'inversion DIP.", "تبعية `orders` نحو `billing` تكسر SDP وتتصلّح بعكس السهم."],
-            ["SAP: `persistence` (I=0, A=0, D=1) sits in the Zone of Pain. Fix: move `OrderRepository` interface into `orders` so `persistence` depends on `orders` (DIP). Now all arrows point into `orders`, which becomes stable AND abstract!", "SAP : `persistence` (D=1) est en zone de douleur. Correction : placer `OrderRepository` dans `orders` ; `persistence` dépend de `orders`.", "حزمة `persistence` في منطقة الألم، فننقل الواجهة لـ `orders` باش الأسهم الكل تمشي ليها."],
-            ["Cohesion scenarios: A = CCP (group tax logic in a `fiscal` package); B = CRP (split `core-money` from `core-sql`); C = REP (semantic versioning + changelog for `orders`).", "Scénarios cohésion : A = CCP (package fiscalité) ; B = CRP (séparer `core-money` et `core-sql`) ; C = REP (versionner `orders`).", "السيناريوهات: A هو CCP، B هو CRP، و C هو REP."]
-          ])
+          {
+            t: "table",
+            head: [
+              { en: "Symptom", fr: "Symptôme" },
+              { en: "Line or area concerned", fr: "Ligne ou zone concernée" },
+              { en: "SOLID principle violated", fr: "Principe SOLID violé" }
+            ],
+            rows: [
+              [
+                { en: "Rigidity: one class has 4 reasons to change (price, payment, storage, notification)",
+                  fr: "Rigidité : une classe a 4 raisons de changer (prix, paiement, stockage, notification)" },
+                { en: "The whole method process()", fr: "Toute la méthode process()" },
+                "SRP"
+              ],
+              [
+                { en: "Rigidity: a new means of payment reopens a tested class", fr: "Rigidité : un nouveau moyen de paiement rouvre une classe testée" },
+                "switch (paymentType)",
+                "OCP"
+              ],
+              [
+                { en: "Viscosity: the easy way to add a channel is one more else if",
+                  fr: "Viscosité : la solution facile pour ajouter un canal est un else if de plus" },
+                "if (notifType...) else if",
+                "OCP"
+              ],
+              [
+                { en: "Fragility: a change on the discount can break payment or saving, in the same method",
+                  fr: "Fragilité : une modification de la remise peut casser le paiement ou l'enregistrement, dans la même méthode" },
+                "total *= 0.9",
+                "SRP, OCP"
+              ],
+              [
+                { en: "Immobility: process() cannot be reused or tested without MySQL and an SMTP server",
+                  fr: "Immobilité : process() ne peut être ni réutilisée ni testée sans MySQL et un serveur SMTP" },
+                "new MySqlDatabase(...), new SmtpClient(), new SmsGateway()",
+                "DIP"
+              ],
+              [
+                { en: "Fragility: a subtype fails at run time", fr: "Fragilité : un sous-type échoue à l'exécution" },
+                "CashPayment.recurringCharge()",
+                "LSP"
+              ],
+              [
+                { en: "Needless dependency: every payment must implement subscriptions", fr: "Dépendance inutile : tout paiement doit implémenter les abonnements" },
+                { en: "PaymentMethod, 3 methods for different clients", fr: "PaymentMethod, 3 méthodes pour des clients différents" },
+                "ISP"
+              ]
+            ]
+          },
+          {
+            t: "p",
+            text: { en: "An unknown <code>notifType</code> is also ignored silently (no final <code>else</code>), while an unknown <code>paymentType</code> throws an exception: two different behaviours for the same kind of error.",
+              fr: "Un <code>notifType</code> inconnu est en plus ignoré en silence (pas de <code>else</code> final), alors qu'un <code>paymentType</code> inconnu lève une exception : deux comportements différents pour la même erreur." }
+          },
+          {
+            t: "p",
+            text: { en: "<i><b>Source:</b> Chapitre 2 (Principes de conception OO), slides 6 to 12 (the 7 risks) and 13 to 24 (the 5 SOLID principles; slide 15 is the same switch).</i>",
+              fr: "<i><b>Source :</b> Chapitre 2 (Principes de conception OO), diapositives 6 à 12 (les 7 risques) et 13 à 24 (les 5 principes SOLID ; la diapositive 15 contient le même switch).</i>" }
+          }
+        ]
+      }
+    },
+    {
+      t: "exercise",
+      title: { en: "TP2, Part 1 (1.2): refactoring SRP, OCP, DIP", fr: "TP2, partie 1 (1.2) : refactoring SRP, OCP, DIP" },
+      source: "TP2_SOLID_Cohesion_Couplage.pdf · INSAT, Chapitre 2",
+      official: false,
+      statement: { en: "<p><b>1.2 Refactoring SRP, OCP, DIP</b></p><p>Refactor OrderProcessor so that:</p><ol><li>SRP: each responsibility is isolated in its own class (calculation of the total and discount, payment, persistence, notification).</li><li>OCP: adding a CRYPTO means of payment requires no modification of OrderProcessor.</li><li>DIP: OrderProcessor depends only on abstractions (OrderRepository, Notifier, PaymentMethod, DiscountPolicy), injected by the constructor.</li></ol><p>Deliverable: refactored code.</p>",
+        fr: "<p><b>1.2 Refactoring SRP, OCP, DIP</b></p><p>Refactorez OrderProcessor pour que :</p><ol><li>SRP: Chaque responsabilité soit isolée dans sa propre classe (calcul du total et remise, paiement, persistance, notification).</li><li>OCP: L'ajout d'un moyen de paiement CRYPTO ne nécessite aucune modification de OrderProcessor.</li><li>DIP: OrderProcessor ne dépend que d'abstractions (OrderRepository, Notifier, PaymentMethod, DiscountPolicy), injectées par constructeur.</li></ol><p>Livrable : Code Refactorisé.</p>" },
+      blocks: [],
+      solution: {
+        blocks: [
+          {
+            t: "p",
+            text: { en: "<b>Abstractions</b> (four for OrderProcessor, plus the two optional payment capabilities of question 1.3):",
+              fr: "<b>Abstractions</b> (quatre pour OrderProcessor, plus les deux capacités de paiement optionnelles de la question 1.3) :" }
+          },
+          {
+            t: "code",
+            lang: "java",
+            code: "interface DiscountPolicy  { double apply(Order order, double amount); }\ninterface PaymentMethod   { void pay(double amount); }\ninterface Refundable      { void refund(double amount); }\ninterface Subscribable    { void recurringCharge(double amount); }\ninterface OrderRepository { void save(Order order, double total); }\ninterface Notifier        { void notify(Order order, String message); }"
+          },
+          { t: "p", text: { en: "<b>One responsibility per class:</b>", fr: "<b>Une responsabilité par classe :</b>" } },
+          {
+            t: "code",
+            lang: "java",
+            code: "class PriceCalculator {\n    private final DiscountPolicy discount;\n    PriceCalculator(DiscountPolicy discount) { this.discount = discount; }\n    double total(Order order) {\n        double sum = 0;\n        for (Item i : order.getItems()) sum += i.getPrice() * i.getQty();\n        return discount.apply(order, sum);\n    }\n}\nclass VipDiscount implements DiscountPolicy {\n    public double apply(Order o, double amount) { return \"VIP\".equals(o.getCustomerType()) ? amount * 0.9 : amount; }\n}\nclass CreditCardPayment implements PaymentMethod, Refundable, Subscribable {\n    public void pay(double a)             { System.out.println(\"Débit CB : \" + a); }\n    public void refund(double a)          { System.out.println(\"Remboursement CB : \" + a); }\n    public void recurringCharge(double a) { System.out.println(\"Abonnement CB : \" + a); }\n}\nclass PayPalPayment implements PaymentMethod, Refundable, Subscribable {\n    public void pay(double a)             { System.out.println(\"PayPal : \" + a); }\n    public void refund(double a)          { System.out.println(\"Remboursement PayPal : \" + a); }\n    public void recurringCharge(double a) { System.out.println(\"Abonnement PayPal : \" + a); }\n}\nclass CashPayment implements PaymentMethod, Refundable {        // no recurringCharge any more\n    public void pay(double a)    { System.out.println(\"Espèces : \" + a); }\n    public void refund(double a) { System.out.println(\"Remboursement espèces : \" + a); }\n}\nclass MySqlOrderRepository implements OrderRepository {\n    private final MySqlDatabase db;\n    MySqlOrderRepository(MySqlDatabase db) { this.db = db; }\n    public void save(Order o, double total) { db.save(o, total); }\n}\nclass EmailNotifier implements Notifier {\n    private final SmtpClient smtp;\n    EmailNotifier(SmtpClient smtp) { this.smtp = smtp; }\n    public void notify(Order o, String message) { smtp.send(o.getEmail(), message); }\n}\nclass SmsNotifier implements Notifier {\n    private final SmsGateway sms;\n    SmsNotifier(SmsGateway sms) { this.sms = sms; }\n    public void notify(Order o, String message) { sms.send(o.getPhone(), message); }\n}"
+          },
+          { t: "p", text: { en: "<b>OrderProcessor only coordinates:</b>", fr: "<b>OrderProcessor ne fait plus que coordonner :</b>" } },
+          {
+            t: "code",
+            lang: "java",
+            code: "class OrderProcessor {\n    private final DiscountPolicy discount;\n    private final PaymentMethod payment;\n    private final OrderRepository repository;\n    private final Notifier notifier;\n\n    OrderProcessor(DiscountPolicy discount, PaymentMethod payment,\n                   OrderRepository repository, Notifier notifier) {\n        this.discount = discount; this.payment = payment;\n        this.repository = repository; this.notifier = notifier;\n    }\n    public double process(Order order) {\n        double total = new PriceCalculator(discount).total(order);\n        payment.pay(total);\n        repository.save(order, total);\n        notifier.notify(order, \"Commande validée\");\n        return total;\n    }\n}"
+          },
+          {
+            t: "p",
+            text: { en: "The code was compiled and run: a VIP order of 200 gives a total of 180 in both cases below. <code>PriceCalculator</code> is a small pure calculation without input or output, so it has no interface: an abstraction there would answer no real need (YAGNI). The concrete classes are chosen in one place only, the start-up of the application:",
+              fr: "Le code a été compilé et exécuté : une commande VIP de 200 donne un total de 180 dans les deux cas ci-dessous. <code>PriceCalculator</code> est un petit calcul pur, sans entrée-sortie ; il n'a donc pas d'interface : une abstraction n'y répondrait à aucun besoin réel (YAGNI). Les classes concrètes sont choisies à un seul endroit, le démarrage de l'application :" }
+          },
+          {
+            t: "code",
+            lang: "java",
+            code: "OrderProcessor processor = new OrderProcessor(\n    new VipDiscount(),\n    new CashPayment(),\n    new MySqlOrderRepository(new MySqlDatabase(\"jdbc:mysql://localhost/shop\")),\n    new EmailNotifier(new SmtpClient()));\nprocessor.process(order);"
+          },
+          {
+            t: "p",
+            text: { en: "<i><b>Source:</b> Chapitre 2, slides 14 (SRP), 15-16 (OCP: switch replaced by PaymentMethod), 24 and 27 (DIP), 12 (needless complexity); Résumé_DS.pdf, pages 18, 20 and 25.</i>",
+              fr: "<i><b>Source :</b> Chapitre 2, diapositives 14 (SRP), 15-16 (OCP : switch remplacé par PaymentMethod), 24 et 27 (DIP), 12 (complexité inutile) ; Résumé_DS.pdf, pages 18, 20 et 25.</i>" }
+          }
+        ]
+      }
+    },
+    {
+      t: "exercise",
+      title: { en: "TP2, Part 1 (1.3 and 1.4): LSP, ISP and validation", fr: "TP2, partie 1 (1.3 et 1.4) : LSP, ISP et validation" },
+      source: "TP2_SOLID_Cohesion_Couplage.pdf · INSAT, Chapitre 2",
+      official: false,
+      statement: { en: "<p><b>1.3 LSP and ISP</b></p><ol><li>LSP: does CashPayment respect the contract of PaymentMethod? Which existing client code can fail at run time?</li><li>ISP: propose a split of PaymentMethod into coherent interfaces (per client, not for convenience).</li><li>What is the opposite risk if you create one interface per method? Justify your split in one sentence.</li></ol><p><b>1.4 Validation</b></p><p>Add CryptoPayment and a notification channel PushNotifier without touching OrderProcessor. Note the number of modified files and of added files.</p>",
+        fr: "<p><b>1.3 LSP et ISP</b></p><ol><li>LSP: CashPayment respecte-t-elle le contrat de PaymentMethod ? Quel code client existant peut échouer à l'exécution ?</li><li>ISP: Proposez une découpe de PaymentMethod en interfaces cohérentes (par client, pas par commodité).</li><li>Quel est le risque inverse si vous créez une interface par méthode ? Justifiez votre découpage en une phrase.</li></ol><p><b>1.4 Validation</b></p><p>Ajoutez CryptoPayment et un canal de notification PushNotifier sans toucher à OrderProcessor. Notez le nombre de fichiers modifiés et de fichiers ajoutés.</p>" },
+      blocks: [],
+      solution: {
+        blocks: [
+          {
+            t: "p",
+            text: { en: "<b>1.3.1 LSP.</b> No. The contract promises that <code>recurringCharge()</code> charges the customer, and CashPayment throws <code>UnsupportedOperationException</code>: it cannot replace its supertype. Any code that treats payments through the common type can fail, for example the monthly renewal of subscriptions:",
+              fr: "<b>1.3.1 LSP.</b> Non. Le contrat promet que <code>recurringCharge()</code> débite le client, et CashPayment lève <code>UnsupportedOperationException</code> : elle ne peut pas remplacer son super-type. Tout code qui manipule les paiements par le type commun peut échouer, par exemple le renouvellement mensuel des abonnements :" }
+          },
+          {
+            t: "code",
+            lang: "java",
+            code: "void renewAll(List<PaymentMethod> payments, double monthlyFee) {\n    for (PaymentMethod p : payments) p.recurringCharge(monthlyFee);   // crashes on CashPayment\n}"
+          },
+          { t: "p", text: { en: "It compiles: the compiler cannot see this violation.", fr: "Cela compile : le compilateur ne voit pas cette violation." } },
+          { t: "p", text: { en: "<b>1.3.2 ISP.</b> One interface per client:", fr: "<b>1.3.2 ISP.</b> Une interface par client :" } },
+          {
+            t: "table",
+            head: [
+              { en: "Interface", fr: "Interface" },
+              { en: "Method", fr: "Méthode" },
+              { en: "Client that needs it", fr: "Client qui en a besoin" },
+              { en: "Implemented by", fr: "Implémentée par" }
+            ],
+            rows: [
+              [
+                "PaymentMethod",
+                "pay",
+                { en: "Order (OrderProcessor)", fr: "Commande (OrderProcessor)" },
+                { en: "all", fr: "tous" }
+              ],
+              [
+                "Refundable",
+                "refund",
+                { en: "After-sales service", fr: "Service après-vente" },
+                { en: "card, PayPal, cash", fr: "carte, PayPal, espèces" }
+              ],
+              [
+                "Subscribable",
+                "recurringCharge",
+                { en: "Subscription service", fr: "Service d'abonnement" },
+                { en: "card, PayPal", fr: "carte, PayPal" }
+              ]
+            ]
+          },
+          {
+            t: "p",
+            text: { en: "CashPayment no longer implements Subscribable: <code>renewAll(List&lt;Subscribable&gt;)</code> refuses it at compile time, so LSP is repaired at the same time.",
+              fr: "CashPayment n'implémente plus Subscribable : <code>renewAll(List&lt;Subscribable&gt;)</code> la refuse à la compilation, donc le LSP est réparé en même temps." }
+          },
+          {
+            t: "p",
+            text: { en: "<b>1.3.3 Opposite risk.</b> Needless complexity: many tiny interfaces, classes that implement long lists of them, and a code that is hard to read. <i>Justification in one sentence:</i> the split follows three different clients (order, after-sales, subscription) that never call the methods of the others; here it happens to give one method per interface, but if the after-sales service also needed <code>refundStatus()</code>, that method would go into Refundable and not into a new interface.",
+              fr: "<b>1.3.3 Risque inverse.</b> La complexité inutile : beaucoup de minuscules interfaces, des classes qui en implémentent de longues listes et un code difficile à lire. <i>Justification en une phrase :</i> le découpage suit trois clients différents (commande, après-vente, abonnement) qui n'appellent jamais les méthodes des autres ; il donne ici une méthode par interface, mais si l'après-vente avait aussi besoin de <code>refundStatus()</code>, cette méthode irait dans Refundable et non dans une nouvelle interface." }
+          },
+          { t: "p", text: { en: "<b>1.4 Validation.</b>", fr: "<b>1.4 Validation.</b>" } },
+          {
+            t: "code",
+            lang: "java",
+            code: "class CryptoPayment implements PaymentMethod {\n    public void pay(double a) { System.out.println(\"Crypto : \" + a); }\n}\nclass PushNotifier implements Notifier {\n    public void notify(Order o, String message) { System.out.println(\"Push : \" + message); }\n}"
+          },
+          {
+            t: "table",
+            head: [{ en: "", fr: "" }, { en: "Number", fr: "Nombre" }, { en: "Files", fr: "Fichiers" }],
+            rows: [
+              [{ en: "Added files", fr: "Fichiers ajoutés" }, "2", "CryptoPayment.java, PushNotifier.java"],
+              [
+                { en: "Modified business files", fr: "Fichiers métier modifiés" },
+                "0",
+                { en: "OrderProcessor is unchanged", fr: "OrderProcessor est inchangé" }
+              ],
+              [
+                { en: "Modified start-up file", fr: "Fichier de démarrage modifié" },
+                "1",
+                { en: "only the line that builds the objects", fr: "seulement la ligne qui construit les objets" }
+              ]
+            ]
+          },
+          {
+            t: "p",
+            text: { en: "<i><b>Source:</b> Chapitre 2, slides 17 to 19 (LSP), 20 to 22 (ISP), 12 (needless complexity), 16 (OCP: extension = new class); Résumé_DS.pdf, page 19.</i>",
+              fr: "<i><b>Source :</b> Chapitre 2, diapositives 17 à 19 (LSP), 20 à 22 (ISP), 12 (complexité inutile), 16 (OCP : extension = nouvelle classe) ; Résumé_DS.pdf, page 19.</i>" }
+          }
+        ]
+      }
+    },
+    {
+      t: "exercise",
+      title: { en: "TP2, Part 2 (2.1): package metrics", fr: "TP2, partie 2 (2.1) : métriques de packages" },
+      source: "TP2_SOLID_Cohesion_Couplage.pdf · INSAT, Chapitre 2",
+      official: false,
+      statement: { en: "<p><b>Part 2: cohesion and coupling of packages. Current architecture of ShopFlow</b></p><p>An arrow A -> B means \"A depends on B\". Na = abstract classes and interfaces, Nc = total number of classes.</p>",
+        fr: "<p><b>Partie 2 : cohésion et couplage de packages. Architecture actuelle de ShopFlow</b></p><p>Une flèche A -> B signifie « A dépend de B ». Na = classes abstraites et interfaces, Nc = nombre total de classes.</p>" },
+      blocks: [
+        {
+          t: "table",
+          head: ["Package", "Nc", "Na", { en: "Depends on", fr: "Dépend de" }],
+          rows: [
+            ["ui", "12", "0", "orders, notifications"],
+            ["orders", "10", "2", "billing, persistence"],
+            ["billing", "8", "1", "orders, persistence"],
+            ["notifications", "6", "0", "orders"],
+            ["persistence (JDBC)", "9", "0", { en: "(none)", fr: "(aucun)" }]
+          ]
+        },
+        {
+          t: "p",
+          text: { en: "<b>2.1 Metrics.</b> Calculate for each package: Ca (afferent coupling), Ce (efferent coupling), the instability I = Ce / (Ca + Ce), the abstractness A = Na / Nc and the distance to the main sequence D = |A + I - 1|.",
+            fr: "<b>2.1 Métriques.</b> Calculez pour chaque package : Ca (couplage afférent), Ce (couplage efférent), l'instabilité I = Ce / (Ca + Ce), l'abstraction A = Na / Nc et la distance à la séquence principale D = |A + I - 1|." }
+        },
+        {
+          t: "table",
+          head: ["Package", "Ca", "Ce", "I", "A", "D"],
+          rows: [
+            ["ui", "", "", "", "", ""],
+            ["orders", "", "", "", "", ""],
+            ["billing", "", "", "", "", ""],
+            ["notifications", "", "", "", "", ""],
+            ["persistence", "", "", "", "", ""]
+          ]
+        }
+      ],
+      solution: {
+        blocks: [
+          {
+            t: "table",
+            head: [{ en: "Package", fr: "Package" }, "Ca", "Ce", "I = Ce / (Ca + Ce)", "A = Na / Nc", "D = |A + I - 1|"],
+            rows: [
+              ["ui", "0", "2", "2/2 = 1", "0/12 = 0", "|0 + 1 - 1| = 0"],
+              [
+                "orders",
+                "3 (ui, billing, notifications)",
+                "2 (billing, persistence)",
+                "2/5 = 0.40",
+                "2/10 = 0.20",
+                "|0.20 + 0.40 - 1| = 0.40"
+              ],
+              [
+                "billing",
+                "1 (orders)",
+                "2 (orders, persistence)",
+                "2/3 = 0.67",
+                "1/8 = 0.125",
+                "|0.125 + 0.667 - 1| = 0.21"
+              ],
+              ["notifications", "1 (ui)", "1 (orders)", "1/2 = 0.50", "0/6 = 0", "|0 + 0.50 - 1| = 0.50"],
+              ["persistence", "2 (orders, billing)", "0", "0/2 = 0", "0/9 = 0", "|0 + 0 - 1| = 1"]
+            ]
+          },
+          {
+            t: "p",
+            text: { en: "Check: the sum of Ca (0 + 3 + 1 + 1 + 2 = 7) equals the sum of Ce (2 + 2 + 2 + 1 + 0 = 7), the number of arrows. Best package: ui (D = 0, concrete and unstable, normal for a screen). Worst: persistence (D = 1).",
+              fr: "Vérification : la somme des Ca (0 + 3 + 1 + 1 + 2 = 7) est égale à la somme des Ce (2 + 2 + 2 + 1 + 0 = 7), le nombre de flèches. Meilleur package : ui (D = 0, concret et instable, normal pour un écran). Pire : persistence (D = 1)." }
+          },
+          {
+            t: "p",
+            text: { en: "<i><b>Source:</b> Chapitre 2, slides 55 to 57 (formulas of Ca, Ce, I, A, D and the zones); Résumé_DS.pdf, page 23.</i>",
+              fr: "<i><b>Source :</b> Chapitre 2, diapositives 55 à 57 (formules de Ca, Ce, I, A, D et les zones) ; Résumé_DS.pdf, page 23.</i>" }
+          }
+        ]
+      }
+    },
+    {
+      t: "exercise",
+      title: { en: "TP2, Part 2 (2.2): diagnosis ADP, SDP, SAP", fr: "TP2, partie 2 (2.2) : diagnostic ADP, SDP, SAP" },
+      source: "TP2_SOLID_Cohesion_Couplage.pdf · INSAT, Chapitre 2",
+      official: false,
+      statement: { en: "<p><b>2.2 Diagnosis ADP, SDP, SAP (coupling)</b></p><ol><li>ADP: find the cycle. What is the consequence for the team (\"morning-after syndrome\")? Propose two corrections and choose one.</li><li>SDP: list the dependencies that point to a package less stable than the caller.</li><li>SAP: which package is in the zone of pain (stable and concrete)? Why is it a problem for ShopFlow?</li><li>Draw the corrected graph: all the arrows must go towards more stability, without a cycle.</li></ol>",
+        fr: "<p><b>2.2 Diagnostic ADP, SDP, SAP (Couplage)</b></p><ol><li>ADP : repérez le cycle. Quelle conséquence en équipe (« syndrome du lendemain matin ») ? Proposez deux corrections et choisissez-en une.</li><li>SDP : listez les dépendances qui pointent vers un package moins stable que l'appelant.</li><li>SAP : quel package se trouve en zone de douleur (stable et concret) ? Pourquoi est-ce un problème pour ShopFlow ?</li><li>Dessinez le graphe corrigé : toutes les flèches doivent aller vers plus de stabilité, sans cycle.</li></ol>" },
+      blocks: [],
+      solution: {
+        blocks: [
+          {
+            t: "p",
+            text: { en: "<b>1. ADP.</b> The cycle is <b>orders -> billing -> orders</b>. Consequence: a change by the billing developer in the evening breaks the build of the orders team in the morning, and vice versa; neither package can be compiled, tested or released alone, so they form in fact one big package.<ul><li><b>Correction A (dependency inversion):</b> billing defines an interface (for example <code>Billable</code>: lines, amount) that the class Order implements. The arrow billing -> orders disappears.</li><li><b>Correction B (new package):</b> the shared interfaces go into a small package <code>shop-api</code>; orders and billing both depend on it and no longer on each other.</li></ul><b>Choice: B</b>, because it also solves questions 2 and 3: with A alone, orders and billing have the same instability and persistence stays in the zone of pain.",
+              fr: "<b>1. ADP.</b> Le cycle est <b>orders -> billing -> orders</b>. Conséquence : une modification du développeur de billing le soir casse le matin le build de l'équipe orders, et inversement ; aucun des deux packages ne peut être compilé, testé ou livré seul, ils forment donc de fait un seul gros package.<ul><li><b>Correction A (inversion de dépendance) :</b> billing définit une interface (par exemple <code>Billable</code> : lignes, montant) que la classe Order implémente. La flèche billing -> orders disparaît.</li><li><b>Correction B (nouveau package) :</b> les interfaces partagées vont dans un petit package <code>shop-api</code> ; orders et billing en dépendent tous deux et ne dépendent plus l'un de l'autre.</li></ul><b>Choix : B</b>, car elle règle aussi les questions 2 et 3 : avec A seule, orders et billing ont la même instabilité et persistence reste en zone de douleur." }
+          },
+          {
+            t: "p",
+            text: { en: "<b>2. SDP.</b> Only one violation: <b>orders (I = 0.40) -> billing (I = 0.67)</b>, the caller is more stable than what it depends on. All the others go down: ui (1) -> orders (0.40) and notifications (0.50); billing (0.67) -> orders (0.40) and persistence (0); notifications (0.50) -> orders (0.40); orders (0.40) -> persistence (0).",
+              fr: "<b>2. SDP.</b> Une seule violation : <b>orders (I = 0,40) -> billing (I = 0,67)</b>, l'appelant est plus stable que ce dont il dépend. Toutes les autres descendent : ui (1) -> orders (0,40) et notifications (0,50) ; billing (0,67) -> orders (0,40) et persistence (0) ; notifications (0,50) -> orders (0,40) ; orders (0,40) -> persistence (0)." }
+          },
+          {
+            t: "p",
+            text: { en: "<b>3. SAP.</b> <b>persistence</b>: I = 0 and A = 0, D = 1. It is very stable (orders and billing depend on it) but has no interface. For ShopFlow, changing JDBC or the database forces changes in the business packages, business tests need a real database, and the package can only be extended by modifying it.",
+              fr: "<b>3. SAP.</b> <b>persistence</b> : I = 0 et A = 0, D = 1. Il est très stable (orders et billing en dépendent) mais n'a aucune interface. Pour ShopFlow, changer JDBC ou la base oblige à modifier les packages métier, les tests métier exigent une vraie base, et le package ne s'étend qu'en le modifiant." }
+          },
+          {
+            t: "p",
+            text: { en: "<b>4. Corrected graph.</b> <code>shop-api</code> contains only the interfaces really used between packages (Billable, BillingService, OrderRepository, InvoiceRepository, OrderEvents). The concrete packages implement or use them; the objects are assembled at start-up.",
+              fr: "<b>4. Graphe corrigé.</b> <code>shop-api</code> ne contient que les interfaces réellement utilisées entre packages (Billable, BillingService, OrderRepository, InvoiceRepository, OrderEvents). Les packages concrets les implémentent ou les utilisent ; les objets sont assemblés au démarrage." }
+          },
+          {
+            t: "svg",
+            svg: { en: "<svg viewBox=\"0 0 760 330\" width=\"760\" xmlns=\"http://www.w3.org/2000/svg\"><g font-size=\"14\" fill=\"currentColor\"><rect x=\"300\" y=\"20\" width=\"160\" height=\"52\" rx=\"8\" fill=\"#56B4E922\" stroke=\"#56B4E9\" stroke-width=\"1.6\"/><text x=\"380\" y=\"42\" text-anchor=\"middle\" font-weight=\"700\">ui</text><text x=\"380\" y=\"60\" text-anchor=\"middle\">I = 1</text><rect x=\"60\" y=\"130\" width=\"170\" height=\"52\" rx=\"8\" fill=\"#2F669022\" stroke=\"#2F6690\" stroke-width=\"1.6\"/><text x=\"145\" y=\"152\" text-anchor=\"middle\" font-weight=\"700\">notifications</text><text x=\"145\" y=\"170\" text-anchor=\"middle\">I = 0.5</text><rect x=\"300\" y=\"130\" width=\"160\" height=\"52\" rx=\"8\" fill=\"#2F669022\" stroke=\"#2F6690\" stroke-width=\"1.6\"/><text x=\"380\" y=\"152\" text-anchor=\"middle\" font-weight=\"700\">orders</text><text x=\"380\" y=\"170\" text-anchor=\"middle\">I = 0.5</text><rect x=\"530\" y=\"130\" width=\"90\" height=\"52\" rx=\"8\" fill=\"#2F669022\" stroke=\"#2F6690\" stroke-width=\"1.6\"/><text x=\"575\" y=\"152\" text-anchor=\"middle\" font-weight=\"700\">billing</text><text x=\"575\" y=\"170\" text-anchor=\"middle\">I = 1</text><rect x=\"640\" y=\"130\" width=\"110\" height=\"52\" rx=\"8\" fill=\"#E69F0022\" stroke=\"#E69F00\" stroke-width=\"1.6\"/><text x=\"695\" y=\"152\" text-anchor=\"middle\" font-weight=\"700\">persistence</text><text x=\"695\" y=\"170\" text-anchor=\"middle\">I = 1</text><rect x=\"250\" y=\"250\" width=\"260\" height=\"60\" rx=\"8\" fill=\"#009E7322\" stroke=\"#009E73\" stroke-width=\"2.4\"/><text x=\"380\" y=\"276\" text-anchor=\"middle\" font-weight=\"700\">shop-api</text><text x=\"380\" y=\"294\" text-anchor=\"middle\">I = 0, A = 1</text><line x1=\"330\" y1=\"72\" x2=\"199.2\" y2=\"126.2\" stroke=\"#7a869a\" stroke-width=\"1.8\"/><polygon points=\"190,130 201.2,130.8 197.3,121.6\" fill=\"#7a869a\" stroke=\"#7a869a\"/><line x1=\"380\" y1=\"72\" x2=\"380\" y2=\"120\" stroke=\"#7a869a\" stroke-width=\"1.8\"/><polygon points=\"380,130 385,120 375,120\" fill=\"#7a869a\" stroke=\"#7a869a\"/><line x1=\"160\" y1=\"182\" x2=\"261.5\" y2=\"244.7\" stroke=\"#009E73\" stroke-width=\"1.8\"/><polygon points=\"270,250 264.1,240.5 258.9,249\" fill=\"#009E73\" stroke=\"#009E73\"/><line x1=\"380\" y1=\"182\" x2=\"380\" y2=\"240\" stroke=\"#009E73\" stroke-width=\"1.8\"/><polygon points=\"380,250 385,240 375,240\" fill=\"#009E73\" stroke=\"#009E73\"/><line x1=\"575\" y1=\"182\" x2=\"488.1\" y2=\"244.2\" stroke=\"#009E73\" stroke-width=\"1.8\"/><polygon points=\"480,250 491,248.2 485.2,240.1\" fill=\"#009E73\" stroke=\"#009E73\"/><line x1=\"695\" y1=\"182\" x2=\"519.1\" y2=\"263.8\" stroke=\"#009E73\" stroke-width=\"1.8\"/><polygon points=\"510,268 521.2,268.3 517,259.3\" fill=\"#009E73\" stroke=\"#009E73\"/><text x=\"20\" y=\"225\" text-anchor=\"start\" font-size=\"12\">interfaces only</text></g></svg>",
+              fr: "<svg viewBox=\"0 0 760 330\" width=\"760\" xmlns=\"http://www.w3.org/2000/svg\"><g font-size=\"14\" fill=\"currentColor\"><rect x=\"300\" y=\"20\" width=\"160\" height=\"52\" rx=\"8\" fill=\"#56B4E922\" stroke=\"#56B4E9\" stroke-width=\"1.6\"/><text x=\"380\" y=\"42\" text-anchor=\"middle\" font-weight=\"700\">ui</text><text x=\"380\" y=\"60\" text-anchor=\"middle\">I = 1</text><rect x=\"60\" y=\"130\" width=\"170\" height=\"52\" rx=\"8\" fill=\"#2F669022\" stroke=\"#2F6690\" stroke-width=\"1.6\"/><text x=\"145\" y=\"152\" text-anchor=\"middle\" font-weight=\"700\">notifications</text><text x=\"145\" y=\"170\" text-anchor=\"middle\">I = 0.5</text><rect x=\"300\" y=\"130\" width=\"160\" height=\"52\" rx=\"8\" fill=\"#2F669022\" stroke=\"#2F6690\" stroke-width=\"1.6\"/><text x=\"380\" y=\"152\" text-anchor=\"middle\" font-weight=\"700\">orders</text><text x=\"380\" y=\"170\" text-anchor=\"middle\">I = 0.5</text><rect x=\"530\" y=\"130\" width=\"90\" height=\"52\" rx=\"8\" fill=\"#2F669022\" stroke=\"#2F6690\" stroke-width=\"1.6\"/><text x=\"575\" y=\"152\" text-anchor=\"middle\" font-weight=\"700\">billing</text><text x=\"575\" y=\"170\" text-anchor=\"middle\">I = 1</text><rect x=\"640\" y=\"130\" width=\"110\" height=\"52\" rx=\"8\" fill=\"#E69F0022\" stroke=\"#E69F00\" stroke-width=\"1.6\"/><text x=\"695\" y=\"152\" text-anchor=\"middle\" font-weight=\"700\">persistence</text><text x=\"695\" y=\"170\" text-anchor=\"middle\">I = 1</text><rect x=\"250\" y=\"250\" width=\"260\" height=\"60\" rx=\"8\" fill=\"#009E7322\" stroke=\"#009E73\" stroke-width=\"2.4\"/><text x=\"380\" y=\"276\" text-anchor=\"middle\" font-weight=\"700\">shop-api</text><text x=\"380\" y=\"294\" text-anchor=\"middle\">I = 0, A = 1</text><line x1=\"330\" y1=\"72\" x2=\"199.2\" y2=\"126.2\" stroke=\"#7a869a\" stroke-width=\"1.8\"/><polygon points=\"190,130 201.2,130.8 197.3,121.6\" fill=\"#7a869a\" stroke=\"#7a869a\"/><line x1=\"380\" y1=\"72\" x2=\"380\" y2=\"120\" stroke=\"#7a869a\" stroke-width=\"1.8\"/><polygon points=\"380,130 385,120 375,120\" fill=\"#7a869a\" stroke=\"#7a869a\"/><line x1=\"160\" y1=\"182\" x2=\"261.5\" y2=\"244.7\" stroke=\"#009E73\" stroke-width=\"1.8\"/><polygon points=\"270,250 264.1,240.5 258.9,249\" fill=\"#009E73\" stroke=\"#009E73\"/><line x1=\"380\" y1=\"182\" x2=\"380\" y2=\"240\" stroke=\"#009E73\" stroke-width=\"1.8\"/><polygon points=\"380,250 385,240 375,240\" fill=\"#009E73\" stroke=\"#009E73\"/><line x1=\"575\" y1=\"182\" x2=\"488.1\" y2=\"244.2\" stroke=\"#009E73\" stroke-width=\"1.8\"/><polygon points=\"480,250 491,248.2 485.2,240.1\" fill=\"#009E73\" stroke=\"#009E73\"/><line x1=\"695\" y1=\"182\" x2=\"519.1\" y2=\"263.8\" stroke=\"#009E73\" stroke-width=\"1.8\"/><polygon points=\"510,268 521.2,268.3 517,259.3\" fill=\"#009E73\" stroke=\"#009E73\"/><text x=\"20\" y=\"225\" text-anchor=\"start\" font-size=\"12\">interfaces seulement</text></g></svg>" },
+            caption: { en: "Corrected graph: no cycle, and every arrow goes to a smaller I. shop-api is stable and abstract: D = |1 + 0 - 1| = 0. persistence is now unstable and concrete: D = 0.",
+              fr: "Graphe corrigé : aucun cycle, et chaque flèche va vers un I plus petit. shop-api est stable et abstrait : D = |1 + 0 - 1| = 0. persistence devient instable et concret : D = 0." }
+          },
+          {
+            t: "p",
+            text: { en: "<i><b>Source:</b> Chapitre 2, slides 49 and 51 (ADP, morning-after syndrome, the two solutions), 52 (SDP), 53 (SAP), 57 (zone of pain); Résumé_DS.pdf, pages 22 and 26 (exercise 7, same kind of cycle).</i>",
+              fr: "<i><b>Source :</b> Chapitre 2, diapositives 49 et 51 (ADP, syndrome du lendemain matin, les deux solutions), 52 (SDP), 53 (SAP), 57 (zone de douleur) ; Résumé_DS.pdf, pages 22 et 26 (exercice 7, même type de cycle).</i>" }
+          }
+        ]
+      }
+    },
+    {
+      t: "exercise",
+      title: { en: "TP2, Part 2 (2.3): diagnosis REP, CCP, CRP and synthesis", fr: "TP2, partie 2 (2.3) : diagnostic REP, CCP, CRP et synthèse" },
+      source: "TP2_SOLID_Cohesion_Couplage.pdf · INSAT, Chapitre 2",
+      official: false,
+      statement: { en: "<p><b>2.3 Diagnosis REP, CCP, CRP (cohesion)</b></p><p>For each scenario, identify the principle involved, the current cost and the proposed reorganisation.</p>",
+        fr: "<p><b>2.3 Diagnostic REP, CCP, CRP (Cohésion)</b></p><p>Pour chaque scénario, identifiez le principe en jeu, le coût actuel et la réorganisation proposée.</p>" },
+      blocks: [
+        {
+          t: "table",
+          head: [
+            { en: "Scenario", fr: "Scénario" },
+            { en: "Principle", fr: "Principe" },
+            { en: "Current cost", fr: "Coût actuel" },
+            { en: "Reorganisation", fr: "Réorganisation" }
+          ],
+          rows: [
+            [
+              { en: "<b>A.</b> A new tax law requires modifying TaxCalculator (billing), InvoicePrinter (ui) and AccountingExport (exports).",
+                fr: "<b>A.</b> Une nouvelle loi fiscale impose de modifier TaxCalculator (billing), InvoicePrinter (ui) et AccountingExport (exports)." },
+              "",
+              "",
+              ""
+            ],
+            [
+              { en: "<b>B.</b> The application \"Calculatrice Mobile\" imports the package core only for MoneyUtils, whereas core also contains the SQL drivers.",
+                fr: "<b>B.</b> L'application « Calculatrice Mobile » importe le package core uniquement pour MoneyUtils, alors que core embarque aussi les drivers SQL." },
+              "",
+              "",
+              ""
+            ],
+            [
+              { en: "<b>C.</b> orders is used by the mobile team without a version number. You change the calculation of the discount.",
+                fr: "<b>C.</b> orders est utilisé par l'équipe mobile sans numéro de version. Vous changez le calcul de la remise." },
+              "",
+              "",
+              ""
+            ]
+          ]
+        },
+        {
+          t: "p",
+          text: { en: "Synthesis question: for a start-up at the MVP stage, which principle should be favoured, and towards what should we refactor at maturity? What tension do the three principles create between them?",
+            fr: "Question de synthèse : pour une startup au stade MVP, quel principe faut-il favoriser, et vers quoi refactoriser à maturité ? Quelle tension les trois principes créent-ils entre eux ?" }
+        }
+      ],
+      solution: {
+        blocks: [
+          {
+            t: "table",
+            head: [
+              { en: "Scenario", fr: "Scénario" },
+              { en: "Principle", fr: "Principe" },
+              { en: "Current cost", fr: "Coût actuel" },
+              { en: "Reorganisation", fr: "Réorganisation" }
+            ],
+            rows: [
+              [
+                "A",
+                { en: "<b>CCP</b> (classes that change together stay together)", fr: "<b>CCP</b> (les classes qui changent ensemble restent ensemble)" },
+                { en: "One law = 3 packages modified, retested and redeployed, by several teams; risk of forgetting one",
+                  fr: "Une loi = 3 packages modifiés, retestés et redéployés, par plusieurs équipes ; risque d'en oublier un" },
+                { en: "Group TaxCalculator, InvoicePrinter (legal text) and AccountingExport in one package, for example tax-billing; ui keeps only the display",
+                  fr: "Regrouper TaxCalculator, InvoicePrinter (mentions légales) et AccountingExport dans un package, par exemple facturation-fiscale ; ui ne garde que l'affichage" }
+              ],
+              [
+                "B",
+                { en: "<b>CRP</b> (do not depend on what you do not use)", fr: "<b>CRP</b> (ne pas dépendre de ce qu'on n'utilise pas)" },
+                { en: "Bigger mobile application, SQL drivers and their security flaws embedded, new release each time a driver changes",
+                  fr: "Application mobile plus lourde, drivers SQL et leurs failles embarqués, nouvelle version à chaque changement de driver" },
+                { en: "Split core: money-utils (light, no dependency) and persistence-sql",
+                  fr: "Découper core : money-utils (léger, sans dépendance) et persistence-sql" }
+              ],
+              [
+                "C",
+                { en: "<b>REP</b> (what is reused is what is released)", fr: "<b>REP</b> (ce qui est réutilisé est ce qui est livré)" },
+                { en: "The mobile team silently receives other totals; it must retest without warning and cannot stay on the old version",
+                  fr: "L'équipe mobile reçoit silencieusement d'autres totaux ; elle doit retester sans préavis et ne peut pas rester sur l'ancienne version" },
+                { en: "Publish orders with a version number (SemVer) and a change log: the mobile stays in 1.x, the new discount is 2.0.0 because the behaviour changes",
+                  fr: "Publier orders avec un numéro de version (SemVer) et un journal des changements : le mobile reste en 1.x, la nouvelle remise sort en 2.0.0 car le comportement change" }
+              ]
+            ]
+          },
+          {
+            t: "p",
+            text: { en: "<b>Synthesis.</b> At the MVP stage, favour <b>CCP</b>: few packages, the classes that change together in the same place, quick changes; nobody reuses the code yet, so versioning 20 micro-packages would only slow the team down. At maturity, when other teams reuse the code, refactor towards <b>REP and CRP</b>: smaller, versioned packages with few useless dependencies.<br><b>Tension.</b> REP and CCP are inclusive: they make packages bigger. CRP is exclusive: it makes them smaller. We cannot satisfy the three fully: CCP + REP without CRP gives too many useless releases for the clients; CRP + REP without CCP gives a change that touches many packages; CCP + CRP without REP gives code that is hard to reuse. The architect moves the cursor with the maturity of the project.",
+              fr: "<b>Synthèse.</b> Au stade MVP, favoriser le <b>CCP</b> : peu de packages, les classes qui changent ensemble au même endroit, des évolutions rapides ; personne ne réutilise encore le code, donc versionner 20 micro-packages ne ferait que ralentir l'équipe. À maturité, quand d'autres équipes réutilisent le code, refactoriser vers <b>REP et CRP</b> : des packages plus petits, versionnés, avec peu de dépendances inutiles.<br><b>Tension.</b> REP et CCP sont inclusifs : ils font grossir les packages. CRP est exclusif : il les réduit. On ne peut pas satisfaire pleinement les trois : CCP + REP sans CRP donne trop de livraisons inutiles pour les clients ; CRP + REP sans CCP donne une évolution qui touche beaucoup de packages ; CCP + CRP sans REP donne un code difficile à réutiliser. L'architecte déplace le curseur avec la maturité du projet." }
+          },
+          {
+            t: "p",
+            text: { en: "<i><b>Source:</b> Chapitre 2, slides 33 to 35 (REP), 36-37 (CCP and the tax-law scenario), 38-39 (CRP and the Calculatrice scenario), 40 to 44 (tension, strategy by maturity), 54; Résumé_DS.pdf, page 21.</i>",
+              fr: "<i><b>Source :</b> Chapitre 2, diapositives 33 à 35 (REP), 36-37 (CCP et le scénario de la loi fiscale), 38-39 (CRP et le scénario Calculatrice), 40 à 44 (tension, stratégie selon la maturité), 54 ; Résumé_DS.pdf, page 21.</i>" }
+          }
         ]
       }
     }

@@ -30,7 +30,7 @@
 
   /* ---------- p01 story ---------- */
   pg("p01", ["Finding one photograph in 100 million without a single keyword", "Retrouver une photo parmi 100 millions sans aucun mot-clé", "كيفاش تلقى تصويرة في وسط 100 مليون بلا حتّى كلمة مفتاحية"], [
-    { t: "hero", src: "assets/img/gen/indexation/m3_hero.webp", title: X(["Image Indexing and CBIR Architecture", "Indexation et architecture CBIR", "فهرسة الصور ومعمارية CBIR"]), text: X(["Compression solved storage. Now the real challenge is retrieval: turning pixels into compact signatures so search takes milliseconds.", "La compression a réglé le stockage. Le vrai défi est la recherche : transformer les pixels en signatures compactes pour répondre en quelques millisecondes.", "الضغط حلّ مشكل التخزين. توّا التحدّي الحقيقي هو البحث: نحوّلو البكسلات لبصمات رقمية صغيرة باش نلقاو الصور في أجزاء من الثانية."]) },
+    { t: "hero", src: "assets/img/schem/indexation/m3_hero.svg", title: X(["Image Indexing and CBIR Architecture", "Indexation et architecture CBIR", "فهرسة الصور ومعمارية CBIR"]), text: X(["Compression solved storage. Now the real challenge is retrieval: turning pixels into compact signatures so search takes milliseconds.", "La compression a réglé le stockage. Le vrai défi est la recherche : transformer les pixels en signatures compactes pour répondre en quelques millisecondes.", "الضغط حلّ مشكل التخزين. توّا التحدّي الحقيقي هو البحث: نحوّلو البكسلات لبصمات رقمية صغيرة باش نلقاو الصور في أجزاء من الثانية."]) },
     { t: "comic", panels: [
       { who: "youssef", say: X(["Dr. Karim, our Tunisian textile archive just digitized 50,000 traditional carpets. Nobody tagged them! How can a designer find similar geometric patterns?", "Dr. Karim, nos archives de tapis tunisiens ont numérisé 50 000 photos sans aucune étiquette ! Comment retrouver des motifs similaires ?", "دكتور كريم، أرشيف الزرابي التونسية فيه 50 ألف تصويرة بلا حتّى كلمة مفتاحية! كيفاش مصمّم يلقى زربية تشبهلها؟"]) },
       { who: "karim", say: X(["Manual tagging would take years, depend on language, and be subjective! One person writes 'Kairouan rug', another writes 'red wool rhombus'.", "L'annotation manuelle prendrait des années, dépend de la langue et reste subjective ! L'un écrit « tapis Kairouan », l'autre « losanges rouges ».", "الوسم اليدوي ياخو سنين، يتعلّق باللغة، وكل واحد يصفها على كيفو!"]) },
@@ -124,11 +124,87 @@
       { tf: true, q: ["Global description represents an image by a single fixed-size vector, making comparison fast and simple.", "La description globale représente l'image par un seul vecteur de taille fixe, rendant la comparaison simple et rapide.", "الوصف الشامل يمثّل الصورة بمتّجه واحد ثابت الحجم، مما يخلي المقارنة سريعة وساهلة."], e: ["No geometric keypoint matching is required.", "Aucune mise en correspondance géométrique n'est nécessaire.", "ما يستحقّش مطابقة هندسية للنقاط."] },
       { q: ["Reducing descriptor dimension to speed up large-scale search can use:", "Pour réduire la dimension des descripteurs et passer à l'échelle, on utilise :", "لتقليص أبعاد الواصفات وتسريع البحث نجمو نستعملو:"], o: [["PCA (ACP)", "L'ACP (PCA)", "تحليل المركّبات الرئيسية ACP"], ["RLE", "Le RLE", "الـ RLE"], ["Patchwork", "Patchwork", "الـ Patchwork"]], a: 0, w: [OK, ["RLE is lossless compression.", "RLE est de la compression.", "هذاك ضغط."], ["Patchwork is watermarking.", "Patchwork est du tatouage.", "هذاك علامة مائية."]], e: ["PCA projects high-dimensional descriptors onto the most informative axes.", "L'ACP projette dans un sous-espace compact.", "الـ ACP ينقّص الأبعاد ويحتفظ بالمعلومة المهمّة."] },
       { q: ["Which visual cue is invariant to object position and orientation by nature?", "Quel indice visuel est naturellement invariant à la position et à l'orientation ?", "أما مؤشر بصري ثابت بطبيعتو ضدّ تغيّر المكان والاتجاه؟"], o: [["Color histogram", "L'histogramme de couleur", "هيستوغرام اللون"], ["Region spatial coordinates", "Les coordonnées spatiales des régions", "إحداثيات المناطق"], ["Pixel-by-pixel difference", "La différence pixel à pixel", "الفرق بكسل ببكسل"]], a: 0, w: [OK, ["Coordinates change under translation/rotation.", "Les coordonnées changent.", "الإحداثيات تتبدّل."], ["Pixel-by-pixel breaks immediately on 1-pixel shift.", "Casse au moindre décalage.", "تفسد مع أقل إزاحة."]], e: ["Counting pixel colors ignores where pixels sit.", "Compter les couleurs ignore la position des pixels.", "عدّ الألوان ما يهمّوش وين البكسل موجود."] }
-    ], true)
+    ], true),
+    { t: "h2", text: { en: "Flashcards", fr: "Cartes de révision", aeb: "بطاقات المراجعة" } },
+    {
+      t: "flash",
+      cards: [
+        {
+          id: "m3f1",
+          q: { en: "What is the semantic gap?", fr: "Qu'est-ce que le fossé sémantique ?" },
+          a: { en: "The distance between what the computer measures (colours, edges) and what a person understands. A red apple and a red car can have the same histogram.",
+            fr: "L'écart entre ce que mesure l'ordinateur (couleurs, contours) et ce que comprend une personne. Une pomme rouge et une voiture rouge peuvent avoir le même histogramme." }
+        },
+        {
+          id: "m3f2",
+          q: { en: "How is the semantic gap reduced?", fr: "Comment réduit-on le fossé sémantique ?" },
+          a: { en: "Richer descriptors, deep learning (CNN), relevance feedback from the user.",
+            fr: "Descripteurs plus riches, apprentissage profond (CNN), retour de pertinence de l'utilisateur." }
+        },
+        {
+          id: "m3f3",
+          q: { en: "What does the scalability challenge mean?", fr: "Que veut dire le défi du passage à l'échelle ?" },
+          a: { en: "Searching millions of large vectors without comparing with all of them.",
+            fr: "Chercher parmi des millions de grands vecteurs sans se comparer à tous." }
+        },
+        {
+          id: "m3f4",
+          q: { en: "Three remedies for scalability?", fr: "Trois remèdes pour le passage à l'échelle ?" },
+          a: { en: "Reduce the dimension (PCA), use an index (Kd-tree, R-tree), group beforehand (k-means).",
+            fr: "Réduire la dimension (ACP), utiliser un index (Kd-tree, R-tree), regrouper à l'avance (k-means)." }
+        },
+        {
+          id: "m3f5",
+          q: { en: "Weak points of textual indexing?", fr: "Points faibles de l'indexation textuelle ?" },
+          a: { en: "Subjective, ambiguous, tied to a language, and long to do by hand.",
+            fr: "Subjective, ambiguë, liée à une langue, et longue à faire à la main." }
+        },
+        {
+          id: "m3f6",
+          q: { en: "Strong and weak points of visual indexing?", fr: "Point fort et point faible de l'indexation visuelle ?" },
+          a: { en: "Automatic and independent of language, but there is the semantic gap.",
+            fr: "Automatique et indépendante de la langue, mais il y a le fossé sémantique." }
+        },
+        {
+          id: "m3f7",
+          q: { en: "What are the two phases of a CBIR system?", fr: "Quelles sont les deux phases d'un système CBIR ?" },
+          a: { en: "Offline: compute and store the signature of each image. Online: compute that of the query, compare, sort.",
+            fr: "Hors ligne : calculer et stocker la signature de chaque image. En ligne : calculer celle de la requête, comparer, trier." }
+        },
+        {
+          id: "m3f8",
+          q: { en: "Which three choices define a CBIR system?", fr: "Quels trois choix définissent un système CBIR ?" },
+          a: { en: "The representation space, the extraction function, the similarity measure.",
+            fr: "L'espace de représentation, la fonction d'extraction, la mesure de similarité." }
+        },
+        {
+          id: "m3f9",
+          q: { en: "Global or local description?", fr: "Description globale ou locale ?" },
+          a: { en: "Global: one vector per image, fast, sensitive to the background. Local: a set of vectors, robust to occlusion, slower to compare.",
+            fr: "Globale : un vecteur par image, rapide, sensible au fond. Locale : un ensemble de vecteurs, robuste à l'occultation, plus lente à comparer." }
+        },
+        {
+          id: "m3f10",
+          q: { en: "What is query by example?", fr: "Qu'est-ce que la requête par l'exemple ?" },
+          a: { en: "The user gives an image and the system returns those that look like it.",
+            fr: "L'utilisateur donne une image et le système renvoie celles qui lui ressemblent." }
+        }
+      ]
+    }
   ]);
 
   /* ---------- p06 exam Chaieb Jan 2017 Ex 1 ---------- */
   pg("p06", ["Practice exam (Indexation, F. Chaieb, 2017), from the archive — Exercise 1 (CBIR, queries, descriptor properties & metrics)", "Examen d'entraînement (Indexation, F. Chaieb, 2017), tiré des archives — Exercice 1 (CBIR, requêtes, propriétés et métriques)", "امتحان للتمرّن (Indexation، F. Chaieb، 2017) من الأرشيف — التمرين 1 (CBIR والخصائص)"], [
+    {
+      t: "callout",
+      kind: "warning",
+      title: { en: "Archive practice, another teacher, no correction",
+        fr: "Entraînement d'archive, autre enseignant, sans corrigé",
+        aeb: "تمرين من الأرشيف، أستاذ آخر، بلا إصلاح" },
+      text: { en: "This exam (F. Chaieb, 03/01/2017) belongs to an older, separate Indexation course: use it as practice, not as a model of your exam. No marks are printed and there is no official correction: the answers are proposed. The paper of the resit session of the same teacher (04/02/2017), also in the archive, repeats these questions, except 1.",
+        fr: "Cet examen (F. Chaieb, 03/01/2017) appartient à un ancien cours d'Indexation séparé : à utiliser comme entraînement, pas comme modèle de votre examen. Aucun barème n'est imprimé et il n'y a pas de corrigé officiel : les réponses sont proposées. Le sujet de la session de contrôle du même enseignant (04/02/2017), aussi dans les archives, reprend ces questions, sauf la 1.",
+        aeb: "الامتحان هذا (<bdi dir=\"ltr\">F. Chaieb</bdi>، 03/01/2017) متاع مادة <bdi dir=\"ltr\">Indexation</bdi> قديمة ومفصولة: اخدم بيه للتمرين، موش كنموذج لامتحانك. ما فيهش الأعداد وما فمّاش إصلاح رسمي: الأجوبة مقترحة. وفي الأرشيف فمّا زادة امتحان التدارك متاع نفس الأستاذ (04/02/2017) يعاود نفس الأسئلة ما عدا السؤال 1." }
+    },
     EXR({
       title: ["Practice exam (Indexation, F. Chaieb, 2017), from the archive - Exercise 1", "Examen d'entraînement (Indexation, F. Chaieb, 2017), tiré des archives - Exercice 1", "امتحان للتمرّن (Indexation، F. Chaieb، 2017) من الأرشيف - التمرين 1"],
       source: "Examen Indexation · F. Chaieb · 03/01/2017 (Session Principale) · Exercice 1 · Practice exam from the archive (separate 2016-2017 Indexation module, not the current Miled course)",
@@ -157,7 +233,91 @@
           ["3. Architecture: Offline phase (Image DB -> Feature extraction f -> Feature DB + multidimensional index) + Online phase (Query image -> Feature extraction f -> Similarity matching d(X_i, X_0) -> Ranking & display -> optional Relevance Feedback).", "3. Architecture : Phase hors ligne (Base -> Extraction f -> Base de signatures + index) et Phase en ligne (Requête -> Extraction f -> Similarité d(X_i, X_0) -> Tri -> Affichage + retour de pertinence).", "3. المعمارية: مرحلة خارج الخطّ (فهرسة القاعدة) + مرحلة على الخطّ (استعلام ومقارنة وترتيب + تغذية راجعة)."],
           ["4. Query types: Conceptual (keywords/text), Symbolic (sketch/drawing), and Query by Example (reference image/video).", "4. Types de requêtes : Conceptuelle (mots-clés), Symbolique (croquis), Par l'exemple (image requête).", "4. الاستعلامات: مفاهيمي (كلمات)، رمزي (رسم)، وبالمثال (تصويرة)."],
           ["5. Evaluation metrics: Precision P = relevant retrieved / total retrieved; Recall R = relevant retrieved / total relevant in DB; Precision-Recall curve; Mean Average Precision (mAP) and F-measure.", "5. Métriques : Précision (pertinents retrouvés / retrouvés), Rappel (pertinents retrouvés / pertinents totaux), courbe Précision-Rappel, Précision Moyenne (mAP) et F-mesure.", "5. مقاييس التقييم: الدقّة P، الاستدعاء R، منحنى الدقّة والاستدعاء، ومتوسّط الدقّة mAP."]
-        ])
+        ]),
+        {
+          t: "svg",
+          svg: { en: "<svg viewBox=\"0 0 780 300\" width=\"780\" xmlns=\"http://www.w3.org/2000/svg\"><g font-size=\"14\" fill=\"currentColor\"><text x=\"10\" y=\"22\" text-anchor=\"start\" font-weight=\"700\">Offline: indexing, done once</text><path d=\"M10,48 a65,8 0 0 1 130,0 v46 a65,8 0 0 1 -130,0 z M10,48 a65,8 0 0 0 130,0\" fill=\"#56B4E922\" stroke=\"#56B4E9\" stroke-width=\"1.6\"/><text x=\"75\" y=\"80\" text-anchor=\"middle\">Image base</text><line x1=\"140\" y1=\"71\" x2=\"190\" y2=\"71\" stroke=\"#7a869a\" stroke-width=\"1.8\"/><polygon points=\"200,71 190,66 190,76\" fill=\"#7a869a\" stroke=\"#7a869a\"/><rect x=\"200\" y=\"45\" width=\"170\" height=\"52\" rx=\"8\" fill=\"#2F669022\" stroke=\"#2F6690\" stroke-width=\"1.6\"/><text x=\"285\" y=\"67\" text-anchor=\"middle\" font-weight=\"700\" font-size=\"12\">Extraction f</text><text x=\"285\" y=\"85\" text-anchor=\"middle\" font-size=\"12\">colour, texture, shape</text><line x1=\"370\" y1=\"71\" x2=\"420\" y2=\"71\" stroke=\"#7a869a\" stroke-width=\"1.8\"/><polygon points=\"430,71 420,66 420,76\" fill=\"#7a869a\" stroke=\"#7a869a\"/><path d=\"M430,48 a85,8 0 0 1 170,0 v46 a85,8 0 0 1 -170,0 z M430,48 a85,8 0 0 0 170,0\" fill=\"#56B4E922\" stroke=\"#56B4E9\" stroke-width=\"1.6\"/><text x=\"515\" y=\"72\" text-anchor=\"middle\">Signatures Xi</text><text x=\"515\" y=\"88\" text-anchor=\"middle\">+ index</text><line x1=\"10\" y1=\"128\" x2=\"770\" y2=\"128\" stroke=\"#7a869a\" stroke-dasharray=\"6 4\"/><text x=\"10\" y=\"154\" text-anchor=\"start\" font-weight=\"700\">Online: search, for each query</text><rect x=\"10\" y=\"172\" width=\"130\" height=\"52\" rx=\"8\" fill=\"#E69F0022\" stroke=\"#E69F00\" stroke-width=\"1.6\"/><text x=\"75\" y=\"203\" text-anchor=\"middle\">Query image I0</text><line x1=\"140\" y1=\"198\" x2=\"190\" y2=\"198\" stroke=\"#7a869a\" stroke-width=\"1.8\"/><polygon points=\"200,198 190,193 190,203\" fill=\"#7a869a\" stroke=\"#7a869a\"/><rect x=\"200\" y=\"172\" width=\"170\" height=\"52\" rx=\"8\" fill=\"#2F669022\" stroke=\"#2F6690\" stroke-width=\"1.6\"/><text x=\"285\" y=\"194\" text-anchor=\"middle\" font-weight=\"700\" font-size=\"12\">Same extraction f</text><text x=\"285\" y=\"212\" text-anchor=\"middle\" font-size=\"12\">X0 = f(I0)</text><line x1=\"370\" y1=\"198\" x2=\"420\" y2=\"198\" stroke=\"#7a869a\" stroke-width=\"1.8\"/><polygon points=\"430,198 420,193 420,203\" fill=\"#7a869a\" stroke=\"#7a869a\"/><rect x=\"430\" y=\"172\" width=\"170\" height=\"52\" rx=\"8\" fill=\"#009E7322\" stroke=\"#009E73\" stroke-width=\"1.6\"/><text x=\"515\" y=\"194\" text-anchor=\"middle\" font-weight=\"700\" font-size=\"12\">Comparison</text><text x=\"515\" y=\"212\" text-anchor=\"middle\" font-size=\"12\">d(Xi, X0)</text><line x1=\"515\" y1=\"102\" x2=\"515\" y2=\"162\" stroke=\"#7a869a\" stroke-width=\"1.8\"/><polygon points=\"515,172 520,162 510,162\" fill=\"#7a869a\" stroke=\"#7a869a\"/><line x1=\"600\" y1=\"198\" x2=\"630\" y2=\"198\" stroke=\"#7a869a\" stroke-width=\"1.8\"/><polygon points=\"640,198 630,193 630,203\" fill=\"#7a869a\" stroke=\"#7a869a\"/><rect x=\"640\" y=\"172\" width=\"130\" height=\"52\" rx=\"8\" fill=\"#E69F0022\" stroke=\"#E69F00\" stroke-width=\"1.6\"/><text x=\"705\" y=\"194\" text-anchor=\"middle\" font-weight=\"700\" font-size=\"12\">Sorted results</text><text x=\"705\" y=\"212\" text-anchor=\"middle\" font-size=\"12\">interface</text><path d=\"M705,224 V268 H75 V230\" fill=\"none\" stroke=\"#D55E00\" stroke-width=\"1.8\" stroke-dasharray=\"6 4\"/><polygon points=\"75,226 70,237 80,237\" fill=\"#D55E00\"/><text x=\"390\" y=\"288\" text-anchor=\"middle\" font-size=\"12\" fill=\"#D55E00\">Relevance feedback: the user marks good and bad answers, the query is refined</text></g></svg>",
+            fr: "<svg viewBox=\"0 0 780 300\" width=\"780\" xmlns=\"http://www.w3.org/2000/svg\"><g font-size=\"14\" fill=\"currentColor\"><text x=\"10\" y=\"22\" text-anchor=\"start\" font-weight=\"700\">Hors ligne : indexation, une seule fois</text><path d=\"M10,48 a65,8 0 0 1 130,0 v46 a65,8 0 0 1 -130,0 z M10,48 a65,8 0 0 0 130,0\" fill=\"#56B4E922\" stroke=\"#56B4E9\" stroke-width=\"1.6\"/><text x=\"75\" y=\"80\" text-anchor=\"middle\">Base d'images</text><line x1=\"140\" y1=\"71\" x2=\"190\" y2=\"71\" stroke=\"#7a869a\" stroke-width=\"1.8\"/><polygon points=\"200,71 190,66 190,76\" fill=\"#7a869a\" stroke=\"#7a869a\"/><rect x=\"200\" y=\"45\" width=\"170\" height=\"52\" rx=\"8\" fill=\"#2F669022\" stroke=\"#2F6690\" stroke-width=\"1.6\"/><text x=\"285\" y=\"67\" text-anchor=\"middle\" font-weight=\"700\" font-size=\"12\">Extraction f</text><text x=\"285\" y=\"85\" text-anchor=\"middle\" font-size=\"12\">couleur, texture, forme</text><line x1=\"370\" y1=\"71\" x2=\"420\" y2=\"71\" stroke=\"#7a869a\" stroke-width=\"1.8\"/><polygon points=\"430,71 420,66 420,76\" fill=\"#7a869a\" stroke=\"#7a869a\"/><path d=\"M430,48 a85,8 0 0 1 170,0 v46 a85,8 0 0 1 -170,0 z M430,48 a85,8 0 0 0 170,0\" fill=\"#56B4E922\" stroke=\"#56B4E9\" stroke-width=\"1.6\"/><text x=\"515\" y=\"72\" text-anchor=\"middle\">Signatures Xi</text><text x=\"515\" y=\"88\" text-anchor=\"middle\">+ index</text><line x1=\"10\" y1=\"128\" x2=\"770\" y2=\"128\" stroke=\"#7a869a\" stroke-dasharray=\"6 4\"/><text x=\"10\" y=\"154\" text-anchor=\"start\" font-weight=\"700\">En ligne : recherche, à chaque requête</text><rect x=\"10\" y=\"172\" width=\"130\" height=\"52\" rx=\"8\" fill=\"#E69F0022\" stroke=\"#E69F00\" stroke-width=\"1.6\"/><text x=\"75\" y=\"203\" text-anchor=\"middle\">Image requête I0</text><line x1=\"140\" y1=\"198\" x2=\"190\" y2=\"198\" stroke=\"#7a869a\" stroke-width=\"1.8\"/><polygon points=\"200,198 190,193 190,203\" fill=\"#7a869a\" stroke=\"#7a869a\"/><rect x=\"200\" y=\"172\" width=\"170\" height=\"52\" rx=\"8\" fill=\"#2F669022\" stroke=\"#2F6690\" stroke-width=\"1.6\"/><text x=\"285\" y=\"194\" text-anchor=\"middle\" font-weight=\"700\" font-size=\"12\">Même extraction f</text><text x=\"285\" y=\"212\" text-anchor=\"middle\" font-size=\"12\">X0 = f(I0)</text><line x1=\"370\" y1=\"198\" x2=\"420\" y2=\"198\" stroke=\"#7a869a\" stroke-width=\"1.8\"/><polygon points=\"430,198 420,193 420,203\" fill=\"#7a869a\" stroke=\"#7a869a\"/><rect x=\"430\" y=\"172\" width=\"170\" height=\"52\" rx=\"8\" fill=\"#009E7322\" stroke=\"#009E73\" stroke-width=\"1.6\"/><text x=\"515\" y=\"194\" text-anchor=\"middle\" font-weight=\"700\" font-size=\"12\">Comparaison</text><text x=\"515\" y=\"212\" text-anchor=\"middle\" font-size=\"12\">d(Xi, X0)</text><line x1=\"515\" y1=\"102\" x2=\"515\" y2=\"162\" stroke=\"#7a869a\" stroke-width=\"1.8\"/><polygon points=\"515,172 520,162 510,162\" fill=\"#7a869a\" stroke=\"#7a869a\"/><line x1=\"600\" y1=\"198\" x2=\"630\" y2=\"198\" stroke=\"#7a869a\" stroke-width=\"1.8\"/><polygon points=\"640,198 630,193 630,203\" fill=\"#7a869a\" stroke=\"#7a869a\"/><rect x=\"640\" y=\"172\" width=\"130\" height=\"52\" rx=\"8\" fill=\"#E69F0022\" stroke=\"#E69F00\" stroke-width=\"1.6\"/><text x=\"705\" y=\"194\" text-anchor=\"middle\" font-weight=\"700\" font-size=\"12\">Résultats triés</text><text x=\"705\" y=\"212\" text-anchor=\"middle\" font-size=\"12\">interface</text><path d=\"M705,224 V268 H75 V230\" fill=\"none\" stroke=\"#D55E00\" stroke-width=\"1.8\" stroke-dasharray=\"6 4\"/><polygon points=\"75,226 70,237 80,237\" fill=\"#D55E00\"/><text x=\"390\" y=\"288\" text-anchor=\"middle\" font-size=\"12\" fill=\"#D55E00\">Retour de pertinence : l'utilisateur marque bonnes et mauvaises réponses, la requête est affinée</text></g></svg>" },
+          caption: { en: "Question 3: architecture of a CBIR system, with its two phases.", fr: "Question 3 : architecture d'un système CBIR, avec ses deux phases." }
+        },
+        {
+          t: "table",
+          head: [{ en: "Component", fr: "Composante" }, { en: "Role", fr: "Rôle" }],
+          rows: [
+            [
+              { en: "Feature extraction", fr: "Extraction de primitives" },
+              { en: "turns an image into a numerical signature; the same function for the base and for the query",
+                fr: "transforme une image en signature numérique ; la même fonction pour la base et la requête" }
+            ],
+            [
+              { en: "Signature base and index", fr: "Base de signatures et index" },
+              { en: "stores the signatures and organises them, so that a query is not compared with everything",
+                fr: "stocke les signatures et les organise, pour ne pas comparer la requête à tout" }
+            ],
+            [
+              { en: "Comparison", fr: "Comparaison" },
+              { en: "distance or similarity between X0 and each Xi, then sorting", fr: "distance ou similarité entre X0 et chaque Xi, puis tri" }
+            ],
+            [
+              { en: "Interface and feedback", fr: "Interface et retour" },
+              { en: "shows the best images and collects the judgement of the user", fr: "affiche les meilleures images et recueille le jugement de l'utilisateur" }
+            ]
+          ]
+        },
+        {
+          t: "p",
+          text: { en: "<b>5, small example.</b> The base has 10 relevant images. The system returns 8 images, 6 of them relevant. Precision = 6/8 = 75 %, recall = 6/10 = 60 %.",
+            fr: "<b>5, petit exemple.</b> La base contient 10 images pertinentes. Le système renvoie 8 images, dont 6 pertinentes. Précision = 6/8 = 75 %, rappel = 6/10 = 60 %." }
+        },
+        {
+          t: "table",
+          head: [
+            { en: "Question", fr: "Question" },
+            { en: "Why this is right, and where the course says it", fr: "Pourquoi c'est juste, et où le cours le dit" }
+          ],
+          rows: [
+            [
+              "1",
+              { en: "The course describes shape by region (surface) or by contour (perimeter, circularity): Chap3-1 - Description globale, slides 49 to 51. The definition \"a set of numbers produced to describe a shape\" is given in the internet source.",
+                fr: "Le cours décrit la forme par la région (surface) ou par le contour (périmètre, circularité) : Chap3-1 - Description globale, slides 49 à 51. La définition « ensemble de nombres produits pour décrire une forme » est dans la source Internet." }
+            ],
+            [
+              "2 b, c",
+              { en: "Invariance to translation, rotation, scale and illumination: Chap2 - Descripteurs visuels, slide 16.",
+                fr: "Invariance à la translation, la rotation, l'échelle et l'illumination : Chap2 - Descripteurs visuels, slide 16." }
+            ],
+            [
+              "2 d, e, f",
+              { en: "The slides ask for a descriptor that is invariant, discriminant and compact (Chap3-2 - Description locale, slide 28). Completeness (represent the content as fully as possible) and resistance to noise, which is what we call stability here, come from the internet source.",
+                fr: "Les slides demandent un descripteur invariant, discriminant et compact (Chap3-2 - Description locale, slide 28). La complétude (représenter le contenu aussi complètement que possible) et la résistance au bruit, que nous appelons ici stabilité, viennent de la source Internet." }
+            ],
+            [
+              "2 a",
+              { en: "Not in the current slides. The answer follows from the text of Exercise 2 of the same exam, which links it to the reparametrisation of the contour.",
+                fr: "Absent des slides actuelles. La réponse découle de l'énoncé de l'exercice 2 du même examen, qui la relie au reparamétrage du contour." }
+            ],
+            [
+              "3",
+              { en: "Chap1 - Intro, slide 36; Chap2 - Descripteurs visuels, slides 6, 8, 9 and 11.",
+                fr: "Chap1 - Intro, slide 36 ; Chap2 - Descripteurs visuels, slides 6, 8, 9 et 11." }
+            ],
+            [
+              "4",
+              { en: "Conceptual, symbolic, by example: Chap1 - Intro, slide 23.",
+                fr: "Conceptuelle, symbolique, instancielle (par l'exemple) : Chap1 - Intro, slide 23." }
+            ],
+            [
+              "5",
+              { en: "Recall, precision and their curve: Part2-Chap4 - Evaluation, slides 11, 13 and 17. Mean average precision and F-measure are not in the slides: mention them only as a supplement.",
+                fr: "Rappel, précision et leur courbe : Part2-Chap4 - Evaluation, slides 11, 13 et 17. La précision moyenne (mAP) et la F-mesure ne sont pas dans les slides : ne les citer qu'en complément." }
+            ]
+          ]
+        },
+        {
+          t: "p",
+          text: { en: "<i><b>Source:</b> the slides above. Internet source for 1, 2d and 2f: Yang, Kpalma, Ronsin, A Survey of Shape Feature Extraction Techniques, hal.science/hal-00446037.</i>",
+            fr: "<i><b>Source :</b> les slides ci-dessus. Source Internet pour 1, 2d et 2f : Yang, Kpalma, Ronsin, A Survey of Shape Feature Extraction Techniques, hal.science/hal-00446037.</i>" }
+        }
       ]
     })
   ]);

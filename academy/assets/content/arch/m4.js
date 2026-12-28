@@ -28,11 +28,84 @@
     }) };
   };
   var OK = ["Correct.", "Correct.", "صحيح."];
-  var pg = function (id, sub, blocks) { SHContent.page("arch.m4." + id, { subtitle: X(sub), blocks: blocks }); };
+  /* narrated video kit start */
+  /* ---------- narrated video: drawing kit (viewBox 0 0 800 450) ---------- */
+  var VK = (function () {
+    var K = { ink: "#1B2430", soft: "#8794A5", line: "#C9D3DF", b: "#0072B2", o: "#B87800", g: "#00805F", v: "#C44F00", p: "#A3487C", lb: "#CFE3F1", lo: "#FBE6BE", lg: "#CDE9E0", lv: "#F5D9C8", lp: "#F0DAE6", w: "#FFFFFF" };
+    K.T = function (x, y, s, c, z, a) { return '<text x="' + x + '" y="' + y + '" font-family="Segoe UI, Arial, sans-serif" font-size="' + (z || 20) + '" font-weight="600" fill="' + (c || K.ink) + '" text-anchor="' + (a || "middle") + '"' + (!a && /[\u0600-\u06FF]/.test(s) ? ' direction="rtl"' : "") + '>' + s + "</text>"; };
+    K.R = function (x, y, w, h, f, st, r, sw) { return '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="' + (r == null ? 8 : r) + '" fill="' + f + '"' + (st ? ' stroke="' + st + '" stroke-width="' + (sw || 2.5) + '"' : "") + "/>"; };
+    K.C = function (x, y, r, f, st, sw) { return '<circle cx="' + x + '" cy="' + y + '" r="' + r + '" fill="' + f + '"' + (st ? ' stroke="' + st + '" stroke-width="' + (sw || 2.5) + '"' : "") + "/>"; };
+    K.L = function (d, c, w, dash, cl) { return '<path d="' + d + '" fill="none" stroke="' + c + '" stroke-width="' + (w || 3) + '" stroke-linecap="round" stroke-linejoin="round"' + (dash ? ' stroke-dasharray="' + dash + '"' : "") + (cl ? ' class="' + cl + '"' : "") + "/>"; };
+    K.A = function (x1, y1, x2, y2, c, w, cl) {
+      var a = Math.atan2(y2 - y1, x2 - x1), f = function (r, d) { return (x2 - r * Math.cos(a + d)).toFixed(1) + " " + (y2 - r * Math.sin(a + d)).toFixed(1); };
+      return K.L("M" + x1 + " " + y1 + "L" + f(10, 0), c, w, null, cl) + '<polygon points="' + x2 + " " + y2 + " " + f(16, 0.42) + " " + f(16, -0.42) + '" fill="' + c + '"/>';
+    };
+    K.B = function (x, y, w, h, s, f, st, z, c) { return K.R(x, y, w, h, f, st) + K.T(x + w / 2, y + h / 2 + (z || 20) * 0.35, s, c, z); };
+    /* travels along a path for ever */
+    K.M = function (path, c, dur, r, begin) { return '<circle r="' + (r || 8) + '" fill="' + c + '" stroke="#FFFFFF" stroke-width="2"><animateMotion dur="' + (dur || 2.5) + 's" begin="-' + (begin || 0) + 's" repeatCount="indefinite" path="' + path + '"/></circle>'; };
+    /* a new object appears softly and stays (d: delay in seconds) */
+    K.N = function (s, d) { return "<g>" + '<animate attributeName="opacity" values="0.35;0.35;1" keyTimes="0;' + (d ? (d / (d + 0.8)).toFixed(3) : 0) + ';1" dur="' + ((d || 0) + 0.8) + 's" fill="freeze"/>' + s + "</g>"; };
+    /* slides from (dx, dy) to its place */
+    K.S = function (s, dx, dy, dur) { return '<g><animateTransform attributeName="transform" type="translate" from="' + dx + " " + dy + '" to="0 0" dur="' + (dur || 1.6) + 's" fill="freeze"/>' + s + "</g>"; };
+    K.G = function (s, o) { return '<g opacity="' + (o || 0.25) + '">' + s + "</g>"; };
+    K.H = function (x, y, w, h, c) { return '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="10" fill="none" stroke="' + c + '" stroke-width="4"><animate attributeName="stroke-width" values="3;8;3" dur="1.6s" repeatCount="indefinite"/></rect>'; };
+    K.X = function (x, y, s, c) { return K.L("M" + (x - s) + " " + (y - s) + "L" + (x + s) + " " + (y + s) + "M" + (x + s) + " " + (y - s) + "L" + (x - s) + " " + (y + s), c, 6); };
+    K.V = function (x, y, s, c) { return K.L("M" + (x - s) + " " + y + "L" + (x - s * 0.25) + " " + (y + s * 0.75) + "L" + (x + s) + " " + (y - s * 0.75), c, 6); };
+    /* title [en, fr, aeb]; draw(n, L): frame n from 1, L([en, fr, aeb]) picks the language; says: [[en, fr, aeb], ...] */
+    K.film = function (title, draw, says) {
+      var split = function (s) { return s.replace(/>([^<>]+)</g, function (m, t) { return ">" + t.replace(/[A-Za-z]{3,}/g, function (w) { return w.replace(/(..)(?=.)/g, "$1<tspan></tspan>"); }) + "<"; }); };
+      return { title: { en: title[0], fr: title[1], aeb: title[2] }, frames: says.map(function (y, k) {
+        var s = [0, 1, 2].map(function (i) { var o = '<svg viewBox="0 0 800 450" xmlns="http://www.w3.org/2000/svg"><desc>' + title[i].replace(/<[^>]+>/g, "") + '</desc><rect width="800" height="450" rx="14" fill="#F7F9FC"/>' + draw(k + 1, function (a) { return Array.isArray(a) ? a[i] : a; }) + "</svg>"; return i === 2 ? split(o) : o; });
+        return { svg: { en: s[0], fr: s[1], aeb: s[2] }, say: { en: y[0], fr: y[1], aeb: y[2] }, ms: Math.max(6500, y[1].length * 72) };
+      }) };
+    };
+    return K;
+  })();
+  /* narrated video kit end */
+  /* narrated video p03 start */
+  var VID_p03 = VK.film(["Event mesh: ten bridges or five connectors?", "Event mesh : dix ponts ou cinq connecteurs ?", "شبكة الأحداث: عشرة قناطر وإلا خمسة وصلات؟"], function (n, L) {
+    var K = VK, s = "", i, j, P = [[400, 62], [655, 175], [560, 372], [240, 372], [145, 175]], nm = ["JMS", "Kafka", "HTTP", "MQTT", "AMQP"], cx = 400, cy = 225;
+    var sub = [L(["bank", "banque", "البنك"]), L(["fraud, cloud", "fraude, cloud", "كشف الغش"]), L(["partners", "partenaires", "الشركاء"]), L(["sensors", "capteurs", "الحسّاسات"]), L(["broker", "courtier", "وسيط"])];
+    var toC = function (i, r) { var d = Math.hypot(P[i][0] - cx, P[i][1] - cy); return [cx + (P[i][0] - cx) * r / d, cy + (P[i][1] - cy) * r / d]; };
+    if (n === 1) for (i = 1; i < 3; i++) s += K.L("M400 62L" + P[i][0] + " " + P[i][1], K.soft, 3, "4 12") + K.T((400 + P[i][0]) / 2 + 22, (62 + P[i][1]) / 2, "?", K.v, 40);
+    if (n === 2) s += K.L("M400 62L655 175", K.v, 8) + K.M("M400 62L655 175", K.o, 2) + K.T(560, 92, "1", K.v, 30);
+    if (n === 3) for (i = 0; i < 5; i++) for (j = i + 1; j < 5; j++) s += K.N(K.L("M" + P[i][0] + " " + P[i][1] + "L" + P[j][0] + " " + P[j][1], K.v, 5), (i * 5 + j) * 0.1);
+    if (n >= 4) {
+      for (i = 0; i < 5; i++) { var e = toC(i, 92), l = K.L("M" + P[i][0] + " " + P[i][1] + "L" + e[0].toFixed(1) + " " + e[1].toFixed(1), n === 7 && i > 2 ? K.line : K.b, 6, null, null); s += n === 4 ? K.N(l, 0.4 + i * 0.4) : l; }
+      s += K.C(cx, cy, 92, n === 5 ? K.lo : K.lb, n === 5 ? K.o : K.b, n === 5 ? 7 : 4) + K.C(cx, cy, 60, n === 6 ? K.lg : K.w, n === 6 ? K.g : K.b, n === 6 ? 7 : 2);
+      if (n === 5) for (i = 0; i < 5; i++) { var q = toC(i, 92); s += '<g class="pulse">' + K.C(q[0].toFixed(1), q[1].toFixed(1), 14, K.o, K.w, 3) + "</g>"; }
+      else for (i = 0; i < 5; i++) { var q2 = toC(i, 92); s += K.C(q2[0].toFixed(1), q2[1].toFixed(1), 10, K.o, K.w, 3); }
+      s += n === 6 ? K.T(400, 205, L(["filter", "filtrer", "تصفية"]), K.g, 19) + K.T(400, 232, L(["route", "router", "توجيه"]), K.g, 19) + K.T(400, 259, L(["convert", "convertir", "تحويل"]), K.g, 19) : K.T(400, 222, "event", K.b, 22) + K.T(400, 246, "mesh", K.b, 22);
+    }
+    if (n === 7) s += K.M("M400 62L400 225L655 175", K.v, 2.6, 11) + K.M("M400 62L400 225L560 372", K.v, 2.6, 11) + K.A(490, 205, 579, 188, K.v, 6) + K.A(465, 285, 522, 338, K.v, 6) + K.A(400, 92, 400, 128, K.v, 6);
+    for (i = 0; i < 5; i++) {
+      var on = n > 2 ? true : n === 1 ? i < 3 : i < 2, hot = (n === 7 && i < 3), g = K.R(P[i][0] - 74, P[i][1] - 32, 148, 64, hot ? K.lo : K.w, hot ? K.o : K.ink, 10, 3) + K.T(P[i][0], P[i][1] - 3, nm[i], K.ink, 22) + K.T(P[i][0], P[i][1] + 21, sub[i], K.b, 18);
+      s += on ? g : K.G(g, 0.2);
+    }
+    var tag = function (x, y, a, c, f) { return K.B(x, y, 210, 44, a, f, c, 20, c); };
+    if (n === 3) s += K.N(tag(16, 16, L(["5 tools: 10 bridges", "5 outils : 10 ponts", "5 أدوات: 10 قناطر"]), K.v, K.lv), 2) + K.N(tag(574, 16, L(["6 tools: 15 bridges", "6 outils : 15 ponts", "6 أدوات: 15 قنطرة"]), K.v, K.lv), 3.5);
+    if (n === 4) s += K.N(tag(16, 16, L(["5 tools: 5 links", "5 outils : 5 liens", "5 أدوات: 5 وصلات"]), K.g, K.lg), 2) + K.N(tag(574, 16, L(["6 tools: 6 links", "6 outils : 6 liens", "6 أدوات: 6 وصلات"]), K.g, K.lg), 3.5);
+    if (n === 7) s += K.X(306, 312, 13, K.soft) + K.X(264, 199, 13, K.soft);
+    if (n === 8) s += K.R(14, 262, 212, 62, K.w, K.p, 8) + K.T(120, 288, "service mesh", K.p, 20) + K.T(120, 313, L(["synchronous calls", "appels synchrones", "نداءات متزامنة"]), K.ink, 18) + K.R(574, 262, 212, 62, K.w, K.b, 8) + K.T(680, 288, "event mesh", K.b, 20) + K.T(680, 313, L(["asynchronous events", "événements asynchrones", "أحداث غير متزامنة"]), K.ink, 18);
+    if (n === 9) s += K.N(K.B(250, 422 - 24, 300, 0, "", K.w), 0) + K.T(400, 442, L(["interoperability", "interopérabilité", "التشغيل البيني"]), K.g, 28) + K.M("M655 175L400 225L240 372", K.g, 3, 9) + K.M("M145 175L400 225L560 372", K.v, 3, 9, 0.8) + K.M("M400 62L400 225L655 175", K.o, 3, 9, 1.6);
+    return s;
+  }, [
+    ["A bank in Tunis has an old JMS messaging system. Its fraud detection runs on Kafka in the cloud, and its partners want HTTP calls. How can one payment reach everybody?", "Une banque à Tunis a une vieille messagerie JMS. Sa détection de fraude tourne sur Kafka, dans le cloud, et ses partenaires veulent des appels HTTP. Comment un paiement arrive-t-il partout ?", "بنك في تونس عندو نظام رسائل قديم JMS. كشف الغش متاعو يخدم على Kafka في الكلاود، والشركاء يحبّو نداءات HTTP. كيفاش خلاص واحد يوصل للناس الكل؟"],
+    ["The first idea is a bridge between JMS and Kafka. For two technologies it is perfect: one program that copies the messages from one side to the other.", "La première idée, c'est un pont entre JMS et Kafka. Pour deux technologies, c'est parfait : un programme qui recopie les messages d'un côté à l'autre.", "الفكرة الأولى قنطرة بين JMS و Kafka. لزوز تكنولوجيات، باهية برشة: برنامج ينقل الرسائل من جيهة لجيهة."],
+    ["But link five technologies two by two, and you get ten bridges to write and to watch. Add a sixth one, and there are five more: fifteen.", "Mais relie cinq technologies deux à deux, et tu obtiens dix ponts à écrire et à surveiller. Ajoute une sixième, et il en faut cinq de plus : quinze.", "أما كي تربط خمسة تكنولوجيات زوز بزوز، تلقى عشرة قناطر يلزمك تكتبهم وتعسّ عليهم. زيد السادسة، يلزمك خمسة أخرين: خمسطاش."],
+    ["The event mesh changes the drawing. Each technology plugs in only once, with a connector. Five technologies, five connectors. The sixth one adds just one.", "L'event mesh change le dessin. Chaque technologie se branche une seule fois, avec un connecteur. Cinq technologies, cinq connecteurs. La sixième n'en ajoute qu'un.", "الـ event mesh يبدّل الرسم. كل تكنولوجيا تتركّب مرّة وحدة، بوصلة وحدة. خمسة تكنولوجيات، خمسة وصلات. والسادسة تزيد وحدة برك."],
+    ["Inside, there are two layers. The first is the interconnect layer. These are the connectors: each one speaks the language of its platform, JMS, Kafka, MQTT or an API.", "Dedans, il y a deux couches. La première est l'interconnexion. Ce sont les connecteurs : chacun parle la langue de sa plateforme, JMS, Kafka, MQTT ou une API.", "الداخل فمّا زوز طبقات. الأولى هي الربط. هوما الوصلات: كل وحدة تحكي بلغة المنصّة متاعها، JMS وإلا Kafka وإلا MQTT وإلا API."],
+    ["The second is the computing layer. It filters the events, chooses their route, converts their format, and checks who has the right to see them.", "La deuxième est la couche de calcul. Elle filtre les événements, choisit leur route, convertit leur format, et vérifie qui a le droit de les voir.", "الثانية هي طبقة الحساب. تصفّي الأحداث، تختار الطريق متاعهم، تبدّل الشكل متاعهم، وتثبّت شكون عندو الحق يشوفهم."],
+    ["Follow our payment. It enters through JMS. The mesh sends it to Kafka for the fraud check, and to the partners in HTTP. The sensors get nothing: no route leads to them.", "Suis notre paiement. Il entre par JMS. Le mesh l'envoie vers Kafka pour la fraude, et vers les partenaires en HTTP. Les capteurs ne reçoivent rien : aucune route ne mène à eux.", "تبّع الخلاص متاعنا. يدخل من JMS. الـ mesh يبعثو لـ Kafka على خاطر الغش، وللشركاء بـ HTTP. الحسّاسات ما يوصلهم شي: ما فمّا حتى طريق ليهم."],
+    ["The exam trap: do not mix it up with the service mesh, which handles synchronous calls between services. And an event mesh is not magic: its routes must be configured.", "Le piège de l'examen : ne le confonds pas avec le service mesh, qui gère les appels synchrones entre services. Et l'event mesh n'est pas magique : ses routes se configurent.", "الفخ متاع الامتحان: ما تخلّطوش مع الـ service mesh، اللي يتلهى بالنداءات المتزامنة بين السرفيسات. والـ event mesh موش سحر: الطرقات متاعو يلزم تتضبط."],
+    ["If you are asked why to choose it, the word is interoperability: different platforms talk to each other, without a bridge for every pair.", "Si on te demande pourquoi le choisir, le mot est interopérabilité : des plateformes différentes se parlent, sans un pont pour chaque paire.", "كان يسألوك علاش نختاروه، الكلمة هي التشغيل البيني: منصّات مختلفة تحكي مع بعضها، بلا قنطرة لكل زوز."]
+  ]);
+  /* narrated video p03 end */
+  var pg = function (id, sub, blocks, video) { SHContent.page("arch.m4." + id, { subtitle: X(sub), video: video, blocks: blocks }); };
 
   /* ---------- p01 story ---------- */
   pg("p01", ["Three meshes that sound similar -- and why the 2025 exam tested all three", "Trois « Mesh » qui se ressemblent -- et pourquoi l'examen 2025 les a tous évalués", "ثلاث شبكات أساميهم متشابهة وطاحو الكل في امتحان 2025"], [
-    { t: "hero", src: "assets/img/gen/arch/m4_hero.webp", title: X(["Service Mesh, Event Mesh & Data Mesh", "Service Mesh, Event Mesh et Data Mesh", "شبكات Service Mesh و Event Mesh و Data Mesh"]), text: X(["Separating infrastructure from business logic across services, events, and enterprise data.", "Séparer l'infrastructure de la logique métier pour les services, les événements et les données.", "فصل البنية التحتية عن منطق العمل على مستوى الخدمات والأحداث والبيانات."]) },
+    { t: "hero", src: "assets/img/schem/arch/m4_hero.svg", title: X(["Service Mesh, Event Mesh & Data Mesh", "Service Mesh, Event Mesh et Data Mesh", "شبكات Service Mesh و Event Mesh و Data Mesh"]), text: X(["Separating infrastructure from business logic across services, events, and enterprise data.", "Séparer l'infrastructure de la logique métier pour les services, les événements et les données.", "فصل البنية التحتية عن منطق العمل على مستوى الخدمات والأحداث والبيانات."]) },
     { t: "comic", panels: [
       { who: "youssef", say: X(["Dr. Karim, I just looked at the 2025 RT5 final exam: 30 questions comparing Service Mesh, Event Mesh, and Data Mesh! They all end in 'Mesh', I keep mixing them up!", "Dr. Karim, j'ai vu l'examen final RT5 2025 : 30 questions sur Service Mesh, Event Mesh et Data Mesh ! Je les confonds tout le temps !", "دكتور كريم، شفت امتحان 2025: 30 سؤال على Service Mesh و Event Mesh و Data Mesh! الكل يوفاو بكلمة Mesh وتخلّطولي!"]) },
       { who: "karim", say: X(["Let's untangle them in 30 seconds! Each Mesh solves a completely different layer of a large distributed system.", "Démêlons-les en 30 secondes ! Chaque Mesh résout une couche totalement différente.", "نفرّقوهم في 30 ثانية! كل وحدة فيهم تحلّ مشكل في طبقة مختلفة تماما."]) },
@@ -53,7 +126,14 @@
       ["Data Plane: each microservice instance is paired with its own lightweight Sidecar proxy (e.g., Envoy). All east-west traffic passes through the sidecars, which handle load balancing, mTLS, retries, timeouts, circuit breaking, and telemetry over standard HTTP/1.x, HTTP/2, or gRPC.", "Data Plane : chaque microservice est accompagné d'un proxy Sidecar unique qui gère le maillage, la robustesse, l'équilibrage, la tolérance aux pannes et le chiffrement au-dessus de HTTP/gRPC.", "مستوى البيانات Data Plane: كل خدمة معاها بروكسي Sidecar خاص بيها يسيّر الاتصال والأمان والمرونة."],
       ["Control Plane: centrally configures and coordinates all Sidecar proxies (identity/security policies, routing rules, metrics aggregation, certificates) without sitting directly in the data packet path.", "Control Plane : contrôle et centralise la configuration de tous les proxies (politiques d'identification, métriques, règles de routage).", "مستوى التحكّم Control Plane: يضبط ويوزّع الإعدادات وسياسات الأمان والمقاييس على كل الـ Sidecars مركزيا."]
     ]),
-    SL("assets/img/cours/arch/ms2/p004_1.webp", "Microservices-2 · Slide 4", ["Inter-microservice communication and proxy layer.", "Communication inter-microservices et couche proxy.", "التواصل بين الخدمات وطبقة البروكسي."]),
+    {
+      t: "slide",
+      src: "assets/img/cours/arch/msc/p015_1.webp",
+      ref: "cours-Microservices · Slide 15",
+      caption: { en: "Infrastructure automation, one of the nine characteristics. A service mesh follows the same idea for network rules.",
+        fr: "Automatisation de l'infrastructure, une des neuf caractéristiques. Un service mesh suit la même idée pour les règles réseau.",
+        aeb: "أتمتة البنية التحتية، وحدة من التسعة خاصيات. الـ <bdi dir=\"ltr\">service mesh</bdi> يتبع نفس الفكرة لقواعد الشبكة." }
+    },
     SL("assets/img/cours/arch/msc/p012_1.webp", "cours-Microservices · Slide 12", ["Smart Endpoints and Dumb Pipes vs network infrastructure.", "Extrémités intelligentes et infrastructure réseau.", "الأطراف الذكية والبنية التحتية للشبكة."]),
     SV('<svg viewBox="0 0 560 190" xmlns="http://www.w3.org/2000/svg"><g font-size="12" fill="currentColor"><rect x="130" y="10" width="300" height="42" rx="8" fill="#2F669022" stroke="#2F6690" stroke-width="2"/><text x="195" y="35">Service Mesh Control Plane</text><rect x="25" y="88" width="140" height="88" rx="8" fill="none" stroke="#888" stroke-dasharray="4 3"/><rect x="40" y="96" width="110" height="30" rx="5" fill="#009E7322" stroke="#009E73"/><text x="62" y="115">Service A</text><rect x="40" y="136" width="110" height="30" rx="5" fill="#E69F0022" stroke="#E69F00"/><text x="52" y="155">Sidecar Proxy</text><rect x="210" y="88" width="140" height="88" rx="8" fill="none" stroke="#888" stroke-dasharray="4 3"/><rect x="225" y="96" width="110" height="30" rx="5" fill="#009E7322" stroke="#009E73"/><text x="247" y="115">Service B</text><rect x="225" y="136" width="110" height="30" rx="5" fill="#E69F0022" stroke="#E69F00"/><text x="237" y="155">Sidecar Proxy</text><rect x="395" y="88" width="140" height="88" rx="8" fill="none" stroke="#888" stroke-dasharray="4 3"/><rect x="410" y="96" width="110" height="30" rx="5" fill="#009E7322" stroke="#009E73"/><text x="432" y="115">Service C</text><rect x="410" y="136" width="110" height="30" rx="5" fill="#E69F0022" stroke="#E69F00"/><text x="422" y="155">Sidecar Proxy</text></g><g stroke="#2F6690" stroke-width="1.6" fill="none"><path stroke-dasharray="4 3" d="M220 52 L95 136"/><path stroke-dasharray="4 3" d="M280 52 L280 136"/><path stroke-dasharray="4 3" d="M340 52 L465 136"/><path class="flow" stroke="#E69F00" stroke-width="2.2" d="M150 151 L225 151"/><path class="flow" stroke="#E69F00" stroke-width="2.2" d="M335 151 L410 151"/></g></svg>', ["Service Mesh: Control Plane configures Sidecar proxies; Data Plane routes all East-West service traffic via Sidecars.", "Service Mesh : le Control Plane configure les Sidecars ; le Data Plane achemine tout le trafic Est-Ouest.", "مستوى التحكّم يضبط الـ Sidecars، ومستوى البيانات يمرّر كل حركة الاتصال بين الخدمات."]),
     C("intuition", ["Why it is a 'deployment pattern', not a structural code pattern", "Pourquoi c'est un « patron de déploiement » et non une architecture structurelle", "علاش هو نمط نشر موش هندسة هيكلية للكود"], ["A Service Mesh does NOT tell you how to structure classes inside Service A (MVC, Clean, etc.). It attaches Sidecar containers alongside your deployed services in Kubernetes/Docker so developers stay focused 100% on business logic.", "Le Service Mesh n'impose pas la structure interne du code métier : il déploie des Sidecars et un Control Plane dans l'infrastructure afin que les équipes se concentrent sur le métier.", "ما يفرضش عليك كيفاش تكتب الكود متاعك؛ هو يزيد حاوية Sidecar مع كل خدمة وقت النشر باش المطوّرين يركّزو على منطق العمل برك."]),
@@ -79,7 +159,14 @@
       ["Interconnect Layer: Multi-Messaging Connectors (Kafka, JMS, AMQP, MQTT), API Connectors, Multi-Streaming Connectors, and Multi-Language APIs.", "Couche d'Interconnexion : connecteurs multi-messagerie, connecteurs API, multi-streaming et API multi-langages.", "طبقة الربط Interconnect Layer: موصّلات لـ Kafka و JMS و APIs ومختلف اللغات."],
       ["Computing Layer: Filtering, dynamic Routing, Transformation, ACL/Security, Monitoring, and Administration.", "Couche de Traitement (Computing Layer) : filtrage, routage, transformation, ACL/sécurité, supervision et administration.", "طبقة المعالجة Computing Layer: الفلترة، التوجيه، التحويل، الأمان والمراقبة."]
     ]),
-    SL("assets/img/cours/arch/ms1/p005_1.webp", "Microservices-1 · Slide 5", ["Event-driven communication and messaging integration.", "Communication événementielle et intégration de messageries.", "التواصل المبني على الأحداث وتكامل التراسل."]),
+    {
+      t: "slide",
+      src: "assets/img/cours/arch/ms1/p011_1.webp",
+      ref: "Microservices-1 · Slide 11",
+      caption: { en: "Course quiz: recommending an ESB between microservices is the wrong statement. An event mesh routes, it does not become a central brain.",
+        fr: "Quiz du cours : recommander un ESB entre microservices est l'affirmation incorrecte. Un event mesh route, il ne devient pas un cerveau central.",
+        aeb: "كويز الدرس: التوصية بـ <bdi dir=\"ltr\">ESB</bdi> بين الخدمات المصغّرة هي الجملة الغالطة. الـ <bdi dir=\"ltr\">event mesh</bdi> يوجّه وما يوليش مخ مركزي." }
+    },
     SV('<svg viewBox="0 0 560 175" xmlns="http://www.w3.org/2000/svg"><g font-size="12" fill="currentColor"><rect x="20" y="12" width="145" height="40" rx="6" fill="#2F669022" stroke="#2F6690"/><text x="36" y="36">Domain 1 (Kafka)</text><rect x="205" y="12" width="145" height="40" rx="6" fill="#2F669022" stroke="#2F6690"/><text x="225" y="36">Domain 2 (JMS)</text><rect x="390" y="12" width="150" height="40" rx="6" fill="#2F669022" stroke="#2F6690"/><text x="410" y="36">Domain 3 (REST)</text><rect x="40" y="78" width="480" height="40" rx="6" fill="#E69F0022" stroke="#E69F00"/><text x="155" y="102">Interconnect Layer (Connectors + APIs)</text><rect x="40" y="126" width="480" height="40" rx="6" fill="#009E7322" stroke="#009E73"/><text x="120" y="150">Computing Layer (Filter, Route, Transform, ACL, Monitor)</text></g><g stroke="#2F6690" stroke-width="1.8" fill="none"><path class="flow" d="M92 52 L92 78"/><path class="flow" d="M277 52 L277 78"/><path class="flow" d="M465 52 L465 78"/></g></svg>', ["Event Mesh unifies Kafka, JMS, and REST APIs via its Interconnect and Computing layers.", "L'Event Mesh unifie Kafka, JMS et API REST grâce aux couches Interconnect et Computing.", "شبكة الأحداث توحّد Kafka و JMS و APIs عبر طبقتي الربط والمعالجة."]),
     C("intuition", ["Event Mesh vs Classic Pub/Sub vs Service Mesh", "Event Mesh vs Pub/Sub classique vs Service Mesh", "الفرق بين Event Mesh و Pub/Sub و Service Mesh"], ["Classic Pub/Sub usually assumes ONE single broker technology (e.g., only Kafka). Event Mesh federates MULTIPLE brokers and protocols across hybrid clouds without forcing everyone onto one vendor. And compared to Service Mesh: Service Mesh focuses on synchronous service-to-service traffic (security/resilience), whereas Event Mesh orchestrates asynchronous event routing across heterogeneous platforms.", "Le pub/sub classique utilise souvent un seul broker ; l'Event Mesh fédère plusieurs brokers et protocoles. Service Mesh = trafic synchrone entre services ; Event Mesh = routage d'événements majoritairement asynchrone.", "الـ Pub/Sub العادي يخدم بوسيط واحد، أمّا Event Mesh يوحد عدّة وسطاء وبروتوكولات. والـ Service Mesh للاتصال المتزامن بين الخدمات، و Event Mesh للأحداث غير المتزامنة."]),
     C("example", ["Worked example: connecting a Tunis bank's mainframe JMS to cloud Kafka", "Exemple : relier un JMS bancaire à Kafka dans le cloud", "مثال: ربط نظام بنكي JMS مع Kafka في السحابة"], ["Core banking runs on-premise JMS; real-time fraud analytics runs on cloud Kafka; partner fintechs consume webhooks. An Event Mesh places local event brokers in each zone and dynamically routes `TransactionPosted` across JMS -> Kafka -> HTTP without point-to-point custom bridges.", "Le core banking utilise JMS sur site, la détection de fraude utilise Kafka dans le cloud : l'Event Mesh route les événements de façon transparente et améliore l'interopérabilité.", "النظام البنكي يخدم بـ JMS وتحليل الاحتيال بـ Kafka؛ الـ Event Mesh يمرّر الأحداث بيناتهم بسلاسة ويرفع التوافقية."]),
@@ -92,12 +179,49 @@
         o: [["Interconnect Layer and Computing Layer", "Couche d'Interconnexion et Couche de Traitement", "طبقة الربط وطبقة المعالجة"], ["Control Plane and Data Plane", "Control Plane et Data Plane", "مستوى التحكّم ومستوى البيانات"], ["Model and View", "Modèle et Vue", "النموذج والعرض"]],
         a: 0, w: [OK, ["Control Plane and Data Plane belong to Service Mesh.", "Control Plane et Data Plane appartiennent au Service Mesh.", "هاذم متاع Service Mesh."], ["Model and View belong to MVC.", "Modèle et Vue appartiennent à MVC.", "هاذم متاع MVC."]],
         e: ["Interconnect Layer bridges protocols; Computing Layer filters, routes, transforms, and secures events.", "Interconnexion = connecteurs ; Traitement = filtrage, routage, transformation, ACL.", "الربط للموصّلات والمعالجة للفلترة والتوجيه والأمان."] }
-    ])
-  ]);
+    ]),
+    {
+      t: "h2",
+      text: { en: "3. Event Mesh against bridges: count the links",
+        fr: "3. Event Mesh contre ponts : compter les liens",
+        aeb: "3. الـ <bdi dir=\"ltr\">Event Mesh</bdi> ضدّ الجسور: نحسبو الروابط" }
+    },
+    {
+      t: "p",
+      text: { en: "A bridge joins two technologies. To join $n$ technologies two by two you need $\\frac{n(n-1)}{2}$ bridges: 10 for 5 technologies, 45 for 10. With a mesh, each technology needs one connector: 5, then 10. Adding a sixth technology costs 5 new bridges on one side, 1 connector on the other.",
+        fr: "Un pont relie deux technologies. Pour relier $n$ technologies deux à deux, il faut $\\frac{n(n-1)}{2}$ ponts : 10 pour 5 technologies, 45 pour 10. Avec un mesh, chaque technologie demande un connecteur : 5, puis 10. Ajouter une sixième technologie coûte 5 nouveaux ponts d'un côté, 1 connecteur de l'autre.",
+        aeb: "الجسر يربط زوز تكنولوجيات. باش نربطو $<bdi dir=\"ltr\">n</bdi>$ تكنولوجيات اثنين باثنين لازمنا $\\<bdi dir=\"ltr\">frac</bdi>{<bdi dir=\"ltr\">n(n-1)</bdi>}{2}$ جسور: 10 كي يكونو 5، و 45 كي يكونو 10. ومع الشبكة كل تكنولوجيا يلزمها موصّل واحد: 5 وبعد 10. كي نزيدو السادسة، ندفعو 5 جسور جدد من جهة، وموصّل واحد من الجهة الأخرى." }
+    },
+    {
+      t: "svg",
+      svg: { en: "<svg viewBox=\"0 0 760 270\" width=\"760\" xmlns=\"http://www.w3.org/2000/svg\"><g font-size=\"14\" fill=\"currentColor\"><line x1=\"190\" y1=\"60\" x2=\"270.8\" y2=\"118.7\" stroke=\"#D55E00\" stroke-width=\"1.6\"/><line x1=\"190\" y1=\"60\" x2=\"240\" y2=\"213.8\" stroke=\"#D55E00\" stroke-width=\"1.6\"/><line x1=\"190\" y1=\"60\" x2=\"140\" y2=\"213.8\" stroke=\"#D55E00\" stroke-width=\"1.6\"/><line x1=\"190\" y1=\"60\" x2=\"109.2\" y2=\"118.7\" stroke=\"#D55E00\" stroke-width=\"1.6\"/><line x1=\"270.8\" y1=\"118.7\" x2=\"240\" y2=\"213.8\" stroke=\"#D55E00\" stroke-width=\"1.6\"/><line x1=\"270.8\" y1=\"118.7\" x2=\"140\" y2=\"213.8\" stroke=\"#D55E00\" stroke-width=\"1.6\"/><line x1=\"270.8\" y1=\"118.7\" x2=\"109.2\" y2=\"118.7\" stroke=\"#D55E00\" stroke-width=\"1.6\"/><line x1=\"240\" y1=\"213.8\" x2=\"140\" y2=\"213.8\" stroke=\"#D55E00\" stroke-width=\"1.6\"/><line x1=\"240\" y1=\"213.8\" x2=\"109.2\" y2=\"118.7\" stroke=\"#D55E00\" stroke-width=\"1.6\"/><line x1=\"140\" y1=\"213.8\" x2=\"109.2\" y2=\"118.7\" stroke=\"#D55E00\" stroke-width=\"1.6\"/><line x1=\"560\" y1=\"145\" x2=\"560\" y2=\"60\" stroke=\"#009E73\" stroke-width=\"2.4\"/><line x1=\"560\" y1=\"145\" x2=\"640.8\" y2=\"118.7\" stroke=\"#009E73\" stroke-width=\"2.4\"/><line x1=\"560\" y1=\"145\" x2=\"610\" y2=\"213.8\" stroke=\"#009E73\" stroke-width=\"2.4\"/><line x1=\"560\" y1=\"145\" x2=\"510\" y2=\"213.8\" stroke=\"#009E73\" stroke-width=\"2.4\"/><line x1=\"560\" y1=\"145\" x2=\"479.2\" y2=\"118.7\" stroke=\"#009E73\" stroke-width=\"2.4\"/><circle cx=\"190\" cy=\"60\" r=\"17\" fill=\"#2F6690\" /><circle cx=\"270.8\" cy=\"118.7\" r=\"17\" fill=\"#2F6690\" /><circle cx=\"240\" cy=\"213.8\" r=\"17\" fill=\"#2F6690\" /><circle cx=\"140\" cy=\"213.8\" r=\"17\" fill=\"#2F6690\" /><circle cx=\"109.2\" cy=\"118.7\" r=\"17\" fill=\"#2F6690\" /><circle cx=\"560\" cy=\"60\" r=\"17\" fill=\"#2F6690\" /><circle cx=\"640.8\" cy=\"118.7\" r=\"17\" fill=\"#2F6690\" /><circle cx=\"610\" cy=\"213.8\" r=\"17\" fill=\"#2F6690\" /><circle cx=\"510\" cy=\"213.8\" r=\"17\" fill=\"#2F6690\" /><circle cx=\"479.2\" cy=\"118.7\" r=\"17\" fill=\"#2F6690\" /><circle cx=\"560\" cy=\"145\" r=\"30\" fill=\"#009E73\"/><text x=\"190\" y=\"28\" text-anchor=\"middle\" font-weight=\"700\" fill=\"#D55E00\">bridges: 10 links</text><text x=\"560\" y=\"28\" text-anchor=\"middle\" font-weight=\"700\" fill=\"#009E73\">event mesh: 5 connectors</text><text x=\"190\" y=\"260\" text-anchor=\"middle\" font-size=\"13\">each link has its own configuration</text><text x=\"560\" y=\"260\" text-anchor=\"middle\" font-size=\"13\">one place for the routes</text></g></svg>",
+        fr: "<svg viewBox=\"0 0 760 270\" width=\"760\" xmlns=\"http://www.w3.org/2000/svg\"><g font-size=\"14\" fill=\"currentColor\"><line x1=\"190\" y1=\"60\" x2=\"270.8\" y2=\"118.7\" stroke=\"#D55E00\" stroke-width=\"1.6\"/><line x1=\"190\" y1=\"60\" x2=\"240\" y2=\"213.8\" stroke=\"#D55E00\" stroke-width=\"1.6\"/><line x1=\"190\" y1=\"60\" x2=\"140\" y2=\"213.8\" stroke=\"#D55E00\" stroke-width=\"1.6\"/><line x1=\"190\" y1=\"60\" x2=\"109.2\" y2=\"118.7\" stroke=\"#D55E00\" stroke-width=\"1.6\"/><line x1=\"270.8\" y1=\"118.7\" x2=\"240\" y2=\"213.8\" stroke=\"#D55E00\" stroke-width=\"1.6\"/><line x1=\"270.8\" y1=\"118.7\" x2=\"140\" y2=\"213.8\" stroke=\"#D55E00\" stroke-width=\"1.6\"/><line x1=\"270.8\" y1=\"118.7\" x2=\"109.2\" y2=\"118.7\" stroke=\"#D55E00\" stroke-width=\"1.6\"/><line x1=\"240\" y1=\"213.8\" x2=\"140\" y2=\"213.8\" stroke=\"#D55E00\" stroke-width=\"1.6\"/><line x1=\"240\" y1=\"213.8\" x2=\"109.2\" y2=\"118.7\" stroke=\"#D55E00\" stroke-width=\"1.6\"/><line x1=\"140\" y1=\"213.8\" x2=\"109.2\" y2=\"118.7\" stroke=\"#D55E00\" stroke-width=\"1.6\"/><line x1=\"560\" y1=\"145\" x2=\"560\" y2=\"60\" stroke=\"#009E73\" stroke-width=\"2.4\"/><line x1=\"560\" y1=\"145\" x2=\"640.8\" y2=\"118.7\" stroke=\"#009E73\" stroke-width=\"2.4\"/><line x1=\"560\" y1=\"145\" x2=\"610\" y2=\"213.8\" stroke=\"#009E73\" stroke-width=\"2.4\"/><line x1=\"560\" y1=\"145\" x2=\"510\" y2=\"213.8\" stroke=\"#009E73\" stroke-width=\"2.4\"/><line x1=\"560\" y1=\"145\" x2=\"479.2\" y2=\"118.7\" stroke=\"#009E73\" stroke-width=\"2.4\"/><circle cx=\"190\" cy=\"60\" r=\"17\" fill=\"#2F6690\" /><circle cx=\"270.8\" cy=\"118.7\" r=\"17\" fill=\"#2F6690\" /><circle cx=\"240\" cy=\"213.8\" r=\"17\" fill=\"#2F6690\" /><circle cx=\"140\" cy=\"213.8\" r=\"17\" fill=\"#2F6690\" /><circle cx=\"109.2\" cy=\"118.7\" r=\"17\" fill=\"#2F6690\" /><circle cx=\"560\" cy=\"60\" r=\"17\" fill=\"#2F6690\" /><circle cx=\"640.8\" cy=\"118.7\" r=\"17\" fill=\"#2F6690\" /><circle cx=\"610\" cy=\"213.8\" r=\"17\" fill=\"#2F6690\" /><circle cx=\"510\" cy=\"213.8\" r=\"17\" fill=\"#2F6690\" /><circle cx=\"479.2\" cy=\"118.7\" r=\"17\" fill=\"#2F6690\" /><circle cx=\"560\" cy=\"145\" r=\"30\" fill=\"#009E73\"/><text x=\"190\" y=\"28\" text-anchor=\"middle\" font-weight=\"700\" fill=\"#D55E00\">ponts : 10 liens</text><text x=\"560\" y=\"28\" text-anchor=\"middle\" font-weight=\"700\" fill=\"#009E73\">event mesh : 5 connecteurs</text><text x=\"190\" y=\"260\" text-anchor=\"middle\" font-size=\"13\">chaque lien a sa configuration</text><text x=\"560\" y=\"260\" text-anchor=\"middle\" font-size=\"13\">un seul endroit pour les routes</text></g></svg>",
+        aeb: "<svg viewBox=\"0 0 760 270\" width=\"760\" xmlns=\"http://www.w3.org/2000/svg\"><g font-size=\"14\" fill=\"currentColor\"><line x1=\"190\" y1=\"60\" x2=\"270.8\" y2=\"118.7\" stroke=\"#D55E00\" stroke-width=\"1.6\"/><line x1=\"190\" y1=\"60\" x2=\"240\" y2=\"213.8\" stroke=\"#D55E00\" stroke-width=\"1.6\"/><line x1=\"190\" y1=\"60\" x2=\"140\" y2=\"213.8\" stroke=\"#D55E00\" stroke-width=\"1.6\"/><line x1=\"190\" y1=\"60\" x2=\"109.2\" y2=\"118.7\" stroke=\"#D55E00\" stroke-width=\"1.6\"/><line x1=\"270.8\" y1=\"118.7\" x2=\"240\" y2=\"213.8\" stroke=\"#D55E00\" stroke-width=\"1.6\"/><line x1=\"270.8\" y1=\"118.7\" x2=\"140\" y2=\"213.8\" stroke=\"#D55E00\" stroke-width=\"1.6\"/><line x1=\"270.8\" y1=\"118.7\" x2=\"109.2\" y2=\"118.7\" stroke=\"#D55E00\" stroke-width=\"1.6\"/><line x1=\"240\" y1=\"213.8\" x2=\"140\" y2=\"213.8\" stroke=\"#D55E00\" stroke-width=\"1.6\"/><line x1=\"240\" y1=\"213.8\" x2=\"109.2\" y2=\"118.7\" stroke=\"#D55E00\" stroke-width=\"1.6\"/><line x1=\"140\" y1=\"213.8\" x2=\"109.2\" y2=\"118.7\" stroke=\"#D55E00\" stroke-width=\"1.6\"/><line x1=\"560\" y1=\"145\" x2=\"560\" y2=\"60\" stroke=\"#009E73\" stroke-width=\"2.4\"/><line x1=\"560\" y1=\"145\" x2=\"640.8\" y2=\"118.7\" stroke=\"#009E73\" stroke-width=\"2.4\"/><line x1=\"560\" y1=\"145\" x2=\"610\" y2=\"213.8\" stroke=\"#009E73\" stroke-width=\"2.4\"/><line x1=\"560\" y1=\"145\" x2=\"510\" y2=\"213.8\" stroke=\"#009E73\" stroke-width=\"2.4\"/><line x1=\"560\" y1=\"145\" x2=\"479.2\" y2=\"118.7\" stroke=\"#009E73\" stroke-width=\"2.4\"/><circle cx=\"190\" cy=\"60\" r=\"17\" fill=\"#2F6690\" /><circle cx=\"270.8\" cy=\"118.7\" r=\"17\" fill=\"#2F6690\" /><circle cx=\"240\" cy=\"213.8\" r=\"17\" fill=\"#2F6690\" /><circle cx=\"140\" cy=\"213.8\" r=\"17\" fill=\"#2F6690\" /><circle cx=\"109.2\" cy=\"118.7\" r=\"17\" fill=\"#2F6690\" /><circle cx=\"560\" cy=\"60\" r=\"17\" fill=\"#2F6690\" /><circle cx=\"640.8\" cy=\"118.7\" r=\"17\" fill=\"#2F6690\" /><circle cx=\"610\" cy=\"213.8\" r=\"17\" fill=\"#2F6690\" /><circle cx=\"510\" cy=\"213.8\" r=\"17\" fill=\"#2F6690\" /><circle cx=\"479.2\" cy=\"118.7\" r=\"17\" fill=\"#2F6690\" /><circle cx=\"560\" cy=\"145\" r=\"30\" fill=\"#009E73\"/><text x=\"190\" y=\"28\" text-anchor=\"middle\" font-weight=\"700\" fill=\"#D55E00\" direction=\"rtl\">جسور: 10 روابط</text><text x=\"560\" y=\"28\" text-anchor=\"middle\" font-weight=\"700\" fill=\"#009E73\" direction=\"rtl\">شبكة الأحداث: 5 موصّلات</text><text x=\"190\" y=\"260\" text-anchor=\"middle\" font-size=\"13\" direction=\"rtl\">كل رابط عندو إعداداتو</text><text x=\"560\" y=\"260\" text-anchor=\"middle\" font-size=\"13\" direction=\"rtl\">بلاصة وحدة للتوجيه</text></g></svg>" },
+      caption: { en: "Five messaging technologies. On the left each pair has its bridge; on the right each one has a connector to the mesh.",
+        fr: "Cinq technologies de messagerie. À gauche chaque paire a son pont ; à droite chacune a un connecteur vers le mesh.",
+        aeb: "خمسة تكنولوجيات تراسل. على اليسار كل زوز عندهم جسر، وعلى اليمين كل وحدة عندها موصّل للشبكة." }
+    },
+    {
+      t: "callout",
+      kind: "info",
+      title: { en: "What the exams ask about it", fr: "Ce que les examens demandent", aeb: "شنوّة يسألو عليه في الامتحانات" },
+      text: { en: "Quality attribute: interoperability (2025 and 2026). Tactics: connectors for new protocols and routing in one place, so modifiability. The solution is central, but its agents are local: one per network zone, data centre, cloud or business domain. The routes must still be configured: \"no configuration at all\" is a trap.",
+        fr: "Attribut de qualité : l'interopérabilité (2025 et 2026). Tactiques : des connecteurs pour les nouveaux protocoles et un routage à un seul endroit, donc la modifiabilité. La solution est centrale, mais ses agents sont locaux : un par zone réseau, datacenter, cloud ou domaine métier. Il faut toujours configurer les routes : « aucune configuration » est un piège.",
+        aeb: "صفة الجودة: التوافق بين الأنظمة (2025 و 2026). التكتيكات: موصّلات للبروتوكولات الجديدة وتوجيه في بلاصة وحدة، يعني سهولة التبديل. الحلّ مركزي أمّا الأعوان متاعو محلّيين: واحد لكل منطقة شبكة ولا <bdi dir=\"ltr\">datacenter</bdi> ولا <bdi dir=\"ltr\">cloud</bdi> ولا مجال. ولازم ديما نعملو إعدادات التوجيه: اللي يقول بلا إعدادات جملة، هذاكا فخّ." }
+    }
+  ], VID_p03);
 
   /* ---------- p04 lesson: Data Mesh ---------- */
   pg("p04", ["Decentralized enterprise data inspired by Domain-Driven Design (4 principles)", "Données d'entreprise décentralisées inspirées du DDD (4 principes)", "شبكة البيانات Data Mesh: المبادئ الأربعة والحوكمة اللامركزية"], [
-    { t: "photo", src: "assets/img/gen/arch/m4_datamesh.webp", caption: X(["Data Mesh treats each domain's curated datasets as discoverable, governed products.", "Le Data Mesh traite les données de chaque domaine comme des produits prêts à consommer.", "في Data Mesh كل مجال يقدّم بياناتو المنظّفة كمنتج جاهز للاستعمال."]) },
+    {
+      t: "svg",
+      svg: { en: "<svg viewBox=\"0 0 760 290\" width=\"760\" xmlns=\"http://www.w3.org/2000/svg\"><g font-size=\"14\" fill=\"currentColor\"><text x=\"180\" y=\"22\" text-anchor=\"middle\" font-weight=\"700\">Central data lake</text><text x=\"570\" y=\"22\" text-anchor=\"middle\" font-weight=\"700\">Data Mesh</text><rect x=\"20\" y=\"50\" width=\"96\" height=\"44\" rx=\"8\" fill=\"#2F669022\" stroke=\"#2F6690\" stroke-width=\"1.6\"/><text x=\"68\" y=\"77\" text-anchor=\"middle\">Sales</text><line x1=\"118\" y1=\"72\" x2=\"169.7\" y2=\"136.2\" stroke=\"#7a869a\" stroke-width=\"1.8\"/><polygon points=\"176,144 173.6,133.1 165.8,139.3\" fill=\"#7a869a\" stroke=\"#7a869a\"/><rect x=\"20\" y=\"122\" width=\"96\" height=\"44\" rx=\"8\" fill=\"#E69F0022\" stroke=\"#E69F00\" stroke-width=\"1.6\"/><text x=\"68\" y=\"149\" text-anchor=\"middle\">Stock</text><line x1=\"118\" y1=\"144\" x2=\"166\" y2=\"144\" stroke=\"#7a869a\" stroke-width=\"1.8\"/><polygon points=\"176,144 166,139 166,149\" fill=\"#7a869a\" stroke=\"#7a869a\"/><rect x=\"20\" y=\"194\" width=\"96\" height=\"44\" rx=\"8\" fill=\"#009E7322\" stroke=\"#009E73\" stroke-width=\"1.6\"/><text x=\"68\" y=\"221\" text-anchor=\"middle\">Delivery</text><line x1=\"118\" y1=\"216\" x2=\"169.7\" y2=\"151.8\" stroke=\"#7a869a\" stroke-width=\"1.8\"/><polygon points=\"176,144 165.8,148.7 173.6,154.9\" fill=\"#7a869a\" stroke=\"#7a869a\"/><path d=\"M180,108 a65,8 0 0 1 130,0 v74 a65,8 0 0 1 -130,0 z M180,108 a65,8 0 0 0 130,0\" fill=\"#D55E0022\" stroke=\"#D55E00\" stroke-width=\"1.6\"/><text x=\"245\" y=\"146\" text-anchor=\"middle\">one team</text><text x=\"245\" y=\"162\" text-anchor=\"middle\">one queue</text><rect x=\"405\" y=\"48\" width=\"100\" height=\"130\" rx=\"8\" fill=\"#2F669022\" stroke=\"#2F6690\" stroke-width=\"1.6\"/><text x=\"455\" y=\"68\" text-anchor=\"middle\" font-weight=\"700\" font-size=\"13\">Sales</text><text x=\"455\" y=\"86\" text-anchor=\"middle\" font-size=\"13\">+ its data</text><path d=\"M425,110 a30,8 0 0 1 60,0 v44 a30,8 0 0 1 -60,0 z M425,110 a30,8 0 0 0 60,0\" fill=\"#2F669022\" stroke=\"#2F6690\" stroke-width=\"1.6\"/><text x=\"455\" y=\"141\" text-anchor=\"middle\"></text><rect x=\"520\" y=\"48\" width=\"100\" height=\"130\" rx=\"8\" fill=\"#E69F0022\" stroke=\"#E69F00\" stroke-width=\"1.6\"/><text x=\"570\" y=\"68\" text-anchor=\"middle\" font-weight=\"700\" font-size=\"13\">Stock</text><text x=\"570\" y=\"86\" text-anchor=\"middle\" font-size=\"13\">+ its data</text><path d=\"M540,110 a30,8 0 0 1 60,0 v44 a30,8 0 0 1 -60,0 z M540,110 a30,8 0 0 0 60,0\" fill=\"#E69F0022\" stroke=\"#E69F00\" stroke-width=\"1.6\"/><text x=\"570\" y=\"141\" text-anchor=\"middle\"></text><rect x=\"635\" y=\"48\" width=\"100\" height=\"130\" rx=\"8\" fill=\"#009E7322\" stroke=\"#009E73\" stroke-width=\"1.6\"/><text x=\"685\" y=\"68\" text-anchor=\"middle\" font-weight=\"700\" font-size=\"13\">Delivery</text><text x=\"685\" y=\"86\" text-anchor=\"middle\" font-size=\"13\">+ its data</text><path d=\"M655,110 a30,8 0 0 1 60,0 v44 a30,8 0 0 1 -60,0 z M655,110 a30,8 0 0 0 60,0\" fill=\"#009E7322\" stroke=\"#009E73\" stroke-width=\"1.6\"/><text x=\"685\" y=\"141\" text-anchor=\"middle\"></text><line x1=\"505\" y1=\"135\" x2=\"514\" y2=\"135\" stroke=\"#7a869a\" stroke-width=\"1.8\"/><polygon points=\"520,135 514,132 514,138\" fill=\"#7a869a\" stroke=\"#7a869a\"/><polygon points=\"505,135 511,138 511,132\" fill=\"#7a869a\" stroke=\"#7a869a\"/><line x1=\"620\" y1=\"135\" x2=\"629\" y2=\"135\" stroke=\"#7a869a\" stroke-width=\"1.8\"/><polygon points=\"635,135 629,132 629,138\" fill=\"#7a869a\" stroke=\"#7a869a\"/><polygon points=\"620,135 626,138 626,132\" fill=\"#7a869a\" stroke=\"#7a869a\"/><rect x=\"405\" y=\"196\" width=\"330\" height=\"34\" rx=\"8\" fill=\"#56B4E922\" stroke=\"#56B4E9\" stroke-width=\"1.6\"/><text x=\"570\" y=\"218\" text-anchor=\"middle\" font-size=\"13\">shared self-serve platform</text><rect x=\"405\" y=\"240\" width=\"330\" height=\"34\" rx=\"8\" fill=\"#CC79A722\" stroke=\"#CC79A7\" stroke-width=\"1.6\"/><text x=\"570\" y=\"262\" text-anchor=\"middle\" font-size=\"13\">common rules (governance)</text><line x1=\"355\" y1=\"40\" x2=\"355\" y2=\"270\" stroke=\"#7a869a\" stroke-dasharray=\"4 5\"/></g></svg>",
+        fr: "<svg viewBox=\"0 0 760 290\" width=\"760\" xmlns=\"http://www.w3.org/2000/svg\"><g font-size=\"14\" fill=\"currentColor\"><text x=\"180\" y=\"22\" text-anchor=\"middle\" font-weight=\"700\">Data lake central</text><text x=\"570\" y=\"22\" text-anchor=\"middle\" font-weight=\"700\">Data Mesh</text><rect x=\"20\" y=\"50\" width=\"96\" height=\"44\" rx=\"8\" fill=\"#2F669022\" stroke=\"#2F6690\" stroke-width=\"1.6\"/><text x=\"68\" y=\"77\" text-anchor=\"middle\">Ventes</text><line x1=\"118\" y1=\"72\" x2=\"169.7\" y2=\"136.2\" stroke=\"#7a869a\" stroke-width=\"1.8\"/><polygon points=\"176,144 173.6,133.1 165.8,139.3\" fill=\"#7a869a\" stroke=\"#7a869a\"/><rect x=\"20\" y=\"122\" width=\"96\" height=\"44\" rx=\"8\" fill=\"#E69F0022\" stroke=\"#E69F00\" stroke-width=\"1.6\"/><text x=\"68\" y=\"149\" text-anchor=\"middle\">Stock</text><line x1=\"118\" y1=\"144\" x2=\"166\" y2=\"144\" stroke=\"#7a869a\" stroke-width=\"1.8\"/><polygon points=\"176,144 166,139 166,149\" fill=\"#7a869a\" stroke=\"#7a869a\"/><rect x=\"20\" y=\"194\" width=\"96\" height=\"44\" rx=\"8\" fill=\"#009E7322\" stroke=\"#009E73\" stroke-width=\"1.6\"/><text x=\"68\" y=\"221\" text-anchor=\"middle\">Livraison</text><line x1=\"118\" y1=\"216\" x2=\"169.7\" y2=\"151.8\" stroke=\"#7a869a\" stroke-width=\"1.8\"/><polygon points=\"176,144 165.8,148.7 173.6,154.9\" fill=\"#7a869a\" stroke=\"#7a869a\"/><path d=\"M180,108 a65,8 0 0 1 130,0 v74 a65,8 0 0 1 -130,0 z M180,108 a65,8 0 0 0 130,0\" fill=\"#D55E0022\" stroke=\"#D55E00\" stroke-width=\"1.6\"/><text x=\"245\" y=\"146\" text-anchor=\"middle\">une équipe</text><text x=\"245\" y=\"162\" text-anchor=\"middle\">une file</text><rect x=\"405\" y=\"48\" width=\"100\" height=\"130\" rx=\"8\" fill=\"#2F669022\" stroke=\"#2F6690\" stroke-width=\"1.6\"/><text x=\"455\" y=\"68\" text-anchor=\"middle\" font-weight=\"700\" font-size=\"13\">Ventes</text><text x=\"455\" y=\"86\" text-anchor=\"middle\" font-size=\"13\">+ ses données</text><path d=\"M425,110 a30,8 0 0 1 60,0 v44 a30,8 0 0 1 -60,0 z M425,110 a30,8 0 0 0 60,0\" fill=\"#2F669022\" stroke=\"#2F6690\" stroke-width=\"1.6\"/><text x=\"455\" y=\"141\" text-anchor=\"middle\"></text><rect x=\"520\" y=\"48\" width=\"100\" height=\"130\" rx=\"8\" fill=\"#E69F0022\" stroke=\"#E69F00\" stroke-width=\"1.6\"/><text x=\"570\" y=\"68\" text-anchor=\"middle\" font-weight=\"700\" font-size=\"13\">Stock</text><text x=\"570\" y=\"86\" text-anchor=\"middle\" font-size=\"13\">+ ses données</text><path d=\"M540,110 a30,8 0 0 1 60,0 v44 a30,8 0 0 1 -60,0 z M540,110 a30,8 0 0 0 60,0\" fill=\"#E69F0022\" stroke=\"#E69F00\" stroke-width=\"1.6\"/><text x=\"570\" y=\"141\" text-anchor=\"middle\"></text><rect x=\"635\" y=\"48\" width=\"100\" height=\"130\" rx=\"8\" fill=\"#009E7322\" stroke=\"#009E73\" stroke-width=\"1.6\"/><text x=\"685\" y=\"68\" text-anchor=\"middle\" font-weight=\"700\" font-size=\"13\">Livraison</text><text x=\"685\" y=\"86\" text-anchor=\"middle\" font-size=\"13\">+ ses données</text><path d=\"M655,110 a30,8 0 0 1 60,0 v44 a30,8 0 0 1 -60,0 z M655,110 a30,8 0 0 0 60,0\" fill=\"#009E7322\" stroke=\"#009E73\" stroke-width=\"1.6\"/><text x=\"685\" y=\"141\" text-anchor=\"middle\"></text><line x1=\"505\" y1=\"135\" x2=\"514\" y2=\"135\" stroke=\"#7a869a\" stroke-width=\"1.8\"/><polygon points=\"520,135 514,132 514,138\" fill=\"#7a869a\" stroke=\"#7a869a\"/><polygon points=\"505,135 511,138 511,132\" fill=\"#7a869a\" stroke=\"#7a869a\"/><line x1=\"620\" y1=\"135\" x2=\"629\" y2=\"135\" stroke=\"#7a869a\" stroke-width=\"1.8\"/><polygon points=\"635,135 629,132 629,138\" fill=\"#7a869a\" stroke=\"#7a869a\"/><polygon points=\"620,135 626,138 626,132\" fill=\"#7a869a\" stroke=\"#7a869a\"/><rect x=\"405\" y=\"196\" width=\"330\" height=\"34\" rx=\"8\" fill=\"#56B4E922\" stroke=\"#56B4E9\" stroke-width=\"1.6\"/><text x=\"570\" y=\"218\" text-anchor=\"middle\" font-size=\"13\">plateforme partagée en libre-service</text><rect x=\"405\" y=\"240\" width=\"330\" height=\"34\" rx=\"8\" fill=\"#CC79A722\" stroke=\"#CC79A7\" stroke-width=\"1.6\"/><text x=\"570\" y=\"262\" text-anchor=\"middle\" font-size=\"13\">règles communes (gouvernance)</text><line x1=\"355\" y1=\"40\" x2=\"355\" y2=\"270\" stroke=\"#7a869a\" stroke-dasharray=\"4 5\"/></g></svg>",
+        aeb: "<svg viewBox=\"0 0 760 290\" width=\"760\" xmlns=\"http://www.w3.org/2000/svg\"><g font-size=\"14\" fill=\"currentColor\"><text x=\"180\" y=\"22\" text-anchor=\"middle\" font-weight=\"700\" direction=\"rtl\">بحيرة بيانات مركزية</text><text x=\"570\" y=\"22\" text-anchor=\"middle\" font-weight=\"700\">شبكة بيانات موزّعة</text><rect x=\"20\" y=\"50\" width=\"96\" height=\"44\" rx=\"8\" fill=\"#2F669022\" stroke=\"#2F6690\" stroke-width=\"1.6\"/><text x=\"68\" y=\"77\" text-anchor=\"middle\" direction=\"rtl\">المبيعات</text><line x1=\"118\" y1=\"72\" x2=\"169.7\" y2=\"136.2\" stroke=\"#7a869a\" stroke-width=\"1.8\"/><polygon points=\"176,144 173.6,133.1 165.8,139.3\" fill=\"#7a869a\" stroke=\"#7a869a\"/><rect x=\"20\" y=\"122\" width=\"96\" height=\"44\" rx=\"8\" fill=\"#E69F0022\" stroke=\"#E69F00\" stroke-width=\"1.6\"/><text x=\"68\" y=\"149\" text-anchor=\"middle\" direction=\"rtl\">المخزون</text><line x1=\"118\" y1=\"144\" x2=\"166\" y2=\"144\" stroke=\"#7a869a\" stroke-width=\"1.8\"/><polygon points=\"176,144 166,139 166,149\" fill=\"#7a869a\" stroke=\"#7a869a\"/><rect x=\"20\" y=\"194\" width=\"96\" height=\"44\" rx=\"8\" fill=\"#009E7322\" stroke=\"#009E73\" stroke-width=\"1.6\"/><text x=\"68\" y=\"221\" text-anchor=\"middle\" direction=\"rtl\">التوصيل</text><line x1=\"118\" y1=\"216\" x2=\"169.7\" y2=\"151.8\" stroke=\"#7a869a\" stroke-width=\"1.8\"/><polygon points=\"176,144 165.8,148.7 173.6,154.9\" fill=\"#7a869a\" stroke=\"#7a869a\"/><path d=\"M180,108 a65,8 0 0 1 130,0 v74 a65,8 0 0 1 -130,0 z M180,108 a65,8 0 0 0 130,0\" fill=\"#D55E0022\" stroke=\"#D55E00\" stroke-width=\"1.6\"/><text x=\"245\" y=\"146\" text-anchor=\"middle\" direction=\"rtl\">فريق واحد</text><text x=\"245\" y=\"162\" text-anchor=\"middle\" direction=\"rtl\">طابور واحد</text><rect x=\"405\" y=\"48\" width=\"100\" height=\"130\" rx=\"8\" fill=\"#2F669022\" stroke=\"#2F6690\" stroke-width=\"1.6\"/><text x=\"455\" y=\"68\" text-anchor=\"middle\" font-weight=\"700\" font-size=\"13\" direction=\"rtl\">المبيعات</text><text x=\"455\" y=\"86\" text-anchor=\"middle\" font-size=\"13\" direction=\"rtl\">+ معطياتو</text><path d=\"M425,110 a30,8 0 0 1 60,0 v44 a30,8 0 0 1 -60,0 z M425,110 a30,8 0 0 0 60,0\" fill=\"#2F669022\" stroke=\"#2F6690\" stroke-width=\"1.6\"/><text x=\"455\" y=\"141\" text-anchor=\"middle\"></text><rect x=\"520\" y=\"48\" width=\"100\" height=\"130\" rx=\"8\" fill=\"#E69F0022\" stroke=\"#E69F00\" stroke-width=\"1.6\"/><text x=\"570\" y=\"68\" text-anchor=\"middle\" font-weight=\"700\" font-size=\"13\" direction=\"rtl\">المخزون</text><text x=\"570\" y=\"86\" text-anchor=\"middle\" font-size=\"13\" direction=\"rtl\">+ معطياتو</text><path d=\"M540,110 a30,8 0 0 1 60,0 v44 a30,8 0 0 1 -60,0 z M540,110 a30,8 0 0 0 60,0\" fill=\"#E69F0022\" stroke=\"#E69F00\" stroke-width=\"1.6\"/><text x=\"570\" y=\"141\" text-anchor=\"middle\"></text><rect x=\"635\" y=\"48\" width=\"100\" height=\"130\" rx=\"8\" fill=\"#009E7322\" stroke=\"#009E73\" stroke-width=\"1.6\"/><text x=\"685\" y=\"68\" text-anchor=\"middle\" font-weight=\"700\" font-size=\"13\" direction=\"rtl\">التوصيل</text><text x=\"685\" y=\"86\" text-anchor=\"middle\" font-size=\"13\" direction=\"rtl\">+ معطياتو</text><path d=\"M655,110 a30,8 0 0 1 60,0 v44 a30,8 0 0 1 -60,0 z M655,110 a30,8 0 0 0 60,0\" fill=\"#009E7322\" stroke=\"#009E73\" stroke-width=\"1.6\"/><text x=\"685\" y=\"141\" text-anchor=\"middle\"></text><line x1=\"505\" y1=\"135\" x2=\"514\" y2=\"135\" stroke=\"#7a869a\" stroke-width=\"1.8\"/><polygon points=\"520,135 514,132 514,138\" fill=\"#7a869a\" stroke=\"#7a869a\"/><polygon points=\"505,135 511,138 511,132\" fill=\"#7a869a\" stroke=\"#7a869a\"/><line x1=\"620\" y1=\"135\" x2=\"629\" y2=\"135\" stroke=\"#7a869a\" stroke-width=\"1.8\"/><polygon points=\"635,135 629,132 629,138\" fill=\"#7a869a\" stroke=\"#7a869a\"/><polygon points=\"620,135 626,138 626,132\" fill=\"#7a869a\" stroke=\"#7a869a\"/><rect x=\"405\" y=\"196\" width=\"330\" height=\"34\" rx=\"8\" fill=\"#56B4E922\" stroke=\"#56B4E9\" stroke-width=\"1.6\"/><text x=\"570\" y=\"218\" text-anchor=\"middle\" font-size=\"13\" direction=\"rtl\">منصّة مشتركة</text><rect x=\"405\" y=\"240\" width=\"330\" height=\"34\" rx=\"8\" fill=\"#CC79A722\" stroke=\"#CC79A7\" stroke-width=\"1.6\"/><text x=\"570\" y=\"262\" text-anchor=\"middle\" font-size=\"13\" direction=\"rtl\">قواعد مشتركة (حوكمة)</text><line x1=\"355\" y1=\"40\" x2=\"355\" y2=\"270\" stroke=\"#7a869a\" stroke-dasharray=\"4 5\"/></g></svg>" },
+      caption: { en: "Left: every domain waits for one central data team. Right: each domain publishes its own data product on a shared platform, with common rules.",
+        fr: "À gauche : chaque domaine attend une seule équipe centrale. À droite : chaque domaine publie son propre produit de données sur une plateforme partagée, avec des règles communes.",
+        aeb: "على اليسار: كل مجال يستنّى فريق مركزي واحد. على اليمين: كل مجال ينشر المنتوج متاع معطياتو على منصّة مشتركة وبقواعد مشتركة." }
+    },
     H(["1. Why Data Mesh? Leaving monolithic Data Lakes behind", "1. Pourquoi le Data Mesh ? Sortir du Data Lake monolithique", "1. علاش Data Mesh؟ الخروج من بحيرة البيانات المركزية"]),
     P(["Traditional monolithic Data Lakes centralize ingestion, storage, ETL pipelines, and serving inside one overwhelmed central data team -- creating bottlenecks and duplicating domain knowledge. Inspired by Eric Evans' Domain-Driven Design (DDD) and proposed by Zhamak Dehghani, <dfn data-g=\"data_mesh\">Data Mesh</dfn> decentralizes data ownership to business domains while sharing common infrastructure and standards.", "Les data lakes monolithiques centralisent tout dans une équipe unique qui devient un goulot d'étranglement. Inspiré du Domain-Driven Design (Eric Evans) et proposé par Z. Dehghani, le <dfn data-g=\"data_mesh\">Data Mesh</dfn> décentralise la propriété des données par domaine.", "أنظمة البيانات المركزية القديمة تكدّس كل شي عند فريق بيانات واحد يولّي عنق زجاجة. الـ Data Mesh المستوحى من DDD يوزّع ملكية البيانات على المجالات المهنية مع بنية تحتية مشتركة."]),
     H(["2. The 4 Principles of Data Mesh (D-P-L-G)", "2. Les 4 principes du Data Mesh (D-P-L-G)", "2. مبادئ Data Mesh الأربعة"]),
@@ -162,7 +286,71 @@
         e: ["Language independence is explicitly highlighted in Part 1 of the 2025 exam.", "L'indépendance technologique est explicitement citée dans la Partie 1 de l'examen 2025.", "الاستقلالية في لغة البرمجة مذكورة صراحة في نصّ امتحان 2025."] },
       { tf: false, q: ["In a Data Mesh, each domain is free to invent incompatible formats with zero global standards.", "Dans un Data Mesh, chaque domaine peut inventer des formats incompatibles sans aucune norme globale.", "في Data Mesh كل مجال حرّ يعمل صيغ غير متوافقة من غير معايير عالمية."],
         e: ["Federated governance enforces universal interoperability standards and metadata formats.", "La gouvernance fédérée impose des normes universelles d'interopérabilité.", "الحوكمة الفدرالية تفرض معايير توافقية موحّدة بين الكل."] }
-    ], true)
+    ], true),
+    { t: "h2", text: { en: "Flashcards", fr: "Cartes de révision", aeb: "بطاقات المراجعة" } },
+    {
+      t: "flash",
+      cards: [
+        {
+          id: "m4f1",
+          q: { en: "What does a service mesh take out of the business code?", fr: "Que retire un service mesh du code métier ?" },
+          a: { en: "Network concerns: encryption, retries, load balancing, circuit breaking, traces.",
+            fr: "Les soucis de réseau : chiffrement, reprises, équilibrage, circuit breaker, traces." }
+        },
+        {
+          id: "m4f2",
+          q: { en: "Control plane or data plane?", fr: "Plan de contrôle ou plan de données ?" },
+          a: { en: "Data plane: the sidecar proxies that carry the traffic. Control plane: configures them, without seeing the packets.",
+            fr: "Plan de données : les proxys sidecar qui portent le trafic. Plan de contrôle : il les configure, sans voir passer les paquets." }
+        },
+        {
+          id: "m4f3",
+          q: { en: "What is a sidecar?", fr: "Qu'est-ce qu'un sidecar ?" },
+          a: { en: "A small proxy deployed beside each service instance. All its traffic goes through it.",
+            fr: "Un petit proxy déployé à côté de chaque instance de service. Tout son trafic passe par lui." }
+        },
+        {
+          id: "m4f4",
+          q: { en: "What problem does an event mesh solve?", fr: "Quel problème résout un event mesh ?" },
+          a: { en: "Messaging silos: it routes events between several brokers and clouds (Kafka, JMS, APIs).",
+            fr: "Les silos de messagerie : il route les événements entre plusieurs brokers et clouds (Kafka, JMS, API)." }
+        },
+        {
+          id: "m4f5",
+          q: { en: "What are the two layers of an event mesh?", fr: "Quelles sont les deux couches d'un event mesh ?" },
+          a: { en: "Interconnect layer (connectors) and computing layer (filtering, routing, transformation, security).",
+            fr: "Couche d'interconnexion (connecteurs) et couche de calcul (filtrage, routage, transformation, sécurité)." }
+        },
+        {
+          id: "m4f6",
+          q: { en: "What are the four principles of data mesh?", fr: "Quels sont les quatre principes du data mesh ?" },
+          a: { en: "Domain ownership, data as a product, self-serve platform, federated governance.",
+            fr: "Propriété par domaine, donnée comme produit, plateforme en libre-service, gouvernance fédérée." }
+        },
+        {
+          id: "m4f7",
+          q: { en: "Which approach inspired data mesh?", fr: "Quelle approche a inspiré le data mesh ?" },
+          a: { en: "Domain-Driven Design, by Eric Evans.", fr: "Le Domain-Driven Design, d'Eric Evans." }
+        },
+        {
+          id: "m4f8",
+          q: { en: "Data mesh or blackboard?", fr: "Data mesh ou blackboard ?" },
+          a: { en: "Both share data between experts. Blackboard: one central space. Data mesh: each domain keeps its data, with common rules.",
+            fr: "Les deux partagent des données entre experts. Blackboard : un espace central. Data mesh : chaque domaine garde ses données, avec des règles communes." }
+        },
+        {
+          id: "m4f9",
+          q: { en: "What do service mesh and data mesh have in common?", fr: "Qu'ont en commun service mesh et data mesh ?" },
+          a: { en: "Both separate shared infrastructure from the business part.", fr: "Les deux séparent l'infrastructure partagée de la partie métier." }
+        },
+        {
+          id: "m4f10",
+          q: { en: "Which quality justifies each mesh?", fr: "Quelle qualité justifie chaque mesh ?" },
+          a: { en: "Service mesh: reliability and security. Event mesh: interoperability. Data mesh: scalability of the data teams.",
+            fr: "Service mesh : fiabilité et sécurité. Event mesh : interopérabilité. Data mesh : passage à l'échelle des équipes de données." }
+        }
+      ]
+    }
   ]);
 
   /* ---------- Exam 2024-2025 (RT5 INSAT): exact dossier + 30 QCM ---------- */
@@ -322,7 +510,7 @@
      ["Flexibility, because the Event Mesh makes it possible to mix synchronous and asynchronous communications over a single proprietary protocol.", "La flexibilité, car l'Event Mesh permet de mixer des communications synchrones et asynchrones sur un seul protocole propriétaire.", "المرونة، خاطر الـ Event Mesh يسمح بخلط تواصل متزامن وغير متزامن على بروتوكول خاصّ واحد."],
      ["Security, because the Event Mesh is centred on managing permissions and access authorisations to messages.", "La sécurité, car l'Event Mesh est centré sur la gestion des habilitations et des autorisations d'accès aux messages.", "الأمان، خاطر الـ Event Mesh مركّز على التصرّف في الصلاحيات والتراخيص متاع الوصول للرسائل."]],
     [["The Event Mesh and the \"Event-based\" (or \"pub/sub\") pattern have a common aspect, which is the use of events to notify asynchronous consumers. What major difference does the Event Mesh introduce?", "L'Event Mesh et le patron “Event-based” (ou “pub/sub”) ont un aspect commun, qui est l'utilisation d'événements pour notifier des consommateurs asynchrones. Quelle différence majeure l'Event Mesh introduit-il?", "الـ Event Mesh والنمط “Event-based” (ولا “pub/sub”) عندهم جانب مشترك، هو استعمال الأحداث باش ننبّهو مستهلكين غير متزامنين. شنوّة الفرق الكبير اللي يدخّلو الـ Event Mesh؟"],
-     ["The Event Mesh offers several [illegible] points (brokers) and connectors, making it possible to federate different protocols, whereas classic pub/sub is often limited to a single bus.", "L'Event Mesh propose plusieurs points de [illisible] (brokers) et connecteurs, permettant de fédérer différents protocoles, là où le pub/sub classique se limite souvent à un bus unique.", "الـ Event Mesh يقترح برشا نقاط [موش مقروءة في السكان] (brokers) و connecteurs، تسمح بتوحيد بروتوكولات مختلفة، في حين الـ pub/sub الكلاسيكي ياسر مرّات يقتصر على bus واحد."],
+     ["The Event Mesh offers several points of presence (brokers) and connectors, making it possible to federate different protocols, whereas classic pub/sub is often limited to a single bus.", "L'Event Mesh propose plusieurs points de présence (brokers) et connecteurs, permettant de fédérer différents protocoles, là où le pub/sub classique se limite souvent à un bus unique.", "الـ Event Mesh يقترح برشا نقاط حضور (brokers) و connecteurs، تسمح بتوحيد بروتوكولات مختلفة، في حين الـ pub/sub الكلاسيكي ياسر مرّات يقتصر على bus واحد."],
      ["The Event Mesh formally forbids the use of brokers, whereas classic pub/sub makes them an essential component.", "L'Event Mesh interdit formellement l'utilisation de brokers, tandis que le pub/sub classique en fait un composant essentiel.", "الـ Event Mesh يمنع نهائيا استعمال الـ brokers، أمّا الـ pub/sub الكلاسيكي يعتبرهم مكوّن أساسي."],
      ["The Event Mesh introduces a high coupling between producers and consumers, whereas classic pub/sub avoids any coupling.", "L'Event Mesh introduit un haut couplage entre producteurs et consommateurs, alors que le pub/sub classique évite tout couplage.", "الـ Event Mesh يدخّل ترابط عالي بين المنتجين والمستهلكين، أمّا الـ pub/sub الكلاسيكي يتجنّب أي ترابط."],
      ["The Event Mesh completely replaces the pub/sub paradigm with synchronous calls.", "L'Event Mesh remplace totalement le paradigme pub/sub par des appels synchrones.", "الـ Event Mesh يعوّض تماما براديغم الـ pub/sub بنداءات متزامنة."]],
@@ -414,9 +602,17 @@
   /* ---------- p06 exam: Exam 2025 Part 1 (Q1-Q13) ---------- */
   pg("p06", ["Past Exam: RT5 INSAT 2024-2025 Final Exam -- Part 1 (Service Mesh & Data Mesh, Q1-Q13)", "Examen final RT5 INSAT 2024-2025 -- Partie 1 (Service Mesh et Data Mesh, Q1-Q13)", "امتحان 2025 الجزء الأوّل: Service Mesh و Data Mesh (أسئلة 1 لـ 13)"], [
     {
+      t: "callout",
+      kind: "warning",
+      title: { en: "No official correction", fr: "Pas de correction officielle", aeb: "ما فمّاش إصلاح رسمي" },
+      text: { en: "The text and the 13 questions were compared with the scan. No official correction was found: the answers are proposed. Two titles exist in the scan: the subject says \"Architectures Logicielles\", the answer sheet says \"Architecture Réactive et Microservice\". For question 9 the choice between C and D is open to discussion.",
+        fr: "Le texte et les 13 questions ont été comparés au scan. Aucune correction officielle n'a été trouvée : les réponses sont proposées. Le scan porte deux titres : le sujet dit « Architectures Logicielles », la feuille de réponses dit « Architecture Réactive et Microservice ». Pour la question 9, le choix entre C et D peut se discuter.",
+        aeb: "النصّ والـ 13 سؤال تقارنو مع السكان. ما لقيناش إصلاح رسمي، يعني الإجابات مقترحة. في السكان فمّا زوز عناوين: الموضوع مكتوب فيه <bdi dir=\"ltr\">Architectures Logicielles</bdi>، وورقة الإجابة مكتوب فيها <bdi dir=\"ltr\">Architecture R</bdi>é<bdi dir=\"ltr\">active et Microservice.</bdi> في السؤال 9 الاختيار بين <bdi dir=\"ltr\">C</bdi> و <bdi dir=\"ltr\">D</bdi> ينجم يتناقش." }
+    },
+    {
       t: "exercise",
       title: X(["Exam 2025 (RT5 INSAT) Part 1: Service Mesh & Data Mesh (Q1-Q13)", "Examen 2025 (RT5 INSAT) Partie 1 : Service Mesh et Data Mesh (Q1-Q13)", "امتحان 2025 الجزء 1: أسئلة 1 إلى 13"]),
-      source: "Examen Session Principale Architectures Logicelles · RT5 INSAT 2024-2025 (Q1-Q13)",
+      source: "Examen Session Principale Architectures Logicielles · RT5 INSAT 2024-2025 (Q1-Q13)",
       scan: "assets/img/exams/arch/ex2025_qcm1.webp",
       scanCaption: X(["Original scan of the QCM page 2-B (questions 1 to 13).", "Scan original de la page QCM 2-B (questions 1 à 13).", "الصورة الأصلية لصفحة الـ QCM 2-B (الأسئلة من 1 لـ 13)."]),
       official: false,
@@ -424,33 +620,132 @@
       blocks: E25FIGS,
       hint: X(["Re-read the two key diagrams (Service Mesh Control/Data Plane + Data Mesh Shared Infrastructure) and match each question to the exact sentence of the dossier.", "Relis les deux schémas clés (Control/Data Plane et Data Mesh) et associe chaque question à la phrase exacte du dossier.", "ارجع للرسمين متاع Service Mesh و Data Mesh واربط كل سؤال بالجملة الدقيقة في الدوسي."]),
       solution: {
-        blocks: [
-          TB([["Q#", "Q#", "سؤال"], ["Answer", "Réponse", "الجواب"], ["Justification", "Justification", "التعليل"]], [
-            [["Q1", "Q1", "س1"], ["A", "A", "A"], ["Unified management of diverse messaging technologies, boosting interoperability and reducing barriers between applications (Part 3: 'relier tout le monde, y compris du Kafka avec du JMS').", "Gestion unifiée de technologies de messagerie diverses, facilitant l'interopérabilité (Partie 3 : « relier tout le monde, y compris du Kafka avec du JMS »).", "إدارة موحّدة لتكنولوجيات التراسل المختلفة ترفع التوافقية."]],
-            [["Q2", "Q2", "س2"], ["D", "D", "D"], ["Mesh architecture where each service has a proxy managing inter-service communication ('Chaque microservice est associé à un unique proxy Sidecar').", "Architecture en maillage où chaque service a un proxy gérant la communication (« Chaque microservice est associé à un unique proxy Sidecar »).", "هندسة تشبيك كل خدمة فيها معاها proxy."]],
-            [["Q3", "Q3", "س3"], ["B", "B", "B"], ["Team independence to focus on business logic ('permettant ainsi aux développeurs d'avancer sur la logique métier').", "Indépendance des équipes pour se concentrer sur la logique métier.", "استقلالية الفرق للتركيز على منطق العمل."]],
-            [["Q4", "Q4", "س4"], ["D", "D", "D"], ["Simplify communication and manage network functions between services.", "Simplifier la communication et gérer les fonctions réseau entre services.", "تسهيل التواصل وإدارة وظائف الشبكة."]],
-            [["Q5", "Q5", "س5"], ["A", "A", "A"], ["Control Plane: 'Tous les proxies sont contrôlés et centralisés par ce service'.", "Control Plane : « Tous les proxies sont contrôlés et centralisés par ce service ».", "الـ Control Plane يتحكّم ويركّز الـ proxies الكل."]],
-            [["Q6", "Q6", "س6"], ["D", "D", "D"], ["Sidecar pattern implements the Data Plane ('Ces proxies implémentent le Sidecar Pattern').", "Le patron Sidecar implémente le Data Plane.", "نمط Sidecar يطبّق الـ Data Plane."]],
-            [["Q7", "Q7", "س7"], ["A", "A", "A"], ["As products managed and owned by individual domains.", "Comme des produits gérés et possédés par des domaines individuels.", "كمنتوجات يملكها ويديرها كل مجال."]],
-            [["Q8", "Q8", "س8"], ["A", "A", "A"], ["Domain-Driven Design (Eric Evans).", "Domain-Driven Design (Eric Evans).", "Domain-Driven Design متاع Eric Evans."]],
-            [["Q9", "Q9", "س9"], ["C", "C", "C"], ["Duplication of efforts to maintain data pipelines in different domains (stated in Part 2, page 3/4).", "Duplication des efforts pour maintenir les pipelines dans chaque domaine (Partie 2, page 3/4).", "تكرار الجهد لصيانة الـ pipelines في كل مجال."]],
-            [["Q10", "Q10", "س10"], ["D", "D", "D"], ["Each domain is responsible for producing, cleaning, and sharing its own data.", "Chaque domaine produit, nettoie et partage ses propres données.", "كل مجال مسؤول على إنتاج وتنظيف ومشاركة بياناتو."]],
-            [["Q11", "Q11", "س11"], ["B", "B", "B"], ["Stores and catalogues raw data while letting each domain manage its own pipelines.", "Stocke et catalogue les données brutes tout en laissant chaque domaine gérer ses pipelines.", "تخزّن وتفهرس البيانات الخام مع حرية كل مجال في الـ pipelines متاعو."]],
-            [["Q12", "Q12", "س12"], ["A", "A", "A"], ["Standardisation of formats and metadata fields ('normaliser le formatage, la gouvernance et les champs de métadonnées').", "Normalisation des formats et des champs de métadonnées.", "توحيد الصيغ وحقول البيانات الوصفية."]],
-            [["Q13", "Q13", "س13"], ["B", "B", "B"], ["Tolerated as long as governance and the platform ensure a consolidated view and shared standards.", "Tolérée si la gouvernance et la plate-forme assurent une vue consolidée et des standards partagés.", "مقبولة ما دام الحوكمة والمنصّة يضمنو نظرة موحّدة ومعايير مشتركة."]]
-          ], ["Proposed answer key for Exam 2025 Part 1 (Q1-Q13), checked against the exact options.", "Corrigé proposé de l'Examen 2025 Partie 1 (Q1-Q13), vérifié sur les options exactes.", "التصحيح المقترح للجزء الأوّل من امتحان 2025، متثبّت فيه على الخيارات الأصلية."])
-        ]
-      }
+      blocks: [
+        {
+          t: "table",
+          head: [
+            "Question",
+            { en: "Answer", fr: "Réponse" },
+            { en: "Justification", fr: "Justification" },
+            { en: "Source", fr: "Source" }
+          ],
+          rows: [
+            [
+              "1",
+              "<b>A</b>",
+              { en: "The Event Mesh links everybody, \"including Kafka with JMS, or with APIs\": a unified management of several technologies, so better interoperability. B, C and D (duplication, one compulsory protocol, strong coupling) contradict the text.",
+                fr: "L'Event Mesh relie tout le monde, « y compris du Kafka avec du JMS, ou avec des API » : gestion unifiée de plusieurs technologies, donc meilleure interopérabilité. B, C et D (duplication, protocole unique imposé, couplage fort) contredisent le texte." },
+              { en: "Exam file, Part 3, page 4/4", fr: "Dossier du sujet, partie 3, page 4/4" }
+            ],
+            [
+              "2",
+              "<b>D</b>",
+              { en: "\"Each microservice is associated with a single Sidecar proxy\"; together the proxies form the mesh. C is false because calls pass through the proxies.",
+                fr: "« Chaque microservice est associé à un unique proxy Sidecar » ; l'ensemble des proxies forme le maillage. C est faux car les appels passent par les proxies." },
+              { en: "Exam file, Part 1, page 1/4", fr: "Dossier du sujet, partie 1, page 1/4" }
+            ],
+            [
+              "3",
+              "<b>B</b>",
+              { en: "Network functions are separated from the business logic, \"allowing developers to make progress on the business logic\". D is false: a proxy adds an overhead.",
+                fr: "Les fonctions réseau sont dissociées de la logique métier, « permettant ainsi aux développeurs d'avancer sur la logique métier ». D est faux : un proxy ajoute une surcharge." },
+              { en: "Exam file, Part 1, page 1/4", fr: "Dossier du sujet, partie 1, page 1/4" }
+            ],
+            [
+              "4",
+              "<b>D</b>",
+              { en: "Its goal is to make communication between microservices accessible while handling fault tolerance, security and robustness. It does not manage data (A, B) or business logic (C).",
+                fr: "Son objectif est de rendre la communication entre microservices accessible en gérant tolérance aux pannes, sécurité et robustesse. Il ne gère ni les données (A, B) ni la logique métier (C)." },
+              { en: "Exam file, Part 1, page 1/4", fr: "Dossier du sujet, partie 1, page 1/4" }
+            ],
+            [
+              "5",
+              "<b>A</b>",
+              { en: "\"All the proxies are controlled and centralised by this service\": the Control Plane. The Data Plane carries the traffic.",
+                fr: "« Tous les proxies sont contrôlés et centralisés par ce service » : le Control Plane. Le Data Plane transporte le trafic." },
+              { en: "Exam file, Part 1, page 2/4", fr: "Dossier du sujet, partie 1, page 2/4" }
+            ],
+            [
+              "6",
+              "<b>D</b>",
+              { en: "The Data Plane is \"made possible by the Sidecar\" that communicates with the microservices.",
+                fr: "Le Data Plane est « rendu possible par le Sidecar » qui communique avec les microservices." },
+              { en: "Exam file, Part 1, page 2/4", fr: "Dossier du sujet, partie 1, page 2/4" }
+            ],
+            [
+              "7",
+              "<b>A</b>",
+              { en: "The data mesh \"considers data as products\", and each domain owns and manages its own pipelines.",
+                fr: "Le data mesh « considère les données comme des produits », et chaque domaine possède et gère ses pipelines." },
+              { en: "Exam file, Part 2, page 2/4", fr: "Dossier du sujet, partie 2, page 2/4" }
+            ],
+            [
+              "8",
+              "<b>A</b>",
+              { en: "\"Inspired by the theory of Eric Evans on domain-driven design\".",
+                fr: "« S'inspirant de la théorie d'Eric Evans sur le domain-driven design »." },
+              { en: "Exam file, Part 2, page 2/4", fr: "Dossier du sujet, partie 2, page 2/4" }
+            ],
+            [
+              "9",
+              "<b>C</b>",
+              { en: "The text names the duplication of the effort needed to maintain pipelines in each domain, then says \"to remedy this problem, the data mesh gathers...\". Doubt: D (massive volumes in a central environment) is defensible, since the text opposes the data mesh to the central data lake; but only C is called a problem and solved in the text.",
+                fr: "Le texte cite la duplication des efforts pour maintenir les pipelines dans chaque domaine, puis dit « pour remédier à ce problème, le data mesh rassemble... ». Doute : D (volumes massifs dans un environnement centralisé) se défend, car le texte oppose le data mesh au data lake central ; mais seul C y est présenté comme un problème résolu." },
+              { en: "Exam file, Part 2, page 3/4", fr: "Dossier du sujet, partie 2, page 3/4" }
+            ],
+            [
+              "10",
+              "<b>D</b>",
+              { en: "The domains manage ingestion, cleaning and aggregation, and must provide the data as products. C forgets governance, which is universal.",
+                fr: "Les domaines gèrent l'ingestion, le nettoyage et l'agrégation, et doivent fournir les données en tant que produits. C oublie la gouvernance, qui est universelle." },
+              { en: "Exam file, Part 2, page 3/4", fr: "Dossier du sujet, partie 2, page 3/4" }
+            ],
+            [
+              "11",
+              "<b>B</b>",
+              { en: "Shared capabilities \"store, catalogue and maintain access controls for the raw data\", while each domain is responsible for its ETL pipelines.",
+                fr: "Des capacités communes « stocke, catalogue et maintient des contrôles d'accès pour les données brutes », tandis que chaque domaine est responsable de ses pipelines ETL." },
+              { en: "Exam file, Part 2, page 3/4", fr: "Dossier du sujet, partie 2, page 3/4" }
+            ],
+            [
+              "12",
+              "<b>A</b>",
+              { en: "\"To allow collaboration between domains, the data mesh must standardise the formatting, the governance and the metadata fields\".",
+                fr: "« Pour permettre une collaboration inter-domaines, le data mesh doit normaliser le formatage, la gouvernance et les champs de métadonnées »." },
+              { en: "Exam file, Part 2, page 3/4", fr: "Dossier du sujet, partie 2, page 3/4" }
+            ],
+            [
+              "13",
+              "<b>B</b>",
+              { en: "Some data has value for more than one domain, so copies can exist, provided that the universal standards and the shared catalogue keep a common view. A (compulsory), C (exclusively central) and D (does not exist) are too absolute. The text does not say it word for word: deduction.",
+                fr: "Certaines données ont de la valeur pour plus d'un domaine : des copies peuvent exister, à condition que les normes universelles et le catalogue partagé gardent une vue commune. A (obligatoire), C (exclusivement central) et D (n'existe pas) sont trop absolus. Le texte ne le dit pas mot pour mot : déduction." },
+              { en: "Exam file, Part 2, page 3/4", fr: "Dossier du sujet, partie 2, page 3/4" }
+            ]
+          ],
+          caption: { en: "Proposed answers; each one is justified by the exam file, the course or an opened internet page.",
+            fr: "Réponses proposées ; chacune est justifiée par le dossier du sujet, le cours ou une page Internet ouverte." }
+        }
+      ]
+    }
     }
   ]);
 
   /* ---------- p07 exam: Exam 2025 Part 2 (Q14-Q30) ---------- */
   pg("p07", ["Past Exam: RT5 INSAT 2024-2025 Final Exam -- Part 2 (Event Mesh, Tactics & Synthesis, Q14-Q30)", "Examen final RT5 INSAT 2024-2025 -- Partie 2 (Event Mesh, tactiques et synthèse, Q14-Q30)", "امتحان 2025 الجزء الثاني: Event Mesh والتكتيكات (أسئلة 14 لـ 30)"], [
     {
+      t: "callout",
+      kind: "warning",
+      title: { en: "One word taken from version A, no official correction",
+        fr: "Un mot repris de la version A, pas de correction officielle",
+        aeb: "كلمة من النسخة <bdi dir=\"ltr\">A</bdi>، وما فمّاش إصلاح رسمي" },
+      text: { en: "In question 19, one word of option A is faded in the scan of version B. It was read in version A of the same exam (question 27 D, file Software-Architectures-Exam.pdf): \"points de présence\". No official correction was found: the answers are proposed. The course lesson that defines the taxonomy (structural, deployment, communication) and the blackboard architecture is not in the files we have (questions 21, 29 and 30).",
+        fr: "Dans la question 19, un mot de l'option A est effacé sur le scan de la version B. Il a été lu dans la version A du même examen (question 27 D, fichier Software-Architectures-Exam.pdf) : « points de présence ». Aucune correction officielle n'a été trouvée : les réponses sont proposées. La leçon qui définit la taxonomie (structurelles, déploiement, communication) et l'architecture blackboard n'est pas dans les fichiers dont on dispose (questions 21, 29 et 30).",
+        aeb: "في السؤال 19 فمّا كلمة ممسوحة في سكان النسخة <bdi dir=\"ltr\">B.</bdi> قريناها في النسخة <bdi dir=\"ltr\">A</bdi> متاع نفس الامتحان (السؤال 27 <bdi dir=\"ltr\">D).</bdi> ما لقيناش إصلاح رسمي، يعني الإجابات مقترحة. الدرس اللي فيه التصنيف والهندسة <bdi dir=\"ltr\">blackboard</bdi> موش موجود في الملفّات اللي عندنا (الأسئلة 21 و 29 و 30)." }
+    },
+    {
       t: "exercise",
       title: X(["Exam 2025 (RT5 INSAT) Part 2: Event Mesh, Tactics & Taxonomy (Q14-Q30)", "Examen 2025 (RT5 INSAT) Partie 2 : Event Mesh, tactiques et taxonomie (Q14-Q30)", "امتحان 2025 الجزء 2: أسئلة 14 إلى 30"]),
-      source: "Examen Session Principale Architectures Logicelles · RT5 INSAT 2024-2025 (Q14-Q30)",
+      source: "Examen Session Principale Architectures Logicielles · RT5 INSAT 2024-2025 (Q14-Q30)",
       scan: "assets/img/exams/arch/ex2025_qcm2.webp",
       scanCaption: X(["Original scan of the QCM page 3-B (questions 14 to 24 A). The first line of Q19 option A is faded in the scan.", "Scan original de la page QCM 3-B (questions 14 à 24 A). La première ligne de l'option A de Q19 est effacée sur le scan.", "الصورة الأصلية لصفحة الـ QCM 3-B (الأسئلة من 14 لـ 24 A). السطر الأوّل من الخيار A في السؤال 19 باهت في السكان."]),
       official: false,
@@ -458,26 +753,486 @@
       blocks: [{ t: "figure", src: "assets/img/exams/arch/ex2025_qcm3.webp", caption: X(["Original scan of the QCM page 4-B (end of Q24 to Q30).", "Scan original de la page QCM 4-B (fin de Q24 à Q30).", "الصورة الأصلية لصفحة الـ QCM 4-B (آخر السؤال 24 حتّى 30)."]) }].concat(E25FIGS),
       hint: X(["Pay close attention to Q22 (Circuit Breaker), Q28 (deployment pattern), Q29 (Blackboard vs Data Mesh), and Q30 (communication architecture).", "Attention à Q22 (Circuit Breaker), Q28 (patron de déploiement), Q29 (Blackboard vs Data Mesh) et Q30 (architecture de communication).", "ركّز على سؤال 22 (circuit breaker) و 28 (نمط نشر) و 29 (blackboard) و 30 (هندسة تواصل)."]),
       solution: {
+      blocks: [
+        {
+          t: "table",
+          head: [
+            "Question",
+            { en: "Answer", fr: "Réponse" },
+            { en: "Justification", fr: "Justification" },
+            { en: "Source", fr: "Source" }
+          ],
+          rows: [
+            [
+              "14",
+              "<b>B</b>",
+              { en: "It has local agents by network zone, data centre or cloud, and routes between technologies; producers and consumers do not know each other.",
+                fr: "Il possède des agents locaux par zone réseau, datacenter ou clouder, et route entre les technologies ; producteurs et consommateurs ne se connaissent pas." },
+              { en: "Exam file, Part 3, page 4/4", fr: "Dossier du sujet, partie 3, page 4/4" }
+            ],
+            [
+              "15",
+              "<b>D</b>",
+              { en: "Messaging solutions have multiplied and create application silos; bridges linked only two technologies at a time and were difficult to configure.",
+                fr: "Les solutions de messaging se sont multipliées et créent des silos applicatifs ; les bridges ne reliaient que deux technologies à la fois, avec une configuration difficile." },
+              { en: "Exam file, Part 3, page 4/4", fr: "Dossier du sujet, partie 3, page 4/4" }
+            ],
+            [
+              "16",
+              "<b>A</b>",
+              { en: "The figure shows an Interconnect Layer and a Computing Layer. D describes the Service Mesh (trap).",
+                fr: "La figure montre une Interconnect Layer et une Computing Layer. D décrit le Service Mesh (piège)." },
+              { en: "Exam file, Part 3, page 4/4", fr: "Dossier du sujet, partie 3, page 4/4" }
+            ],
+            [
+              "17",
+              "<b>B</b>",
+              { en: "It centralises the <i>link</i> between existing technologies. A is the trap: Kafka and JMS stay in place, they are connected, not replaced.",
+                fr: "Il centralise le <i>lien</i> entre les technologies existantes. A est le piège : Kafka et JMS restent en place, ils sont reliés, pas remplacés." },
+              { en: "Exam file, Part 3, page 4/4", fr: "Dossier du sujet, partie 3, page 4/4" }
+            ],
+            [
+              "18",
+              "<b>B</b>",
+              { en: "The title says \"re-centralisation to remove silos\": interoperability. The figure does contain ACL/Security, but it is one function, not the centre (D).",
+                fr: "Le titre dit « re-centralisation pour désiloter » : interopérabilité. La figure contient bien ACL/Security, mais c'est une fonction parmi d'autres, pas le centre (D)." },
+              { en: "Exam file, Part 3, page 4/4", fr: "Dossier du sujet, partie 3, page 4/4" }
+            ],
+            [
+              "19",
+              "<b>A</b>",
+              { en: "Several connectors (Multi Messaging, API, Multi Streaming) federate different protocols, where classic pub/sub uses one bus. The illegible word does not change the choice: B, C and D are false.",
+                fr: "Plusieurs connecteurs (Multi Messaging, API, Multi Streaming) fédèrent des protocoles différents, là où le pub/sub classique utilise un bus. Le mot illisible ne change pas le choix : B, C et D sont faux." },
+              { en: "Exam file, Part 3, page 4/4", fr: "Dossier du sujet, partie 3, page 4/4" }
+            ],
+            [
+              "20",
+              "<b>A</b>",
+              { en: "Service Mesh: network functions outside the business logic. Data Mesh: shared infrastructure outside the domains. Only the Data Mesh is domain-driven (B), only the Event Mesh is about messaging (D).",
+                fr: "Service Mesh : fonctions réseau hors de la logique métier. Data Mesh : infrastructure partagée hors des domaines. Seul le Data Mesh est orienté domaine (B), seul l'Event Mesh concerne la messagerie (D)." },
+              { en: "Exam file, Parts 1 and 2", fr: "Dossier du sujet, parties 1 et 2" }
+            ],
+            [
+              "21",
+              "<b>B</b>",
+              { en: "It is \"very closely coupled with the Microservices architecture\", and the proxies carry HTTP and gRPC, request-response protocols.",
+                fr: "Il est « couplé très étroitement avec l'architecture Microservices », et les proxies transportent HTTP et gRPC, des protocoles requête-réponse." },
+              { en: "Exam file, Part 1, page 1/4", fr: "Dossier du sujet, partie 1, page 1/4" }
+            ],
+            [
+              "22",
+              "<b>D</b>",
+              { en: "The circuit breaker watches the calls to a service; after too many failures it opens and returns an error immediately, which stops the failure from spreading. A creates a single point of failure, B stores everything without isolating the failure, C couples the services.",
+                fr: "Le circuit breaker surveille les appels vers un service ; après trop d'échecs il s'ouvre et renvoie tout de suite une erreur, ce qui empêche la panne de se propager. A crée un point de défaillance unique, B stocke tout sans isoler la panne, C couple les services." },
+              { en: "cours-Microservices, slide 16 (design for failure). Internet source: Circuit Breaker, Martin Fowler, martinfowler.com/bliki/CircuitBreaker.html",
+                fr: "cours-Microservices, diapositive 16 (concevoir pour l'échec). Source Internet : Circuit Breaker, Martin Fowler, martinfowler.com/bliki/CircuitBreaker.html" }
+            ],
+            [
+              "23",
+              "<b>B</b>",
+              { en: "Data as a product, with distributed ownership, exists only in the Data Mesh. A, C and D describe the Service Mesh.",
+                fr: "La donnée comme produit, avec une propriété distribuée, n'existe que dans le Data Mesh. A, C et D décrivent le Service Mesh." },
+              { en: "Exam file, Part 2, page 2/4", fr: "Dossier du sujet, partie 2, page 2/4" }
+            ],
+            [
+              "24",
+              "<b>B</b>",
+              { en: "Service Mesh: calls between services (HTTP, gRPC), security, robustness. Event Mesh: messaging technologies and events.",
+                fr: "Service Mesh : appels entre services (HTTP, gRPC), sécurité, robustesse. Event Mesh : technologies de messaging et événements." },
+              { en: "Exam file, Parts 1 and 3", fr: "Dossier du sujet, parties 1 et 3" }
+            ],
+            [
+              "25",
+              "<b>D</b>",
+              { en: "Each domain manages its own pipelines, so it can grow with its own volumes and consumers. A imposes a single bus, B is false reasoning, C is not in the text. Answer found by elimination.",
+                fr: "Chaque domaine gère ses propres pipelines, il peut donc évoluer avec ses volumes et ses consommateurs. A impose un bus unique, B est un raisonnement faux, C n'est pas dans le texte. Réponse trouvée par élimination." },
+              { en: "Exam file, Part 2, page 2/4", fr: "Dossier du sujet, partie 2, page 2/4" }
+            ],
+            [
+              "26",
+              "<b>D</b>",
+              { en: "The proxy maintains \"the critical functions of the network such as robustness, balancing or failures\".",
+                fr: "Le proxy gère « les fonctions critiques du réseau comme la robustesse, l'équilibrage ou encore les pannes »." },
+              { en: "Exam file, Part 1, page 2/4", fr: "Dossier du sujet, partie 1, page 2/4" }
+            ],
+            [
+              "27",
+              "<b>A</b>",
+              { en: "Distributed, domain-oriented, data as products; B is exactly the traditional architecture it replaces.",
+                fr: "Distribué, orienté domaine, données comme produits ; B est exactement l'architecture traditionnelle qu'il remplace." },
+              { en: "Exam file, Part 2, page 2/4", fr: "Dossier du sujet, partie 2, page 2/4" }
+            ],
+            [
+              "28",
+              "<b>D</b>",
+              { en: "Sidecars, proxies and control plane are added next to the services in the infrastructure, without changing the business code.",
+                fr: "Sidecars, proxies et control plane s'ajoutent à côté des services dans l'infrastructure, sans changer le code métier." },
+              { en: "Exam file, Part 1. Internet source: The Istio service mesh, istio.io/latest/about/service-mesh/ (\"without code changes\")",
+                fr: "Dossier du sujet, partie 1. Source Internet : The Istio service mesh, istio.io/latest/about/service-mesh/ (« without code changes »)" }
+            ],
+            [
+              "29",
+              "<b>A</b>",
+              { en: "Blackboard: several specialised knowledge sources work on one shared central memory. Data Mesh: the responsibility is spread over the domains. D is the trap: it describes the blackboard, not the data mesh.",
+                fr: "Blackboard : plusieurs sources de connaissances spécialisées travaillent sur une mémoire centrale partagée. Data Mesh : la responsabilité est répartie entre les domaines. D est le piège : il décrit le blackboard, pas le data mesh." },
+              { en: "Exam file, Part 2. Internet source: Blackboard (design pattern), Wikipedia, en.wikipedia.org/wiki/Blackboard_(design_pattern)",
+                fr: "Dossier du sujet, partie 2. Source Internet : Blackboard (design pattern), Wikipedia, en.wikipedia.org/wiki/Blackboard_(design_pattern)" }
+            ],
+            [
+              "30",
+              "<b>B</b>",
+              { en: "It coordinates the circulation of events between systems: communication. The lesson with this taxonomy is not in the course files we have, so the answer rests on the definition in the exam file.",
+                fr: "Il coordonne la circulation d'événements entre systèmes : communication. La leçon contenant cette taxonomie n'est pas dans les fichiers du cours dont on dispose ; la réponse s'appuie sur la définition du dossier." },
+              { en: "Exam file, Part 3, page 4/4", fr: "Dossier du sujet, partie 3, page 4/4" }
+            ]
+          ],
+          caption: { en: "Proposed answers; each one is justified by the exam file, the course or an opened internet page.",
+            fr: "Réponses proposées ; chacune est justifiée par le dossier du sujet, le cours ou une page Internet ouverte." }
+        }
+      ]
+    }
+    }
+  ]);
+
+  /* ---------- p08 exam 2026, p09 exam January 2024 ---------- */
+  pg("p08", ["20 questions on event-driven architecture, event sourcing and event mesh","20 questions sur l'architecture orientée événements, l'event sourcing et l'event mesh","20 سؤال على الهندسة الموجّهة بالأحداث وشبكة الأحداث"], [
+    {
+      t: "callout",
+      kind: "warning",
+      title: { en: "The appendix is missing, no official correction",
+        fr: "L'annexe manque, pas de correction officielle",
+        aeb: "الملحق ناقص وما فمّاش إصلاح رسمي" },
+      text: { en: "The questions quote an \"appendix\" (also called \"the document\"). It is not in the photos we have: only the answer sheet and the two pages of questions (version B) are there. Most of the quoted sentences come from the Red Hat article given in the course links, and from the Event Mesh text of the 2025 exam. The origin of the \"detailed diary\" sentence was not found. No correction was found: the answers are proposed. Questions 3, 11 and 18 can be discussed. The marks per question are not written.",
+        fr: "Les questions citent une « annexe » (aussi appelée « le document »). Elle n'est pas dans les photos dont on dispose : il n'y a que la feuille de réponses et les deux pages de questions (version B). La plupart des phrases citées viennent de l'article de Red Hat donné dans les liens du cours, et du texte Event Mesh de l'examen 2025. L'origine de la phrase sur le « journal détaillé » n'a pas été trouvée. Aucune correction n'a été trouvée : les réponses sont proposées. Les questions 3, 11 et 18 se discutent. Le barème par question n'est pas écrit.",
+        aeb: "الأسئلة تحكي على ملحق (يسمّيوه زادة الوثيقة). ماهوش موجود في التصاور اللي عندنا: فمّا كان ورقة الإجابة وزوز صفحات الأسئلة. أغلب الجمل المذكورة جاية من مقال <bdi dir=\"ltr\">Red Hat</bdi> الموجود في روابط الدرس، ومن نصّ <bdi dir=\"ltr\">Event Mesh</bdi> متاع امتحان 2025. الجملة متاع الجورنال المفصّل ما لقيناش منين جات. ما لقيناش إصلاح، يعني الإجابات مقترحة، والأسئلة 3 و 11 و 18 فيهم نقاش. العدد متاع كل سؤال موش مكتوب." }
+    },
+    {
+      t: "exercise",
+      title: { en: "Exam 2025-2026, main session (RT5 INSAT), 20 questions", fr: "Examen 2025-2026, session principale (RT5 INSAT), 20 questions" },
+      source: "Épreuve d'Architectures Logicielles (RT5) · Session principale 2025-2026, semestre 1 · version B",
+      scan: "assets/img/exams/arch/ex2026_p2.webp",
+      scanCaption: { en: "Photo of the exam, page 2-B (questions 1 to 11).", fr: "Photo du sujet, page 2-B (questions 1 à 11)." },
+      official: false,
+      statement: { en: "<p><b>Épreuve d'Architectures Logicielles (RT5)</b><br>Duration: 1h00 · Pages: 2 + 3 (to hand in) · Documents not allowed<br>Main session · 2025-2026 · Semester 1</p><h4>Event-driven architecture basics</h4><p><b>1.</b> An event producer in the document \"doesn't know which consumers are listening or the outcome of the event\". From a quality scenario perspective, this most strongly affects which part of the scenario?</p><ol type=\"A\"><li>Source</li><li>Environment</li><li>Response</li><li>Response measure</li></ol><p><b>2.</b> The document distinguishes between a pub/sub model and an event streaming model. Which statement best captures a core difference between event streaming and classic command-based communication?</p><ol type=\"A\"><li>Event streaming requires the producer to know all potential consumers, while command-based communication does not.</li><li>In command-based communication, a sender issues an explicit request for an action to be performed, while in event streaming, a producer records that something happened.</li><li>Event streaming must be asynchronous, whereas command-based communication must be synchronous.</li><li>Command-based communication cannot be implemented over a message queue, whereas event streaming can.</li></ol><p><b>3.</b> The pub/sub model described in the appendix (publishers send events to subscribers that need to be informed) mainly supports which architectural tactics? (Select all that apply)</p><ol type=\"A\"><li>Increasing availability via redundancy of event consumers</li><li>Enhancing security through end-to-end encryption of all event payloads</li><li>Improving performance by eliminating all intermediate processing layers</li><li>Reducing coupling by hiding consumer identities from producers</li></ol><p><b>4.</b> The document mentions that event-driven systems \"can remain asynchronous while still sharing information and accomplishing tasks\". From a tactics point of view, what is the main performance-related benefit of asynchrony?</p><ol type=\"A\"><li>Automatic horizontal scaling without extra infrastructure</li><li>Elimination of failures caused by overloaded consumers</li><li>Improved perceived latency by decoupling request and response</li><li>Reduced CPU usage per request</li></ol><p><b>5.</b> In the appendix, event-driven architecture is described as enabling \"minimal coupling\" between producers and consumers of events. Which quality attribute is most directly improved by this minimal coupling?</p><ol type=\"A\"><li>Security</li><li>Modifiability</li><li>Usability</li><li>Performance</li></ol><p><b>6.</b> In event-driven communication, why do some authors call certain messages \"passive-aggressive\"?</p><ol type=\"A\"><li>Because pub/sub prevents any consumer from being identified, making accountability impossible.</li><li>Because an event is incorrectly used to hide a command : the producer expects a specific downstream action (and may rely on it), but frames the message as a neutral \"fact that happened\".</li><li>Because events are always asynchronous, so they \"ignore\" consumers by design.</li><li>Because events contain too little data, forcing consumers to request more information.</li></ol><p><b>7.</b> While event-driven architecture is frequently praised for \"loosely coupling\" systems, it can introduce hidden forms of coupling. Which of the following scenarios describes a coupling challenge specific to event-driven systems? (Select all that apply)</p><ol type=\"A\"><li><i>Temporal coupling</i> : The producer must wait for the consumer to acknowledge receipt of the event before it can continue processing.</li><li><i>Logical coupling</i> : A change in the business rules of the producer (e.g., how an order is validated) may require a change in how the consumer reacts to the resulting event.</li><li><i>Deployment coupling</i> : The producer and consumer must be deployed simultaneously to the same server to ensure the event is not lost.</li><li><i>Semantic coupling</i> : The consumer must understand the domain-specific meaning and format of the event payload defined by the producer.</li></ol><p><b>8.</b> Consider the quality scenario template \"source–stimulus–environment–artifact–response–response measure\". In an event-driven architecture, the \"stimulus\" that triggers the system is best described as :</p><ol type=\"A\"><li>The external condition under which a transaction fails</li><li>The maximum allowed response time in milliseconds</li><li>The occurrence of a domain-specific event</li><li>The rate at which events are consumed</li></ol><p><b>9.</b> The appendix states that many modern application designs are event-driven, such as \"customer engagement frameworks that must utilize customer data in real time\". Which pair of quality attributes is most clearly targeted by this example?</p><ol type=\"A\"><li>Availability and security</li><li>Performance and scalability</li><li>Modifiability and testability</li><li>Usability and portability</li></ol><h4>Event sourcing and persistence</h4><p><b>10.</b> The appendix compares event sourcing to \"keeping a detailed diary\" where every change is recorded as an event. Which quality attribute benefits most from this detailed, append-only history?</p><ol type=\"A\"><li>Auditability</li><li>Modifiability</li><li>Interoperability</li><li>Scalability</li></ol><p><b>11.</b> Relative to pairwise bridges between messaging technologies (which \"usually allowed connections between only two technologies at a time\" and involved \"complex configuration\"), Event Mesh mainly applies which tactics? (Select all that apply)</p><ol type=\"A\"><li>Enhance modifiability via plugins for new messaging protocols</li><li>Reduce coupling by centralizing routing logic across all technology pairs</li><li>Improve availability by deploying redundant local agents in each domain</li><li>Increase performance through automatic message compression</li></ol><p><b>12.</b> For a high-frequency trading platform using event-driven architecture and event sourcing, which combination of patterns and tactics is most appropriate to address both performance and auditability?</p><ol type=\"A\"><li>Command-based communication only, with no event log</li><li>Event-driven communication plus caching of reconstructed state</li><li>Event sourcing with append-only storage of events</li><li>Master-worker deployment to parallelize processing of events</li></ol><p><b>13.</b> In event sourcing, the system \"replays\" all events to reconstruct the current state. Which quality scenario is most likely to reveal a negative impact of this mechanism if the number of events grows large?</p><ol type=\"A\"><li>A developer adds a new event type to support a new feature</li><li>An auditor checks a random sample of historical orders</li><li>A client reconstructs the current state of an account from the event store during peak traffic</li><li>A tester inspects the history of a single order for debugging</li></ol><p><b>14.</b> From the perspective of availability, which risk is more specific to a centralized event store used for event sourcing than to a classic replicated CRUD database?</p><ol type=\"A\"><li>Increased risk of SQL injection attacks</li><li>Inability to support distributed deployments</li><li>Single event log becoming a bottleneck for read and write operations</li><li>Difficulty of scaling storage capacity</li></ol><p><b>15.</b> From a quality attributes perspective, which scenario best captures the main benefit of Event Mesh?</p><ol type=\"A\"><li>Source : Application developer; Stimulus : Change event payload format; Artifact : Event consumers; Response : All integrations break; Measure : Hours of downtime.</li><li>Source : Security auditor; Stimulus : Scan for vulnerabilities; Artifact : Event payloads; Response : All encrypted; Measure : 100% compliance.</li><li>Source : Network admin; Stimulus : Increase message throughput; Artifact : Event channels; Response : Throughput doubles; Measure : Messages/second.</li><li>Source : New cloud provider; Stimulus : Deploy messaging in new environment; Artifact : Messaging brokers; Response : Automatically connect via local agents; Measure : Zero reconfiguration time.</li></ol><p><b>16.</b> Suppose a team adopts event sourcing in a layered architecture. In which layer is the logic most naturally placed to load events from the event store and orchestrate their replay into domain state?</p><ol type=\"A\"><li>Presentation layer</li><li>Persistence layer</li><li>Domain/business layer</li><li>Application/service layer</li></ol><p><b>17.</b> Compared to a traditional CRUD approach that only stores the current state, event sourcing as described in the document introduces which trade-offs? (Select all that apply)</p><ol type=\"A\"><li>Increases storage consumption due to the full event log</li><li>Improves debugging by allowing reconstruction of past states</li><li>Simplifies data model because fewer tables are needed</li><li>Can increase complexity of queries that need the latest state</li></ol><h4>Event mesh and integration</h4><p><b>18.</b> Which architectural pattern provides mesh-like connectivity for inter-node communication?</p><ol type=\"A\"><li>Ring architecture</li><li>Onion architecture</li><li>Client-server architecture</li><li>Multi-tier architecture</li></ol><p><b>19.</b> According to the appendix, bridge solutions between messaging technologies \"usually allowed connections between only two technologies at a time\" and involved \"complex configuration and maintenance\". An Event Mesh reduces these problems by : (Select all that apply)</p><ol type=\"A\"><li>Centralizing routing logic rather than duplicating it in each pairwise bridge</li><li>Making all producers and consumers completely synchronous</li><li>Allowing local agents to be deployed in different network areas and clouds</li><li>Eliminating the need for any configuration of message routing</li></ol><p><b>20.</b> The appendix presents the Event Mesh as a \"centralized solution\" that can host local agents and connect technologies such as Kafka, JMS, and APIs.[1] Relative to point-to-point integration between each pair of systems, which quality attribute is most clearly improved?</p><ol type=\"A\"><li>Usability</li><li>Security</li><li>Interoperability</li><li>Performance</li></ol>",
+        fr: "<p><i>Traduction : les questions originales sont en anglais (voir les photos ou la version EN).</i></p><p><b>Épreuve d'Architectures Logicielles (RT5)</b><br>Durée : 1h00 · Nombre de pages : 2 + 3 (à rendre) · Documents : Non Autorisés<br>Session : Principale · Année universitaire : 2025-2026 · Semestre 1</p><h4>Bases de l'architecture orientée événements</h4><p><b>1.</b> Dans le document, un producteur d'événements « ne sait pas quels consommateurs écoutent ni quel est le résultat de l'événement ». Du point de vue d'un scénario de qualité, quelle partie du scénario cela affecte-t-il le plus ?</p><ol type=\"A\"><li>Source</li><li>Environnement</li><li>Réponse</li><li>Mesure de la réponse</li></ol><p><b>2.</b> Le document distingue un modèle pub/sub et un modèle d'event streaming. Quelle affirmation exprime le mieux une différence de fond entre l'event streaming et la communication classique par commandes ?</p><ol type=\"A\"><li>L'event streaming exige que le producteur connaisse tous les consommateurs potentiels, la communication par commandes non.</li><li>Dans la communication par commandes, un émetteur demande explicitement qu'une action soit faite, alors que dans l'event streaming, un producteur enregistre que quelque chose s'est passé.</li><li>L'event streaming doit être asynchrone, alors que la communication par commandes doit être synchrone.</li><li>La communication par commandes ne peut pas être réalisée sur une file de messages, alors que l'event streaming le peut.</li></ol><p><b>3.</b> Le modèle pub/sub décrit dans l'annexe (les éditeurs envoient les événements aux abonnés qui doivent être informés) soutient surtout quelles tactiques architecturales ? (Choisir toutes les réponses justes)</p><ol type=\"A\"><li>Augmenter la disponibilité par la redondance des consommateurs d'événements</li><li>Renforcer la sécurité par le chiffrement de bout en bout de toutes les charges utiles des événements</li><li>Améliorer la performance en supprimant toutes les couches de traitement intermédiaires</li><li>Réduire le couplage en cachant l'identité des consommateurs aux producteurs</li></ol><p><b>4.</b> Le document mentionne que les systèmes orientés événements « peuvent rester asynchrones tout en partageant des informations et en accomplissant des tâches ». Du point de vue des tactiques, quel est le principal bénéfice de l'asynchronisme pour la performance ?</p><ol type=\"A\"><li>Une mise à l'échelle horizontale automatique sans infrastructure supplémentaire</li><li>L'élimination des pannes causées par des consommateurs surchargés</li><li>Une meilleure latence perçue en découplant la requête et la réponse</li><li>Moins de CPU utilisé par requête</li></ol><p><b>5.</b> Dans l'annexe, l'architecture orientée événements est décrite comme permettant un « couplage minimal » entre producteurs et consommateurs d'événements. Quel attribut de qualité est le plus directement amélioré par ce couplage minimal ?</p><ol type=\"A\"><li>Sécurité</li><li>Modifiabilité</li><li>Utilisabilité</li><li>Performance</li></ol><p><b>6.</b> Dans la communication orientée événements, pourquoi certains auteurs qualifient-ils certains messages de « passifs-agressifs » ?</p><ol type=\"A\"><li>Parce que le pub/sub empêche d'identifier un consommateur, ce qui rend toute responsabilité impossible.</li><li>Parce qu'un événement est utilisé à tort pour cacher une commande : le producteur attend une action précise en aval (et peut compter dessus), mais présente le message comme un « fait qui s'est produit » neutre.</li><li>Parce que les événements sont toujours asynchrones, donc ils « ignorent » les consommateurs par conception.</li><li>Parce que les événements contiennent trop peu de données, ce qui oblige les consommateurs à demander plus d'informations.</li></ol><p><b>7.</b> L'architecture orientée événements est souvent louée pour le « couplage faible » des systèmes, mais elle peut introduire des formes cachées de couplage. Lesquels de ces scénarios décrivent un problème de couplage propre aux systèmes orientés événements ? (Choisir toutes les réponses justes)</p><ol type=\"A\"><li><i>Couplage temporel</i> : le producteur doit attendre que le consommateur accuse réception de l'événement avant de continuer son traitement.</li><li><i>Couplage logique</i> : un changement des règles métier du producteur (par exemple la façon de valider une commande) peut imposer de changer la réaction du consommateur à l'événement produit.</li><li><i>Couplage de déploiement</i> : le producteur et le consommateur doivent être déployés en même temps sur le même serveur pour que l'événement ne soit pas perdu.</li><li><i>Couplage sémantique</i> : le consommateur doit comprendre le sens métier et le format de la charge utile de l'événement définis par le producteur.</li></ol><p><b>8.</b> On considère le modèle de scénario de qualité « source, stimulus, environnement, artefact, réponse, mesure de la réponse ». Dans une architecture orientée événements, le « stimulus » qui déclenche le système est le mieux décrit comme :</p><ol type=\"A\"><li>La condition externe sous laquelle une transaction échoue</li><li>Le temps de réponse maximal autorisé en millisecondes</li><li>La survenue d'un événement propre au domaine</li><li>Le rythme auquel les événements sont consommés</li></ol><p><b>9.</b> L'annexe dit que beaucoup de conceptions d'applications modernes sont orientées événements, comme « les cadres d'engagement client qui doivent exploiter les données client en temps réel ». Quel couple d'attributs de qualité est le plus clairement visé par cet exemple ?</p><ol type=\"A\"><li>Disponibilité et sécurité</li><li>Performance et passage à l'échelle</li><li>Modifiabilité et testabilité</li><li>Utilisabilité et portabilité</li></ol><h4>Event sourcing et persistance</h4><p><b>10.</b> L'annexe compare l'event sourcing à la « tenue d'un journal détaillé » où chaque changement est enregistré comme un événement. Quel attribut de qualité profite le plus de cet historique détaillé, en ajout seul ?</p><ol type=\"A\"><li>Auditabilité</li><li>Modifiabilité</li><li>Interopérabilité</li><li>Passage à l'échelle</li></ol><p><b>11.</b> Par rapport aux ponts deux à deux entre technologies de messagerie (qui « ne permettaient en général de relier que deux technologies à la fois » et demandaient une « configuration complexe »), l'Event Mesh applique surtout quelles tactiques ? (Choisir toutes les réponses justes)</p><ol type=\"A\"><li>Améliorer la modifiabilité par des plugins pour les nouveaux protocoles de messagerie</li><li>Réduire le couplage en centralisant la logique de routage entre toutes les paires de technologies</li><li>Améliorer la disponibilité en déployant des agents locaux redondants dans chaque domaine</li><li>Augmenter la performance par une compression automatique des messages</li></ol><p><b>12.</b> Pour une plateforme de trading à haute fréquence qui utilise l'architecture orientée événements et l'event sourcing, quelle combinaison de patrons et de tactiques est la plus adaptée pour traiter à la fois la performance et l'auditabilité ?</p><ol type=\"A\"><li>Communication par commandes uniquement, sans journal d'événements</li><li>Communication orientée événements plus mise en cache de l'état reconstruit</li><li>Event sourcing avec stockage des événements en ajout seul</li><li>Déploiement master-worker pour paralléliser le traitement des événements</li></ol><p><b>13.</b> Dans l'event sourcing, le système « rejoue » tous les événements pour reconstruire l'état courant. Quel scénario de qualité a le plus de chances de révéler un effet négatif de ce mécanisme si le nombre d'événements devient grand ?</p><ol type=\"A\"><li>Un développeur ajoute un nouveau type d'événement pour une nouvelle fonctionnalité</li><li>Un auditeur contrôle un échantillon aléatoire de commandes passées</li><li>Un client reconstruit l'état courant d'un compte depuis l'event store pendant un pic de trafic</li><li>Un testeur examine l'historique d'une seule commande pour du débogage</li></ol><p><b>14.</b> Du point de vue de la disponibilité, quel risque est plus propre à un event store centralisé utilisé pour l'event sourcing qu'à une base CRUD classique répliquée ?</p><ol type=\"A\"><li>Risque accru d'attaques par injection SQL</li><li>Impossibilité de supporter des déploiements distribués</li><li>Journal d'événements unique qui devient un goulot d'étranglement pour les lectures et les écritures</li><li>Difficulté à augmenter la capacité de stockage</li></ol><p><b>15.</b> Du point de vue des attributs de qualité, quel scénario exprime le mieux le bénéfice principal de l'Event Mesh ?</p><ol type=\"A\"><li>Source : développeur d'application ; Stimulus : changer le format de la charge utile ; Artefact : consommateurs d'événements ; Réponse : toutes les intégrations cassent ; Mesure : heures d'indisponibilité.</li><li>Source : auditeur sécurité ; Stimulus : recherche de vulnérabilités ; Artefact : charges utiles des événements ; Réponse : tout est chiffré ; Mesure : 100 % de conformité.</li><li>Source : administrateur réseau ; Stimulus : augmenter le débit de messages ; Artefact : canaux d'événements ; Réponse : le débit double ; Mesure : messages/seconde.</li><li>Source : nouveau fournisseur cloud ; Stimulus : déployer la messagerie dans un nouvel environnement ; Artefact : brokers de messagerie ; Réponse : connexion automatique par des agents locaux ; Mesure : temps de reconfiguration nul.</li></ol><p><b>16.</b> Une équipe adopte l'event sourcing dans une architecture en couches. Dans quelle couche place-t-on le plus naturellement la logique qui charge les événements depuis l'event store et orchestre leur rejeu vers l'état du domaine ?</p><ol type=\"A\"><li>Couche présentation</li><li>Couche persistance</li><li>Couche domaine/métier</li><li>Couche application/service</li></ol><p><b>17.</b> Par rapport à une approche CRUD traditionnelle qui ne stocke que l'état courant, l'event sourcing décrit dans le document introduit quels compromis ? (Choisir toutes les réponses justes)</p><ol type=\"A\"><li>Augmente la consommation de stockage à cause du journal complet</li><li>Améliore le débogage en permettant de reconstruire les états passés</li><li>Simplifie le modèle de données car il faut moins de tables</li><li>Peut augmenter la complexité des requêtes qui ont besoin du dernier état</li></ol><h4>Event mesh et intégration</h4><p><b>18.</b> Quel patron d'architecture offre une connectivité de type maillage pour la communication entre nœuds ?</p><ol type=\"A\"><li>Architecture en anneau</li><li>Architecture en oignon</li><li>Architecture client-serveur</li><li>Architecture multi-tiers</li></ol><p><b>19.</b> Selon l'annexe, les solutions de pont entre technologies de messagerie « ne permettaient en général de relier que deux technologies à la fois » et demandaient « une configuration et une maintenance complexes ». Un Event Mesh réduit ces problèmes en : (Choisir toutes les réponses justes)</p><ol type=\"A\"><li>Centralisant la logique de routage au lieu de la dupliquer dans chaque pont</li><li>Rendant tous les producteurs et consommateurs complètement synchrones</li><li>Permettant de déployer des agents locaux dans différentes zones réseau et différents clouds</li><li>Supprimant tout besoin de configurer le routage des messages</li></ol><p><b>20.</b> L'annexe présente l'Event Mesh comme une « solution centralisée » qui peut héberger des agents locaux et relier des technologies comme Kafka, JMS et des API.[1] Par rapport à une intégration point à point entre chaque paire de systèmes, quel attribut de qualité est le plus clairement amélioré ?</p><ol type=\"A\"><li>Utilisabilité</li><li>Sécurité</li><li>Interopérabilité</li><li>Performance</li></ol>" },
+      blocks: [
+        {
+          t: "figure",
+          src: "assets/img/exams/arch/ex2026_p3.webp",
+          caption: { en: "Photo of the exam, page 3-B (questions 12 to 20).", fr: "Photo du sujet, page 3-B (questions 12 à 20)." }
+        }
+      ],
+      hint: { en: "For each question, ask first which quality attribute or which part of the quality scenario is at stake. In the \"select all that apply\" questions, remove the options that contain \"all\", \"any\" or \"completely\".",
+        fr: "Pour chaque question, demande-toi d'abord quel attribut de qualité ou quelle partie du scénario est en jeu. Dans les questions à réponses multiples, écarte les options qui contiennent « tous », « aucun » ou « complètement »." },
+      solution: {
         blocks: [
-          TB([["Q#", "Q#", "سؤال"], ["Answer", "Réponse", "الجواب"], ["Justification", "Justification", "التعليل"]], [
-            [["Q14", "Q14", "س14"], ["B", "B", "B"], ["Unifies and directs event routing across diverse messaging platforms and network zones without direct producer-consumer coupling.", "Unifie et oriente le routage d'événements entre plateformes et zones réseau sans couplage direct producteurs-consommateurs.", "يوحّد توجيه الأحداث بين المنصّات بلا ترابط مباشر."]],
-            [["Q15", "Q15", "س15"], ["D", "D", "D"], ["Complexity of integrating multiple messaging technologies (the 'silos applicatifs' of Part 3).", "Complexité de l'intégration de technologies de messagerie multiples (les « silos applicatifs » de la Partie 3).", "تعقيد دمج برشا تكنولوجيات تراسل."]],
-            [["Q16", "Q16", "س16"], ["A", "A", "A"], ["Interconnect Layer and Computing (processing) Layer, as in the Event Mesh figure.", "Couche d'Interconnexion et Couche de Traitement (Interconnect / Computing Layer du schéma).", "طبقة الربط وطبقة المعالجة كيف في الرسم."]],
-            [["Q17", "Q17", "س17"], ["B", "B", "B"], ["It provides a unified messaging backbone across different technologies (it connects them; it does not replace them, so A is wrong).", "Fournit une colonne vertébrale de messagerie unifiée entre technologies (il les relie sans les remplacer, donc A est faux).", "يوفّر عمود فقري موحّد للتراسل ويربط التكنولوجيات من غير ما يعوّضها."]],
-            [["Q18", "Q18", "س18"], ["B", "B", "B"], ["Interoperability, by reducing silos between domains and platforms.", "Interopérabilité, en réduisant les silos entre domaines et plateformes.", "التوافقية وتنقيص العزلة."]],
-            [["Q19", "Q19", "س19"], ["A", "A", "A"], ["Several brokers/connectors federating different protocols, versus the single bus of classic pub/sub (the faded word does not change the meaning).", "Plusieurs brokers/connecteurs fédérant différents protocoles, contre le bus unique du pub/sub classique (le mot effacé ne change pas le sens).", "برشا brokers و connecteurs يوحّدو البروتوكولات عكس الـ bus الواحد في الـ pub/sub."]],
-            [["Q20", "Q20", "س20"], ["A", "A", "A"], ["Both separate infrastructure concerns from business logic / data management.", "Les deux séparent l'infrastructure de la logique métier / gestion des données.", "الزوز يفصلو البنية التحتية على منطق العمل والبيانات."]],
-            [["Q21", "Q21", "س21"], ["B", "B", "B"], ["Microservices-oriented deployment architecture complemented by request-response communication.", "Architecture de déploiement orientée microservices complétée par request-response.", "هندسة نشر microservices مع تواصل request-response."]],
-            [["Q22", "Q22", "س22"], ["D", "D", "D"], ["Introduce a circuit breaker on inter-service calls to detect failures quickly and isolate the failing service.", "Introduire un circuit breaker pour détecter les défaillances et isoler le service défaillant.", "إضافة circuit breaker لكشف الأعطال وعزل الخدمة الطايحة."]],
-            [["Q23", "Q23", "س23"], ["B", "B", "B"], ["Governance of distributed data as a product.", "Gouvernance des données distribuées en tant que produit.", "حوكمة البيانات الموزّعة كمنتوج."]],
-            [["Q24", "Q24", "س24"], ["B", "B", "B"], ["Service Mesh = synchronous communication, security, resilience; Event Mesh = connects messaging technologies for mostly asynchronous events.", "Service Mesh = synchrone, sécurité, résilience ; Event Mesh = relie les technologies de messagerie pour des événements majoritairement asynchrones.", "الـ Service Mesh للتواصل المتزامن والأمان، والـ Event Mesh للأحداث غير المتزامنة."]],
-            [["Q25", "Q25", "س25"], ["D", "D", "D"], ["Scalability: each domain evolves its own pipelines for its data volumes and consumers.", "Scalabilité : chaque domaine fait évoluer ses propres pipelines.", "القابلية للتوسّع لكل مجال وحدو."]],
-            [["Q26", "Q26", "س26"], ["D", "D", "D"], ["Reliability, via fault-tolerance management at the proxy level.", "Fiabilité grâce à la gestion de la tolérance aux pannes au niveau du proxy.", "الموثوقية عبر التسامح مع الأعطال في الـ proxy."]],
-            [["Q27", "Q27", "س27"], ["A", "A", "A"], ["Distributed, domain-oriented approach where each domain manages its pipelines and exposes data as a product.", "Approche distribuée orientée domaine exposant les données comme produit.", "مقاربة موزّعة موجّهة بالمجال تعرض البيانات كمنتوج."]],
-            [["Q28", "Q28", "س28"], ["D", "D", "D"], ["Provides deployment infrastructure components (sidecars, proxies, control plane) without imposing the internal structure of the business code.", "Fournit des composants de déploiement (sidecars, proxies, control plane) sans imposer la structure du code métier.", "يوفّر مكوّنات نشر (sidecars و control plane) بلا فرض بنية الكود."]],
-            [["Q29", "Q29", "س29"], ["A", "A", "A"], ["Both share data, but Data Mesh decentralises responsibility whereas the blackboard gathers knowledge around one central space.", "Les deux partagent des données, mais le Data Mesh décentralise la responsabilité alors que le blackboard centralise autour d'un espace unique.", "الـ Data Mesh لامركزي عكس الـ blackboard المركزي."]],
-            [["Q30", "Q30", "س30"], ["B", "B", "B"], ["Communication architectures, since the Event Mesh coordinates the flow of events between systems.", "Architectures de communication, car l'Event Mesh coordonne la circulation d'événements.", "هندسات التواصل خاطر ينسّق حركة الأحداث."]]
-          ], ["Proposed answer key for Exam 2025 Part 2 (Q14-Q30), checked against the exact options.", "Corrigé proposé de l'Examen 2025 Partie 2 (Q14-Q30), vérifié sur les options exactes.", "التصحيح المقترح للجزء الثاني من امتحان 2025، متثبّت فيه على الخيارات الأصلية."])
+          { t: "p", text: { en: "Proposed answers, not official.", fr: "Réponses proposées, non officielles." } },
+          {
+            t: "table",
+            head: ["Question", { en: "Answer", fr: "Réponse" }, "Justification", "Source"],
+            rows: [
+              [
+                "1",
+                "<b>C</b>",
+                { en: "The outcome is what the system does after the event, so it is the response. The producer cannot observe or promise it.",
+                  fr: "Le résultat est ce que fait le système après l'événement : c'est la réponse. Le producteur ne peut ni l'observer ni la garantir." },
+                { en: "(1) and Leçon 1-2 Attributs Qualité, slides 40 to 44", fr: "(1) et Leçon 1-2 Attributs Qualité, slides 40 à 44" }
+              ],
+              [
+                "2",
+                "<b>B</b>",
+                { en: "A command asks for an action. An event records a fact in a log. C is a trap: a command can also be asynchronous, for example in a queue, so D is wrong too.",
+                  fr: "Une commande demande une action. Un événement enregistre un fait dans un journal. C est un piège : une commande peut aussi être asynchrone, par exemple dans une file, donc D est faux aussi." },
+                { en: "Internet: Red Hat, event-driven architecture (1)", fr: "Internet : Red Hat, event-driven architecture (1)" }
+              ],
+              [
+                "3",
+                "<b>A, D</b>",
+                { en: "D is certain: the producer does not know the subscribers. A is our reading: since they are unknown to the producer, several can be added without changing it. C is wrong because the broker is itself an intermediate layer.",
+                  fr: "D est certain : le producteur ne connaît pas les abonnés. A est notre lecture : comme le producteur les ignore, on peut en ajouter plusieurs sans le modifier. C est faux car le broker est lui-même une couche intermédiaire." },
+                { en: "Internet: Red Hat, event-driven architecture (1)", fr: "Internet : Red Hat, event-driven architecture (1)" }
+              ],
+              [
+                "4",
+                "<b>C</b>",
+                { en: "The caller continues without waiting for the end of the work. The work itself does not cost less CPU (D), and an overloaded consumer can still fail (B).",
+                  fr: "L'appelant continue sans attendre la fin du travail. Le travail lui-même ne coûte pas moins de CPU (D), et un consommateur surchargé peut toujours tomber (B)." },
+                { en: "Internet: Red Hat, event-driven architecture (1)", fr: "Internet : Red Hat, event-driven architecture (1)" }
+              ],
+              [
+                "5",
+                "<b>B</b>",
+                { en: "Low coupling means that one side changes without touching the other. Reducing coupling is one of the four families of modifiability tactics.",
+                  fr: "Un couplage faible veut dire qu'un côté change sans toucher l'autre. Réduire le couplage est l'une des quatre familles de tactiques de modifiabilité." },
+                { en: "Leçon 3-1 Architectural Tactics, slide 7", fr: "Leçon 3-1 Architectural Tactics, slide 7" }
+              ],
+              [
+                "6",
+                "<b>B</b>",
+                { en: "Martin Fowler calls \"passive-aggressive command\" an event used when the sender in fact expects the receiver to act.",
+                  fr: "Martin Fowler appelle « passive-aggressive command » un événement utilisé alors que l'émetteur attend en fait une action du destinataire." },
+                { en: "Internet: Martin Fowler (2)", fr: "Internet : Martin Fowler (2)" }
+              ],
+              [
+                "7",
+                "<b>B, D</b>",
+                { en: "Events carry business rules and a format, so meaning still links the two sides. A and C describe exactly what a broker removes: waiting, and being there at the same time.",
+                  fr: "Les événements portent des règles métier et un format : le sens lie toujours les deux côtés. A et C décrivent justement ce que le broker supprime : l'attente, et la présence au même moment." },
+                { en: "Internet: Martin Fowler (2)", fr: "Internet : Martin Fowler (2)" }
+              ],
+              [
+                "8",
+                "<b>C</b>",
+                { en: "The stimulus is what arrives at the system. B is a response measure.",
+                  fr: "Le stimulus est ce qui arrive au système. B est une mesure de la réponse." },
+                { en: "Leçon 1-2 Attributs Qualité, slides 40 to 44", fr: "Leçon 1-2 Attributs Qualité, slides 40 à 44" }
+              ],
+              [
+                "9",
+                "<b>B</b>",
+                { en: "\"In real time\" is performance; the data of all the customers is scale.",
+                  fr: "« En temps réel », c'est la performance ; les données de tous les clients, c'est le passage à l'échelle." },
+                { en: "Internet: Red Hat, event-driven architecture (1)", fr: "Internet : Red Hat, event-driven architecture (1)" }
+              ],
+              [
+                "10",
+                "<b>A</b>",
+                { en: "A complete history that nobody rewrites is an audit trail.", fr: "Un historique complet que personne ne réécrit est une piste d'audit." },
+                { en: "Internet: Microsoft, Event Sourcing (3)", fr: "Internet : Microsoft, Event Sourcing (3)" }
+              ],
+              [
+                "11",
+                "<b>A, B</b>",
+                { en: "A: connectors are added for a new protocol. B: routing is done in one place instead of in each bridge. C is debatable: the agents are local, but the text we have never says that they are redundant.",
+                  fr: "A : on ajoute un connecteur pour un nouveau protocole. B : le routage est fait à un seul endroit et non dans chaque pont. C se discute : les agents sont locaux, mais le texte dont on dispose ne dit jamais qu'ils sont redondants." },
+                { en: "2025 exam file, Part 3 (page p06), same text as (4)", fr: "Dossier de l'examen 2025, partie 3 (page p06), même texte que (4)" }
+              ],
+              [
+                "12",
+                "<b>B</b>",
+                { en: "The platform already has event sourcing, so the log gives auditability. What is missing is speed: keep the rebuilt state in a cache instead of replaying. C alone gives the audit but not the fast reading.",
+                  fr: "La plateforme a déjà l'event sourcing, donc le journal donne l'auditabilité. Il manque la vitesse : garder l'état reconstruit en cache au lieu de rejouer. C seul donne l'audit, pas la lecture rapide." },
+                { en: "Internet: Microsoft, Event Sourcing (3)", fr: "Internet : Microsoft, Event Sourcing (3)" }
+              ],
+              [
+                "13",
+                "<b>C</b>",
+                { en: "Replaying a long history costs time, and here it happens at the busiest moment. The others read few events or are not urgent.",
+                  fr: "Rejouer un long historique coûte du temps, et ici cela arrive au moment le plus chargé. Les autres lisent peu d'événements ou ne sont pas urgents." },
+                { en: "Internet: Microsoft, Event Sourcing (3)", fr: "Internet : Microsoft, Event Sourcing (3)" }
+              ],
+              [
+                "14",
+                "<b>C</b>",
+                { en: "Everything goes through the single log, for writing and for reading. If it saturates or stops, the whole system suffers.",
+                  fr: "Tout passe par le journal unique, en écriture comme en lecture. S'il sature ou s'arrête, tout le système en souffre." },
+                { en: "Our reasoning, no source found that states it", fr: "Notre raisonnement, aucune source trouvée qui le dise" }
+              ],
+              [
+                "15",
+                "<b>D</b>",
+                { en: "Joining a new environment without touching the others is interoperability, the reason for an event mesh. A describes a failure, B security, C performance.",
+                  fr: "Rejoindre un nouvel environnement sans toucher les autres, c'est l'interopérabilité, la raison d'être de l'event mesh. A décrit un échec, B la sécurité, C la performance." },
+                { en: "2025 exam file, Part 3 (page p06), same text as (4)", fr: "Dossier de l'examen 2025, partie 3 (page p06), même texte que (4)" }
+              ],
+              [
+                "16",
+                "<b>D</b>",
+                { en: "The application service (command handler) loads the stream and drives the replay. The persistence layer only reads and writes; the domain only knows how to apply one event.",
+                  fr: "Le service applicatif (gestionnaire de commandes) charge le flux et pilote le rejeu. La persistance ne fait que lire et écrire ; le domaine sait seulement appliquer un événement." },
+                { en: "Internet: Microsoft, Event Sourcing (3)", fr: "Internet : Microsoft, Event Sourcing (3)" }
+              ],
+              [
+                "17",
+                "<b>A, B, D</b>",
+                { en: "The log keeps everything (A), past states can be rebuilt (B), and the latest state must be computed or projected (D). C is wrong: projections and event versions are added.",
+                  fr: "Le journal garde tout (A), on peut reconstruire les états passés (B), et le dernier état doit être calculé ou projeté (D). C est faux : on ajoute des projections et des versions d'événements." },
+                { en: "Internet: Microsoft, Event Sourcing (3)", fr: "Internet : Microsoft, Event Sourcing (3)" }
+              ],
+              [
+                "18",
+                "<b>A</b>",
+                { en: "By elimination: B is an organisation of code, C and D have fixed roles and a hierarchy. In a ring, such as Cassandra, the nodes are equal and exchange directly with one another.",
+                  fr: "Par élimination : B organise le code, C et D ont des rôles fixes et une hiérarchie. Dans un anneau, comme Cassandra, les nœuds sont égaux et échangent directement entre eux." },
+                { en: "No course slide found; Internet: Apache Cassandra (5)", fr: "Aucune slide de cours trouvée ; Internet : Apache Cassandra (5)" }
+              ],
+              [
+                "19",
+                "<b>A, C</b>",
+                { en: "One single solution for the routing, with local agents by network zone, data centre or cloud. D is too strong: the routes must still be configured.",
+                  fr: "Une solution unique pour le routage, avec des agents locaux par zone réseau, datacenter ou cloud. D est excessif : il faut toujours configurer les routes." },
+                { en: "2025 exam file, Part 3 (page p06), same text as (4)", fr: "Dossier de l'examen 2025, partie 3 (page p06), même texte que (4)" }
+              ],
+              [
+                "20",
+                "<b>C</b>",
+                { en: "Kafka, JMS and APIs can talk to each other: this is interoperability. The 2025 exam asked the same thing.",
+                  fr: "Kafka, JMS et des API peuvent se parler : c'est l'interopérabilité. L'examen 2025 demandait la même chose." },
+                { en: "2025 exam file, Part 3 (page p06), same text as (4)", fr: "Dossier de l'examen 2025, partie 3 (page p06), même texte que (4)" }
+              ]
+            ]
+          },
+          {
+            t: "p",
+            text: { en: "<b>Internet sources</b><br>(1) Red Hat, What is event-driven architecture?, https://www.redhat.com/en/topics/integration/what-is-event-driven-architecture (link given by the teacher in Cours-ApresDS.txt)<br>(2) Martin Fowler, What do you mean by Event-Driven?, https://martinfowler.com/articles/201701-event-driven.html<br>(3) Microsoft Learn, Event Sourcing pattern, https://learn.microsoft.com/en-us/azure/architecture/patterns/event-sourcing<br>(4) Rhapsodies Conseil, Service Mesh, Event Mesh, Data Mesh, https://www.rhapsodiesconseil.fr/service-mesh-event-mesh-data-mesh/<br>(5) Apache Cassandra, Dynamo, https://cassandra.apache.org/doc/latest/cassandra/architecture/dynamo.html",
+              fr: "<b>Sources internet</b><br>(1) Red Hat, What is event-driven architecture?, https://www.redhat.com/en/topics/integration/what-is-event-driven-architecture (lien donné par l'enseignante dans Cours-ApresDS.txt)<br>(2) Martin Fowler, What do you mean by Event-Driven?, https://martinfowler.com/articles/201701-event-driven.html<br>(3) Microsoft Learn, Event Sourcing pattern, https://learn.microsoft.com/en-us/azure/architecture/patterns/event-sourcing<br>(4) Rhapsodies Conseil, Service Mesh, Event Mesh, Data Mesh, https://www.rhapsodiesconseil.fr/service-mesh-event-mesh-data-mesh/<br>(5) Apache Cassandra, Dynamo, https://cassandra.apache.org/doc/latest/cassandra/architecture/dynamo.html" }
+          }
+        ]
+      }
+    }
+  ]);
+
+  pg("p09", ["Data Mesh, Service Mesh, DDD and architecture styles, with the teacher's answers","Data Mesh, Service Mesh, DDD et styles d'architecture, avec les réponses de l'enseignante","شبكة البيانات وأنواع الهندسة، مع إجابات الأستاذة"], [
+    {
+      t: "callout",
+      kind: "warning",
+      title: { en: "Small differences between the two files", fr: "Petites différences entre les deux fichiers", aeb: "فروق صغيرة بين الملفّين" },
+      text: { en: "The header of the official correction says October 2023, while the exam says January 2024; the 20 questions and the options are the same in both. The exam announces 4+1 pages: the last one (probably the answer sheet) is not in the file. The correction only marks the right answers in bold: the explanations here are ours.",
+        fr: "L'en-tête de la correction officielle dit octobre 2023, alors que le sujet dit janvier 2024 ; les 20 questions et les propositions sont les mêmes dans les deux. Le sujet annonce 4+1 pages : la dernière (sans doute la feuille de réponses) n'est pas dans le fichier. La correction met seulement les bonnes réponses en gras : les explications ici sont les nôtres.",
+        aeb: "في الإصلاح الرسمي مكتوب أكتوبر 2023 وفي الامتحان جانفي 2024، أمّا الأسئلة الـ 20 والاختيارات نفسهم. الامتحان يقول 4+1 صفحات: الأخيرة (غالبا ورقة الإجابة) ناقصة في الملفّ. الإصلاح يحطّ كان الإجابات الصحيحة بالغليظ: الشرح هنا متاعنا." }
+    },
+    {
+      t: "exercise",
+      title: { en: "Exam January 2024, main session (RT5 INSAT), 20 questions", fr: "Examen janvier 2024, session principale (RT5 INSAT), 20 questions" },
+      source: "Exam_Archi_23_24_RT_A.pdf · Archi. Réactives & µServices · RT5 INSAT 2023-2024 · Dr. Lilia Sfaxi",
+      points: "20 pts",
+      official: true,
+      statement: { en: "<p><i>Translation (the original exam is in French).</i></p><p><b>Reactive Architectures &amp; µServices</b><br><b>Exam - Main Session</b><br>AY: 2023-2024 · Section: RT5 · Date: January 2024 · Duration: 1h00 · Number of pages: 4+1<br>Course leader: Dr. Lilia Sfaxi · Documents ALLOWED</p><h4>Data Mesh (10 points)</h4><p>In the following article (IBM, What is Data Mesh?, https://www.ibm.com/fr-fr/topics/data-mesh), IBM defines Data Mesh as follows:</p><blockquote>Data mesh is a decentralised data architecture that organises data by specific business domain (for example marketing, sales, customer service, etc.). A data mesh makes it possible to transfer the ownership of the data to the producers of a given data set. Thanks to this understanding of the domain data, data producers are able to define data governance policies focused on documentation, quality and access. This also allows self-service use across a whole organisation. Although this federated approach removes many operational bottlenecks associated with centralised monolithic systems, it does not necessarily mean that you cannot use traditional storage systems, such as data lakes or data warehouses. It simply means that their use has moved from a single centralised data platform to several decentralised data repositories. It should be noted that data mesh favours the adoption of cloud native technologies and cloud platforms to scale and reach the goals in terms of data management. This concept is commonly compared with microservices to help the public understand its use in this context. As this distributed architecture is particularly useful to scale the data needs in an organisation, one can deduce that a data mesh may not suit all types of companies; that is, small companies may not benefit from a data mesh, because their company data may not be as complex as that of a large organisation.</blockquote><p><b>1.</b> What is the main characteristic of Data Mesh in terms of data organisation?</p><ol type=\"A\"><li>Centralisation of the data around a single system</li><li>Organisation of the data by specific business domain</li><li>Separation of the data into distinct technical layers</li><li>Replication of the existing data of the data lakes and/or data warehouses into other relational databases.</li></ol><p><b>2.</b> How does the Data Mesh approach mainly differ from a traditional monolithic architecture?</p><ol type=\"A\"><li>In Data Mesh, all the data is stored together to make access easier</li><li>Data Mesh relies on centralised data governance</li><li>Data Mesh makes it possible to transfer the ownership of the data to the data producers</li><li>Data Mesh and the monolithic architecture do not differ in terms of data management</li></ol><p><b>3.</b> How does the microservices architecture compare with the Data Mesh concept in terms of governance?</p><ol type=\"A\"><li>Both use centralised governance</li><li>Microservices favour decentralised governance, similar to Data Mesh</li><li>Microservices require unified governance for all applications</li><li>Data Mesh uses varied technologies, unlike microservices</li></ol><p><b>4.</b> What is a key advantage of using microservices compared with a monolithic architecture, similar to a benefit of Data Mesh?</p><ol type=\"A\"><li>Microservices need a single centralised data platform</li><li>Microservices allow easier scaling and maintenance of the individual services</li><li>Microservices centralise data storage for better consistency</li><li>Microservices and Data Mesh are similar because they both target systems at the start of their life cycle.</li></ol><p>We saw in class a notion whose name is similar: the Service Mesh.</p><p><b>5.</b> What is the main function of a Service Mesh?</p><ol type=\"A\"><li>Facilitate secure and efficient communication between the services in a microservices architecture</li><li>Centralise data management in a native cloud</li><li>Decentralise the ownership of the data within an organisation</li><li>Organise the data by business domain</li></ol><p><b>6.</b> In what way are Data Mesh and Service Mesh similar?</p><ol type=\"A\"><li>Both centralise the management of data and services</li><li>Both focus mainly on optimising data storage</li><li>Both adopt a decentralised approach in their respective fields</li><li>Both are architectures based on monolithic services</li></ol><p><b>7.</b> What is a major difference between Data Mesh and Service Mesh?</p><ol type=\"A\"><li>Data Mesh is used only in large organisations, while Service Mesh is for small companies</li><li>Service Mesh manages data ownership, while Data Mesh manages communication between services</li><li>There is no significant difference; the two terms are interchangeable</li><li>Data Mesh focuses on the organisation of data, while Service Mesh focuses on communication between services</li></ol><p>The Data Mesh principle relies mainly on the notion of Domain-Driven Design. This notion is defined by Microsoft (DDD: https://learn.microsoft.com/en-us/archive/msdn-magazine/2009/february/best-practice-an-introduction-to-domain-driven-design) as follows:</p><blockquote>Domain-Driven Design(DDD) is a collection of principles and patterns that help developers craft elegant object systems. Properly applied it can lead to software abstractions called domain models. These models encapsulate complex business logic, closing the gap between business reality and code. (...)</blockquote><p>The basic principles of DDD are summarised as follows:</p><ul><li>Design centred on the business domain, in close collaboration with the experts.</li><li>The use of a common language between developers and experts.</li><li>Defining boundaries in which a certain model is defined and applicable (called <i>Bounded Contexts</i>). Each bounded context encapsulates a specific model, independent of the others, which makes it possible to manage complexity by avoiding conflicts or ambiguities between different models.</li><li>Considering data as a product of the company, treated with the same care: management of its life cycle, its quality and its fit with user needs.</li></ul><p><b>8.</b> What role does DDD play in the implementation of a Data Mesh?</p><ol type=\"A\"><li>DDD is not relevant for Data Mesh, because they address different aspects of the architecture.</li><li>DDD is essential in Data Mesh to align the data architecture with the business domains.</li><li>DDD focuses only on the technological aspects of Data Mesh.</li><li>DDD is used in Data Mesh to centralise data management.</li></ol><p><b>9.</b> In the context of Data Mesh, what are the implications of treating data as a product?</p><ol type=\"A\"><li>It limits the accessibility of the data to external domains</li><li>It puts the emphasis on quality, ease of use and management of the data life cycle</li><li>It implies that the data must be marketed and sold outside.</li><li>Data as a product implies the use of a single format for all types of data</li></ol><p><b>10.</b> How does Data Mesh facilitate scalability in large organisations with complex data landscapes?</p><ol type=\"A\"><li>By imposing a single standardised data format in the whole organisation</li><li>Thanks to centralised data management and strict governance models</li><li>Extensibility is not a goal or an advantage of Data Mesh.</li><li>By distributing data ownership and adopting a decentralised, domain-oriented architecture</li></ol><h4>Software Architectures (10 points)</h4><p>We saw in class several examples of software architectures. It is up to you to tell me what you remember!</p><p><b>11.</b> Which architecture is the most suitable for an application that needs strong data consistency and atomic transactions?</p><ol type=\"A\"><li>Microservices</li><li>3-Tiers</li><li>Master-Worker</li><li>Ring</li></ol><p><b>12.</b> In which scenario would the use of a layered architecture be less advantageous than a microservices architecture?</p><ol type=\"A\"><li>In an application with high needs in terms of modularity and scalability</li><li>For an application with strongly coupled processes</li><li>In an application that needs strong data consistency</li><li>For a simple application with few simultaneous users</li></ol><p><b>13.</b> What is a major advantage of the client-server architecture in terms of non-functional properties?</p><ol type=\"A\"><li>Better performance for compute-intensive applications for the client</li><li>Centralisation of data processing, which makes maintenance and updates easier</li><li>Total independence of the components, allowing updates without impact on the other components</li><li>High modularity and low coupling between the components</li></ol><p><b>14.</b> Compared with a monolithic architecture, how does the microservices-based architecture affect the complexity of deployment and management?</p><ol type=\"A\"><li>It simplifies deployment by grouping all the features in a single unit</li><li>It does not change the complexity of deployment</li><li>It increases the complexity because multiple independent services must be managed</li><li>It reduces the complexity by fully automating the deployment process</li></ol><p><b>15.</b> Which architecture uses a linear, sequential data processing structure?</p><ol type=\"A\"><li>Pipe-and-Filter</li><li>Master-Worker</li><li>Peer-to-Peer</li><li>Microservices</li></ol><p><b>16.</b> Which decentralised architecture is based on the equal distribution of roles and responsibilities between all the nodes?</p><ol type=\"A\"><li>Pipe-and-Filter</li><li>Master-Worker</li><li>Peer-to-Peer</li><li>Microservices</li></ol><p><b>17.</b> Which famous system is an example of implementation of the Peer-to-Peer architecture?</p><ol type=\"A\"><li>Hadoop</li><li>Blockchain</li><li>MongoDB</li><li>Kafka</li></ol><p><b>18.</b> Which systems implement the Master-Worker architecture? (several answers possible)</p><ol type=\"A\"><li>Hadoop</li><li>Blockchain</li><li>MongoDB</li><li>Kafka</li></ol><p><b>19.</b> What is the main difference between a tier and a layer?</p><ol type=\"A\"><li>A layer refers to a logical separation of the code into components that coexist on the same machine, whereas a tier refers to a physical separation of components running on several processes or machines.</li><li>A layer is used only for presentation, while a tier is specifically dedicated to business logic.</li><li>A tier is a division based on the type of technology used, while a layer is a division based on user functions.</li><li>A layer implies direct communication with the database, whereas a tier exclusively manages the user interface.</li></ol><p><b>20.</b> What is the main difference between the Master-Worker and Peer-to-Peer architectures?</p><ol type=\"A\"><li>In the Master-Worker architecture, each node can initiate tasks, while in the Peer-to-Peer architecture, a single central node initiates all the tasks.</li><li>The Master-Worker architecture is used exclusively for Web applications, while the Peer-to-Peer architecture is used for distributed systems.</li><li>In the Master-Worker architecture, a master node distributes the work to the worker nodes, while in the Peer-to-Peer architecture, all the nodes are equivalent and share the tasks in a decentralised way.</li><li>The Master-Worker architecture does not allow direct communication between the worker nodes, while the Peer-to-Peer architecture is based on centralised communications.</li></ol>",
+        fr: "<p><b>Archi. Réactives &amp; µServices</b><br><b>Examen - Session Principale</b><br>AU : 2023-2024 · Section : RT5 · Date : Janvier 2024 · Durée : 1h00 · Nombre de pages : 4+1<br>Responsable du cours : Dr. Lilia Sfaxi · Documents AUTORISÉS</p><h4>Data Mesh (10 points)</h4><p>Dans l'article suivant (IBM : Qu'est-ce que le Data Mesh?, https://www.ibm.com/fr-fr/topics/data-mesh), IBM définit le Data Mesh comme suit :</p><blockquote>Le data mesh est une architecture de données décentralisée qui organise les données par domaine d’activité spécifique (par exemple, le marketing, les ventes, le service client, etc.). Un data mesh permet de transférer la propriété des données aux producteurs d’un jeu de données donné. Grâce à cette compréhension des données du domaine, les producteurs de données sont capables de définir des politiques de gouvernance des données axées sur la documentation, la qualité et l’accès. Cela permet également une utilisation en libre-service dans toute une organisation. Bien que cette approche fédérée élimine de nombreux goulots d’étranglement opérationnels associés aux systèmes monolithiques centralisés, cela ne signifie pas nécessairement que vous ne pouvez pas utiliser les systèmes de stockage traditionnels, comme les datalakes ou les entrepôts de données. Cela signifie simplement que leur utilisation est passée d’une plateforme de données unique et centralisée à plusieurs référentiels de données décentralisés. Il convient de noter que le data mesh favorise l’adoption de technologies cloud natives et de plateformes cloud pour évoluer et atteindre les objectifs en termes de gestion des données. Ce concept est couramment comparé aux microservices pour aider le public à comprendre son utilisation dans ce contexte. Cette architecture distribuée étant particulièrement utile pour faire évoluer les besoins en données dans une organisation, on peut en déduire qu’un data mesh peut ne pas convenir à tous les types d’entreprises; c’est-à-dire que les petites entreprises peuvent ne pas tirer parti d’un data mesh, car leurs données d’entreprise peuvent ne pas être aussi complexes que celles d’une grande organisation.</blockquote><p><b>1.</b> Quelle est la principale caractéristique du Data Mesh en termes d’organisation des données ?</p><ol type=\"A\"><li>Centralisation des données autour d’un seul système</li><li>Organisation des données par domaine d’activité spécifique</li><li>Séparation des données en couches techniques distinctes</li><li>Réplication des données existantes dans les datalakes et/ou datawarehouses dans d’autres bases relationnelles.</li></ol><p><b>2.</b> En quoi l’approche Data Mesh diffère-t-elle principalement d’une architecture monolithique traditionnelle ?</p><ol type=\"A\"><li>Dans le Data Mesh, toutes les données sont stockées ensemble pour faciliter l’accès</li><li>Le Data Mesh repose sur une gouvernance centralisée des données</li><li>Le Data Mesh permet de transférer la propriété des données aux producteurs de données</li><li>Le Data Mesh et l’archi. monolithique ne diffèrent pas en termes de gestion des données</li></ol><p><b>3.</b> Comment l’architecture microservices se compare-t-elle avec le concept de Data Mesh en termes de gouvernance ?</p><ol type=\"A\"><li>Les deux utilisent une gouvernance centralisée</li><li>Les microservices privilégient une gouvernance décentralisée, similaire au Data Mesh</li><li>Les microservices exigent une gouvernance unifiée pour toutes les applications</li><li>Le Data Mesh utilise des technologies variées, contrairement aux microservices</li></ol><p><b>4.</b> Quel est un avantage clé de l’utilisation de microservices par rapport à une architecture monolithique, similaire à un bénéfice du Data Mesh ?</p><ol type=\"A\"><li>Les microservices nécessitent une plateforme de données unique et centralisée</li><li>Les microservices permettent une mise à l’échelle et une maintenance plus faciles des services individuels</li><li>Les microservices centralisent le stockage des données pour une meilleure cohérence</li><li>Les microservices et le Data Mesh sont similaires car ils ciblent tous les deux les systèmes au démarrage de leur cycle de vie.</li></ol><p>Nous avons vu en cours une notions dont le nom est similaire : le Service Mesh.</p><p><b>5.</b> Quelle est la principale fonction d’un Service Mesh ?</p><ol type=\"A\"><li>Faciliter la communication sécurisée et efficace entre les services dans une architecture microservices</li><li>Centraliser la gestion des données dans un cloud natif</li><li>Décentraliser la propriété des données au sein d’une organisation</li><li>Organiser les données par domaine d’activité</li></ol><p><b>6.</b> En quoi le Data Mesh et le Service Mesh sont-ils similaires ?</p><ol type=\"A\"><li>Les deux centralisent la gestion des données et des services</li><li>Les deux se concentrent principalement sur l’optimisation du stockage des données</li><li>Les deux adoptent une approche décentralisée dans leurs domaines respectifs</li><li>Les deux sont des architectures basées sur des services monolithiques</li></ol><p><b>7.</b> Quelle est une différence majeure entre le Data Mesh et le Service Mesh ?</p><ol type=\"A\"><li>Le Data Mesh est utilisé uniquement dans les grandes organisations, tandis que le Service Mesh est pour les petites entreprises</li><li>Le Service Mesh gère la propriété des données, tandis que le Data Mesh gère la communication entre services</li><li>Il n’y a pas de différence significative; les deux termes sont interchangeables</li><li>Le Data Mesh se concentre sur l’organisation des données, tandis que le Service Mesh se concentre sur la communication entre services</li></ol><p>Le principe de Data Mesh repose principalement sur la notion de Domain-Driven Design. Cette notion est définie par Microsoft (DDD : https://learn.microsoft.com/en-us/archive/msdn-magazine/2009/february/best-practice-an-introduction-to-domain-driven-design) comme suit :</p><blockquote>Domain-Driven Design(DDD) is a collection of principles and patterns that help developers craft elegant object systems. Properly applied it can lead to software abstractions called domain models. These models encapsulate complex business logic, closing the gap between business reality and code. (...)</blockquote><p>Les principes de base du DDD se résument comme suit :</p><ul><li>La conception centrée sur le domaine métier, en collaborant étroitement avec les experts.</li><li>L'utilisation d'un langage commun entre développeurs et experts.</li><li>Définir des frontières dans lesquelles un certain modèle est défini et est applicable (appelées <i>Bounded Contexts</i>). Chaque contexte borné encapsule un modèle spécifique, indépendant des autres, permettant de gérer la complexité en évitant les conflits ou les ambiguïtés entre différents modèles.</li><li>Considérer les données comme un produit de l'entreprise, traitées avec la même attention : gestion de leur cycle de vie, leur qualité et leur adéquation avec les besoins utilisateurs.</li></ul><p><b>8.</b> Quel rôle joue le DDD dans l’implémentation d’un Data Mesh ?</p><ol type=\"A\"><li>Le DDD n’est pas pertinent pour le Data Mesh, car ils abordent des aspects différents de l’architecture.</li><li>Le DDD est essentiel dans le Data Mesh pour aligner l’architecture des données sur les domaines d’activité.</li><li>Le DDD se concentre uniquement sur les aspects technologiques du Data Mesh.</li><li>Le DDD est utilisé dans le Data Mesh pour centraliser la gestion des données.</li></ol><p><b>9.</b> Dans le contexte du Data Mesh, quelles sont les implications du traitement des données comme un produit ?</p><ol type=\"A\"><li>Cela limite l’accessibilité des données aux domaines externes</li><li>Cela met l’accent sur la qualité, la facilité d’utilisation et la gestion du cycle de vie des données</li><li>Cela implique que les données doivent être commercialisées et vendues à l’extérieur.</li><li>Les données en tant que produit impliquent l’utilisation d’un format unique pour tous les types de données</li></ol><p><b>10.</b> Comment Data Mesh facilite-t-il l’évolutivité dans les grandes organisations ayant des paysages de données complexes ?</p><ol type=\"A\"><li>En imposant un format de données unique et normalisé dans l’ensemble de l’organisation</li><li>Grâce à une gestion centralisée des données et à des modèles de gouvernance stricts</li><li>L’extensibilité n’est pas un objectif ou un avantage de Data Mesh.</li><li>En répartissant la propriété des données et en adoptant une architecture décentralisée axée sur le domaine</li></ol><h4>Architectures Logicielles (10 points)</h4><p>Nous avons vu en cours plusieurs exemples d'architectures logicielles. À vous de me dire ce que vous en avez retenu !</p><p><b>11.</b> Quelle architecture est la plus adaptée pour une application nécessitant une forte cohérence des données et des transactions atomiques ?</p><ol type=\"A\"><li>Microservices</li><li>3-Tiers</li><li>Master-Worker</li><li>Anneau</li></ol><p><b>12.</b> Dans quel scénario l’utilisation d’une architecture en couches (Layered Architecture) serait-elle moins avantageuse par rapport à une architecture microservices ?</p><ol type=\"A\"><li>Dans une application avec des besoins élevés en termes de modularité et d’évolutivité</li><li>Pour une application avec des processus fortement couplés</li><li>Dans une application nécessitant une forte cohérence des données</li><li>Pour une application simple avec peu d’utilisateurs simultanés</li></ol><p><b>13.</b> Quel est un avantage majeur de l’architecture client-serveur en termes de propriétés non fonctionnelles ?</p><ol type=\"A\"><li>Meilleure performance pour les applications à forte intensité de calcul pour le client</li><li>Centralisation du traitement des données, facilitant la maintenance et les mises à jour</li><li>Indépendance totale des composants, permettant des mises à jour sans impact sur les autres composants</li><li>Forte modularité et faible couplage entre les composants</li></ol><p><b>14.</b> Comparée à une architecture monolithique, comment l’architecture basée sur les microservices affecte-t-elle la complexité du déploiement et de la gestion ?</p><ol type=\"A\"><li>Elle simplifie le déploiement en regroupant toutes les fonctionnalités en une seule unité</li><li>Elle ne change pas la complexité du déploiement</li><li>Elle augmente la complexité en raison de la nécessité de gérer de multiples services indépendants</li><li>Elle réduit la complexité en automatisant entièrement le processus de déploiement</li></ol><p><b>15.</b> Quelle architecture utilise une structure linéaire et séquentielle de traitement des données ?</p><ol type=\"A\"><li>Pipe-and-Filter</li><li>Master-Worker</li><li>Peer-to-Peer</li><li>Microservices</li></ol><p><b>16.</b> Quelle architecture décentralisée se base sur la distribution égale des rôles et responsabilités entre tous les noeuds ?</p><ol type=\"A\"><li>Pipe-and-Filter</li><li>Master-Worker</li><li>Peer-to-Peer</li><li>Microservices</li></ol><p><b>17.</b> Quel célèbre système est un exemple d’implémentation de l’architecture Peer-to-Peer ?</p><ol type=\"A\"><li>Hadoop</li><li>Blockchain</li><li>MongoDB</li><li>Kafka</li></ol><p><b>18.</b> Quels systèmes implémentent l’architecture Master-Worker ? (plusieurs réponses possibles)</p><ol type=\"A\"><li>Hadoop</li><li>Blockchain</li><li>MongoDB</li><li>Kafka</li></ol><p><b>19.</b> Quelle est la principale différence entre un tiers et une couche ?</p><ol type=\"A\"><li>Une couche fait référence à une séparation logique du code en composants qui coexistent dans la même machine, alors qu’un tiers fait référence à une séparation physique de composants s’exécutant sur plusieurs processus ou machines.</li><li>Une couche est utilisée uniquement pour la présentation, tandis qu’un tiers est spécifiquement dédié à la logique métier.</li><li>Un tiers désigne une division basée sur le type de technologie utilisée, tandis qu’une couche se réfère à une division basée sur les fonctions utilisateur.</li><li>Une couche implique une communication directe avec la base de données, alors qu’un tiers gère exclusivement l’interface utilisateur.</li></ol><p><b>20.</b> Quelle est la principale différence entre les architectures Master-Worker et Peer-to-Peer ?</p><ol type=\"A\"><li>Dans l’architecture Master-Worker, chaque nœud peut initier des tâches, tandis que dans l’architecture Peer-to-Peer, un seul nœud central initie toutes les tâches.</li><li>L’architecture Master-Worker est utilisée exclusivement pour les applications Web, tandis que l’architecture Peer-to-Peer est utilisée pour les systèmes distribués.</li><li>Dans l’architecture Master-Worker, un nœud maître distribue le travail aux nœuds ouvriers, tandis que dans l’architecture Peer-to-Peer, tous les nœuds sont équivalents et partagent les tâches de manière décentralisée.</li><li>L’architecture Master-Worker ne permet pas la communication directe entre les nœuds ouvriers, tandis que l’architecture Peer-to-Peer est basée sur des communications centralisées.</li></ol>" },
+      hint: { en: "Questions 1 to 10 can be answered with the two quoted texts. For questions 11 to 20, ask who decides and where the data is.",
+        fr: "Les questions 1 à 10 se traitent avec les deux textes cités. Pour les questions 11 à 20, demande-toi qui décide et où sont les données." },
+      solution: {
+        blocks: [
+          {
+            t: "p",
+            text: { en: "Official answers of the teacher (file <code>Correction_Exam_Archi_23_24_RT_A.pdf</code>); the last column is our explanation.",
+              fr: "Réponses officielles de l'enseignante (fichier <code>Correction_Exam_Archi_23_24_RT_A.pdf</code>) ; la dernière colonne est notre explication." }
+          },
+          {
+            t: "table",
+            head: ["Question", { en: "Official answer", fr: "Réponse officielle" }, { en: "Why", fr: "Pourquoi" }],
+            rows: [
+              [
+                "1",
+                "<b>B</b>",
+                { en: "The IBM text says it in its first sentence: data is organised by business domain.",
+                  fr: "Le texte d'IBM le dit dès la première phrase : les données sont organisées par domaine d'activité." }
+              ],
+              [
+                "2",
+                "<b>C</b>",
+                { en: "Same text: ownership goes to the producers of the data set. A and B describe the central model.",
+                  fr: "Même texte : la propriété passe aux producteurs du jeu de données. A et B décrivent le modèle central." }
+              ],
+              [
+                "3",
+                "<b>B</b>",
+                { en: "Decentralised governance is one of Fowler's nine characteristics of microservices (cours-Microservices, slide 13).",
+                  fr: "La gouvernance décentralisée est l'une des neuf caractéristiques des microservices selon Fowler (cours-Microservices, slide 13)." }
+              ],
+              [
+                "4",
+                "<b>B</b>",
+                { en: "Each service is scaled and maintained alone, as each domain handles its own data.",
+                  fr: "Chaque service grandit et se maintient seul, comme chaque domaine gère ses propres données." }
+              ],
+              [
+                "5",
+                "<b>A</b>",
+                { en: "The mesh takes care of the network between services: encryption, retries, balancing.",
+                  fr: "Le maillage s'occupe du réseau entre services : chiffrement, reprises, équilibrage." }
+              ],
+              [
+                "6",
+                "<b>C</b>",
+                { en: "Service mesh: one proxy beside each service. Data mesh: one owner per domain. Nothing central carries the load.",
+                  fr: "Service mesh : un proxy à côté de chaque service. Data mesh : un propriétaire par domaine. Rien de central ne porte la charge." }
+              ],
+              [
+                "7",
+                "<b>D</b>",
+                { en: "One organises data, the other organises communication. B swaps the two.",
+                  fr: "L'un organise les données, l'autre la communication. B inverse les deux." }
+              ],
+              [
+                "8",
+                "<b>B</b>",
+                { en: "The bounded contexts of DDD give the borders of the data domains.",
+                  fr: "Les bounded contexts du DDD donnent les frontières des domaines de données." }
+              ],
+              [
+                "9",
+                "<b>B</b>",
+                { en: "The statement itself says it: life cycle, quality, fit with the needs. \"Product\" does not mean \"sold\" (C).",
+                  fr: "L'énoncé le dit lui-même : cycle de vie, qualité, adéquation aux besoins. « Produit » ne veut pas dire « vendu » (C)." }
+              ],
+              [
+                "10",
+                "<b>D</b>",
+                { en: "Work and ownership are spread over the domains, so no central team becomes the bottleneck.",
+                  fr: "Le travail et la propriété sont répartis entre les domaines, donc aucune équipe centrale ne devient le goulot." }
+              ],
+              [
+                "11",
+                "<b>B</b>",
+                { en: "A 3-tier application usually has one single database, so a transaction is atomic there. With microservices, one database per service leads to eventual consistency.",
+                  fr: "Une application 3-tiers a en général une seule base, donc une transaction y est atomique. Avec les microservices, une base par service mène à une cohérence à terme." }
+              ],
+              [
+                "12",
+                "<b>A</b>",
+                { en: "Layers cut the code technically and are deployed together; microservices scale and evolve one by one.",
+                  fr: "Les couches découpent le code techniquement et se déploient ensemble ; les microservices grandissent et évoluent un par un." }
+              ],
+              [
+                "13",
+                "<b>B</b>",
+                { en: "The processing is on the server: update it once and all the clients benefit. The price is a central point.",
+                  fr: "Le traitement est sur le serveur : on le met à jour une fois et tous les clients en profitent. Le prix est un point central." }
+              ],
+              [
+                "14",
+                "<b>C</b>",
+                { en: "More units to deploy, monitor and connect. Automation helps but does not remove that work (D).",
+                  fr: "Plus d'unités à déployer, surveiller et relier. L'automatisation aide mais ne supprime pas ce travail (D)." }
+              ],
+              [
+                "15",
+                "<b>A</b>",
+                { en: "The output of a filter is the input of the next one.", fr: "La sortie d'un filtre est l'entrée du suivant." }
+              ],
+              ["16", "<b>C</b>", { en: "All the peers have the same role.", fr: "Tous les pairs ont le même rôle." }],
+              [
+                "17",
+                "<b>B</b>",
+                { en: "Each node keeps a copy of the chain and validates; there is no central server.",
+                  fr: "Chaque nœud garde une copie de la chaîne et valide ; il n'y a pas de serveur central." }
+              ],
+              [
+                "18",
+                "<b>A, C</b>",
+                { en: "Hadoop: a NameNode directs the DataNodes. MongoDB: the primary receives the writes, the secondaries copy them.",
+                  fr: "Hadoop : un NameNode dirige les DataNodes. MongoDB : le primaire reçoit les écritures, les secondaires les copient." }
+              ],
+              [
+                "19",
+                "<b>A</b>",
+                { en: "Layer = logical, tier = physical. Several layers can run on the same tier (Microsoft Learn says the same).",
+                  fr: "Couche = logique, tiers = physique. Plusieurs couches peuvent tourner sur le même tiers (Microsoft Learn dit la même chose)." }
+              ],
+              [
+                "20",
+                "<b>C</b>",
+                { en: "One master that distributes, against equal nodes. A and D swap the two definitions.",
+                  fr: "Un maître qui distribue, contre des nœuds égaux. A et D inversent les deux définitions." }
+              ]
+            ]
+          },
+          {
+            t: "p",
+            text: { en: "<i>Internet source for question 19: Microsoft Learn, N-tier architecture style, https://learn.microsoft.com/en-us/azure/architecture/guide/architecture-styles/n-tier</i>",
+              fr: "<i>Source internet pour la question 19 : Microsoft Learn, N-tier architecture style, https://learn.microsoft.com/en-us/azure/architecture/guide/architecture-styles/n-tier</i>" }
+          }
         ]
       }
     }

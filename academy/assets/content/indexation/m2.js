@@ -26,12 +26,97 @@
     }) };
   };
   var OK = ["Correct.", "Correct.", "صحيح."];
-  var pg = function (id, sub, blocks) { SHContent.page("indexation.m2." + id, { subtitle: X(sub), blocks: blocks }); };
+  /* narrated video kit start */
+  /* ---------- narrated video: drawing kit (viewBox 0 0 800 450) ---------- */
+  var VK = (function () {
+    var K = { ink: "#1B2430", soft: "#8794A5", line: "#C9D3DF", b: "#0072B2", o: "#B87800", g: "#00805F", v: "#C44F00", p: "#A3487C", lb: "#CFE3F1", lo: "#FBE6BE", lg: "#CDE9E0", lv: "#F5D9C8", lp: "#F0DAE6", w: "#FFFFFF" };
+    K.T = function (x, y, s, c, z, a) { return '<text x="' + x + '" y="' + y + '" font-family="Segoe UI, Arial, sans-serif" font-size="' + (z || 20) + '" font-weight="600" fill="' + (c || K.ink) + '" text-anchor="' + (a || "middle") + '"' + (!a && /[\u0600-\u06FF]/.test(s) ? ' direction="rtl"' : "") + '>' + s + "</text>"; };
+    K.R = function (x, y, w, h, f, st, r, sw) { return '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="' + (r == null ? 8 : r) + '" fill="' + f + '"' + (st ? ' stroke="' + st + '" stroke-width="' + (sw || 2.5) + '"' : "") + "/>"; };
+    K.C = function (x, y, r, f, st, sw) { return '<circle cx="' + x + '" cy="' + y + '" r="' + r + '" fill="' + f + '"' + (st ? ' stroke="' + st + '" stroke-width="' + (sw || 2.5) + '"' : "") + "/>"; };
+    K.L = function (d, c, w, dash, cl) { return '<path d="' + d + '" fill="none" stroke="' + c + '" stroke-width="' + (w || 3) + '" stroke-linecap="round" stroke-linejoin="round"' + (dash ? ' stroke-dasharray="' + dash + '"' : "") + (cl ? ' class="' + cl + '"' : "") + "/>"; };
+    K.A = function (x1, y1, x2, y2, c, w, cl) {
+      var a = Math.atan2(y2 - y1, x2 - x1), f = function (r, d) { return (x2 - r * Math.cos(a + d)).toFixed(1) + " " + (y2 - r * Math.sin(a + d)).toFixed(1); };
+      return K.L("M" + x1 + " " + y1 + "L" + f(10, 0), c, w, null, cl) + '<polygon points="' + x2 + " " + y2 + " " + f(16, 0.42) + " " + f(16, -0.42) + '" fill="' + c + '"/>';
+    };
+    K.B = function (x, y, w, h, s, f, st, z, c) { return K.R(x, y, w, h, f, st) + K.T(x + w / 2, y + h / 2 + (z || 20) * 0.35, s, c, z); };
+    /* travels along a path for ever */
+    K.M = function (path, c, dur, r, begin) { return '<circle r="' + (r || 8) + '" fill="' + c + '" stroke="#FFFFFF" stroke-width="2"><animateMotion dur="' + (dur || 2.5) + 's" begin="-' + (begin || 0) + 's" repeatCount="indefinite" path="' + path + '"/></circle>'; };
+    /* a new object appears softly and stays (d: delay in seconds) */
+    K.N = function (s, d) { return "<g>" + '<animate attributeName="opacity" values="0.35;0.35;1" keyTimes="0;' + (d ? (d / (d + 0.8)).toFixed(3) : 0) + ';1" dur="' + ((d || 0) + 0.8) + 's" fill="freeze"/>' + s + "</g>"; };
+    /* slides from (dx, dy) to its place */
+    K.S = function (s, dx, dy, dur) { return '<g><animateTransform attributeName="transform" type="translate" from="' + dx + " " + dy + '" to="0 0" dur="' + (dur || 1.6) + 's" fill="freeze"/>' + s + "</g>"; };
+    K.G = function (s, o) { return '<g opacity="' + (o || 0.25) + '">' + s + "</g>"; };
+    K.H = function (x, y, w, h, c) { return '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="10" fill="none" stroke="' + c + '" stroke-width="4"><animate attributeName="stroke-width" values="3;8;3" dur="1.6s" repeatCount="indefinite"/></rect>'; };
+    K.X = function (x, y, s, c) { return K.L("M" + (x - s) + " " + (y - s) + "L" + (x + s) + " " + (y + s) + "M" + (x + s) + " " + (y - s) + "L" + (x - s) + " " + (y + s), c, 6); };
+    K.V = function (x, y, s, c) { return K.L("M" + (x - s) + " " + y + "L" + (x - s * 0.25) + " " + (y + s * 0.75) + "L" + (x + s) + " " + (y - s * 0.75), c, 6); };
+    /* title [en, fr, aeb]; draw(n, L): frame n from 1, L([en, fr, aeb]) picks the language; says: [[en, fr, aeb], ...] */
+    K.film = function (title, draw, says) {
+      var split = function (s) { return s.replace(/>([^<>]+)</g, function (m, t) { return ">" + t.replace(/[A-Za-z]{3,}/g, function (w) { return w.replace(/(..)(?=.)/g, "$1<tspan></tspan>"); }) + "<"; }); };
+      return { title: { en: title[0], fr: title[1], aeb: title[2] }, frames: says.map(function (y, k) {
+        var s = [0, 1, 2].map(function (i) { var o = '<svg viewBox="0 0 800 450" xmlns="http://www.w3.org/2000/svg"><desc>' + title[i].replace(/<[^>]+>/g, "") + '</desc><rect width="800" height="450" rx="14" fill="#F7F9FC"/>' + draw(k + 1, function (a) { return Array.isArray(a) ? a[i] : a; }) + "</svg>"; return i === 2 ? split(o) : o; });
+        return { svg: { en: s[0], fr: s[1], aeb: s[2] }, say: { en: y[0], fr: y[1], aeb: y[2] }, ms: Math.max(6500, y[1].length * 72) };
+      }) };
+    };
+    return K;
+  })();
+  /* narrated video kit end */
+  /* narrated video p03 start */
+  var VID_p03 = VK.film(["MPEG: why is the P frame sent before the B frames?", "MPEG : pourquoi envoyer P avant les B ?", "الفيديو: علاش نبعثو P قبل B؟"], function (n, L) {
+    var K = VK, s = "", i, X = [28, 220, 412, 604], ty = ["I", "B", "B", "P"], fc = { I: K.lv, B: K.lb, P: K.lg }, sc = { I: K.v, B: K.b, P: K.g };
+    var pic = function (x, y, i, t) {
+      var tx = x + 12 + i * 30, g = K.R(x, y, 168, 104, "#DDEBF5", t ? sc[t] : K.ink, 6, t ? 5 : 3) + K.R(x + 104, y + 24, 44, 50, K.lo, K.o, 2, 2) + K.L("M" + (x + 3) + " " + (y + 82) + "H" + (x + 165), K.soft, 3);
+      return g + K.R(tx, y + 54, 46, 24, K.v, null, 5) + K.R(tx + 6, y + 59, 12, 8, K.w, null, 1) + K.R(tx + 26, y + 59, 12, 8, K.w, null, 1);
+    };
+    var known = n === 1 ? 0 : n === 2 ? 1 : n === 3 ? 2 : 3;
+    for (i = 0; i < 4; i++) {
+      var on = known === 0 || known === 3 || (i === 0) || (known === 2 && i === 3), t = known === 0 ? null : on ? ty[i] : null, g = pic(X[i], 36, i, t);
+      s += on ? g : K.G(g, 0.3);
+      if (t) s += K.T(X[i] + 84, 172, ty[i] + i, sc[ty[i]], 26);
+    }
+    if (n === 1) s += K.L("M40 238H760", K.soft, 3) + "<g>" + '<animateTransform attributeName="transform" type="translate" values="0 0;600 0" dur="5s" repeatCount="indefinite"/>' + K.R(50, 202, 74, 32, K.v, null, 6) + K.R(58, 209, 18, 11, K.w, null, 1) + K.R(82, 209, 18, 11, K.w, null, 1) + "</g>" + K.T(400, 290, L(["only the tram moves", "seul le tram bouge", "كان الترام يتحرّك"]), K.v, 28) + K.T(400, 345, L(["the rest is the same", "le reste est identique", "الباقي هو بيدو"]), K.o, 24);
+    // sizes
+    if (n >= 2 && n <= 4) {
+      s += K.L("M28 420H772", K.line, 2) + K.T(772, 444, L(["size", "taille", "الحجم"]), K.soft, 20, "end");
+      s += K.R(X[0] + 54, 212, 60, 208, K.lv, K.v, 4) + K.T(X[0] + 84, 322, "1", K.v, 26);
+      if (n >= 3) s += (n === 3 ? K.N : String)(K.R(X[3] + 54, 368, 60, 52, K.lg, K.g, 4) + K.T(X[3] + 84, 356, "1/4", K.g, 24));
+      if (n >= 4) for (i = 1; i < 3; i++) s += K.N(K.R(X[i] + 54, 394, 60, 26, K.lb, K.b, 4) + K.T(X[i] + 84, 382, "1/8", K.b, 24), 0.6);
+    }
+    if (n === 3) s += K.L("M688 182C600 262 260 262 124 186", K.g, 4, null, "flow") + '<polygon points="112,180 130,180 120,196" fill="' + K.g + '"/>' + K.T(400, 280, L(["motion + difference", "mouvement + différence", "الحركة + الفرق"]), K.g, 22);
+    if (n === 4) s += K.L("M290 182C250 226 180 226 128 186", K.b, 4, null, "flow") + K.L("M318 182C400 240 580 240 672 186", K.b, 4, null, "flow") + K.L("M480 182C400 262 200 262 122 190", K.b, 3, null, "flow") + K.L("M510 182C550 222 620 222 676 184", K.b, 3, null, "flow");
+    if (n === 5) s += K.H(X[1] - 6, 30, 180, 116, K.v) + K.A(330, 190, 640, 190, K.v, 5, "flow") + '<g class="pulse">' + K.T(400, 300, "B1 ... P3 ?", K.v, 48) + "</g>" + K.T(400, 360, L(["P3 is not here yet", "P3 n'est pas encore là", "P3 ما زالت ما وصلتش"]), K.ink, 24);
+    if (n === 6 || n === 10) {
+      var ord = [0, 3, 1, 2];
+      s += K.T(28, 236, L(["sending order", "ordre d'envoi", "ترتيب البعث"]), K.ink, 22, "start");
+      ord.forEach(function (o, j) { var g = K.B(X[j], 256, 168, 74, ty[o] + o, fc[ty[o]], sc[ty[o]], 32); s += n === 6 ? K.S(g, X[o] - X[j], -90, 2.4) : g; if (j < 3) s += K.A(X[j] + 170, 293, X[j + 1] - 2, 293, K.ink, 4); });
+      s += K.M("M28 372H772", K.o, 3, 9) + K.L("M28 372H772", K.line, 2) + K.T(400, 418, L(["the decoder puts them back in order", "le décodeur les remet en ordre", "الديكودور يرجّعهم للترتيب"]), K.o, 22);
+    }
+    if (n >= 7 && n <= 9) {
+      var gop = "IBBPBBPBBPBB", w = n === 7 ? 56 : 28, y = 226;
+      var str = function (x, y, w, d) { return gop.split("").map(function (q, i) { var g = K.B(x + i * w, y, w - 4, 50, q, fc[q], sc[q], w > 40 ? 24 : 18); return d ? K.N(g, i * 0.25) : g; }).join(""); };
+      if (n === 7) s += str(50, y, 56, true) + K.B(722, y, 52, 50, "I", K.lv, K.v, 24).replace("<rect", '<rect opacity="0.35"') + K.L("M50 292V304H718V292", K.ink, 3) + K.T(384, 334, "GOP = 12", K.ink, 28) + K.T(384, 392, "1 I + 3 P + 8 B", K.b, 28);
+      if (n === 8) s += str(60, y, 28) + str(404, y, 28) + K.L("M60 292V304H736V292", K.ink, 3) + K.T(400, 336, L(["1 second = 24 frames", "1 seconde = 24 images", "ثانية = 24 صورة"]), K.ink, 24) + K.B(140, 362, 140, 56, "2 I", K.lv, K.v, 30) + K.B(330, 362, 140, 56, "6 P", K.lg, K.g, 30) + K.B(520, 362, 140, 56, "16 B", K.lb, K.b, 30);
+      if (n === 9) { var lg = "IPPPPPPPPPPPI".split(""); s += lg.map(function (q, i) { return K.B(50 + i * 54, y, 50, 50, q, i > 3 && i < 12 ? K.lv : fc[q], i > 3 && i < 12 ? K.v : sc[q], 24); }).join("") + K.X(50 + 3 * 54 + 25, 305, 14, K.v) + K.A(240, 305, 690, 305, K.v, 5, "flow") + K.T(460, 344, L(["the error spreads", "l'erreur se propage", "الغلطة تتنقّل"]), K.v, 24) + K.T(400, 404, L(["smaller file, lower quality", "fichier plus petit, qualité moindre", "ملف أصغر، جودة أقل"]), K.ink, 24); }
+    }
+    return s;
+  }, [
+    ["A tram crosses the screen. From one frame to the next, only the tram has moved. Must we really send the whole scenery again each time?", "Un tram traverse l'écran. D'une image à la suivante, seul le tram a bougé. Faut-il vraiment renvoyer tout le décor à chaque fois ?", "ترام يعدّي في الشاشة. من تصويرة للّي بعدها، كان الترام تحرّك. بالحق يلزم كل مرّة نعاودو نبعثو الديكور الكل؟"],
+    ["The first frame, called I, is coded all alone, like a JPEG photo. It is heavy, but it depends on nobody. So reading can start here.", "La première image, appelée I, est codée toute seule, comme une photo JPEG. Elle est lourde, mais elle ne dépend de personne. On peut donc commencer la lecture ici.", "التصويرة الأولى، نسمّيوها I، تتكودى وحدها، كيما تصويرة JPEG. ثقيلة، أما ما تعتمد على حد. يعني نجّمو نبداو القراية منها."],
+    ["The P frame looks back. It only says: the tram has moved by so much, and here is the small difference. It weighs about four times less.", "L'image P regarde en arrière. Elle dit seulement : le tram a avancé de tant, et voici la petite différence. Elle pèse environ quatre fois moins.", "التصويرة P تشوف لتالي. تقول كان: الترام تقدّم بقدّاش، وهذا الفرق الصغير. توزن تقريب أربعة مرّات أقل."],
+    ["Between the two, the B frames look on both sides, towards the past and towards the future. They are the lightest: about one eighth of the I frame.", "Entre les deux, les images B regardent des deux côtés, vers le passé et vers le futur. Ce sont les plus légères : environ un huitième de l'image I.", "بيناتهم، التصاور B تشوف من الزوز جيهات، للماضي وللمستقبل. هوما الأخف: تقريب الثمن متاع التصويرة I."],
+    ["But there is a problem. To decode the first B, we already need the P that is shown after it. If we send in the display order, the decoder is stuck.", "Mais il y a un problème. Pour décoder la première B, il faut déjà avoir la P, qui s'affiche après elle. Si on envoie dans l'ordre d'affichage, le décodeur est bloqué.", "أما فمّا مشكلة. باش نفكّو أوّل B، يلزم تكون عندنا الـ P اللي تظهر من بعدها. كان نبعثو بترتيب العرض، الديكودور يحصل."],
+    ["So the sending order changes: first I, then P, and only after that the two B frames. The decoder puts them back in order before showing them.", "Alors on change l'ordre d'envoi : d'abord I, ensuite P, et seulement après les deux B. Le décodeur les remet dans l'ordre avant de les montrer.", "على هذاكا نبدّلو ترتيب البعث: الأوّل I، من بعد P، ومن بعدهم الزوز B. الديكودور يرجّعهم للترتيب قبل ما يورّيهم."],
+    ["The pattern repeats. From an I frame up to the one just before the next I, that is a GOP. Here it has twelve frames: one I, three P and eight B.", "Le motif se répète. D'une image I jusqu'à celle qui précède la I suivante, c'est un GOP. Ici, il compte douze images : une I, trois P et huit B.", "الموتيف يتعاود. من تصويرة I حتى للّي قبل الـ I الجاية، هذا GOP. هوني فيه اثناش تصويرة: وحدة I، ثلاثة P وثمانية B."],
+    ["At twenty-four frames per second, two GOPs go by every second. So two I, six P and sixteen B. This is exactly the calculation asked in the exam.", "À vingt-quatre images par seconde, il passe deux GOP chaque seconde. Donc deux I, six P et seize B. C'est exactement le calcul demandé à l'examen.", "بأربعة وعشرين تصويرة في الثانية، يعدّيو زوز GOP كل ثانية. يعني زوز I، ستة P وستّاش B. هذا بالضبط الحساب اللي يطلبوه في الامتحان."],
+    ["And with more P and fewer I? The size goes down, but the quality too: an error is copied from frame to frame, until the next I frame.", "Et avec plus de P et moins de I ? La taille baisse, mais la qualité aussi : une erreur se recopie d'image en image, jusqu'à la prochaine image I.", "وكان نزيدو في P وننقّصو من I؟ الحجم ينقص، أما الجودة زادة: الغلطة تتنقّل من تصويرة لتصويرة، حتى توصل الـ I الجاية."],
+    ["Remember: I depends on nobody, P looks at the past, B looks on both sides. That is why P leaves before the B frames.", "Retiens : I ne dépend de personne, P regarde le passé, B regarde des deux côtés. C'est pour cela que P part avant les B.", "احفظ: الـ I ما تعتمد على حد، الـ P تشوف كان الماضي، والـ B تشوف الزوز جيهات. على هذاكا الـ P تخرج قبل الـ B."]
+  ]);
+  /* narrated video p03 end */
+  var pg = function (id, sub, blocks, video) { SHContent.page("indexation.m2." + id, { subtitle: X(sub), video: video, blocks: blocks }); };
   var EXR = function (o) { return { t: "exercise", title: X(o.title), source: o.source, points: o.points, scan: o.scan, scanCaption: o.scanCaption ? X(o.scanCaption) : undefined, statement: X(o.statement), blocks: o.blocks, hint: o.hint ? X(o.hint) : undefined, solution: { blocks: o.sol }, official: o.official }; };
 
   /* ---------- p01 story ---------- */
   pg("p01", ["395 GB for a two-hour film: why video needs temporal compression", "395 Go pour un film de deux heures : pourquoi la vidéo exige la compression temporelle", "395 جيغا لفيلم متاع ساعتين: علاش الفيديو يستحق الضغط الزماني"], [
-    { t: "hero", src: "assets/img/gen/indexation/m2_hero.webp", title: X(["Video Compression: MJPEG and MPEG", "Compression vidéo : MJPEG et MPEG", "ضغط الفيديو: MJPEG و MPEG"]), text: X(["Instead of re-sending the entire background 25 times per second, MPEG sends one reference frame and only what moved.", "Au lieu de renvoyer tout le décor 25 fois par seconde, MPEG envoie une image clé puis uniquement ce qui a bougé.", "عوض ما نعاودو نبعثو الديكور الكامل 25 مرّة في الثانية، MPEG يبعث صورة مرجعية وبعد يبعث كان اللي تحرّك."]) },
+    { t: "hero", src: "assets/img/schem/indexation/m2_hero.svg", title: X(["Video Compression: MJPEG and MPEG", "Compression vidéo : MJPEG et MPEG", "ضغط الفيديو: MJPEG و MPEG"]), text: X(["Instead of re-sending the entire background 25 times per second, MPEG sends one reference frame and only what moved.", "Au lieu de renvoyer tout le décor 25 fois par seconde, MPEG envoie une image clé puis uniquement ce qui a bougé.", "عوض ما نعاودو نبعثو الديكور الكامل 25 مرّة في الثانية، MPEG يبعث صورة مرجعية وبعد يبعث كان اللي تحرّك."]) },
     { t: "comic", panels: [
       { who: "youssef", say: X(["Dr. Karim, Slide 5 says a raw 2-hour movie at 1024x768 and 25 fps takes 395.5 GB! Even if I compress every single frame with JPEG (MJPEG), it is still huge.", "Dr. Karim, la slide 5 montre qu'un film brut de 2h en 1024x768 à 25 im/s pèse 395,5 Go ! Même avec JPEG image par image (MJPEG), ça reste énorme.", "دكتور كريم، السلايد 5 تقول فيلم خام متاع ساعتين بـ 25 صورة في الثانية ياخو 395.5 جيغا! وحتّى كان نضغط كل صورة وحدها بـ MJPEG مازال كبير."]) },
       { who: "karim", say: X(["Because MJPEG ignores the biggest secret of video: two consecutive frames taken 40 ms apart are 95% identical! Only the moving tram changed; the Tunis buildings did not.", "Parce que MJPEG ignore le plus grand secret de la vidéo : deux images à 40 ms d'écart sont identiques à 95 % ! Seul le métro bouge, pas les immeubles.", "خاطر MJPEG ينسى أكبر سرّ في الفيديو: زوز صور ورا بعضهم بـ 40 ميلي ثانية متشابهين بـ 95%! كان الميترو تحرّك، البنايات ما تبدّلوش."]) },
@@ -79,7 +164,7 @@
       { q: ["Which frame type achieves the highest compression (smallest size)?", "Quel type d'image atteint la plus forte compression (taille minimale) ?", "أما نوع صورة عندو أصغر حجم وأعلى ضغط؟"], o: [["I frame", "Image I", "صورة I"], ["P frame", "Image P", "صورة P"], ["B frame", "Image B", "صورة B"]], a: 2, w: [["I is the largest (full intra frame).", "I est la plus grosse.", "صورة I هي الأكبر."], ["P uses only past reference.", "P n'utilise que le passé.", "صورة P تستعمل الماضي برك."], OK], e: ["B frames interpolate from both past and future references, yielding the smallest residual.", "Les images B prédisent depuis le passé et le futur, donnant l'erreur minimale.", "صور B تستعمل الماضي والمستقبل يعني أصغر فرق وأصغر حجم."] },
       { tf: false, q: ["An MPEG video sequence can start directly with a B frame.", "Une séquence vidéo MPEG peut commencer directement par une image B.", "سلسلة فيديو MPEG تنجّم تبدا طول بصورة B."], e: ["A GOP must always start with an independent Intra (I) frame.", "Un GOP commence toujours par une image Intra (I).", "السلسلة ديما تبدا بصورة I مستقلة."] }
     ])
-  ]);
+  ], VID_p03);
 
   /* ---------- p04 Motion estimation & MPEG standards ---------- */
   pg("p04", ["Motion estimation (Block Matching) and the MPEG family", "Estimation de mouvement (Block Matching) et famille MPEG", "تقدير الحركة (Block Matching) وعائلة معايير MPEG"], [
@@ -115,11 +200,83 @@
       { q: ["Which two criteria are used to evaluate a video compression algorithm (Exam Feb 2017 Ex 3)?", "Quels sont les deux critères d'évaluation d'un algorithme de compression vidéo ?", "شنوّة المعيارين الأساسيين لتقييم ضغط الفيديو؟"], o: [["Compression ratio (bitrate) and visual quality (distortion)", "Taux de compression (débit) et qualité visuelle (distorsion)", "نسبة الضغط (الصبيب) والجودة البصرية"], ["Color space and filename", "Espace couleur et nom du fichier", "فضاء الألوان واسم الملف"], ["Frame height and width only", "Hauteur et largeur uniquement", "الطول والعرض برك"]], a: 0, w: [OK, ["Not performance metrics.", "Pas des critères de performance.", "موش مقاييس أداء."], ["Resolution is an input.", "La résolution est une donnée d'entrée.", "الدقّة معطى موش مقياس."]], e: ["Rate-distortion trade-off: bitrate/compression ratio vs quality (plus complexity/robustness).", "Compromis débit-distorsion : taux de compression et qualité.", "المقايضة بين نسبة الضغط والجودة."] },
       { tf: true, q: ["In MPEG, transmission order can differ from chronological display order when B frames are used.", "En MPEG, l'ordre de transmission diffère de l'ordre d'affichage en présence d'images B.", "في MPEG، ترتيب الإرسال يتبدّل على ترتيب العرض كي نستعملو صور B."], e: ["The future reference P/I frame must arrive before the B frames that depend on it.", "L'image de référence future doit être reçue avant les B qui en dépendent.", "المرجع الجاي لازم يوصل قبل صور B."] },
       { q: ["Block matching searches for:", "Le block matching cherche :", "خوارزمية Block Matching تلوّج على:"], o: [["The best matching 16x16 macroblock in the reference frame to get a motion vector", "Le macrobloc 16x16 le plus proche dans l'image de référence (vecteur de mouvement)", "أقرب ماكروبلوك 16x16 في الصورة المرجعية باش تلقى متّجه الحركة"], ["The Huffman tree of the frame", "L'arbre de Huffman de l'image", "شجرة هوفمان"], ["The RGB histogram", "L'histogramme RVB", "الهيستوغرام"]], a: 0, w: [OK, ["Huffman is entropy coding.", "Huffman est du codage entropique.", "هوفمان للترميز الإنتروبي."], ["Histograms are used in CBIR.", "Les histogrammes servent en CBIR.", "الهيستوغرام متاع البحث."]], e: ["Motion estimation produces (dx, dy) motion vectors per macroblock.", "L'estimation de mouvement fournit le vecteur (dx, dy).", "تقدير الحركة يعطي متّجه الحركة لكل ماكروبلوك."] }
-    ], true)
+    ], true),
+    { t: "h2", text: { en: "Flashcards", fr: "Cartes de révision", aeb: "بطاقات المراجعة" } },
+    {
+      t: "flash",
+      cards: [
+        {
+          id: "m2f1",
+          q: { en: "MJPEG or MPEG?", fr: "MJPEG ou MPEG ?" },
+          a: { en: "MJPEG compresses each frame alone (spatial redundancy). MPEG also uses the likeness between frames (temporal).",
+            fr: "MJPEG compresse chaque image seule (redondance spatiale). MPEG utilise aussi la ressemblance entre images (temporelle)." }
+        },
+        {
+          id: "m2f2",
+          q: { en: "One advantage of MJPEG?", fr: "Un avantage de MJPEG ?" },
+          a: { en: "Each frame can be reached and edited directly, because none depends on another.",
+            fr: "On accède à chaque image et on la modifie directement, car aucune ne dépend d'une autre." }
+        },
+        {
+          id: "m2f3",
+          q: { en: "I, P, B: who refers to whom?", fr: "I, P, B : qui fait référence à qui ?" },
+          a: { en: "I: nobody. P: the previous I or P. B: the previous and the next I or P.",
+            fr: "I : personne. P : l'image I ou P précédente. B : l'image I ou P précédente et la suivante." }
+        },
+        {
+          id: "m2f4",
+          q: { en: "Order the sizes of I, P and B.", fr: "Classe les tailles de I, P et B." },
+          a: { en: "I is the largest, then P, then B, which is the smallest.", fr: "I est la plus grande, puis P, puis B, la plus petite." }
+        },
+        {
+          id: "m2f5",
+          q: { en: "What is a GOP?", fr: "Qu'est-ce qu'un GOP ?" },
+          a: { en: "The frames from one I frame up to the one before the next I. Often 12 to 15 frames.",
+            fr: "Les images depuis une image I jusqu'à celle qui précède la I suivante. Souvent 12 à 15 images." }
+        },
+        {
+          id: "m2f6",
+          q: { en: "Display order I B B P. In which order are they sent?", fr: "Ordre d'affichage I B B P. Dans quel ordre sont-elles transmises ?" },
+          a: { en: "I P B B: the B frames need the P that follows them.", fr: "I P B B : les images B ont besoin de la P qui les suit." }
+        },
+        {
+          id: "m2f7",
+          q: { en: "IBBPBBPBBPBB at 24 frames per second: how many of each type per second?",
+            fr: "IBBPBBPBBPBB à 24 images par seconde : combien de chaque type par seconde ?" },
+          a: { en: "Two GOPs per second: 2 I, 6 P, 16 B.", fr: "Deux GOP par seconde : 2 I, 6 P, 16 B." }
+        },
+        {
+          id: "m2f8",
+          q: { en: "What does block matching search for?", fr: "Que cherche le block matching ?" },
+          a: { en: "For a 16x16 macroblock, the closest block in the reference frame. The shift is the motion vector.",
+            fr: "Pour un macrobloc 16x16, le bloc le plus proche dans l'image de référence. Le décalage est le vecteur de mouvement." }
+        },
+        {
+          id: "m2f9",
+          q: { en: "What is really coded for a P frame?", fr: "Que code-t-on vraiment pour une image P ?" },
+          a: { en: "The motion vectors and the prediction error (DCT and quantisation).",
+            fr: "Les vecteurs de mouvement et l'erreur de prédiction (DCT et quantification)." }
+        },
+        {
+          id: "m2f10",
+          q: { en: "Is MPEG-7 a codec?", fr: "MPEG-7 est-il un codec ?" },
+          a: { en: "No. It describes the content (colour, texture, shape) to search for it. MPEG-1, 2 and 4 compress.",
+            fr: "Non. Il décrit le contenu (couleur, texture, forme) pour le rechercher. MPEG-1, 2 et 4 compressent." }
+        }
+      ]
+    }
   ]);
 
   /* ---------- p06 exam Jan 2017 Ex 2B ---------- */
   pg("p06", ["Past exam: Wided Miled Jan 2017 — Exercise 2 Part B (MPEG GOP)", "Examen : Wided Miled jan 2017 — Exercice 2 Partie B (GOP MPEG)", "امتحان جانفي 2017 — التمرين 2 الجزء ب (MPEG GOP)"], [
+    {
+      t: "callout",
+      kind: "warning",
+      title: { en: "No official correction for this exam", fr: "Pas de corrigé officiel pour cet examen", aeb: "ما فمّاش إصلاح رسمي للامتحان هذا" },
+      text: { en: "This is Part B of the exam of 04/01/2017 (W. Miled); Part A is in module 1. The paper prints no marks and we have no official correction: the answers are proposed. The duration of 15 minutes given in the text is not used by any question of the paper.",
+        fr: "Ceci est la partie B de l'examen du 04/01/2017 (W. Miled) ; la partie A est dans le module 1. Le sujet n'indique aucun barème et nous n'avons pas de corrigé officiel : les réponses sont proposées. La durée de 15 minutes donnée dans l'énoncé ne sert à aucune question du sujet.",
+        aeb: "هذا الجزء <bdi dir=\"ltr\">B</bdi> من امتحان 04/01/2017 (<bdi dir=\"ltr\">W. Miled</bdi>)؛ الجزء <bdi dir=\"ltr\">A</bdi> في الموديول 1. الورقة ما فيهاش الأعداد وما عندناش إصلاح رسمي: الأجوبة مقترحة. المدّة 15 دقيقة اللي في النصّ ما يستعملها حتّى سؤال." }
+    },
     EXR({
       title: ["Exam Jan 2017 (Principale) - Exercise 2 Part B (MPEG)", "Examen janvier 2017 (Principale) - Exercice 2 Partie B (MPEG)", "امتحان جانفي 2017 - التمرين 2 الجزء ب (MPEG)"],
       source: "Examen Wided Miled · 04/01/2017 (Principale) · Exercice 2 Partie B",
@@ -137,13 +294,54 @@
           [["8. GOP definition & length: a Group Of Pictures is a repeating pattern starting with an I frame up to the next I frame. Counting: I(1) B(2) B(3) P(4) B(5) B(6) P(7) B(8) B(9) P(10) B(11) B(12) -> GOP length = 12 frames (1 I, 3 P, 8 B).", "8. GOP : séquence répétitive débutant par une image I jusqu'à la suivante. Longueur = 12 images (1 I, 3 P, 8 B).", "8. طول الـ GOP هو 12 صورة (1 I، 3 P، 8 B)."], "L_{\\text{GOP}} = 1 + 3 + 8 = 12\\text{ images}"],
           [["9. Characteristics: I (Intra) = full reference frame coded spatially (JPEG-like), largest, enables random access; P (Predicted) = coded relative to previous I/P via forward motion compensation; B (Bidirectional) = coded relative to both past and future I/P, smallest size, highest compression.", "9. I (Intra) : autonome, type JPEG, point d'accès ; P (Prédite) : prédite depuis I/P précédente ; B (Bidirectionnelle) : prédite depuis passée et future, la plus compacte.", "9. صورة I كاملة ومستقلة، صورة P من السابق، وصورة B من السابق والجاي وهي الأصغر."], ""],
           [["10. Frames per second at 24 fps: number of GOPs per second = 24 / 12 = 2 GOPs/s.", "10. À 24 im/s : 24 / 12 = 2 GOP par seconde.", "10. بسرعة 24 صورة/ثانية عندنا 24 / 12 = 2 GOP في الثانية:"], "\\text{I/s} = 2 \\times 1 = 2,\\quad \\text{P/s} = 2 \\times 3 = 6,\\quad \\text{B/s} = 2 \\times 8 = 16 \\quad (2+6+16=24)"]
-        ])
+        ]),
+        {
+          t: "p",
+          text: { en: "<b>9, what each type needs.</b> I: coded alone like a JPEG image, the heaviest, entry point and barrier against errors. P: motion vectors + error with respect to the previous I or P. B: motion vectors + error with respect to the previous and the next I or P, the lightest; it is transmitted after the future image it needs, so the transmission order differs from the display order.",
+            fr: "<b>9, ce dont chaque type a besoin.</b> I : codée seule comme une image JPEG, la plus lourde, point d'entrée et barrière contre les erreurs. P : vecteurs de mouvement + erreur par rapport à l'image I ou P précédente. B : vecteurs de mouvement + erreur par rapport aux images I ou P précédente et suivante, la plus légère ; elle est transmise après l'image future dont elle a besoin, donc l'ordre de transmission diffère de l'ordre d'affichage." }
+        },
+        {
+          t: "table",
+          head: [
+            { en: "Question", fr: "Question" },
+            { en: "Why this is right, and where the course says it", fr: "Pourquoi c'est juste, et où le cours le dit" }
+          ],
+          rows: [
+            [
+              "7",
+              { en: "Compress the two kinds of redundancy and store only what changes from one image to the next (Compression MPEG, slide 12).",
+                fr: "Compresser les deux types de redondances et ne stocker que ce qui change d'une image à l'autre (Compression MPEG, slide 12)." }
+            ],
+            [
+              "8",
+              { en: "From an I image to the next I image (Compression MPEG, slide 14). In I BB P BB P BB P BB | I there are 12 images before the second I.",
+                fr: "D'une image I jusqu'à la prochaine image I (Compression MPEG, slide 14). Dans I BB P BB P BB P BB | I, il y a 12 images avant la deuxième I." }
+            ],
+            [
+              "9",
+              { en: "Compression MPEG, slides 15, 16, 32 and 33.", fr: "Compression MPEG, slides 15, 16, 32 et 33." }
+            ],
+            [
+              "10",
+              { en: "24 images per second / 12 images per GOP = 2 GOPs per second. Slide 15 also announces 2 to 3 I images per second.",
+                fr: "24 images par seconde / 12 images par GOP = 2 GOP par seconde. La slide 15 annonce aussi 2 à 3 images I par seconde." }
+            ]
+          ]
+        }
       ]
     })
   ]);
 
   /* ---------- p07 exam Feb 2017 Ex 3 ---------- */
   pg("p07", ["Past exam: Wided Miled Feb 2017 (Contrôle) — Exercise 3 (MJPEG vs MPEG)", "Examen : Wided Miled fév 2017 (Contrôle) — Exercice 3 (MJPEG vs MPEG)", "امتحان فيفري 2017 (تدارك) — التمرين 3 (MJPEG ضدّ MPEG)"], [
+    {
+      t: "callout",
+      kind: "warning",
+      title: { en: "No official correction for this exam", fr: "Pas de corrigé officiel pour cet examen", aeb: "ما فمّاش إصلاح رسمي للامتحان هذا" },
+      text: { en: "Exercise 3 of the resit exam of 06/02/2017 (W. Miled); Exercises 1 and 2 are in module 0. No marks are printed and we have no official correction: the answers are proposed.",
+        fr: "Exercice 3 de l'examen de contrôle du 06/02/2017 (W. Miled) ; les exercices 1 et 2 sont dans le module 0. Aucun barème n'est imprimé et nous n'avons pas de corrigé officiel : les réponses sont proposées.",
+        aeb: "التمرين 3 من امتحان التدارك 06/02/2017 (<bdi dir=\"ltr\">W. Miled</bdi>)؛ التمرين 1 و 2 في الموديول 0. ما فمّاش أعداد مكتوبة وما عندناش إصلاح رسمي: الأجوبة مقترحة." }
+    },
     EXR({
       title: ["Exam Feb 2017 (Contrôle) - Exercise 3: MJPEG vs MPEG", "Examen février 2017 (Contrôle) - Exercice 3 : MJPEG vs MPEG", "امتحان فيفري 2017 (تدارك) - التمرين 3"],
       source: "Examen Wided Miled · 06/02/2017 (Contrôle) · Exercice 3",
@@ -161,31 +359,172 @@
           ["2. MJPEG (Motion JPEG): compresses every frame of the video independently as a still JPEG image (8x8 DCT, quantization, zig-zag, RLE, Huffman). Uses ONLY intra-frame (spatial) coding.", "2. MJPEG : compresse chaque image indépendamment selon JPEG (codage intra / spatial uniquement).", "2. مبدأ MJPEG: يضغط كل صورة وحدها بـ JPEG (تكرار مكاني برك)."],
           ["3. MPEG: divides the stream into GOPs (I, P, B frames). I frames use spatial intra-coding; P and B frames use temporal inter-coding via motion estimation/compensation (block matching) on 16x16 macroblocks + coding of motion vectors and residual error.", "3. MPEG : organise le flux en GOP (images I, P, B) combinant codage spatial (I) et codage temporel par estimation/compensation de mouvement (P, B).", "3. مبدأ MPEG: يقسم الفيديو لـ GOP (صور I و P و B) ويستغل التكرار المكاني والزماني بتقدير الحركة."],
           ["4. Comparison: MPEG achieves a much higher compression ratio (3x to 10x smaller files than MJPEG at equal quality) because it exploits temporal redundancy, making it ideal for streaming, DVD and TV. MJPEG is simpler, faster, has lower latency and instant random access to every frame (no inter-frame dependency), making it preferred in video editing studios.", "4. Comparaison : MPEG offre un taux de compression nettement supérieur (streaming, TV, stockage) grâce à la redondance temporelle. MJPEG est plus simple, plus rapide et permet un accès aléatoire immédiat (montage vidéo).", "4. المقارنة: MPEG يضغط أكثر برشا وباهي للبثّ والتخزين، أما MJPEG أبسط وأسرع وباهي للمونتاج خاطر كل صورة مستقلة."]
-        ])
+        ]),
+        {
+          t: "table",
+          head: [{ en: "Criterion", fr: "Critère" }, "MJPEG", "MPEG"],
+          rows: [
+            [
+              { en: "Redundancy used", fr: "Redondance exploitée" },
+              { en: "spatial only", fr: "spatiale seulement" },
+              { en: "spatial and temporal", fr: "spatiale et temporelle" }
+            ],
+            [
+              { en: "Images", fr: "Images" },
+              { en: "I only", fr: "I seulement" },
+              { en: "I, P, B in GOPs", fr: "I, P, B en GOP" }
+            ],
+            [
+              { en: "Size at equal quality", fr: "Taille à qualité égale" },
+              { en: "large", fr: "grande" },
+              { en: "much smaller", fr: "bien plus petite" }
+            ],
+            [
+              { en: "Computation", fr: "Calcul" },
+              { en: "light, fast coding", fr: "léger, codage rapide" },
+              { en: "heavy: motion estimation", fr: "lourd : estimation de mouvement" }
+            ],
+            [
+              { en: "Random access", fr: "Accès aléatoire" },
+              { en: "every image", fr: "à chaque image" },
+              { en: "at the I images", fr: "aux images I" }
+            ],
+            [
+              { en: "Lost data", fr: "Donnée perdue" },
+              { en: "one image damaged", fr: "une image abîmée" },
+              { en: "spreads until the next I", fr: "se propage jusqu'à la I suivante" }
+            ],
+            [
+              { en: "Use", fr: "Usage" },
+              { en: "editing studios", fr: "studios de montage" },
+              { en: "broadcast, DVD, storage", fr: "diffusion, DVD, stockage" }
+            ]
+          ]
+        },
+        {
+          t: "p",
+          text: { en: "Number to remember, from TD2: 15 minutes at 30 images per second take 1 215 000 Kbytes in MJPEG and 263 250 Kbytes in MPEG, 4.6 times less.",
+            fr: "Chiffre à retenir, tiré du TD2 : 15 minutes à 30 images par seconde font 1 215 000 Koctets en MJPEG et 263 250 Koctets en MPEG, soit 4,6 fois moins." }
+        },
+        {
+          t: "table",
+          head: [
+            { en: "Question", fr: "Question" },
+            { en: "Why this is right, and where the course says it", fr: "Pourquoi c'est juste, et où le cours le dit" }
+          ],
+          rows: [
+            [
+              "1",
+              { en: "Compression rate, and quality or distortion, are the first criteria of the list on slide 8 of Généralités-Compression avec et sans pertes; the list also gives speed and complexity. Slide 13 states the compromise: lower rate, higher quality.",
+                fr: "Le taux de compression, et la qualité ou distorsion, sont les premiers critères de la liste de la slide 8 de Généralités-Compression avec et sans pertes ; elle cite aussi la vitesse et la complexité. La slide 13 énonce le compromis : débit plus bas, qualité plus haute." }
+            ],
+            ["2", { en: "Compression MPEG, slides 10 and 11.", fr: "Compression MPEG, slides 10 et 11." }],
+            [
+              "3",
+              { en: "Compression MPEG, slides 12 to 16, 32 and 33.", fr: "Compression MPEG, slides 12 à 16, 32 et 33." }
+            ],
+            [
+              "4",
+              { en: "Advantages and limits of MJPEG on slide 11, role of the I images on slide 15, MPEG-2 for television and DVD on slide 34.",
+                fr: "Avantages et limites de MJPEG slide 11, rôle des images I slide 15, MPEG-2 pour la télévision et le DVD slide 34." }
+            ]
+          ]
+        }
       ]
     })
   ]);
 
   /* ---------- p08 TD2 Parts B & C ---------- */
   pg("p08", ["TD2 Parts B & C solved: 15-minute video at 30 fps — MJPEG vs MPEG", "TD2 Parties B et C corrigées : vidéo 15 min à 30 im/s — MJPEG vs MPEG", "الأشغال المسيرة 2 الجزء ب وج: مقارنة حجم MJPEG و MPEG"], [
-    EXR({
-      title: ["TD2 Parts B & C - MJPEG vs MPEG Size Comparison", "TD2 Parties B et C - Comparaison de taille MJPEG vs MPEG", "الأشغال المسيرة 2 - مقارنة MJPEG و MPEG"],
-      source: "TD2 Compression avec pertes · RT5 INSAT · Parties B & C",
-      statement: [
-        "15-minute video at 30 frames/second. An I frame (or MJPEG frame) is 45 KB; a P frame is 1/4 of I; a B frame is 1/8 of I.\nB.2. Compute total size in MJPEG.\nC.2-C.4. Given GOP: I B B P B B P B B P B B P B B I..., find GOP length and I, P, B counts per second.\nC.5. Compute total size of the 15-minute video in MPEG and compare with MJPEG.",
-        "Vidéo de 15 minutes à 30 im/s. Image I (ou MJPEG) = 45 Ko ; P = I/4 ; B = I/8.\nB.2. Taille totale en MJPEG.\nC.2-C.4. Flux GOP : I B B P B B P B B P B B P B B I... -> longueur du GOP et nombre de I, P, B par seconde.\nC.5. Taille totale en MPEG sur 15 minutes et comparaison avec MJPEG.",
-        "فيديو 15 دقيقة بـ 30 صورة/ثانية. حجم I = 45 Ko، و P = ربع I، و B = ثمن I. احسب الحجم بـ MJPEG وبـ MPEG (بطول GOP = 15) وقارن بيناتهم."
-      ],
+    {
+      t: "callout",
+      kind: "warning",
+      title: { en: "No official correction for this TD", fr: "Pas de corrigé officiel pour ce TD", aeb: "ما فمّاش إصلاح رسمي لـ <bdi dir=\"ltr\">TD</bdi> هذا" },
+      text: { en: "The TD sheet is complete but its correction is missing: the answers are proposed.",
+        fr: "La feuille de TD est complète mais sa correction manque : les réponses sont proposées.",
+        aeb: "ورقة الـ <bdi dir=\"ltr\">TD</bdi> كاملة أما الإصلاح متاعها ناقص: الأجوبة مقترحة." }
+    },
+    {
+      t: "exercise",
+      title: { en: "TD2 - Parts B and C: MJPEG and MPEG video", fr: "TD2 - Parties B et C : vidéo MJPEG et MPEG" },
+      source: "TD 2 Compression avec perte.pdf · Compression de données multimédia · Parties B et C",
       official: false,
-      sol: [
-        ST([
-          [["Total duration = 15 * 60 = 900 seconds. Total frames = 900 * 30 = 27,000 frames.", "Durée = 900 s. Nombre total d'images = 900 x 30 = 27 000 images.", "المدّة 900 ثانية، مجموع الصور = 27000 صورة."], "N_{\\text{frames}} = 900 \\times 30 = 27\\,000"],
-          [["B.2. MJPEG size (every frame = 45 KB):", "B.2. Taille MJPEG (chaque image = 45 Ko) :", "حجم MJPEG:"], "S_{\\text{MJPEG}} = 27\\,000 \\times 45 = 1\\,215\\,000\\text{ Ko} \\approx 1.159\\text{ Go (base 1024) ou } 1.215\\text{ Go}"],
-          [["C.2-C.4. GOP = I B B P B B P B B P B B P B B -> length = 15 frames (1 I, 4 P, 10 B). At 30 fps -> 30 / 15 = 2 GOPs/s -> 2 I, 8 P, 20 B per second.", "C.2-C.4. Longueur du GOP = 15 images (1 I, 4 P, 10 B). À 30 im/s -> 2 GOP/s -> 2 I, 8 P et 20 B par seconde.", "طول الـ GOP = 15 (1 I، 4 P، 10 B). في الثانية 2 GOP يعني 2 I و 8 P و 20 B."], "\\text{Size of 1 GOP} = 45 + 4\\left(\\frac{45}{4}\\right) + 10\\left(\\frac{45}{8}\\right) = 45 + 45 + 56.25 = 146.25\\text{ Ko}"],
-          [["C.5. MPEG size for 15 min (900 s x 2 GOPs/s = 1,800 GOPs):", "C.5. Taille MPEG pour 15 min (1 800 GOP) :", "حجم MPEG لـ 15 دقيقة (1800 GOP):"], "S_{\\text{MPEG}} = 1\\,800 \\times 146.25 = 263\\,250\\text{ Ko} \\approx 257.08\\text{ Mo}"],
-          [["C.6. Comparison: MPEG is 4.62x smaller than MJPEG (78.33% extra reduction!) because P and B frames exploit temporal redundancy.", "C.6. Comparaison : MPEG est 4,62 fois plus compact que MJPEG (78,33 % de gain supplémentaire) grâce à la redondance temporelle.", "المقارنة: MPEG أصغر بـ 4.62 مرّة من MJPEG (ربح 78.33% إضافي) بفضل التكرار الزماني."], "\\frac{S_{\\text{MJPEG}}}{S_{\\text{MPEG}}} = \\frac{1\\,215\\,000}{263\\,250} \\approx 4.62"]
-        ])
-      ]
-    })
+      statement: { en: "Translation:\nPart B: MJPEG video compression\nWe decide to adopt the MJPEG algorithm to compress a video sequence of 15 minutes at 30 images/second.\nB.1. Recall the principle of the MJPEG technique.\nB.2. The size of a JPEG image is 45 Kbytes. Compute the size of this video.\nPart C: MPEG video compression\nThe 15-minute video sequence is divided into GOPs (Group Of Pictures) according to the MPEG principle:\nC.1. Recall the objective of this compression method.\nConsider a sequence of the video stream divided into GOPs:\nI B B P B B P B B P B B P B B I B B P B B P B B . . .\nC.2. Give the definition of a GOP, then state the length of the GOP of this stream.\nC.3. Define the characteristics of the three types of images (I, B, P) contained in a GOP.\nC.4. Compute the number of I, P and B images contained in one second of this video.\nConsidering that:\n- An I image has a size of 45 Kbytes,\n- A P image has a size which corresponds to a quarter (1/4) of the size of an I image\n- A B image has a size which corresponds to an eighth (1/8) of the size of an I image:\nC.5. Compute the size of 15 minutes of this video.\nC.6. Compare the performance of the two methods MPEG and MJPEG, justifying your answer.",
+        fr: "Partie B : La compression vidéo MJPEG\nOn décide d'adopter l'algorithme MJPEG pour compresser une séquence vidéo de 15 minutes à 30 images/secondes.\nB.1. Rappeler le principe de la technique MJPEG.\nB.2. La taille d'une image JPEG est de 45 Koctets. Calculer la taille de cette vidéo.\nPartie C : La compression vidéo MPEG\nLa séquence vidéo de 15 minutes est subdivisée en GOPs (Group Of Pictures) selon le principe de MPEG :\nC.1. Rappeler l'objectif de cette méthode de compression.\nSoit une séquence du flux vidéo subdivisée en GOP :\nI B B P B B P B B P B B P B B I B B P B B P B B . . .\nC.2. Donner la définition d'un GOP puis préciser la longueur du GOP relatif à ce flux.\nC.3. Définir les caractéristiques des trois types d'images (I, B, P) contenues dans un GOP.\nC.4. Calculer le nombre d'images I, P et B contenues dans une seconde de cette vidéo\nEn considérant que :\n- Une image de type I a une taille de 45 Koctets,\n- Une image de type P a une taille qui correspond au quart (1/4) de la taille d'une image I\n- Une image B a une taille qui correspond au huitième (1/8) de la taille d'une image I :\nC.5. Calculer la taille de 15 minutes de cette vidéo.\nC.6. Comparez les performances des deux méthodes MPEG et MJPEG en justifiant votre réponse." },
+      solution: {
+        blocks: [
+          {
+            t: "p",
+            text: { en: "<b>B.1.</b> Each image of the video is compressed alone, as a JPEG image (8x8 blocks, DCT, quantisation, RLE and Huffman). Only the spatial redundancy is used.",
+              fr: "<b>B.1.</b> Chaque image de la vidéo est compressée seule, comme une image JPEG (blocs 8x8, DCT, quantification, RLE et Huffman). Seule la redondance spatiale est exploitée." }
+          },
+          {
+            t: "p",
+            text: { en: "<b>B.2.</b> 15 min = 900 s; 900 x 30 = 27 000 images; 27 000 x 45 = <b>1 215 000 Kbytes</b> = 1186.5 Mbytes = 1.16 Gbytes (divided by 1024 each time).",
+              fr: "<b>B.2.</b> 15 min = 900 s ; 900 x 30 = 27 000 images ; 27 000 x 45 = <b>1 215 000 Koctets</b> = 1186,5 Mo = 1,16 Go (en divisant par 1024 à chaque fois)." }
+          },
+          {
+            t: "p",
+            text: { en: "<b>C.1.</b> Compress both redundancies, spatial and temporal, and store only what is modified from one image to the next.",
+              fr: "<b>C.1.</b> Compresser les deux redondances, spatiale et temporelle, et ne stocker que ce qui est modifié d'une image à l'autre." }
+          },
+          {
+            t: "p",
+            text: { en: "<b>C.2.</b> A GOP is the sequence of images that starts with an I image and stops just before the next I image. Here: I BB P BB P BB P BB P BB = <b>15 images</b> (1 I, 4 P, 10 B).",
+              fr: "<b>C.2.</b> Un GOP est la suite d'images qui commence par une image I et s'arrête juste avant la prochaine image I. Ici : I BB P BB P BB P BB P BB = <b>15 images</b> (1 I, 4 P, 10 B)." }
+          },
+          {
+            t: "table",
+            head: [
+              "C.3",
+              { en: "Coded with respect to", fr: "Codée par rapport à" },
+              { en: "Role", fr: "Rôle" },
+              { en: "Size", fr: "Taille" }
+            ],
+            rows: [
+              [
+                "I",
+                { en: "itself (JPEG)", fr: "elle-même (JPEG)" },
+                { en: "reference, random access, stops errors", fr: "référence, accès aléatoire, arrête les erreurs" },
+                "45"
+              ],
+              [
+                "P",
+                { en: "the previous I or P", fr: "l'image I ou P précédente" },
+                { en: "motion + prediction error, also a reference", fr: "mouvement + erreur de prédiction, sert aussi de référence" },
+                "45/4 = 11.25"
+              ],
+              [
+                "B",
+                { en: "the previous and the next I or P", fr: "les images I ou P précédente et suivante" },
+                { en: "the most compact, needs reordering", fr: "la plus compacte, demande un réordonnancement" },
+                "45/8 = 5.625"
+              ]
+            ],
+            caption: { en: "Sizes in Kbytes, from the statement.", fr: "Tailles en Koctets, d'après l'énoncé." }
+          },
+          {
+            t: "p",
+            text: { en: "<b>C.4.</b> 30 / 15 = 2 GOPs per second: <b>2 I, 8 P and 20 B</b> (total 30).",
+              fr: "<b>C.4.</b> 30 / 15 = 2 GOP par seconde : <b>2 I, 8 P et 20 B</b> (total 30)." }
+          },
+          {
+            t: "p",
+            text: { en: "<b>C.5.</b> One GOP: 45 + 4 x 11.25 + 10 x 5.625 = 45 + 45 + 56.25 = 146.25 Kbytes. 900 s x 2 = 1800 GOPs. 1800 x 146.25 = <b>263 250 Kbytes</b> = 257.1 Mbytes.",
+              fr: "<b>C.5.</b> Un GOP : 45 + 4 x 11,25 + 10 x 5,625 = 45 + 45 + 56,25 = 146,25 Koctets. 900 s x 2 = 1800 GOP. 1800 x 146,25 = <b>263 250 Koctets</b> = 257,1 Mo." }
+          },
+          {
+            t: "p",
+            text: { en: "<b>C.6.</b> 1 215 000 / 263 250 = <b>4.6</b>: MPEG is 4.6 times smaller, a saving of 78.3 %, because successive images look alike. Bit rate: 1350 Kbytes/s against 292.5 Kbytes/s. MJPEG keeps three advantages: fast coding, access to any image, and an error that stays in one image. So MJPEG for editing, MPEG for storage and broadcast.",
+              fr: "<b>C.6.</b> 1 215 000 / 263 250 = <b>4,6</b> : MPEG est 4,6 fois plus petit, soit 78,3 % économisés, parce que les images successives se ressemblent. Débit : 1350 Koctets/s contre 292,5 Koctets/s. MJPEG garde trois avantages : codage rapide, accès à n'importe quelle image, et une erreur qui reste dans une seule image. Donc MJPEG pour le montage, MPEG pour le stockage et la diffusion." }
+          },
+          {
+            t: "p",
+            text: { en: "<i><b>Source:</b> Compression MPEG: slides 10 and 11 (B.1, C.6), slide 5 (size = images x size of one image), slide 12 (C.1), slide 14 (C.2), slides 15, 16, 32 and 33 (C.3). C.4 and C.5 are direct calculations.</i>",
+              fr: "<i><b>Source :</b> Compression MPEG : slides 10 et 11 (B.1, C.6), slide 5 (taille = nombre d'images x taille d'une image), slide 12 (C.1), slide 14 (C.2), slides 15, 16, 32 et 33 (C.3). C.4 et C.5 sont des calculs directs.</i>" }
+          }
+        ]
+      }
+    }
   ]);
 })();

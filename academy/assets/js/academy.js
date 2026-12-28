@@ -16,11 +16,11 @@
   /* ---------- preferences ---------- */
   var root = document.documentElement;
   function applyPrefs() {
-    root.setAttribute("data-theme", S.get("theme", "parchment"));
+    root.setAttribute("data-theme", S.get("theme", "light"));
     root.setAttribute("data-font", S.get("font", "baloo"));
     root.setAttribute("data-bold", S.get("bold", 0) ? "1" : "0");
     root.style.setProperty("--fs", S.get("fs", 17) + "px");
-    if (S.get("theme", "parchment") === "light") root.style.setProperty("--accent", "#287a17"); /* one green, as in the light theme */
+    if (S.get("theme", "light") === "light") root.style.setProperty("--accent", "#287a17"); /* one green, as in the light theme */
     else if (subject && subject.accent) root.style.setProperty("--accent", subject.accent); else root.style.removeProperty("--accent");
     fitBar();
   }
@@ -93,7 +93,7 @@
     var menu = el("button", { "class": "btn menu-btn", type: "button", "aria-label": T("menu") }); menu.textContent = T("menu");
     menu.addEventListener("click", function () { var sb = document.querySelector(".sidebar"); if (sb) sb.classList.toggle("open"); });
     tb.appendChild(menu);
-    var brand = el("a", { "class": "brand", href: href("index.html") }); brand.innerHTML = "Study Hub <span>Academy</span>";
+    var brand = el("a", { "class": "brand", href: href("index.html") }); brand.innerHTML = '<img src="' + ROOT + 'assets/img/logo.svg" alt="" width="36" height="36">Study Hub <span>Academy</span>';
     tb.appendChild(brand);
     tb.appendChild(el("div", { "class": "spacer" }));
 
@@ -105,7 +105,7 @@
       prefs.appendChild(s); return s;
     }
     sel("sel-lang", T("language"), [["en", "English"], ["fr", "Français"], ["aeb", "تونسي"]], I.lang, function (v) { I.setLang(v); });
-    sel("sel-theme", T("theme"), [["light", T("theme_light")], ["dark", T("theme_dark")], ["parchment", T("theme_parchment")]], S.get("theme", "parchment"),
+    sel("sel-theme", T("theme"), [["light", T("theme_light")], ["dark", T("theme_dark")], ["parchment", T("theme_parchment")]], S.get("theme", "light"),
       function (v) { S.set("theme", v); applyPrefs(); });
     sel("sel-font", T("font"), [["baloo", "Baloo Bhaijaan 2"], ["serif", "Source Serif"], ["sans", "Inter"], ["atkinson", "Atkinson Hyperlegible"], ["plex", "IBM Plex Sans Arabic"], ["readex", "Readex Pro"], ["cairo", "Cairo"], ["noto", "Noto Sans Arabic"], ["amiri", "Amiri"]],
       S.get("font", "baloo"), function (v) { S.set("font", v); applyPrefs(); });
@@ -114,7 +114,7 @@
     btn("A+", T("larger"), function () { setFs(S.get("fs", 17) + 1); });
     var bold = btn(T("bold"), T("bold"), function () { S.set("bold", S.get("bold", 0) ? 0 : 1); applyPrefs(); bold.setAttribute("aria-pressed", S.get("bold", 0) ? "true" : "false"); });
     bold.setAttribute("aria-pressed", S.get("bold", 0) ? "true" : "false");
-    var rev = btn(T("review") + " (" + SRS.count(subjectId || null) + ")", T("review"), openReview); rev.id = "btn-review";
+    var rev = btn(T("review") + " (" + SRS.count(subjectId || null) + ")", T("review"), openReview); rev.id = "btn-review"; rev.classList.add("strong");
     btn(T("export"), T("export"), function () { S.exportJSON(); });
     var file = el("input", { type: "file", accept: "application/json", "class": "sr-only", id: "imp-file" });
     file.addEventListener("change", function () { if (file.files[0]) S.importJSON(file.files[0], function (e) { alert(e ? T("import_bad") : T("import_ok")); if (!e) location.reload(); }); });
@@ -393,6 +393,7 @@
       return l;
     },
     callout: function (b) {
+      if (b.kind === "warn") b.kind = "warning";
       var c = el("div", { "class": "callout " + (b.kind || "tip") });
       var ct = el("div", { "class": "ct" }); ct.textContent = b.label ? I.tr(b.label) : T("callout_" + (b.kind || "tip")); c.appendChild(ct);
       if (b.title) { var h = el("h3"); h.innerHTML = I.title(b.title); I.renderMath(h); c.appendChild(h); }

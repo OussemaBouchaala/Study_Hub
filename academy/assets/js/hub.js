@@ -14,7 +14,7 @@
 
   function renderIndex(host, A) {
     var el = A.el;
-    var h1 = el("h1"); h1.textContent = T("home_title"); host.appendChild(h1);
+    var h1 = el("h1"); h1.textContent = T("home_title"); var hb = el("div", { "class": "home-brand" }); hb.appendChild(el("img", { src: A.root + "assets/img/logo.svg", alt: "", width: "84", height: "84" })); hb.appendChild(h1); host.appendChild(hb);
     host.appendChild(el("p", { "class": "page-sub" }, T("home_sub")));
     var doneN = Object.keys(S.get("done", {})).length;
     var stats = el("div", { "class": "stats" });

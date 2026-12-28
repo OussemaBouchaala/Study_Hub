@@ -31,7 +31,7 @@
 
   /* ---------- p01 story ---------- */
   pg("p01", ["Recognizing El Jem amphitheatre when a tourist bus blocks half the photo", "Reconnaître l'amphithéâtre d'El Jem caché à moitié par un bus", "كيفاش تتعرّف على قصر الجم ورا كار مخبّي نصّو"], [
-    { t: "hero", src: "assets/img/gen/indexation/m5_hero.webp", title: X(["Local Descriptors, Deep CBIR and Evaluation", "Descripteurs locaux, Deep CBIR et évaluation", "الواصفات المحلية، البحث العميق والتقييم"]), text: X(["When objects are rotated, zoomed, or half-occluded, global histograms fail. Local keypoints (Harris, SIFT) and deep CNN features take over.", "Face aux zooms, rotations et occultations, le global échoue. Les points d'intérêt (Harris, SIFT) et les CNN prennent le relais.", "قدّام التكبير والدوران والحجب الجزئي، الوصف الشامل يفشل. نقاط الاهتمام (Harris, SIFT) والشبكات العميقة (CNN) تحلّ المشكل."]) },
+    { t: "hero", src: "assets/img/schem/indexation/m5_hero.svg", title: X(["Local Descriptors, Deep CBIR and Evaluation", "Descripteurs locaux, Deep CBIR et évaluation", "الواصفات المحلية، البحث العميق والتقييم"]), text: X(["When objects are rotated, zoomed, or half-occluded, global histograms fail. Local keypoints (Harris, SIFT) and deep CNN features take over.", "Face aux zooms, rotations et occultations, le global échoue. Les points d'intérêt (Harris, SIFT) et les CNN prennent le relais.", "قدّام التكبير والدوران والحجب الجزئي، الوصف الشامل يفشل. نقاط الاهتمام (Harris, SIFT) والشبكات العميقة (CNN) تحلّ المشكل."]) },
     { t: "comic", panels: [
       { who: "youssef", say: X(["Dr. Karim, I took a photo of El Jem amphitheatre from an angle, and a huge white tour bus parked right in front of the left half! My global descriptor failed completely.", "Dr. Karim, un bus blanc cachait la moitié de ma photo d'El Jem ! Mon descripteur global a complètement échoué.", "دكتور كريم، صوّرت قصر الجم وكانت فمّا كار بيضاء مخبّية نصّو! الواصف الشامل متاعي ما عرفوش جملة!"]) },
       { who: "karim", say: X(["Of course! Half the pixels belonged to the bus, so the global average shifted. The fix is local description: detect repeatable keypoints (Harris corners or SIFT DoG extrema) on the visible stone arches!", "Normal ! La moitié des pixels venaient du bus. La solution est locale : détecter des points d'intérêt (Harris ou SIFT) sur les arches encore visibles !", "طبيعي! نصّ البكسلات كانت متاع الكار. الحلّ هو الوصف المحلي: نلقاو نقاط اهتمام (Harris ولا SIFT) في الأقواس اللي مازالت باينة!"]) },
@@ -135,29 +135,181 @@
       { q: ["A database has 10 relevant images. Top-5 returns 4 relevant. What is Recall@5?", "Une base contient 10 pertinents. Le top-5 en renvoie 4. Rappel@5 =", "قاعدة فيها 10 صور صحيحة، وأوّل 5 نتائج فيها 4 صحيحة. الاستدعاء يساوي:"], o: [["0.40 (4/10)", "0,40 (4/10)", "0.40 (4/10)"], ["0.80 (4/5)", "0,80 (4/5)", "0.80 (4/5)"], ["0.50 (5/10)", "0,50 (5/10)", "0.50 (5/10)"]], a: 0, w: [OK, ["0.80 is Precision@5 (4/5)!", "0,80 est la Précision@5 !", "0.80 هي الدقّة موش الاستدعاء!"], ["Denominator is 10, numerator is 4.", "Numérateur = 4.", "البسط 4 موش 5."]], e: ["Recall = relevant retrieved / total relevant = 4 / 10 = 0.40.", "Rappel = 4 / 10 = 0,40.", "الاستدعاء = 4 / 10 = 0.40."] },
       { q: ["In the CBIR-CNN paper, which pre-trained CNN achieved ~96.1% precision on Corel-1000?", "Dans l'article CBIR-CNN, quel CNN atteint ~96,1 % sur Corel-1000 ?", "في مقالة CBIR-CNN، أما شبكة وصلت لـ 96.1% على Corel-1000؟"], o: [["InceptionResNetV2", "InceptionResNetV2", "شبكة InceptionResNetV2"], ["Harris-Net", "Harris-Net", "شبكة Harris"], ["MPEG-7", "MPEG-7", "معيار MPEG-7"]], a: 0, w: [OK, ["Not a CNN.", "Pas un CNN.", "موش شبكة CNN."], ["Not a CNN.", "Pas un CNN.", "موش شبكة CNN."]], e: ["InceptionResNetV2 outperformed VGG19, ResNet50, MobileNetV2, etc.", "InceptionResNetV2 a obtenu la meilleure précision moyenne.", "حقّقت أعلى دقّة متوسّطة."] },
       { tf: true, q: ["In a CNN, deeper layers produce more abstract, sparser activations linked to the object class.", "Dans un CNN, les couches profondes produisent des activations plus abstraites, plus creuses et liées à la classe.", "في شبكة CNN، الطبقات الأعمق تعطي تمثيلات أكثر تجريدا وارتباطا بصنف الجسم."], e: ["Early layers = edges; deep layers = semantic concepts.", "Premières couches = bords ; profondes = concepts.", "الأولى للحواف والعميقة للمعنى."] }
-    ], true)
+    ], true),
+    { t: "h2", text: { en: "Flashcards", fr: "Cartes de révision", aeb: "بطاقات المراجعة" } },
+    {
+      t: "flash",
+      cards: [
+        {
+          id: "m5f1",
+          q: { en: "Harris: how do the two eigenvalues tell the zone?", fr: "Harris : comment les deux valeurs propres disent-elles la zone ?" },
+          a: { en: "Both small: flat. One large: edge. Both large: corner.", fr: "Les deux petites : zone plate. Une grande : contour. Les deux grandes : coin." }
+        },
+        {
+          id: "m5f2",
+          q: { en: "Formula and sign of the Harris response?", fr: "Formule et signe de la réponse de Harris ?" },
+          a: { en: "$R = \\det(M) - k\\,trace(M)^2$. Large positive: corner. Negative: edge. Close to zero: flat.",
+            fr: "$R = \\det(M) - k\\,trace(M)^2$. Grand positif : coin. Négatif : contour. Proche de zéro : plat." }
+        },
+        {
+          id: "m5f3",
+          q: { en: "What is Harris not invariant to?", fr: "À quoi Harris n'est-il pas invariant ?" },
+          a: { en: "Scale. A corner that is strongly enlarged looks like a curve in the same window.",
+            fr: "À l'échelle. Un coin fortement agrandi ressemble à une courbe dans la même fenêtre." }
+        },
+        {
+          id: "m5f4",
+          q: { en: "How does SIFT find points at any scale?", fr: "Comment SIFT trouve-t-il des points à toute échelle ?" },
+          a: { en: "It looks for extrema in differences of Gaussians, comparing each pixel with 26 neighbours (8 + 9 + 9).",
+            fr: "Il cherche les extrema des différences de gaussiennes, en comparant chaque pixel à 26 voisins (8 + 9 + 9)." }
+        },
+        {
+          id: "m5f5",
+          q: { en: "Why does a SIFT descriptor have 128 values?", fr: "Pourquoi un descripteur SIFT a-t-il 128 valeurs ?" },
+          a: { en: "4 x 4 cells x 8 orientations = 128.", fr: "4 x 4 cellules x 8 orientations = 128." }
+        },
+        {
+          id: "m5f6",
+          q: { en: "What is a reciprocal match?", fr: "Qu'est-ce qu'un appariement réciproque ?" },
+          a: { en: "A is the nearest of B and B is the nearest of A. The others are removed.",
+            fr: "A est le plus proche de B et B est le plus proche de A. On retire les autres." }
+        },
+        {
+          id: "m5f7",
+          q: { en: "Precision and recall?", fr: "Précision et rappel ?" },
+          a: { en: "Precision: relevant ones among the results. Recall: relevant ones found among all those of the database.",
+            fr: "Précision : part de pertinents parmi les résultats. Rappel : part de pertinents trouvés parmi tous ceux de la base." }
+        },
+        {
+          id: "m5f8",
+          q: { en: "20 results, 13 relevant, 100 relevant in the database. P and R?", fr: "20 résultats, 13 pertinents, 100 pertinents dans la base. P et R ?" },
+          a: { en: "P = 13/20 = 0.65 and R = 13/100 = 0.13.", fr: "P = 13/20 = 0,65 et R = 13/100 = 0,13." }
+        },
+        {
+          id: "m5f9",
+          q: { en: "If more images are returned, what happens?", fr: "Si on renvoie plus d'images, que se passe-t-il ?" },
+          a: { en: "Recall can only rise or stay equal; precision generally falls.",
+            fr: "Le rappel ne peut que monter ou rester égal ; la précision baisse en général." }
+        },
+        {
+          id: "m5f10",
+          q: { en: "Three ways to reuse a trained CNN for search?", fr: "Trois façons de réutiliser un CNN entraîné pour la recherche ?" },
+          a: { en: "Take its activations as they are, learn a similarity on top, or retrain it on your images (fine-tuning).",
+            fr: "Prendre ses activations telles quelles, apprendre une similarité par-dessus, ou le réentraîner sur ses images (fine-tuning)." }
+        },
+        {
+          id: "m5f11",
+          q: { en: "Which deep approach needs no label?", fr: "Quelle approche profonde se passe d'étiquettes ?" },
+          a: { en: "The autoencoder: it learns to rebuild the image, and its latent vector is the signature.",
+            fr: "L'autoencodeur : il apprend à reconstruire l'image, et son vecteur latent sert de signature." }
+        }
+      ]
+    }
   ]);
 
   /* ---------- p08 TP SIFT ---------- */
   pg("p08", ["TP solved: Local SIFT Search Engine, Reciprocal Matching & Similarity Matrix", "TP corrigé : Moteur de recherche SIFT, couples réciproques et matrice P", "الأشغال التطبيقية: محرّك بحث بـ SIFT ومصفوفة التشابه"], [
-    EXR({
-      title: ["TP: Content-Based Image Search with Local SIFT Descriptors", "TP : Moteur de recherche d'images par descripteurs locaux (SIFT)", "الأشغال التطبيقية: محرّك البحث بـ SIFT"],
-      source: "TP MoteurRechercheImage_Suite.pdf · RT5 INSAT",
-      statement: [
-        "1. For each image, detect keypoints (Harris or SIFT) and compute normalized 128-D SIFT descriptors.\n2. Compute the symmetric N x N similarity matrix S where S(A, B) = number of reciprocal SIFT couples between image A and image B (A_i -> B_j and B_j -> A_i under L2 distance).\n3. Normalize S into matrix P with P_ij = S_ij / min(S_ii, S_jj) so P_ii = 1.\n4. Study robustness under rotation, translation, zoom, and contrast changes vs global descriptors.",
-        "1. Détecter les points d'intérêt (Harris/SIFT) et calculer les descripteurs SIFT 128-D normalisés.\n2. Calculer la matrice symétrique S (N x N) par nombre de couples réciproques (plus proche voisin L2 dans les deux sens).\n3. Normaliser en P_ij = S_ij / min(S_ii, S_jj) pour avoir P_ii = 1.\n4. Étudier la robustesse (rotation, translation, zoom, contraste) face à l'approche globale.",
-        "استخراج نقاط الاهتمام وواصفات SIFT المطبّعة (128-D)، حساب مصفوفة التشابه S بالأزواج المتبادلة، تطبيعها لـ P، ودراسة الصمود ضدّ التحويلات."
-      ],
+    {
+      t: "callout",
+      kind: "warning",
+      title: { en: "The image base and the correction are missing", fr: "La base d'images et le corrigé manquent", aeb: "قاعدة التصاور والإصلاح ناقصين" },
+      text: { en: "The sheet uses a file bibimage.tar that we do not have, and refers to a first part of the project (global approach). There is no official correction. Our program was run on 9 photos taken from the course slides, so its numbers are only an illustration.",
+        fr: "L'énoncé utilise un fichier bibimage.tar que nous n'avons pas, et renvoie à une première partie du projet (approche globale). Il n'y a pas de corrigé officiel. Notre programme a été exécuté sur 9 photos tirées des slides du cours : ses chiffres ne sont qu'une illustration.",
+        aeb: "الورقة تستعمل ملف <bdi dir=\"ltr\">bibimage.tar</bdi> اللي ما عندناش، وترجع لجزء أوّل من المشروع (المقاربة الشاملة). ما فمّاش إصلاح رسمي. البرنامج متاعنا خدّمناه على 9 تصاور من سلايدات الدرس، يعني أرقامو كان للتوضيح." }
+    },
+    {
+      t: "exercise",
+      title: { en: "Lab: image search engine with local descriptors", fr: "TP : moteur de recherche d'images par descripteurs locaux" },
+      source: "MoteurRechercheImage_Suite.pdf · Approche classique, Descripteurs Locaux",
       official: false,
-      sol: [
-        ST([
-          [["Step 1: Extract normalized 128-D SIFT descriptors for every image (size M_k x 128).", "Étape 1 : Extraire les SIFT normalisés (M_k x 128) par image.", "المرحلة 1: استخراج متّجهات SIFT المطبّعة لكل صورة."], ""],
-          [["Step 2: For any pair (A, B), compute the M_A x M_B matrix of L2 distances. Find nn_A(i) = argmin_j d(A_i, B_j) and nn_B(j) = argmin_i d(A_i, B_j). Count pairs where nn_B(nn_A(i)) == i -> S(A, B).", "Étape 2 : Matrice des distances L2 (M_A x M_B), repérer les plus proches voisins dans les deux sens et compter les couples réciproques -> S(A, B).", "المرحلة 2: حساب مصفوفة مسافات L2 وعدّ الأزواج المتبادلة في الاتجاهين."], "S(A,B) = \\bigl|\\{ (i,j) : \\text{nn}_B(i)=j \\land \\text{nn}_A(j)=i \\}\\bigr|"],
-          [["Step 3: Normalize so every image has self-similarity 1 and images with many keypoints do not bias raw counts:", "Étape 3 : Normaliser pour que P_ii = 1 et corriger les écarts de nombre de points :", "المرحلة 3: التطبيع باش P_ii = 1:"], "P_{ij} = \\frac{S_{ij}}{\\min(S_{ii}, S_{jj})}"],
-          [["Step 4 (Robustness conclusion): SIFT stays highly accurate under rotation, translation, zoom, contrast change and partial occlusion, whereas global color histograms fail under strong contrast/crop/occlusion and differential invariants degrade under strong zoom.", "Étape 4 (Robustesse) : SIFT résiste très bien aux rotations, translations, zooms, contraste et occultations, contrairement aux descripteurs globaux.", "المرحلة 4: SIFT صامد بقوّة ضدّ الدوران والإزاحة والتكبير والتباين والحجب مقارنة بالواصفات الشاملة."], ""]
-        ]),
-        { t: "code", lang: "python", code: "import numpy as np\ndef reciprocal_matches(desA, desB):\n    # desA: (m,128), desB: (n,128) L2-normalized\n    d = np.linalg.norm(desA[:, None, :] - desB[None, :, :], axis=2)\n    nn_a2b = np.argmin(d, axis=1)\n    nn_b2a = np.argmin(d, axis=0)\n    return sum(1 for i, j in enumerate(nn_a2b) if nn_b2a[j] == i)", caption: X(["Clean Python implementation of reciprocal SIFT matching.", "Implémentation Python de l'appariement SIFT réciproque.", "كود Python للمطابقة المتبادلة في SIFT."]) }
-      ]
-    })
+      statement: { en: "Translation:\nThe aim here is to extract a local feature vector per image, and to use an associated metric to compute the similarities between images. For this, we build a feature vector based on the interest points of the images. This should lead to a distance matrix (NxN matrices, where N is the number of images), and will be validated by displaying the images closest to a given image.\nI. Construction of a feature vector per image\nFor each image, the objective here is to determine the interest points with the Harris detector, and to compute the SIFT descriptor for each interest point. A SIFT descriptor is a vector of size 128. The feature vector of an image is then the concatenation of these descriptors. An image is then described by a vector of size 128 * number of interest points detected.\nII. Creation of the similarity matrix.\nThe objective here is to compute the matrix describing the pairwise similarities between the images of the base. This matrix is of dimension NxN (N is the number of images) and symmetric.\n1. The similarity between two images is computed from the number of points matched between the two images. This number is computed in several steps, as explained in the following example.\n2. Example of similarity between an image A described by 4 sifts and an image B described by 5 sifts. Careful, work with normalised sifts.\n(a) compute all the L2 distances sift to sift in a 4 x 5 matrix. Then for each sift of image A, find the most similar sift of image B (the one with the minimum distance) - in blue on the figure. Here: A1 -> B2 ; A2 -> B3 ; A3 -> B2 ; A4 -> B5\n(b) do the same in the other direction: for each sift of image B, find the most similar sift of image A - in green on the figure. Here: B1 -> A2 ; B2 -> A1 ; B3 -> A3 ; B4 -> A3 ; B5 -> A4\n(c) Keep only the reciprocal pairs (if Ai -> Bj and Bj -> Ai). The number of these pairs is the similarity between image A and image B. Here, 2.\n3. write the complete matrix S in a file. This matrix must be symmetric, of size NxN where N is the number of images processed.\n4. The matrix S must be normalised (i.e. Sii = 1). For this, define a new matrix P (of size NxN) which is the normalised similarity matrix (i.e. Pii = 1): Pij = Sij / min (Sii ; Sjj)\n5. Display the images most similar to a given image, according to the normalised similarity matrix\nWork required\n1- For each image of the base stored in bibimage.tar, compute the interest points using the Harris detector and the SIFT detector.\n2- Compute the associated descriptors using two methods: the differential invariants and the SIFT descriptor.\n3- Augment the initial base by applying different types of transformations (rotation, translation, zoom, contrast, etc).\n4- Compute the similarity matrices associated with the two types of descriptors and study their robustness to the transformations applied.\n5- Make the link with the global approach implemented in the first part of the project.",
+        fr: "Le but ici est d'extraire un vecteur de caractéristiques local par image, et d'utiliser une métrique associée pour le calcul des similarités entre images. Pour cela, on construit un vecteur de caractéristique basé sur les points d'intérêt des images. Ceci devra aboutir à la génération d'une matrice de distances (matrices NxN, où N est le nombre d'images), et sera validée par la visualisation des images les plus proches d'une image donnée.\nI. Construction d'un vecteur caractéristique par image\nPour chaque image, l'objectif ici est de déterminer les points d'intérêt par le détecteur de Harris, et de calculer le descripteur SIFT pour chaque point d'intérêt. Un descripteur SIFT correspond à un vecteur de taille 128. Le vecteur de caractéristique d'une image sera alors la concaténation de ces descripteurs. Une image sera alors décrite par un vecteur de taille 128 * nbre de points d'intérêt détectés.\nII. Création de la matrice de similarité.\nL'objectif ici est de calculer la matrice décrivant les similarités 2 à 2 entre les images de la base. Cette matrice sera de dimension NxN (N est le nombre d'images) et symétrique.\n1. La mesure de similarité entre deux images sera calculée en fonction du nombre de points matchés entre les deux images. Ce nombre est calculé en plusieurs étapes, comme cela est expliqué dans l'exemple suivant.\n2. Exemple du calcul de similarité entre une image A décrite par 4 sifts, et une image B décrite par 5 sifts. Attention, il faut travailler avec les sifts normalisés.\n(a) calculer l'ensemble des distances L2 sift à sift dans une matrice 4 x 5. Puis pour chaque sift de l'image A, repérer le sift de l'image B le plus similaire (celui pour lequel le distance est minimale) – en bleu sur la figure. Ici, on a A1 -> B2 ; A2 -> B3 ; A3 -> B2 ; A4 -> B5\n(b) faire le même repérage dans l'autre sens : pour chaque sift de l'image B, repérer le sift de l'image A le plus similaire -- en vert sur la figure. Ici, on a B1 -> A2 ; B2 -> A1 ; B3 -> A3 ; B4 -> A3 ; B5 -> A4\n(c) Conserver uniquement les couples réciproques (si Ai -> Bj et Bj -> Ai). Le nombre de ces couples correspond à la mesure de similarité entre l'image A et l'image B. Ici, 2.\n3. écrire la matrice S complète dans un fichier. Cette matrice doit etre symétrique, de taille NxN où N est le nombre d'images traité.\n4. La matrice S doit être normalisée (i.e. Sii = 1). Pour cela, définir une nouvelle matrice P (de taille NxN) qui est la matrice de similarité normalisée (i.e. Pii = 1) : Pij = Sij / min (Sii ; Sjj)\n5. Affichez les images les plus similaires d'une image donnée, en fonction de la matrice de similarité normalisée\nTravail demandé\n1- Pour chaque image de la base enregistrée dans bibimage.tar, calculer les points d'intérêts en utilisant le détecteur de Harris et le détecteur SIFT.\n2- Calculer les descripteurs associés en utilisant deux méthodes : Les invariants différentiels et le descripteur SIFT.\n3- Augmenter la base initiale en appliquant différents types de transformations (rotation, translation, zoom, contraste, etc).\n4- Calculer les matrices de similarités associées aux deux types de descripteurs et étudier leurs robustesses vis-à-vis des transformations appliquées.\n5- Faire le lien avec l'approche globale mise en œuvre lors de la première partie du projet." },
+      blocks: [
+        {
+          t: "figure",
+          src: "assets/img/exams/indexation/tp_sift_match.webp",
+          caption: { en: "Original figure of the sheet: (a) nearest B for each A, (b) nearest A for each B, (c) the two reciprocal pairs.",
+            fr: "Figure originale de l'énoncé : (a) B le plus proche de chaque A, (b) A le plus proche de chaque B, (c) les deux couples réciproques." }
+        }
+      ],
+      solution: {
+        blocks: [
+          {
+            t: "p",
+            text: { en: "<b>The example of the sheet.</b> A1 -> B2 and B2 -> A1: kept. A4 -> B5 and B5 -> A4: kept. A2 -> B3 but B3 -> A3: rejected. A3 -> B2 but B2 -> A1: rejected. Similarity = 2.",
+              fr: "<b>L'exemple de l'énoncé.</b> A1 -> B2 et B2 -> A1 : gardé. A4 -> B5 et B5 -> A4 : gardé. A2 -> B3 mais B3 -> A3 : rejeté. A3 -> B2 mais B2 -> A1 : rejeté. Similarité = 2." }
+          },
+          {
+            t: "code",
+            lang: "python",
+            code: "import cv2, glob, sys\r\nimport numpy as np\r\n\r\ndef harris_points(gray, n=300):\r\n    # Harris detector: n strongest corners, at least 5 pixels apart\r\n    pts = cv2.goodFeaturesToTrack(gray, n, 0.01, 5, useHarrisDetector=True, k=0.04)\r\n    pts = np.empty((0, 2)) if pts is None else pts.reshape(-1, 2)\r\n    return [cv2.KeyPoint(float(x), float(y), 16) for x, y in pts]\r\n\r\ndef sift_points(gray, n=300):\r\n    # SIFT detector: each point also has a scale and an orientation\r\n    return list(cv2.SIFT_create(n).detect(gray, None))\r\n\r\ndef sift_desc(gray, kps):\r\n    kps, d = cv2.SIFT_create().compute(gray, kps)\r\n    return normalise(d)\r\n\r\ndef hilbert_desc(gray, kps, sigma=2.0):\r\n    # The 5 rotation invariants up to order 2 of slide 31\r\n    g = cv2.GaussianBlur(gray.astype(np.float32), (0, 0), sigma)\r\n    d = lambda i, j: cv2.Sobel(g, cv2.CV_32F, i, j, ksize=5)\r\n    Ix, Iy, Ixx, Ixy, Iyy = d(1, 0), d(0, 1), d(2, 0), d(1, 1), d(0, 2)\r\n    inv = [g, Ix**2 + Iy**2, Ixx*Ix**2 + 2*Ixy*Ix*Iy + Iyy*Iy**2,\r\n           Ixx + Iyy, Ixx**2 + 2*Ixy**2 + Iyy**2]\r\n    v = np.array([[m[int(k.pt[1]), int(k.pt[0])] for m in inv] for k in kps])\r\n    return (v - v.mean(0)) / (v.std(0) + 1e-9)      # same weight for each invariant\r\n\r\ndef normalise(d):\r\n    return d / (np.linalg.norm(d, axis=1, keepdims=True) + 1e-9)\r\n\r\ndef similarity(A, B):\r\n    d = np.linalg.norm(A[:, None] - B[None], axis=2)   # (a) L2 distances\r\n    a2b, b2a = d.argmin(1), d.argmin(0)                # (a) and (b) nearest, both ways\r\n    return int(np.sum(b2a[a2b] == np.arange(len(A))))  # (c) reciprocal pairs\r\n\r\ndef matrices(descs):\r\n    n = len(descs)\r\n    S = np.zeros((n, n))\r\n    for i in range(n):\r\n        for j in range(i, n):\r\n            S[i, j] = S[j, i] = similarity(descs[i], descs[j])\r\n    diag = np.diag(S)\r\n    return S, S / np.minimum.outer(diag, diag)         # P_ij = S_ij / min(S_ii, S_jj)\r\n\r\ndef transforms(img):\r\n    h, w = img.shape\r\n    R = cv2.getRotationMatrix2D((w / 2, h / 2), 30, 1)\r\n    Z = cv2.getRotationMatrix2D((w / 2, h / 2), 0, 1.3)\r\n    Tr = np.float32([[1, 0, 20], [0, 1, 10]])\r\n    return {\"rotation\": cv2.warpAffine(img, R, (w, h)),\r\n            \"translation\": cv2.warpAffine(img, Tr, (w, h)),\r\n            \"zoom\": cv2.warpAffine(img, Z, (w, h)),\r\n            \"contrast\": cv2.convertScaleAbs(img, alpha=0.7, beta=20)}\r\n\r\nif __name__ == \"__main__\":\r\n    files = sorted(glob.glob(sys.argv[1] + \"/*\"))\r\n    base = [cv2.imread(f, cv2.IMREAD_GRAYSCALE) for f in files]\r\n    for name, det, f in ((\"SIFT + SIFT\", sift_points, sift_desc),\r\n                         (\"Harris + SIFT\", harris_points, sift_desc),\r\n                         (\"Harris + Hilbert\", harris_points, hilbert_desc)):\r\n        descs = [f(g, det(g)) for g in base]\r\n        S, P = matrices(descs)\r\n        np.savetxt(\"S_\" + name + \".txt\", S, fmt=\"%d\")\r\n        print(name, \"- nearest images of image 0:\", np.argsort(-P[0]))\r\n        for t, img in transforms(base[0]).items():\r\n            q = f(img, det(img))\r\n            p = np.array([similarity(q, d) / min(len(q), len(d)) for d in descs])\r\n            print(\"   %-12s rank of the original: %d, P = %.2f\" % (t, 1 + np.sum(p > p[0]), p[0]))",
+            caption: { en: "Tasks 1 to 4 in Python with OpenCV. Run with: python tp_cbir.py image_folder. It writes the matrices S to files and prints the nearest images.",
+              fr: "Travaux 1 à 4 en Python avec OpenCV. Lancer avec : python tp_cbir.py dossier_images. Il écrit les matrices S dans des fichiers et affiche les images les plus proches." }
+          },
+          {
+            t: "table",
+            head: [
+              { en: "Method (detector + descriptor)", fr: "Méthode (détecteur + descripteur)" },
+              "Rotation 30°",
+              "Translation",
+              "Zoom 1.3",
+              { en: "Contrast", fr: "Contraste" }
+            ],
+            rows: [
+              ["SIFT + SIFT", "3/3", "3/3", "3/3", "3/3"],
+              ["Harris + SIFT", "0/3", "2/3", "1/3", "3/3"],
+              [{ en: "Harris + invariants", fr: "Harris + invariants" }, "1/3", "1/3", "0/3", "3/3"]
+            ],
+            caption: { en: "Our own small test, 9 course photos, 3 query images: how many times the original comes first when the transformed image is the query. Too small to conclude in general; do it again on your base.",
+              fr: "Notre propre petit test, 9 photos du cours, 3 images requêtes : nombre de fois où l'originale arrive première quand la requête est l'image transformée. Trop petit pour conclure en général ; à refaire sur votre base." }
+          },
+          {
+            t: "p",
+            text: { en: "<b>4, reading.</b> Contrast never hurts: SIFT vectors are normalised, and the corners stay the same. With Harris points we give SIFT neither orientation nor scale, so rotation and zoom break it; the SIFT detector supplies both. The differential invariants resist rotation in theory, but five numbers at one fixed scale discriminate little.",
+              fr: "<b>4, lecture.</b> Le contraste ne gêne jamais : les vecteurs SIFT sont normalisés, et les coins restent les mêmes. Avec les points de Harris on ne donne à SIFT ni orientation ni échelle, donc rotation et zoom le cassent ; le détecteur SIFT fournit les deux. Les invariants différentiels résistent en théorie à la rotation, mais cinq nombres à une seule échelle fixe discriminent peu." }
+          },
+          {
+            t: "table",
+            head: [
+              { en: "5", fr: "5" },
+              { en: "Global (histogram...)", fr: "Globale (histogramme...)" },
+              { en: "Local (interest points)", fr: "Locale (points d'intérêt)" }
+            ],
+            rows: [
+              [
+                { en: "Signature", fr: "Signature" },
+                { en: "one vector of fixed size", fr: "un vecteur de taille fixe" },
+                { en: "128 x number of points", fr: "128 x nombre de points" }
+              ],
+              [
+                { en: "Comparison", fr: "Comparaison" },
+                { en: "one distance, fast", fr: "une distance, rapide" },
+                { en: "matching in both directions, slow", fr: "appariement dans les deux sens, lent" }
+              ],
+              [
+                { en: "Occlusion, part of an object", fr: "Occultation, partie d'objet" },
+                { en: "poor", fr: "mauvais" },
+                { en: "good", fr: "bon" }
+              ],
+              [
+                { en: "When", fr: "Quand" },
+                { en: "same overall look", fr: "même aspect général" },
+                { en: "same object, seen differently", fr: "même objet, vu autrement" }
+              ]
+            ]
+          },
+          {
+            t: "p",
+            text: { en: "A usual combination: filter the base with the global descriptor, then re-rank the first images with the local one.",
+              fr: "Combinaison classique : filtrer la base avec le descripteur global, puis reclasser les premières images avec le local." }
+          },
+          {
+            t: "p",
+            text: { en: "<i><b>Source:</b> Chap3-2 - Description locale: slide 24 (Harris: invariant to rotation, not to scale), slides 25 to 27 (SIFT detector), slide 31 (invariants; the slide goes to order 3, the code stops at order 2), slide 34 (SIFT vector of 128), slide 39 (local: advantages and cost). Chap2 - Descripteurs visuels, slides 29, 32 and 36 (global or local). The combination in the last line is our advice, not a slide.</i>",
+              fr: "<i><b>Source :</b> Chap3-2 - Description locale : slide 24 (Harris : invariant à la rotation, pas à l'échelle), slides 25 à 27 (détecteur SIFT), slide 31 (invariants ; la slide va à l'ordre 3, le code s'arrête à l'ordre 2), slide 34 (vecteur SIFT de 128), slide 39 (local : avantages et coût). Chap2 - Descripteurs visuels, slides 29, 32 et 36 (globale ou locale). La combinaison de la dernière ligne est notre conseil, pas une slide.</i>" }
+          }
+        ]
+      }
+    }
   ]);
 })();

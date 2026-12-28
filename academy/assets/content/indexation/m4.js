@@ -31,7 +31,7 @@
 
   /* ---------- p01 story ---------- */
   pg("p01", ["When a red apple fools a color histogram: adding texture and shape", "Quand une pomme rouge trompe l'histogramme couleur : ajouter texture et forme", "وقت التفّاحة الحمراء تغلّط هيستوغرام اللون: نزيدو الملمس والشكل"], [
-    { t: "hero", src: "assets/img/gen/indexation/m4_hero.webp", title: X(["Global Descriptors: Color, Texture and Shape", "Descripteurs globaux : couleur, texture et forme", "الواصفات الشاملة: اللون والملمس والشكل"]), text: X(["Summarize the whole image into one compact vector using three visual pillars: color distributions, texture statistics/frequencies, and shape contours.", "Résumer l'image entière en un vecteur compact grâce à trois piliers : couleur, texture et forme.", "نلخّصو التصويرة كاملة في متّجه واحد باستعمال ثلاث أعمدة: اللون، الملمس، والشكل."]) },
+    { t: "hero", src: "assets/img/schem/indexation/m4_hero.svg", title: X(["Global Descriptors: Color, Texture and Shape", "Descripteurs globaux : couleur, texture et forme", "الواصفات الشاملة: اللون والملمس والشكل"]), text: X(["Summarize the whole image into one compact vector using three visual pillars: color distributions, texture statistics/frequencies, and shape contours.", "Résumer l'image entière en un vecteur compact grâce à trois piliers : couleur, texture et forme.", "نلخّصو التصويرة كاملة في متّجه واحد باستعمال ثلاث أعمدة: اللون، الملمس، والشكل."]) },
     { t: "comic", panels: [
       { who: "youssef", say: X(["Dr. Karim, I coded an RGB histogram search engine for our project. I queried a photo of a red apple and got back... three red Ferraris and a red Tunisian flag!", "Dr. Karim, j'ai codé un moteur par histogramme RVB. Pour une pomme rouge, il m'a renvoyé trois Ferrari rouges et un drapeau tunisien !", "دكتور كريم، برمجت محرّك بحث بهيستوغرام RGB. حطّيت تفّاحة حمراء، رجّعلي ثلاثة فيراري حمر وعلم تونس!"]) },
       { who: "karim", say: X(["Classic! First, a raw color histogram throws away ALL spatial layout — a checkerboard and two halves of the same colors give the exact same histogram!", "Classique ! D'abord, un histogramme brut jette toute l'information spatiale : un damier et deux bandes ont exactement le même histogramme.", "كلاسيكي! أوّلا الهيستوغرام يضيّع المعلومة المكانية تماما: شطرنج وزوز شطرين بنفس الألوان يعطيو نفس الهيستوغرام."]) },
@@ -132,11 +132,90 @@
       { q: ["In GLCM, P(1, 4) = 2 for (d=1, theta=0 deg) means:", "En GLCM, P(1, 4) = 2 pour (d=1, theta=0 deg) signifie :", "في GLCM، القيمة P(1, 4) = 2 معناها:"], o: [["Level 1 has right neighbor level 4 exactly twice in the image", "Un pixel de niveau 1 a un voisin de droite de niveau 4 exactement 2 fois", "بكسل قيمتو 1 عندو جار على اليمين قيمتو 4 مرتين بالضبط"], ["The image has 4 pixels of value 1", "L'image a 4 pixels de valeur 1", "التصويرة فيها 4 بكسلات قيمتها 1"], ["The contrast equals 2", "Le contraste vaut 2", "التباين يساوي 2"]], a: 0, w: [OK, ["P(i,j) counts pairs, not single pixels.", "P(i,j) compte des paires.", "تحسب الأزواج موش البكسلات وحدها."], ["Contrast is a weighted sum over the whole matrix.", "Le contraste est une somme sur toute la matrice.", "التباين مجموع على المصفوفة الكل."]], e: ["Each entry P(i,j) counts co-occurrences of (i, j) at (d, theta).", "Chaque case compte les cooccurrences (i, j).", "كل خانة تعدّ الأزواج (i, j)."] },
       { q: ["EOH was originally introduced for recognizing:", "L'EOH a été introduit à l'origine pour reconnaître :", "واصف EOH تخترع في الأصل للتعرّف على:"], o: [["Pedestrians", "Des piétons", "المترجّلين (المشاة)"], ["Fingerprints", "Des empreintes digitales", "البصمات"], ["QR codes", "Des QR codes", "أكواد QR"]], a: 0, w: [OK, ["Fingerprints use minutiae.", "Les empreintes utilisent les minuties.", "البصمات تستعمل النقاط الدقيقة."], ["Not QR codes.", "Pas les QR codes.", "موش للـ QR."]], e: ["Slide 52: pedestrian recognition, robust to illumination.", "Slide 52 : piétons, robuste à l'illumination.", "السلايد 52: المترجّلين وصامد للإضاءة."] },
       { tf: false, q: ["A standard color histogram preserves the spatial position of objects in the image.", "Un histogramme de couleur classique conserve la position spatiale des objets.", "هيستوغرام اللون العادي يحفظ البلاصة المكانية متاع الأجسام."], e: ["No! Two completely different layouts can have the exact same histogram.", "Non ! Deux dispositions différentes peuvent donner le même histogramme.", "لا! صورتين بترتيب مختلف ينجمو يعطيو نفس الهيستوغرام."] }
-    ], true)
+    ], true),
+    { t: "h2", text: { en: "Flashcards", fr: "Cartes de révision", aeb: "بطاقات المراجعة" } },
+    {
+      t: "flash",
+      cards: [
+        {
+          id: "m4f1",
+          q: { en: "Why HSV rather than RGB for searching?", fr: "Pourquoi HSV plutôt que RGB pour la recherche ?" },
+          a: { en: "HSV separates the tint from the brightness, so a change of light affects it less.",
+            fr: "HSV sépare la teinte de la luminosité : un changement de lumière le perturbe moins." }
+        },
+        {
+          id: "m4f2",
+          q: { en: "What is special about CIE Lab?", fr: "Qu'a de particulier CIE Lab ?" },
+          a: { en: "It is perceptually uniform: the Euclidean distance follows the difference that the eye sees.",
+            fr: "Il est perceptuellement uniforme : la distance euclidienne suit la différence vue par l'œil." }
+        },
+        {
+          id: "m4f3",
+          q: { en: "8 levels per RGB channel: how many bins?", fr: "8 niveaux par canal RGB : combien de cases ?" },
+          a: { en: "$8^3 = 512$, against 16.7 million without quantisation.", fr: "$8^3 = 512$, contre 16,7 millions sans quantification." }
+        },
+        {
+          id: "m4f4",
+          q: { en: "Main defect of the colour histogram?", fr: "Principal défaut de l'histogramme de couleurs ?" },
+          a: { en: "It forgets positions: two different images can have the same histogram.",
+            fr: "Il oublie les positions : deux images différentes peuvent avoir le même histogramme." }
+        },
+        {
+          id: "m4f5",
+          q: { en: "How is the Color Layout descriptor built?", fr: "Comment construit-on le descripteur Color Layout ?" },
+          a: { en: "64 blocks (8x8) in YCrCb, one representative colour per block, DCT, then zigzag.",
+            fr: "64 blocs (8x8) en YCrCb, une couleur représentative par bloc, DCT, puis zigzag." }
+        },
+        {
+          id: "m4f6",
+          q: { en: "Why the quadratic distance rather than L1?", fr: "Pourquoi la distance quadratique plutôt que L1 ?" },
+          a: { en: "It takes into account that two bins can be close colours, through the matrix A.",
+            fr: "Elle tient compte du fait que deux cases peuvent être des couleurs proches, grâce à la matrice A." }
+        },
+        {
+          id: "m4f7",
+          q: { en: "What does the GLCM count?", fr: "Que compte la matrice de co-occurrence (GLCM) ?" },
+          a: { en: "The pairs of pixels with levels i and j, separated by a distance d in a direction.",
+            fr: "Les couples de pixels de niveaux i et j, séparés d'une distance d dans une direction." }
+        },
+        {
+          id: "m4f8",
+          q: { en: "Four Haralick measures?", fr: "Quatre mesures de Haralick ?" },
+          a: { en: "Contrast, homogeneity, energy, entropy.", fr: "Contraste, homogénéité, énergie, entropie." }
+        },
+        {
+          id: "m4f9",
+          q: { en: "What does Gabor have that Fourier does not?", fr: "Qu'a Gabor que Fourier n'a pas ?" },
+          a: { en: "Localisation: it tells which frequency and orientation, and also where.",
+            fr: "La localisation : il dit quelle fréquence et quelle orientation, et aussi où." }
+        },
+        {
+          id: "m4f10",
+          q: { en: "What does the Freeman code encode?", fr: "Que code le code de Freeman ?" },
+          a: { en: "A contour, step by step, with a direction from 0 to 7. The differences modulo 8 make it invariant to rotation.",
+            fr: "Un contour, pas à pas, avec une direction de 0 à 7. Les différences modulo 8 le rendent invariant à la rotation." }
+        },
+        {
+          id: "m4f11",
+          q: { en: "Size of the EOH descriptor?", fr: "Taille du descripteur EOH ?" },
+          a: { en: "16 blocks x 5 orientations = 80 values.", fr: "16 blocs x 5 orientations = 80 valeurs." }
+        }
+      ]
+    }
   ]);
 
   /* ---------- p07 exam Chaieb Jan 2017 Ex 2 ---------- */
   pg("p07", ["Practice exam (Indexation, F. Chaieb, 2017), from the archive — Exercise 2 (Closed Contours, Fourier Descriptors & CSS)", "Examen d'entraînement (Indexation, F. Chaieb, 2017), tiré des archives — Exercice 2 (Contours fermés, DF et CSS)", "امتحان للتمرّن (Indexation، F. Chaieb، 2017) من الأرشيف — التمرين 2 (المحيطات، فورييه و CSS)"], [
+    {
+      t: "callout",
+      kind: "warning",
+      title: { en: "Archive practice, partly outside the current course",
+        fr: "Entraînement d'archive, en partie hors du cours actuel",
+        aeb: "تمرين من الأرشيف، وجزء منّو خارج الدرس الحالي" },
+      text: { en: "Exam of F. Chaieb, 03/01/2017, from an older, separate Indexation course. Reparametrisation and CSS are not in the current slides, so these answers rest on internet sources, named at the end. No marks, no official correction. Item 2 of the paper is a statement, not a question: it introduces item 3. The paper of the resit session of the same teacher (04/02/2017), also in the archive, repeats these questions, except 4 and 6.",
+        fr: "Examen de F. Chaieb, 03/01/2017, d'un ancien cours d'Indexation séparé. Le reparamétrage et le CSS ne sont pas dans les slides actuelles : ces réponses reposent sur des sources Internet, citées à la fin. Ni barème, ni corrigé officiel. Le point 2 du sujet est une affirmation, pas une question : il introduit le point 3. Le sujet de la session de contrôle du même enseignant (04/02/2017), aussi dans les archives, reprend ces questions, sauf la 4 et la 6.",
+        aeb: "امتحان <bdi dir=\"ltr\">F. Chaieb</bdi>، 03/01/2017، من مادة <bdi dir=\"ltr\">Indexation</bdi> قديمة ومفصولة. إعادة ترسيم المنحنى و <bdi dir=\"ltr\">CSS</bdi> موش موجودين في السلايدات الحالية، على هذاكا الأجوبة هاذي معتمدة على مصادر من الإنترنت مذكورة في الآخر. ما فمّاش أعداد وما فمّاش إصلاح رسمي. النقطة 2 في الورقة هي جملة موش سؤال: تقدّم للنقطة 3. وامتحان التدارك متاع نفس الأستاذ (04/02/2017) يعاود نفس الأسئلة ما عدا 4 و 6." }
+    },
     EXR({
       title: ["Practice exam (Indexation, F. Chaieb, 2017), from the archive - Exercise 2", "Examen d'entraînement (Indexation, F. Chaieb, 2017), tiré des archives - Exercice 2", "امتحان للتمرّن (Indexation، F. Chaieb، 2017) من الأرشيف - التمرين 2"],
       source: "Examen Indexation · F. Chaieb · 03/01/2017 (Session Principale) · Exercice 2 · Practice exam from the archive (separate 2016-2017 Indexation module, not the current Miled course)",
@@ -167,7 +246,53 @@
           ["(a) Principle: smooth the contour progressively with Gaussian filters of increasing scale sigma; at each scale, locate curvature zero-crossings (inflection points) where kappa(s, sigma) = 0. Plotting these zero-crossings in the (arc-length s, scale sigma) plane produces arch-shaped contours whose peaks (maxima) form the CSS descriptor (part of MPEG-7).", "a) Principe : lisser le contour par des gaussiennes d'écart-type sigma croissant et repérer les passages par zéro de la courbure (points d'inflexion) dans le plan (s, sigma). Les sommets des arches forment le descripteur CSS (MPEG-7).", "أ) المبدأ: ننعّمو المحيط بفلاتر غاوسية متزايدة ونلقاو نقاط الانعطاف (انعدام الانحناء). قمم الأقواس في المستوى (s, sigma) تعطينا واصف CSS."],
           ["(b) Properties: invariant to translation, scaling, and (up to circular shift along s) rotation/starting point; highly robust to boundary noise and small occlusions.", "b) Propriétés : invariant translation, échelle, rotation (décalage circulaire) et très robuste au bruit.", "ب) الخصائص: ثابت للإزاحة والتكبير والدوران وصامد ضدّ التشويش."],
           ["(c) Comparison: match the ordered CSS peak lists of both shapes by finding the optimal circular shift along s that minimizes the sum of Euclidean distances between matched peak coordinates (plus penalties for unmatched peaks).", "c) Comparaison : apparier les pics des deux images CSS en cherchant le décalage circulaire optimal minimisant la somme des distances entre pics appariés.", "ج) المقارنة: مطابقة قمم الأقواس مع البحث عن أفضل إزاحة دائرية تقلّل مجموع المسافات."]
-        ])
+        ]),
+        {
+          t: "p",
+          text: { en: "<b>2 and 3, why arc length.</b> The same contour can be sampled in many ways: another starting speed, more points on one side. The descriptor would change although the shape does not. Arc length is a parameter attached to the curve itself: a rotation or a translation does not change any length, so two copies of the shape receive the same samples. Dividing by the total length L also removes the scale. Only the starting point remains free: it becomes a circular shift, treated by the descriptor.",
+            fr: "<b>2 et 3, pourquoi l'abscisse curviligne.</b> Le même contour peut être échantillonné de plusieurs façons : autre vitesse de parcours, plus de points d'un côté. Le descripteur changerait alors que la forme ne change pas. L'abscisse curviligne est un paramètre attaché à la courbe elle-même : une rotation ou une translation ne change aucune longueur, donc deux copies de la forme reçoivent les mêmes échantillons. Diviser par la longueur totale L enlève aussi l'échelle. Seul le point de départ reste libre : il devient un décalage circulaire, traité par le descripteur." }
+        },
+        {
+          t: "p",
+          text: { en: "<b>5, the four transformations.</b> Translation: only Z(0) changes, so it is dropped. Scale: all coefficients are multiplied by the same factor, so divide by |Z(1)|. Rotation: the same phase is added to all, so take moduli. Starting point: a phase that grows with u, removed by the moduli too. Limit: moduli lose the phase, hence part of the shape information.",
+            fr: "<b>5, les quatre transformations.</b> Translation : seul Z(0) change, on l'enlève. Échelle : tous les coefficients sont multipliés par le même facteur, on divise par |Z(1)|. Rotation : la même phase s'ajoute à tous, on prend les modules. Point de départ : une phase qui croît avec u, enlevée aussi par les modules. Limite : les modules perdent la phase, donc une partie de l'information de forme." }
+        },
+        {
+          t: "svg",
+          svg: { en: "<svg viewBox=\"0 0 760 250\" width=\"760\" xmlns=\"http://www.w3.org/2000/svg\"><g font-size=\"14\" fill=\"currentColor\"><text x=\"175\" y=\"22\" text-anchor=\"middle\" font-weight=\"700\">Contour smoothed more and more</text><path d=\"M40,60 C70,40 90,95 120,70 C150,40 170,70 150,110 C130,150 170,190 110,190 C60,195 80,150 50,140 C10,125 60,95 40,60 Z\" fill=\"#2F669022\" stroke=\"#2F6690\" stroke-width=\"1.8\"/><text x=\"95\" y=\"220\" text-anchor=\"middle\" font-size=\"13\">sigma = 0</text><path d=\"M200,75 C225,50 255,85 285,80 C310,85 300,120 292,135 C290,165 275,190 240,188 C205,185 205,150 200,135 C190,115 190,95 200,75 Z\" fill=\"#2F669022\" stroke=\"#2F6690\" stroke-width=\"1.8\"/><text x=\"245\" y=\"220\" text-anchor=\"middle\" font-size=\"13\">sigma &gt; 0</text><text x=\"560\" y=\"22\" text-anchor=\"middle\" font-weight=\"700\">CSS image</text><line x1=\"400\" y1=\"205\" x2=\"730\" y2=\"205\" stroke=\"#7a869a\" stroke-width=\"1.8\"/><polygon points=\"740,205 730,200 730,210\" fill=\"#7a869a\" stroke=\"#7a869a\"/><line x1=\"400\" y1=\"205\" x2=\"400\" y2=\"50\" stroke=\"#7a869a\" stroke-width=\"1.8\"/><polygon points=\"400,40 395,50 405,50\" fill=\"#7a869a\" stroke=\"#7a869a\"/><text x=\"740\" y=\"225\" text-anchor=\"middle\" font-style=\"italic\">s</text><text x=\"385\" y=\"48\" text-anchor=\"end\" font-size=\"12\">sigma</text><path d=\"M430,205 Q433,70 465,70 Q497,70 500,205\" fill=\"none\" stroke=\"#E69F00\" stroke-width=\"2.4\"/><circle cx=\"465\" cy=\"70\" r=\"5\" fill=\"#D55E00\" stroke=\"#D55E00\" stroke-width=\"1.6\"/><path d=\"M520,205 Q523,130 545,130 Q567,130 570,205\" fill=\"none\" stroke=\"#E69F00\" stroke-width=\"2.4\"/><circle cx=\"545\" cy=\"130\" r=\"5\" fill=\"#D55E00\" stroke=\"#D55E00\" stroke-width=\"1.6\"/><path d=\"M600,205 Q603,95 645,95 Q687,95 690,205\" fill=\"none\" stroke=\"#E69F00\" stroke-width=\"2.4\"/><circle cx=\"645\" cy=\"95\" r=\"5\" fill=\"#D55E00\" stroke=\"#D55E00\" stroke-width=\"1.6\"/><text x=\"565\" y=\"244\" text-anchor=\"middle\" font-size=\"13\" fill=\"#D55E00\">The red summits (s, sigma) are the descriptor</text></g></svg>",
+            fr: "<svg viewBox=\"0 0 760 250\" width=\"760\" xmlns=\"http://www.w3.org/2000/svg\"><g font-size=\"14\" fill=\"currentColor\"><text x=\"175\" y=\"22\" text-anchor=\"middle\" font-weight=\"700\">Contour lissé de plus en plus</text><path d=\"M40,60 C70,40 90,95 120,70 C150,40 170,70 150,110 C130,150 170,190 110,190 C60,195 80,150 50,140 C10,125 60,95 40,60 Z\" fill=\"#2F669022\" stroke=\"#2F6690\" stroke-width=\"1.8\"/><text x=\"95\" y=\"220\" text-anchor=\"middle\" font-size=\"13\">sigma = 0</text><path d=\"M200,75 C225,50 255,85 285,80 C310,85 300,120 292,135 C290,165 275,190 240,188 C205,185 205,150 200,135 C190,115 190,95 200,75 Z\" fill=\"#2F669022\" stroke=\"#2F6690\" stroke-width=\"1.8\"/><text x=\"245\" y=\"220\" text-anchor=\"middle\" font-size=\"13\">sigma &gt; 0</text><text x=\"560\" y=\"22\" text-anchor=\"middle\" font-weight=\"700\">Image CSS</text><line x1=\"400\" y1=\"205\" x2=\"730\" y2=\"205\" stroke=\"#7a869a\" stroke-width=\"1.8\"/><polygon points=\"740,205 730,200 730,210\" fill=\"#7a869a\" stroke=\"#7a869a\"/><line x1=\"400\" y1=\"205\" x2=\"400\" y2=\"50\" stroke=\"#7a869a\" stroke-width=\"1.8\"/><polygon points=\"400,40 395,50 405,50\" fill=\"#7a869a\" stroke=\"#7a869a\"/><text x=\"740\" y=\"225\" text-anchor=\"middle\" font-style=\"italic\">s</text><text x=\"385\" y=\"48\" text-anchor=\"end\" font-size=\"12\">sigma</text><path d=\"M430,205 Q433,70 465,70 Q497,70 500,205\" fill=\"none\" stroke=\"#E69F00\" stroke-width=\"2.4\"/><circle cx=\"465\" cy=\"70\" r=\"5\" fill=\"#D55E00\" stroke=\"#D55E00\" stroke-width=\"1.6\"/><path d=\"M520,205 Q523,130 545,130 Q567,130 570,205\" fill=\"none\" stroke=\"#E69F00\" stroke-width=\"2.4\"/><circle cx=\"545\" cy=\"130\" r=\"5\" fill=\"#D55E00\" stroke=\"#D55E00\" stroke-width=\"1.6\"/><path d=\"M600,205 Q603,95 645,95 Q687,95 690,205\" fill=\"none\" stroke=\"#E69F00\" stroke-width=\"2.4\"/><circle cx=\"645\" cy=\"95\" r=\"5\" fill=\"#D55E00\" stroke=\"#D55E00\" stroke-width=\"1.6\"/><text x=\"565\" y=\"244\" text-anchor=\"middle\" font-size=\"13\" fill=\"#D55E00\">Les sommets rouges (s, sigma) forment le descripteur</text></g></svg>" },
+          caption: { en: "Question 6: principle of the CSS descriptor (hand-drawn sketch, not a computed example).",
+            fr: "Question 6 : principe du descripteur CSS (schéma à main levée, pas un exemple calculé)." }
+        },
+        {
+          t: "table",
+          head: [
+            { en: "Question", fr: "Question" },
+            { en: "Why this is right, and where the course says it", fr: "Pourquoi c'est juste, et où le cours le dit" }
+          ],
+          rows: [
+            [
+              { en: "1 to 4", fr: "1 à 4" },
+              { en: "The definitions of a closed curve, a simple curve and the arc-length parametrisation, unique up to a shift, are in internet source A. The Matlab functions are those given in the statement.",
+                fr: "Les définitions d'une courbe fermée, d'une courbe simple et du paramétrage par longueur d'arc, unique à un décalage près, sont dans la source Internet A. Les fonctions Matlab sont celles données dans l'énoncé." }
+            ],
+            [
+              "5",
+              { en: "The course only names Fourier descriptors among the contour methods (Chap3-1 - Description globale, slide 50). The effect of each transformation comes from internet source B; the L2 distance from Part2-Chap4 - Evaluation, slide 5.",
+                fr: "Le cours cite seulement les descripteurs de Fourier parmi les méthodes contour (Chap3-1 - Description globale, slide 50). L'effet de chaque transformation vient de la source Internet B ; la distance L2 de Part2-Chap4 - Evaluation, slide 5." }
+            ],
+            [
+              "6",
+              { en: "Not in the course. Principle, robustness to noise and scale, circular shift for a rotation, and matching of the maxima starting from the largest scale: internet source C.",
+                fr: "Absent du cours. Principe, robustesse au bruit et à l'échelle, décalage circulaire pour une rotation, et appariement des maxima en partant de la plus grande échelle : source Internet C." }
+            ]
+          ]
+        },
+        {
+          t: "p",
+          text: { en: "<i><b>Source:</b> Internet source A: Wikipedia, Differentiable curve, en.wikipedia.org/wiki/Differentiable_curve. B: Folkers and Samet, Content-based Image Retrieval Using Fourier Descriptors on a Logo Database, www.cs.umd.edu/users/hjs/pubs/icpr02-folkers-paper.pdf. C: Mokhtarian, Abbasi and Kittler, Robust and Efficient Shape Indexing through Curvature Scale Space, cis.temple.edu/~lakaemper/courses/cis9601_2011/homework/scaleSpace1996.pdf.</i>",
+            fr: "<i><b>Source :</b> Source Internet A : Wikipedia, Differentiable curve, en.wikipedia.org/wiki/Differentiable_curve. B : Folkers et Samet, Content-based Image Retrieval Using Fourier Descriptors on a Logo Database, www.cs.umd.edu/users/hjs/pubs/icpr02-folkers-paper.pdf. C : Mokhtarian, Abbasi et Kittler, Robust and Efficient Shape Indexing through Curvature Scale Space, cis.temple.edu/~lakaemper/courses/cis9601_2011/homework/scaleSpace1996.pdf.</i>" }
+        }
       ]
     })
   ]);

@@ -28,11 +28,103 @@
     }) };
   };
   var OK = ["Correct.", "Correct.", "صحيح."];
-  var pg = function (id, sub, blocks) { SHContent.page("arch.m3." + id, { subtitle: X(sub), blocks: blocks }); };
+  /* narrated video kit start */
+  /* ---------- narrated video: drawing kit (viewBox 0 0 800 450) ---------- */
+  var VK = (function () {
+    var K = { ink: "#1B2430", soft: "#8794A5", line: "#C9D3DF", b: "#0072B2", o: "#B87800", g: "#00805F", v: "#C44F00", p: "#A3487C", lb: "#CFE3F1", lo: "#FBE6BE", lg: "#CDE9E0", lv: "#F5D9C8", lp: "#F0DAE6", w: "#FFFFFF" };
+    K.T = function (x, y, s, c, z, a) { return '<text x="' + x + '" y="' + y + '" font-family="Segoe UI, Arial, sans-serif" font-size="' + (z || 20) + '" font-weight="600" fill="' + (c || K.ink) + '" text-anchor="' + (a || "middle") + '"' + (!a && /[\u0600-\u06FF]/.test(s) ? ' direction="rtl"' : "") + '>' + s + "</text>"; };
+    K.R = function (x, y, w, h, f, st, r, sw) { return '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="' + (r == null ? 8 : r) + '" fill="' + f + '"' + (st ? ' stroke="' + st + '" stroke-width="' + (sw || 2.5) + '"' : "") + "/>"; };
+    K.C = function (x, y, r, f, st, sw) { return '<circle cx="' + x + '" cy="' + y + '" r="' + r + '" fill="' + f + '"' + (st ? ' stroke="' + st + '" stroke-width="' + (sw || 2.5) + '"' : "") + "/>"; };
+    K.L = function (d, c, w, dash, cl) { return '<path d="' + d + '" fill="none" stroke="' + c + '" stroke-width="' + (w || 3) + '" stroke-linecap="round" stroke-linejoin="round"' + (dash ? ' stroke-dasharray="' + dash + '"' : "") + (cl ? ' class="' + cl + '"' : "") + "/>"; };
+    K.A = function (x1, y1, x2, y2, c, w, cl) {
+      var a = Math.atan2(y2 - y1, x2 - x1), f = function (r, d) { return (x2 - r * Math.cos(a + d)).toFixed(1) + " " + (y2 - r * Math.sin(a + d)).toFixed(1); };
+      return K.L("M" + x1 + " " + y1 + "L" + f(10, 0), c, w, null, cl) + '<polygon points="' + x2 + " " + y2 + " " + f(16, 0.42) + " " + f(16, -0.42) + '" fill="' + c + '"/>';
+    };
+    K.B = function (x, y, w, h, s, f, st, z, c) { return K.R(x, y, w, h, f, st) + K.T(x + w / 2, y + h / 2 + (z || 20) * 0.35, s, c, z); };
+    /* travels along a path for ever */
+    K.M = function (path, c, dur, r, begin) { return '<circle r="' + (r || 8) + '" fill="' + c + '" stroke="#FFFFFF" stroke-width="2"><animateMotion dur="' + (dur || 2.5) + 's" begin="-' + (begin || 0) + 's" repeatCount="indefinite" path="' + path + '"/></circle>'; };
+    /* a new object appears softly and stays (d: delay in seconds) */
+    K.N = function (s, d) { return "<g>" + '<animate attributeName="opacity" values="0.35;0.35;1" keyTimes="0;' + (d ? (d / (d + 0.8)).toFixed(3) : 0) + ';1" dur="' + ((d || 0) + 0.8) + 's" fill="freeze"/>' + s + "</g>"; };
+    /* slides from (dx, dy) to its place */
+    K.S = function (s, dx, dy, dur) { return '<g><animateTransform attributeName="transform" type="translate" from="' + dx + " " + dy + '" to="0 0" dur="' + (dur || 1.6) + 's" fill="freeze"/>' + s + "</g>"; };
+    K.G = function (s, o) { return '<g opacity="' + (o || 0.25) + '">' + s + "</g>"; };
+    K.H = function (x, y, w, h, c) { return '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="10" fill="none" stroke="' + c + '" stroke-width="4"><animate attributeName="stroke-width" values="3;8;3" dur="1.6s" repeatCount="indefinite"/></rect>'; };
+    K.X = function (x, y, s, c) { return K.L("M" + (x - s) + " " + (y - s) + "L" + (x + s) + " " + (y + s) + "M" + (x + s) + " " + (y - s) + "L" + (x - s) + " " + (y + s), c, 6); };
+    K.V = function (x, y, s, c) { return K.L("M" + (x - s) + " " + y + "L" + (x - s * 0.25) + " " + (y + s * 0.75) + "L" + (x + s) + " " + (y - s * 0.75), c, 6); };
+    /* title [en, fr, aeb]; draw(n, L): frame n from 1, L([en, fr, aeb]) picks the language; says: [[en, fr, aeb], ...] */
+    K.film = function (title, draw, says) {
+      var split = function (s) { return s.replace(/>([^<>]+)</g, function (m, t) { return ">" + t.replace(/[A-Za-z]{3,}/g, function (w) { return w.replace(/(..)(?=.)/g, "$1<tspan></tspan>"); }) + "<"; }); };
+      return { title: { en: title[0], fr: title[1], aeb: title[2] }, frames: says.map(function (y, k) {
+        var s = [0, 1, 2].map(function (i) { var o = '<svg viewBox="0 0 800 450" xmlns="http://www.w3.org/2000/svg"><desc>' + title[i].replace(/<[^>]+>/g, "") + '</desc><rect width="800" height="450" rx="14" fill="#F7F9FC"/>' + draw(k + 1, function (a) { return Array.isArray(a) ? a[i] : a; }) + "</svg>"; return i === 2 ? split(o) : o; });
+        return { svg: { en: s[0], fr: s[1], aeb: s[2] }, say: { en: y[0], fr: y[1], aeb: y[2] }, ms: Math.max(6500, y[1].length * 72) };
+      }) };
+    };
+    return K;
+  })();
+  /* narrated video kit end */
+  /* narrated video p05 start */
+  var VID_p05 = VK.film(["Event sourcing: find yesterday's balance", "Event sourcing : retrouver le solde d'hier", "تخزين الأحداث: كيفاش نلقاو رصيد البارح"], function (n, L) {
+    var K = VK, s = "", i, X = [36, 182, 328, 474, 620], ev = ["+100", "-30", "+50", "-20", "+20"], st = [100, 70, 120, 100, 120];
+    var card = function (i, hot) { var c = ev[i][0] === "+" ? K.g : K.v; return K.R(X[i], 190, 126, 74, ev[i][0] === "+" ? K.lg : K.lv, c, 8, hot ? 5 : 2.5) + K.T(X[i] + 63, 226, ev[i], c, 28) + K.T(X[i] + 63, 252, L(["event ", "événement ", "حدث "]) + (i + 1), K.ink, 18); };
+    // top left: classic table; top right: the balance shown
+    var tab = K.R(36, 40, 230, 96, K.w, K.ink, 6) + K.L("M36 74H266", K.ink, 2) + K.T(151, 64, L(["Table: balance", "Table : solde", "جدول: الرصيد"]), K.ink, 18);
+    if (n === 1) {
+      s += tab + '<g><animate attributeName="opacity" values="1;1;0;0" keyTimes="0;0.4;0.5;1" dur="3.2s" fill="freeze"/>' + "</g>" + K.T(151, 116, "100", K.b, 32) + '<g opacity="0.35">' + K.T(76, 114, "120", K.soft, 24) + K.L("M52 106H100", K.v, 3) + "</g>";
+      s += '<g class="pulse">' + K.T(400, 225, "-20 ?", K.v, 54) + "</g>" + K.A(294, 270, 502, 270, K.v, 5, "flow") + K.B(60, 240, 230, 60, L(["yesterday: 120", "hier : 120", "البارح: 120"]), K.lo, K.o, 24) + K.B(508, 240, 230, 60, L(["today: 100", "aujourd'hui : 100", "اليوم: 100"]), K.lb, K.b, 24);
+      return s;
+    }
+    s += K.G(tab + K.T(151, 116, "100", K.b, 32), n === 8 ? 1 : 0.3);
+    // the log
+    s += K.R(22, 172, 756, 110, K.w, K.ink, 10, 2);
+    if (n < 7) s += K.T(764, 304, L(["event log", "journal", "سجل الأحداث"]), K.soft, 18, "end");
+    var shown = n >= 7 ? 5 : n === 2 ? 3 : 4;
+    for (i = 0; i < shown; i++) {
+      var c = card(i, n === 5 && i === 2);
+      if (n === 5 && i === 3) c = K.G(c, 0.25);
+      if (n === 6 && i < 3) c = K.G(c, 0.3);
+      if (n === 2) c = K.N(c, 0.3 + i * 1.1);
+      if (n === 3 && i === 3) c = K.S(c, 0, -110, 1.8);
+      if (n === 7 && i === 4) c = K.N(c, 1.2);
+      s += c;
+    }
+    if (n === 2) s += K.G(K.R(X[3], 190, 126, 74, K.w, K.soft), 0.6) + K.A(590, 227, 690, 227, K.soft, 3, "flow");
+    // command path
+    if (n === 3) s += K.B(300, 60, 150, 56, L(["withdraw 20", "retirer 20", "اسحب 20"]), K.lo, K.o, 20) + K.A(452, 88, 500, 88, K.o, 4, "flow") + K.B(502, 60, 160, 56, L(["rule: 120 > 20", "règle : 120 > 20", "القاعدة: 20 &lt; 120"]), K.lb, K.b, 18) + K.V(700, 88, 16, K.g) + K.A(537, 118, 537, 186, K.g, 4, "flow");
+    // replay
+    if (n >= 4) for (i = 0; i < shown; i++) {
+      var off = (n === 5 && i === 3) || (n === 6 && i < 2), cx = X[i] + 63, last = n === 5 ? i === 2 : n === 6 || n === 4 ? i === 3 : i === shown - 1;
+      var q = K.L("M" + cx + " 284V312", K.soft, 3) + (i ? K.A(X[i - 1] + 97, 342, cx - 34, 342, K.b, 3, "flow") : "") + K.C(cx, 342, 30, last ? K.b : K.lb, K.b) + K.T(cx, 349, st[i], last ? K.w : K.ink, 20);
+      if (n === 6 && i === 2) q = K.R(cx - 44, 298, 88, 88, K.lo, K.o, 8, 4) + K.T(cx, 349, "120", K.ink, 24) + K.T(cx, 412, "snapshot", K.o, 20);
+      if (n === 6 && i === 3) q = K.A(X[2] + 109, 342, cx - 32, 342, K.b, 4, "flow") + K.C(cx, 342, 30, K.b, K.b) + K.T(cx, 349, "100", K.w, 20);
+      s += off ? K.G(q, 0.2) : n === 4 ? K.N(q, 0.3 + i * 1.3) : n === 7 && i === 4 ? K.N(q, 2) : q;
+    }
+    if (n === 4) s += K.T(400, 420, "100 - 30 + 50 - 20 = 100", K.b, 26);
+    if (n === 5) s += K.H(X[2] - 8, 180, 142, 212, K.o) + K.T(X[2] + 63, 425, L(["yesterday: 120", "hier : 120", "البارح: 120"]), K.o, 24);
+    if (n === 7) s += K.H(X[3] - 7, 182, 140, 90, K.v) + K.T(X[4] + 55, 415, L(["correction", "correction", "تصليح"]), K.g, 22) + K.T(X[3] + 55, 415, L(["never erased", "jamais effacé", "ما يتفسخش"]), K.v, 20, "middle");
+    if (n === 8) {
+      s += K.H(30, 34, 242, 108, K.o) + K.H(14, 164, 772, 126, K.g);
+      s += K.T(290, 80, L(["direct read, no history", "lecture directe, sans historique", "قراية طول، بلا تاريخ"]), K.o, 20, "start");
+      s += K.T(400, 420, L(["full history, state to compute", "tout l'historique, état à calculer", "التاريخ الكل، والحالة تتحسب"]), K.g, 22);
+    }
+    if (n === 9) s += K.H(14, 164, 772, 126, K.g) + K.T(300, 420, L(["events = truth", "événements = vérité", "الأحداث = الحقيقة"]), K.g, 24) + K.T(620, 420, L(["state = result", "état = résultat", "الحالة = نتيجة"]), K.b, 24);
+    return s;
+  }, [
+    ["Your account shows one hundred dinars. Yesterday it was one hundred and twenty. Who took the twenty, and when? A classic table does not know: it overwrote the old value.", "Ton compte affiche cent dinars. Hier, il y avait cent vingt. Qui a retiré vingt, et quand ? Une table classique ne le sait pas : elle a écrasé l'ancienne valeur.", "حسابك فيه مية دينار. البارح كان فيه مية وعشرين. شكون جبد العشرين، ووقتاش؟ الجدول العادي ما يعرفش: كتب فوق القيمة القديمة."],
+    ["Event sourcing works like a bank statement. Every operation becomes one line in a log. We add at the end, and we never erase anything.", "L'event sourcing fait comme un relevé de compte. Chaque opération devient une ligne dans un journal. On ajoute à la fin, et on n'efface jamais rien.", "الـ event sourcing يخدم كيما كشف الحساب. كل عملية تولّي سطر في سجل. نزيدو في الآخر، وعمرنا ما نفسخو حتى حاجة."],
+    ["A command arrives: withdraw twenty. The service checks the rule: is there enough money? Yes. Then it writes a fact in the past tense: twenty dinars were withdrawn.", "Une commande arrive : retirer vingt. Le service vérifie la règle : y a-t-il assez d'argent ? Oui. Alors il écrit un fait, au passé : vingt dinars ont été retirés.", "يوصل أمر: اسحب عشرين. السرفيس يثبّت في القاعدة: فمّا فلوس تكفي؟ إيه. وقتها يكتب حاجة صارت، في الماضي: تسحبو عشرين دينار."],
+    ["And where is the balance? We replay the log. One hundred, minus thirty: seventy. Plus fifty: one hundred and twenty. Minus twenty: one hundred. The state is computed.", "Et le solde, où est-il ? On rejoue le journal. Cent, moins trente : soixante-dix. Plus cinquante : cent vingt. Moins vingt : cent. L'état est calculé.", "والرصيد، وينو؟ نعاودو نلعبو السجل. مية، ناقص ثلاثين: سبعين. زايد خمسين: مية وعشرين. ناقص عشرين: مية. الحالة تتحسب."],
+    ["Now yesterday's question becomes easy. We stop the replay at the third event, and we read one hundred and twenty. We can go back to any moment.", "La question d'hier devient alors facile. On arrête la relecture au troisième événement, et on lit cent vingt. On peut revenir à n'importe quel moment.", "توّة السؤال متاع البارح يولّي ساهل. نوقفو عند الحدث الثالث، ونقراو مية وعشرين. نجّمو نرجعو لأي وقت نحبّو."],
+    ["But with a million events, replaying is slow. So from time to time we save the state in a snapshot, and we replay only what comes after it.", "Mais avec un million d'événements, rejouer devient lent. Alors, de temps en temps, on garde l'état dans un snapshot, et on ne rejoue que la suite.", "أما بمليون حدث، الإعادة تولّي بطيئة. على هذاكا، من وقت لوقت نخبّيو الحالة في snapshot، ونعاودو كان اللي جا من بعدها."],
+    ["And if the withdrawal was a mistake? We do not touch the old line. We add a new event that compensates it: plus twenty. The mistake and its correction both stay visible.", "Et si ce retrait était une erreur ? On ne touche pas à l'ancienne ligne. On ajoute un événement qui la compense : plus vingt. L'erreur et sa correction restent visibles.", "وكان السحب هذا طلع غلطة؟ ما نمسّوش السطر القديم. نزيدو حدث جديد يعوّضو: زايد عشرين. الغلطة وتصليحها يقعدو ظاهرين الزوز."],
+    ["The exam trap: event sourcing does not make the current state quicker to read. What it gives is history and audit. The price is more storage, and a state to compute.", "Le piège de l'examen : l'event sourcing ne rend pas l'état actuel plus rapide à lire. Ce qu'il donne, c'est l'historique et l'audit. Le prix : plus de stockage, et un état à calculer.", "الفخ متاع الامتحان: الـ event sourcing ما يخلّيش الحالة متاع توّة أسرع في القراية. اللي يعطيه هو التاريخ والتدقيق. والثمن: تخزين أكثر، وحالة يلزم تتحسب."],
+    ["So remember where the truth is: it is in the events. The state is only the result of a calculation that we can always do again.", "Retiens donc où est la vérité : elle est dans les événements. L'état n'est que le résultat d'un calcul, qu'on peut toujours refaire.", "إذن احفظ وين الحقيقة: الحقيقة موجودة في الأحداث. والحالة ما هي إلا نتيجة حساب، ديما نجّمو نعاودوه."]
+  ]);
+  /* narrated video p05 end */
+  var pg = function (id, sub, blocks, video) { SHContent.page("arch.m3." + id, { subtitle: X(sub), video: video, blocks: blocks }); };
 
   /* ---------- p01 story ---------- */
   pg("p01", ["What happens to your orders when the payment microservice stalls for 30 seconds", "Ce qui arrive à tes commandes quand le microservice paiement tombe 30 secondes", "شنوّة يصير للطلبات وقت اللي خدمة الخلاص تطيح 30 ثانية"], [
-    { t: "hero", src: "assets/img/gen/arch/m3_hero.webp", title: X(["Microservices & Reactive Systems", "Microservices et systèmes réactifs", "الخدمات المصغّرة والأنظمة التفاعلية"]), text: X(["In distributed systems, networks fail and services slow down. Design for failure from day one.", "Dans un système distribué, le réseau échoue et les services ralentissent. Conçois pour la panne dès le premier jour.", "في الأنظمة الموزّعة الشبكة تتقصّ والخدمات تبطأ؛ صمّم للتعامل مع الأعطال من أوّل نهار."]) },
+    { t: "hero", src: "assets/img/schem/arch/m3_hero.svg", title: X(["Microservices & Reactive Systems", "Microservices et systèmes réactifs", "الخدمات المصغّرة والأنظمة التفاعلية"]), text: X(["In distributed systems, networks fail and services slow down. Design for failure from day one.", "Dans un système distribué, le réseau échoue et les services ralentissent. Conçois pour la panne dès le premier jour.", "في الأنظمة الموزّعة الشبكة تتقصّ والخدمات تبطأ؛ صمّم للتعامل مع الأعطال من أوّل نهار."]) },
     { t: "comic", panels: [
       { who: "youssef", say: X(["Dr. Karim, we split our store into 6 microservices. Yesterday the Payment service froze for 30 seconds -- and somehow Orders, Cart, and even the Homepage all crashed!", "Dr. Karim, on a découpé notre boutique en 6 microservices. Hier le service Paiement a gelé 30 secondes -- et Commandes, Panier et même l'Accueil ont tous planté !", "دكتور كريم، قسّمنا المتجر لـ 6 خدمات مصغّرة. البارح خدمة الخلاص تجمدت 30 ثانية، وتفاجأنا إنّو الطلبات والسلة وحتّى الصفحة الرئيسية طاحو الكل!"]) },
       { who: "karim", say: X(["That is a cascading failure! Because Orders called Payment synchronously over REST, all its threads sat blocked waiting for Payment until the whole thread pool ran dry.", "C'est une défaillance en cascade ! Comme Commandes appelait Paiement en REST synchrone, tous ses threads ont bloqué jusqu'à épuisement.", "هذاك اسمو انهيار متسلسل! خاطر الطلبات تنادي الخلاص بشكل متزامن، فكل المسارات قعدت تستنّى لين تعبّات وطاح النظام."]) },
@@ -48,7 +140,14 @@
   pg("p02", ["Componentization via services, Smart Endpoints / Dumb Pipes, and Design for Failure", "Composants par services, extrémités intelligentes / canaux stupides et Design for Failure", "المونوليث مقابل الخدمات المصغّرة وخصائص Fowler التسعة"], [
     H(["1. Monolith vs Microservices", "1. Monolithe vs Microservices", "1. المونوليث مقابل الخدمات المصغّرة"]),
     P(["A monolith packages all business modules into a single deployable process with a shared database. <dfn data-g=\"microservices\">Microservices</dfn> decompose the system into small, autonomous services organized around business capabilities, each deployed and scaled independently with its own database.", "Un monolithe regroupe tous les modules dans un seul processus déployable avec une base partagée. Les <dfn data-g=\"microservices\">microservices</dfn> découpent le système en petits services autonomes par capacité métier, chacun déployable et scalable indépendamment avec sa propre base.", "المونوليث يجمّع التطبيق الكل في عملية وحدة وقاعدة وحدة، أمّا الخدمات المصغّرة تقسّمو لخدمات صغيرة مستقلة كل وحدة تتنشر وتكبر وحدها وعندها قاعدتها الخاصة."]),
-    SL("assets/img/cours/arch/msc/p001_1.webp", "cours-Microservices · Slide 1", ["Monolith vs Microservices architectural overview.", "Vue d'ensemble Monolithe vs Microservices.", "مقارنة المونوليث والخدمات المصغّرة."]),
+    {
+      t: "slide",
+      src: "assets/img/cours/arch/msc/p004_1.webp",
+      ref: "cours-Microservices · Slide 4",
+      caption: { en: "The monolith as the course describes it: one unit, so any change means building and deploying everything again.",
+        fr: "Le monolithe tel que le décrit le cours : une seule unité, donc toute modification oblige à recompiler et redéployer le tout.",
+        aeb: "المونوليث كيما يوصفو الدرس: وحدة وحدة، يعني أي تبديل يلزّم تعاود تبني وتنشر الكل." }
+    },
     H(["2. Martin Fowler's 9 Characteristics of Microservices", "2. Les 9 caractéristiques de Martin Fowler", "2. خصائص الخدمات المصغّرة التسعة عند Fowler"]),
     TB([["#", "#", "#"], ["Characteristic", "Caractéristique", "الخاصية"], ["Meaning", "Signification", "المعنى"]], [
       [["1", "1", "1"], ["Componentization via Services", "Composants via services", "مكوّنات عبر خدمات"], ["Independently replaceable and upgradeable services over the network.", "Services remplaçables et déployables indépendamment.", "خدمات تتبدّل وتتنشر وحدها عبر الشبكة."]],
@@ -61,7 +160,14 @@
       [["8", "8", "8"], ["Design for Failure", "Conception pour la panne", "التصميم للأعطال"], ["Assume any remote call can fail; isolate faults and monitor.", "Tout appel réseau peut échouer : tolérance aux pannes.", "نفترض أي خدمة تنجّم تطيح ونعزل العطل."]],
       [["9", "9", "9"], ["Evolutionary Design", "Conception évolutive", "تصميم تطوّري"], ["Small services can be rewritten or retired cleanly.", "Des petits services faciles à faire évoluer ou remplacer.", "خدمات صغيرة ساهلة في التطوير ولا الاستبدال."]]
     ], ["Martin Fowler's 9 defining traits from cours-Microservices.", "Les 9 traits de Martin Fowler (cours-Microservices).", "الخصائص التسعة من درس الخدمات المصغّرة."]),
-    SL("assets/img/cours/arch/msc/p011_1.webp", "cours-Microservices · Slide 11", ["Products not Projects and Smart Endpoints / Dumb Pipes.", "Produits pas Projets et Extrémités intelligentes / Canaux stupides.", "المنتجات موش المشاريع والأطراف الذكية."]),
+    {
+      t: "slide",
+      src: "assets/img/cours/arch/msc/p011_1.webp",
+      ref: "cours-Microservices · Slide 11",
+      caption: { en: "Products, not projects: the team keeps the service during its whole life.",
+        fr: "Des produits, pas des projets : l'équipe garde le service pendant toute sa vie.",
+        aeb: "منتوجات موش مشاريع: الفريق يبقى مسؤول على الخدمة طول حياتها." }
+    },
     C("intuition", ["Every line between boxes is now a network call", "Chaque trait entre boîtes devient un appel réseau", "كل خطّ بين خدمتين ولّى اتصال شبكة"], ["In a monolith, calling `inventory.reserve()` takes nanoseconds in memory and shares an ACID transaction. In microservices, that call crosses a network: it adds milliseconds of latency, can time out, and cannot join a single local DB transaction. That is the 'microservices tax'.", "Dans un monolithe, un appel coûte quelques nanosecondes en mémoire avec transaction ACID. En microservices, c'est un appel réseau : latence, pannes, pas de transaction locale unique.", "في المونوليث النداء يصير في الذاكرة في نانوثانية، أمّا في الخدمات المصغّرة يتعدّى عبر الشبكة وفيه تأخير واحتمال عطل."]),
     SV('<svg viewBox="0 0 560 165" xmlns="http://www.w3.org/2000/svg"><g font-size="12" fill="currentColor"><rect x="10" y="55" width="95" height="50" rx="8" fill="#2F669022" stroke="#2F6690"/><text x="22" y="84">Clients</text><rect x="145" y="45" width="115" height="70" rx="8" fill="#E69F0022" stroke="#E69F00"/><text x="160" y="74">API Gateway</text><text x="155" y="94">(Auth, Route)</text><rect x="315" y="10" width="110" height="40" rx="8" fill="#009E7322" stroke="#009E73"/><text x="330" y="34">Orders MS</text><rect x="460" y="14" width="85" height="32" rx="14" fill="#56B4E922" stroke="#2F6690"/><text x="475" y="34">Orders DB</text><rect x="315" y="62" width="110" height="40" rx="8" fill="#009E7322" stroke="#009E73"/><text x="328" y="86">Payment MS</text><rect x="460" y="66" width="85" height="32" rx="14" fill="#56B4E922" stroke="#2F6690"/><text x="476" y="86">Pay DB</text><rect x="315" y="114" width="110" height="40" rx="8" fill="#009E7322" stroke="#009E73"/><text x="332" y="138">Stock MS</text><rect x="460" y="118" width="85" height="32" rx="14" fill="#56B4E922" stroke="#2F6690"/><text x="474" y="138">Stock DB</text></g><g stroke="#2F6690" stroke-width="1.6" fill="none"><path class="flow" d="M105 80 L145 80"/><path class="flow" d="M260 65 L315 30"/><path class="flow" d="M260 80 L315 82"/><path class="flow" d="M260 95 L315 134"/><path d="M425 30 L460 30"/><path d="M425 82 L460 82"/><path d="M425 134 L460 134"/></g></svg>', ["Microservices architecture: API Gateway front door + isolated services with database-per-service.", "Architecture microservices : API Gateway + services isolés avec base de données par service.", "بوابة API Gateway في الواجهة وكل خدمة عندها قاعدتها الخاصة."]),
     C("example", ["Worked example: why shared DB breaks microservices", "Exemple : pourquoi une BDD partagée casse les microservices", "مثال: علاش قاعدة بيانات مشتركة تفسد الخدمات المصغّرة"], ["If `Orders` and `Billing` both query the same `orders_table`, renaming a column in `Orders` immediately crashes `Billing` in production -- destroying independent deployment. Instead, `Orders` owns its DB and exposes a versioned API or domain events.", "Si `Orders` et `Billing` lisent la même table SQL, renommer une colonne casse `Billing` : plus de déploiement indépendant. Chaque service possède sa base et communique par API ou événements.", "كان خدمتين يقرأو من نفس الجدول، أي تغيير في عمود يكسر الخدمة الأخرى وتضيع الاستقلالية."]),
@@ -87,7 +193,14 @@
       ["Fallback: return a graceful degraded answer (cached catalog, default recommendation) when the breaker is open.", "Fallback : renvoyer une réponse dégradée propre (cache, valeur par défaut) quand le circuit est ouvert.", "البديل Fallback: نرجّعو جواب احتياطي من الـ Cache وقت اللي القاطع مفتوح."]
     ]),
     SL("assets/img/cours/arch/msc/p016_1.webp", "cours-Microservices · Slide 16", ["Design for Failure: tolerating service failures gracefully.", "Design for Failure : tolérer les pannes de services proprement.", "التصميم للأعطال من درس الخدمات المصغّرة."]),
-    SL("assets/img/cours/arch/tac/p010_1.webp", "Leçon 3-1 Architectural Tactics · Slide 10", ["Fault recovery and containment tactics.", "Tactiques de reprise et confinement des fautes.", "تكتيكات التعافي وعزل الأعطال."]),
+    {
+      t: "slide",
+      src: "assets/img/cours/arch/tac/p017_1.webp",
+      ref: "Leçon 3-1 Architectural Tactics · Slide 17",
+      caption: { en: "The fault detection tactics of the course: ping/echo, heartbeat, system monitor, voting, exception detection.",
+        fr: "Les tactiques de détection de fautes du cours : ping/echo, heartbeat, moniteur système, vote, détection d'exceptions.",
+        aeb: "تكتيكات كشف الأعطال في الدرس: <bdi dir=\"ltr\">ping/echo</bdi>، <bdi dir=\"ltr\">heartbeat</bdi>، مراقب النظام، التصويت، وكشف الاستثناءات." }
+    },
     H(["2. The Circuit Breaker State Machine", "2. La machine à états du Circuit Breaker", "2. آلة حالات قاطع الدارة"]),
     SV('<svg viewBox="0 0 560 175" xmlns="http://www.w3.org/2000/svg"><g font-size="12" fill="currentColor"><rect x="20" y="45" width="125" height="58" rx="10" fill="#009E7322" stroke="#009E73" stroke-width="2"/><text x="55" y="70">CLOSED</text><text x="34" y="89">Normal traffic</text><rect x="218" y="45" width="125" height="58" rx="10" fill="#D55E0022" stroke="#D55E00" stroke-width="2"/><text x="260" y="70">OPEN</text><text x="230" y="89">Fail-fast + fallback</text><rect x="415" y="45" width="125" height="58" rx="10" fill="#E69F0022" stroke="#E69F00" stroke-width="2"/><text x="440" y="70">HALF-OPEN</text><text x="430" y="89">Test probe calls</text></g><g stroke="currentColor" stroke-width="1.8" fill="none"><path class="flow" d="M145 74 L218 74"/><path class="flow" d="M343 74 L415 74"/><path class="flow" d="M477 103 C400 168 160 168 82 103"/><path stroke="#D55E00" stroke-dasharray="4 3" d="M477 45 C420 6 330 6 280 45"/></g><g font-size="11" fill="currentColor"><text x="150" y="65">fails &gt;= N</text><text x="352" y="65">timeout T</text><text x="245" y="158">probe succeeds -> close</text><text x="348" y="18" fill="#D55E00">probe fails -> re-open</text></g></svg>', ["Circuit Breaker state machine: Closed -> Open -> Half-Open -> Closed (or back to Open).", "Machine à états du Circuit Breaker : Closed -> Open -> Half-Open -> Closed (ou retour Open).", "مخطّط حالات قاطع الدارة: مغلق، مفتوح، ونصف مفتوح."]),
     C("intuition", ["Like the electrical breaker in your apartment", "Comme le disjoncteur électrique chez toi", "كيف قاطع الضو في الدار"], ["When a toaster short-circuits, the breaker trips OPEN immediately to protect the wiring of the whole house. You wait a moment, fix the toaster, flip the switch halfway to test (Half-Open): if it holds, power stays on (Closed); if it sparks again, it trips straight back to OPEN.", "Lors d'un court-circuit, le disjoncteur coupe immédiatement pour protéger toute la maison. En informatique, il protège les threads et évite la panne en cascade.", "كيف يصير تماس كهربائي القاطع يقصّ في الحين باش يحمي الدار الكل، ومن بعد تجرّب ترجّعو: كان لاباس يكمل، وإلّا يعاود يقصّ."]),
@@ -106,13 +219,35 @@
 
   /* ---------- p04 lesson: Reactive Manifesto, EDA vs Message-Driven & Backpressure ---------- */
   pg("p04", ["Responsive, Resilient, Elastic, Message-Driven -- and controlling flow with Backpressure", "Réactif, Résilient, Élastique, Orienté Messages -- et contrôle de flux par Backpressure", "البيان التفاعلي، المتزامن مقابل الأحداث والضغط العكسي"], [
-    { t: "photo", src: "assets/img/gen/arch/m3_reactive.webp", caption: X(["Backpressure lets downstream consumers regulate upstream speed so queues never explode.", "Le Backpressure permet au consommateur de réguler la vitesse du producteur.", "الضغط العكسي يخلي المستهلك ينظّم سرعة المنتج باش الطوابير ما تنفجرش."]) },
+    {
+      t: "svg",
+      svg: { en: "<svg viewBox=\"0 0 720 300\" width=\"720\" xmlns=\"http://www.w3.org/2000/svg\"><g font-size=\"14\" fill=\"currentColor\"><rect x=\"230\" y=\"14\" width=\"260\" height=\"56\" rx=\"8\" fill=\"#009E7322\" stroke=\"#009E73\" stroke-width=\"1.6\"/><text x=\"360\" y=\"38\" text-anchor=\"middle\" font-weight=\"700\">Responsive</text><text x=\"360\" y=\"56\" text-anchor=\"middle\">answers in time</text><rect x=\"60\" y=\"122\" width=\"240\" height=\"56\" rx=\"8\" fill=\"#56B4E922\" stroke=\"#56B4E9\" stroke-width=\"1.6\"/><text x=\"180\" y=\"146\" text-anchor=\"middle\" font-weight=\"700\" font-size=\"13\">Elastic</text><text x=\"180\" y=\"164\" text-anchor=\"middle\" font-size=\"13\">adds or removes instances</text><rect x=\"420\" y=\"122\" width=\"240\" height=\"56\" rx=\"8\" fill=\"#E69F0022\" stroke=\"#E69F00\" stroke-width=\"1.6\"/><text x=\"540\" y=\"146\" text-anchor=\"middle\" font-weight=\"700\" font-size=\"13\">Resilient</text><text x=\"540\" y=\"164\" text-anchor=\"middle\" font-size=\"13\">survives failures</text><rect x=\"130\" y=\"230\" width=\"460\" height=\"56\" rx=\"8\" fill=\"#2F669022\" stroke=\"#2F6690\" stroke-width=\"1.6\"/><text x=\"360\" y=\"254\" text-anchor=\"middle\" font-weight=\"700\" font-size=\"13\">Message-Driven</text><text x=\"360\" y=\"272\" text-anchor=\"middle\" font-size=\"13\">asynchronous messages + backpressure</text><line x1=\"200\" y1=\"120\" x2=\"290.9\" y2=\"78.2\" stroke=\"#7a869a\" stroke-width=\"1.8\"/><polygon points=\"300,74 288.8,73.6 293,82.7\" fill=\"#7a869a\" stroke=\"#7a869a\"/><line x1=\"520\" y1=\"120\" x2=\"429.1\" y2=\"78.2\" stroke=\"#7a869a\" stroke-width=\"1.8\"/><polygon points=\"420,74 427,82.7 431.2,73.6\" fill=\"#7a869a\" stroke=\"#7a869a\"/><line x1=\"210\" y1=\"228\" x2=\"189.8\" y2=\"190.8\" stroke=\"#7a869a\" stroke-width=\"1.8\"/><polygon points=\"185,182 185.4,193.2 194.2,188.4\" fill=\"#7a869a\" stroke=\"#7a869a\"/><line x1=\"510\" y1=\"228\" x2=\"530.2\" y2=\"190.8\" stroke=\"#7a869a\" stroke-width=\"1.8\"/><polygon points=\"535,182 525.8,188.4 534.6,193.2\" fill=\"#7a869a\" stroke=\"#7a869a\"/><line x1=\"360\" y1=\"228\" x2=\"360\" y2=\"84\" stroke=\"#7a869a\" stroke-width=\"1.8\"/><polygon points=\"360,74 355,84 365,84\" fill=\"#7a869a\" stroke=\"#7a869a\"/></g></svg>",
+        fr: "<svg viewBox=\"0 0 720 300\" width=\"720\" xmlns=\"http://www.w3.org/2000/svg\"><g font-size=\"14\" fill=\"currentColor\"><rect x=\"230\" y=\"14\" width=\"260\" height=\"56\" rx=\"8\" fill=\"#009E7322\" stroke=\"#009E73\" stroke-width=\"1.6\"/><text x=\"360\" y=\"38\" text-anchor=\"middle\" font-weight=\"700\">Responsive</text><text x=\"360\" y=\"56\" text-anchor=\"middle\">répond à temps</text><rect x=\"60\" y=\"122\" width=\"240\" height=\"56\" rx=\"8\" fill=\"#56B4E922\" stroke=\"#56B4E9\" stroke-width=\"1.6\"/><text x=\"180\" y=\"146\" text-anchor=\"middle\" font-weight=\"700\" font-size=\"13\">Elastic</text><text x=\"180\" y=\"164\" text-anchor=\"middle\" font-size=\"13\">ajoute ou retire des instances</text><rect x=\"420\" y=\"122\" width=\"240\" height=\"56\" rx=\"8\" fill=\"#E69F0022\" stroke=\"#E69F00\" stroke-width=\"1.6\"/><text x=\"540\" y=\"146\" text-anchor=\"middle\" font-weight=\"700\" font-size=\"13\">Resilient</text><text x=\"540\" y=\"164\" text-anchor=\"middle\" font-size=\"13\">survit aux pannes</text><rect x=\"130\" y=\"230\" width=\"460\" height=\"56\" rx=\"8\" fill=\"#2F669022\" stroke=\"#2F6690\" stroke-width=\"1.6\"/><text x=\"360\" y=\"254\" text-anchor=\"middle\" font-weight=\"700\" font-size=\"13\">Message-Driven</text><text x=\"360\" y=\"272\" text-anchor=\"middle\" font-size=\"13\">messages asynchrones + backpressure</text><line x1=\"200\" y1=\"120\" x2=\"290.9\" y2=\"78.2\" stroke=\"#7a869a\" stroke-width=\"1.8\"/><polygon points=\"300,74 288.8,73.6 293,82.7\" fill=\"#7a869a\" stroke=\"#7a869a\"/><line x1=\"520\" y1=\"120\" x2=\"429.1\" y2=\"78.2\" stroke=\"#7a869a\" stroke-width=\"1.8\"/><polygon points=\"420,74 427,82.7 431.2,73.6\" fill=\"#7a869a\" stroke=\"#7a869a\"/><line x1=\"210\" y1=\"228\" x2=\"189.8\" y2=\"190.8\" stroke=\"#7a869a\" stroke-width=\"1.8\"/><polygon points=\"185,182 185.4,193.2 194.2,188.4\" fill=\"#7a869a\" stroke=\"#7a869a\"/><line x1=\"510\" y1=\"228\" x2=\"530.2\" y2=\"190.8\" stroke=\"#7a869a\" stroke-width=\"1.8\"/><polygon points=\"535,182 525.8,188.4 534.6,193.2\" fill=\"#7a869a\" stroke=\"#7a869a\"/><line x1=\"360\" y1=\"228\" x2=\"360\" y2=\"84\" stroke=\"#7a869a\" stroke-width=\"1.8\"/><polygon points=\"360,74 355,84 365,84\" fill=\"#7a869a\" stroke=\"#7a869a\"/></g></svg>",
+        aeb: "<svg viewBox=\"0 0 720 300\" width=\"720\" xmlns=\"http://www.w3.org/2000/svg\"><g font-size=\"14\" fill=\"currentColor\"><rect x=\"230\" y=\"14\" width=\"260\" height=\"56\" rx=\"8\" fill=\"#009E7322\" stroke=\"#009E73\" stroke-width=\"1.6\"/><text x=\"360\" y=\"38\" text-anchor=\"middle\" font-weight=\"700\">سريع الاستجابة</text><text x=\"360\" y=\"56\" text-anchor=\"middle\" direction=\"rtl\">يجاوب في الوقت</text><rect x=\"60\" y=\"122\" width=\"240\" height=\"56\" rx=\"8\" fill=\"#56B4E922\" stroke=\"#56B4E9\" stroke-width=\"1.6\"/><text x=\"180\" y=\"146\" text-anchor=\"middle\" font-weight=\"700\" font-size=\"13\">مرن</text><text x=\"180\" y=\"164\" text-anchor=\"middle\" font-size=\"13\" direction=\"rtl\">يزيد وينقّص النسخ</text><rect x=\"420\" y=\"122\" width=\"240\" height=\"56\" rx=\"8\" fill=\"#E69F0022\" stroke=\"#E69F00\" stroke-width=\"1.6\"/><text x=\"540\" y=\"146\" text-anchor=\"middle\" font-weight=\"700\" font-size=\"13\">صامد</text><text x=\"540\" y=\"164\" text-anchor=\"middle\" font-size=\"13\" direction=\"rtl\">يقاوم الأعطال</text><rect x=\"130\" y=\"230\" width=\"460\" height=\"56\" rx=\"8\" fill=\"#2F669022\" stroke=\"#2F6690\" stroke-width=\"1.6\"/><text x=\"360\" y=\"254\" text-anchor=\"middle\" font-weight=\"700\" font-size=\"13\">مبني على الرسائل</text><text x=\"360\" y=\"272\" text-anchor=\"middle\" font-size=\"13\" direction=\"rtl\">رسائل غير متزامنة مع ضغط عكسي</text><line x1=\"200\" y1=\"120\" x2=\"290.9\" y2=\"78.2\" stroke=\"#7a869a\" stroke-width=\"1.8\"/><polygon points=\"300,74 288.8,73.6 293,82.7\" fill=\"#7a869a\" stroke=\"#7a869a\"/><line x1=\"520\" y1=\"120\" x2=\"429.1\" y2=\"78.2\" stroke=\"#7a869a\" stroke-width=\"1.8\"/><polygon points=\"420,74 427,82.7 431.2,73.6\" fill=\"#7a869a\" stroke=\"#7a869a\"/><line x1=\"210\" y1=\"228\" x2=\"189.8\" y2=\"190.8\" stroke=\"#7a869a\" stroke-width=\"1.8\"/><polygon points=\"185,182 185.4,193.2 194.2,188.4\" fill=\"#7a869a\" stroke=\"#7a869a\"/><line x1=\"510\" y1=\"228\" x2=\"530.2\" y2=\"190.8\" stroke=\"#7a869a\" stroke-width=\"1.8\"/><polygon points=\"535,182 525.8,188.4 534.6,193.2\" fill=\"#7a869a\" stroke=\"#7a869a\"/><line x1=\"360\" y1=\"228\" x2=\"360\" y2=\"84\" stroke=\"#7a869a\" stroke-width=\"1.8\"/><polygon points=\"360,74 355,84 365,84\" fill=\"#7a869a\" stroke=\"#7a869a\"/></g></svg>" },
+      caption: { en: "The four properties of a reactive system: messages at the base, elasticity and resilience built on them, responsiveness as the goal.",
+        fr: "Les quatre propriétés d'un système réactif : les messages à la base, élasticité et résilience construites dessus, la réactivité comme but.",
+        aeb: "الخاصيات الأربعة متاع نظام تفاعلي: الرسائل في الأساس، فوقهم المرونة والصمود، والهدف هو سرعة الاستجابة." }
+    },
     H(["1. The 4 Pillars of the Reactive Manifesto", "1. Les 4 piliers du Manifeste Réactif", "1. ركائز البيان التفاعلي الأربعة"]),
     P(["A Reactive System combines four properties: Responsive (timely replies), Resilient (stays responsive despite failures via replication/isolation/delegation), Elastic (stays responsive under varying workload by scaling up/down), and Message-Driven (asynchronous message passing establishes loose coupling, isolation, and non-blocking <dfn data-g=\"backpressure\">Backpressure</dfn>).", "Un système réactif repose sur 4 piliers : Réactif (Responsive), Résilient (reste disponible malgré les pannes), Élastique (s'adapte à la charge) et Orienté Messages (messagerie asynchrone assurant découplage et <dfn data-g=\"backpressure\">Backpressure</dfn>).", "النظام التفاعلي مبني على أربعة ركائز: سريع الاستجابة، مرن قدّام الأعطال، قابل للتوسّع حسب الضغط، ومبني على الرسائل غير المتزامنة مع الضغط العكسي."]),
-    SL("assets/img/cours/arch/ms1/p001_1.webp", "Microservices-1 · Slide 1", ["Microservices and reactive communication foundations.", "Fondations de communication microservices et réactive.", "أساسيات التواصل التفاعلي والخدمات المصغّرة."]),
+    {
+      t: "slide",
+      src: "assets/img/cours/arch/ms1/p001_1.webp",
+      ref: "Microservices-1 · Slide 1",
+      caption: { en: "Monolith against microservices: the same four functions, together in one building or spread over small services that must talk to each other.",
+        fr: "Monolithe contre microservices : les mêmes quatre fonctions, dans un seul bâtiment ou réparties dans de petits services qui doivent se parler.",
+        aeb: "مونوليث ضدّ خدمات مصغّرة: نفس الأربعة وظائف، يا في بناية وحدة يا موزّعين على خدمات صغار لازم يحكيو مع بعضهم." }
+    },
     H(["2. Event-Driven (EDA) vs Message-Driven (Lightbend / Cours-ApresDS)", "2. Event-Driven vs Message-Driven (Cours-ApresDS)", "2. الفرق بين المبني على الأحداث والمبني على الرسائل"]),
     P(["The course notes (`Cours-ApresDS.txt`) highlight a subtle distinction from Lightbend/Akka: in <dfn data-g=\"eda\">Event-Driven Architecture</dfn>, a producer emits a fact ('OrderCreated') to a broker without knowing who (if anyone) listens -- zero address coupling. In Message-Driven systems, a sender addresses a specific recipient (or mailbox/actor) with a command/message ('ChargeCard'), which enables point-to-point supervision and explicit Backpressure.", "Le cours (`Cours-ApresDS.txt`) distingue deux notions : en Event-Driven, le producteur publie un fait (« OrderCreated ») sans connaître les consommateurs ; en Message-Driven, un message a un destinataire précis (ex. acteur/file), ce qui facilite supervision et contrôle de flux.", "الدرس يفرّق بين الزوز: في Event-Driven المنتج يبعث حدث واقع من غير ما يعرف شكون يسمع، وفي Message-Driven الرسالة موجهة لمستقبل محدّد وهكّا تسهل المراقبة والضغط العكسي."]),
-    SL("assets/img/cours/arch/ms2/p001_1.webp", "Microservices-2 · Slide 1", ["Asynchronous event-driven communication across microservices.", "Communication asynchrone orientée événements entre microservices.", "التواصل غير المتزامن المبني على الأحداث."]),
+    {
+      t: "slide",
+      src: "assets/img/cours/arch/ms1/p012_1.webp",
+      ref: "Microservices-1 · Slide 12",
+      caption: { en: "Course quiz: what must stay dumb is the connections, not the endpoints. A broker carries messages, it does not decide.",
+        fr: "Quiz du cours : ce qui doit rester « stupide », ce sont les connexions, pas les extrémités. Un broker transporte, il ne décide pas.",
+        aeb: "كويز الدرس: اللي لازم يبقى بسيط هي الوصلات موش الأطراف. الـ <bdi dir=\"ltr\">broker</bdi> يوصّل الرسائل وما يقرّرش." }
+    },
     TB([["Dimension", "Dimension", "البعد"], ["Synchronous REST", "REST synchrone", "المتزامن REST"], ["Asynchronous EDA (Broker)", "EDA asynchrone (Broker)", "غير المتزامن EDA"]], [
       [["Temporal coupling", "Couplage temporel", "الترابط الزمني"], ["High: caller blocks until callee responds.", "Fort : l'appelant bloque en attendant.", "قوي: الطالب يقف يستنّى الجواب."], ["Decoupled: events wait safely in the broker.", "Découplé : les événements attendent dans le broker.", "مفصول: الأحداث تستنّى في الوسيط."]],
       [["30s Payment outage", "Panne Paiement 30s", "عطل الخلاص 30 ث"], ["All incoming orders fail!", "Toutes les commandes échouent !", "الطلبات الكل تفشل!"], ["Orders accepted; Payment catches up on return.", "Commandes acceptées ; Paiement rattrape au retour.", "الطلبات تتقبل والخلاص يكمل كي يرجع."]],
@@ -128,7 +263,77 @@
         e: ["You gain resilience and decoupling, and accept eventual consistency.", "On gagne résilience et découplage au prix de la cohérence à terme.", "تربح المرونة والفصل الزمني وتقبل بالتناسق المؤجّل."] },
       { tf: true, q: ["Backpressure prevents a fast producer from overwhelming a slower consumer's memory buffers.", "Le Backpressure empêche un producteur rapide de saturer la mémoire d'un consommateur lent.", "الضغط العكسي يمنع منتج سريع يغرّق ذاكرة مستهلك بطيء."],
         e: ["Backpressure is a core Reactive Streams mechanism for bounded-memory stability.", "Le Backpressure garantit la stabilité à mémoire bornée.", "الضغط العكسي يحافظ على استقرار الذاكرة."] }
-    ])
+    ]),
+    {
+      t: "h2",
+      text: { en: "3. Event, command, pub/sub, streaming: the words of the 2026 exam",
+        fr: "3. Événement, commande, pub/sub, streaming : les mots de l'examen 2026",
+        aeb: "3. حدث، أمر، <bdi dir=\"ltr\">pub/sub</bdi> و <bdi dir=\"ltr\">streaming</bdi>: كلمات امتحان 2026" }
+    },
+    {
+      t: "p",
+      text: { en: "\"The order was paid\" is an event: a fact, already done, that nobody can refuse. \"Charge this card\" is a command: a request sent to one receiver, who can refuse. The sender of a command expects a result; the producer of an event does not know who listens, nor what they will do.",
+        fr: "« La commande a été payée » est un événement : un fait, déjà arrivé, que personne ne peut refuser. « Débite cette carte » est une commande : une demande envoyée à un destinataire, qui peut refuser. L'émetteur d'une commande attend un résultat ; le producteur d'un événement ne sait pas qui écoute, ni ce qu'ils feront.",
+        aeb: "كي نقولو الطلبية تخلّصت، هذا حدث: حاجة صارت وما ينجّم حدّ يرفضها. وكي نقولو اخصم من الكارطة هاذي، هذا أمر: طلب ماشي لواحد معيّن وينجّم يرفض. اللي يبعث الأمر يستنّى في نتيجة، أمّا اللي ينشر الحدث ما يعرفش شكون يسمع وشنوّة باش يعمل." }
+    },
+    {
+      t: "table",
+      head: [
+        { en: "Model", fr: "Modèle", aeb: "النموذج" },
+        { en: "What happens to the message", fr: "Ce que devient le message", aeb: "شنوّة يصير في الرسالة" },
+        { en: "Can a newcomer read the past?", fr: "Un nouveau venu peut-il lire le passé ?", aeb: "واحد جديد ينجّم يقرا القديم؟" }
+      ],
+      rows: [
+        [
+          { en: "Command", fr: "Commande", aeb: "أمر" },
+          { en: "It goes to one receiver that must act. It can be synchronous or wait in a queue.",
+            fr: "Elle va à un destinataire qui doit agir. Elle peut être synchrone ou attendre dans une file.",
+            aeb: "يمشي لواحد لازمو يخدم. ينجّم يكون متزامن ولا يستنّى في صفّ." },
+          { en: "No", fr: "Non", aeb: "لا" }
+        ],
+        [
+          { en: "Pub/sub", fr: "Pub/sub", aeb: "نشر واشتراك" },
+          { en: "The broker sends it to each subscriber, then it is not replayed.",
+            fr: "Le broker l'envoie à chaque abonné, puis il n'est plus rejoué.",
+            aeb: "الوسيط يبعثو لكل مشترك، وبعد ما عادش يتعاود." },
+          { en: "No", fr: "Non", aeb: "لا" }
+        ],
+        [
+          { en: "Event streaming", fr: "Event streaming", aeb: "تدفّق أحداث" },
+          { en: "It is written in an ordered log. Each reader advances at its own speed.",
+            fr: "Il est écrit dans un journal ordonné. Chaque lecteur avance à son rythme.",
+            aeb: "يتكتب في سجلّ مرتّب، وكل قارئ يتقدّم بسرعتو." },
+          { en: "Yes, from any point of the log", fr: "Oui, depuis n'importe quel point du journal", aeb: "إيه، من أي بلاصة في السجلّ" }
+        ]
+      ],
+      caption: { en: "Red Hat article given in the course links (Cours-ApresDS.txt).",
+        fr: "Article de Red Hat donné dans les liens du cours (Cours-ApresDS.txt).",
+        aeb: "مقال <bdi dir=\"ltr\">Red Hat</bdi> اللي في روابط الدرس." }
+    },
+    {
+      t: "callout",
+      kind: "warning",
+      title: { en: "Low coupling is not zero coupling", fr: "Couplage faible ne veut pas dire couplage nul", aeb: "ربط ضعيف موش معناها بلا ربط" },
+      text: { en: "Events remove the waiting and the need to be online together. Two links stay: <b>semantic</b> (the consumer must understand the format and the meaning of the event) and <b>logical</b> (if the rule behind \"order validated\" changes, the consumer may have to change). The exam asks you to tell the links that stay from those that disappear.",
+        fr: "Les événements suppriment l'attente et le besoin d'être en ligne en même temps. Deux liens restent : <b>sémantique</b> (le consommateur doit comprendre le format et le sens de l'événement) et <b>logique</b> (si la règle derrière « commande validée » change, le consommateur devra peut-être changer). L'examen demande de séparer les liens qui restent de ceux qui disparaissent.",
+        aeb: "الأحداث تنحّي الاستنّاء والحاجة باش يكونو الزوز خدّامين في نفس الوقت. أمّا يبقاو زوز روابط: <b>في المعنى</b> (المستهلك لازمو يفهم شكل الحدث ومعناه) و <b>في المنطق</b> (كي تتبدّل قاعدة تأكيد الطلبية، ينجّم المستهلك يتبدّل زادة). الامتحان يطلب تفرّق بين الروابط اللي تبقى واللي تمشي." }
+    },
+    {
+      t: "callout",
+      kind: "example",
+      title: { en: "The passive-aggressive event", fr: "L'événement passif-agressif", aeb: "الحدث اللي مخبّي أمر" },
+      text: { en: "The Order service publishes \"StockMustBeReserved\" and is blocked if nobody reserves. This is a command dressed as an event. Martin Fowler calls it a passive-aggressive command. Either send a real command, or publish the fact \"OrderPlaced\" and really accept not knowing what follows.",
+        fr: "Le service Commande publie « StockDoitÊtreRéservé » et se bloque si personne ne réserve. C'est une commande déguisée en événement. Martin Fowler parle de « passive-aggressive command ». Soit on envoie une vraie commande, soit on publie le fait « CommandePassée » et on accepte vraiment de ne pas savoir la suite.",
+        aeb: "خدمة الطلبيات تنشر حدث معناه لازم الستوك يتحجز، وتتعطّل كان ما حجز حدّ. هذا أمر لابس لبسة حدث. <bdi dir=\"ltr\">Martin Fowler</bdi> يسمّيه <bdi dir=\"ltr\">passive-aggressive command.</bdi> يا إمّا تبعث أمر صحيح، يا إمّا تنشر اللي صار وتقبل بالحق اللي ما تعرفش شنوّة باش يصير بعد." }
+    },
+    {
+      t: "callout",
+      kind: "info",
+      title: { en: "An event-driven quality scenario", fr: "Un scénario de qualité orienté événements", aeb: "سيناريو جودة موجّه بالأحداث" },
+      text: { en: "Source: a customer. Stimulus: the event \"order placed\" occurs. Environment: sales day. Artifact: broker and payment service. Response: the order is accepted and paid later. Measure: answer in less than 200 ms, no order lost. The stimulus is the event itself; the measure is a number.",
+        fr: "Source : un client. Stimulus : l'événement « commande passée » survient. Environnement : jour de soldes. Artefact : broker et service de paiement. Réponse : la commande est acceptée puis payée plus tard. Mesure : réponse en moins de 200 ms, aucune commande perdue. Le stimulus est l'événement lui-même ; la mesure est un nombre.",
+        aeb: "المصدر: حريف. المحفّز: صار حدث طلبية جديدة. المحيط: نهار صولد. القطعة: الوسيط وخدمة الخلاص. الاستجابة: الطلبية تتقبل وتتخلّص بعد. القياس: جواب في أقل من 200 ميلي ثانية وحتى طلبية ما تضيع. المحفّز هو الحدث بيدو، والقياس رقم." }
+    }
   ]);
 
   /* ---------- p05 lesson: Saga, CQRS and Event Sourcing ---------- */
@@ -154,8 +359,71 @@
         o: [["Eventual consistency on reads (brief projection lag)", "Cohérence à terme en lecture (léger délai de projection)", "تناسق مؤجّل في القراءة (تأخير صغير في التحديث)"], ["Zero database storage needed", "Zéro stockage nécessaire", "ما نستحقّوش تخزين"], ["Synchronous blocking on every read", "Blocage synchrone sur chaque lecture", "توقّف متزامن في كل قراءة"]],
         a: 0, w: [OK, ["CQRS actually stores data in two optimized models.", "CQRS stocke dans deux modèles.", "بالعكس، نخزّنو في نموذجين."], ["Reads become non-blocking and faster.", "Les lectures deviennent plus rapides.", "القراءة تولّي أسرع."]],
         e: ["Because the Read DB updates asynchronously after writes, a reader may see slightly stale data for milliseconds.", "La vue de lecture étant mise à jour après l'écriture, la cohérence est à terme.", "تحديث قاعدة القراءة يصير بعد الكتابة بلحظات."] }
-    ])
-  ]);
+    ]),
+    {
+      t: "h2",
+      text: { en: "3. Event Sourcing in detail: replay, snapshot, trade-offs",
+        fr: "3. L'Event Sourcing en détail : rejeu, snapshot, compromis",
+        aeb: "3. الـ <bdi dir=\"ltr\">Event Sourcing</bdi> بالتفصيل: الإعادة، اللقطة، والثمن" }
+    },
+    {
+      t: "p",
+      text: { en: "A classic CRUD table keeps only \"balance = 100\". With event sourcing we keep the four operations that led to it, and we compute the balance by replaying them. Nothing is erased: to correct a mistake, we add a new event that compensates it.",
+        fr: "Une table CRUD classique garde seulement « solde = 100 ». Avec l'event sourcing, on garde les quatre opérations qui y ont mené, et on calcule le solde en les rejouant. Rien n'est effacé : pour corriger une erreur, on ajoute un nouvel événement qui la compense.",
+        aeb: "في جدول <bdi dir=\"ltr\">CRUD</bdi> عادي نحفظو كان الرصيد 100. مع <bdi dir=\"ltr\">event sourcing</bdi> نحفظو العمليات الأربعة اللي وصّلو ليه، ونحسبو الرصيد كي نعاودوهم. ما نمسحو شيء: باش نصلّحو غلطة، نزيدو حدث جديد يعوّضها." }
+    },
+    {
+      t: "svg",
+      svg: { en: "<svg viewBox=\"0 0 760 280\" width=\"760\" xmlns=\"http://www.w3.org/2000/svg\"><g font-size=\"14\" fill=\"currentColor\"><text x=\"20\" y=\"30\" text-anchor=\"start\" font-weight=\"700\">the log: we only add at the end</text><rect x=\"20\" y=\"46\" width=\"96\" height=\"46\" rx=\"8\" fill=\"#2F669022\" stroke=\"#2F6690\" stroke-width=\"1.6\"/><text x=\"68\" y=\"74\" text-anchor=\"middle\" font-weight=\"700\" font-size=\"18\">+100</text><line x1=\"68\" y1=\"92\" x2=\"68\" y2=\"128\" stroke=\"#7a869a\" stroke-width=\"1.8\"/><polygon points=\"68,138 73,128 63,128\" fill=\"#7a869a\" stroke=\"#7a869a\"/><text x=\"68\" y=\"166\" text-anchor=\"middle\" font-weight=\"700\" font-size=\"18\">100</text><rect x=\"130\" y=\"46\" width=\"96\" height=\"46\" rx=\"8\" fill=\"#2F669022\" stroke=\"#2F6690\" stroke-width=\"1.6\"/><text x=\"178\" y=\"74\" text-anchor=\"middle\" font-weight=\"700\" font-size=\"18\">-30</text><line x1=\"178\" y1=\"92\" x2=\"178\" y2=\"128\" stroke=\"#7a869a\" stroke-width=\"1.8\"/><polygon points=\"178,138 183,128 173,128\" fill=\"#7a869a\" stroke=\"#7a869a\"/><text x=\"178\" y=\"166\" text-anchor=\"middle\" font-weight=\"700\" font-size=\"18\">70</text><line x1=\"100\" y1=\"160\" x2=\"136\" y2=\"160\" stroke=\"#7a869a\" stroke-width=\"1.8\"/><polygon points=\"146,160 136,155 136,165\" fill=\"#7a869a\" stroke=\"#7a869a\"/><rect x=\"240\" y=\"46\" width=\"96\" height=\"46\" rx=\"8\" fill=\"#2F669022\" stroke=\"#2F6690\" stroke-width=\"1.6\"/><text x=\"288\" y=\"74\" text-anchor=\"middle\" font-weight=\"700\" font-size=\"18\">+50</text><line x1=\"288\" y1=\"92\" x2=\"288\" y2=\"128\" stroke=\"#7a869a\" stroke-width=\"1.8\"/><polygon points=\"288,138 293,128 283,128\" fill=\"#7a869a\" stroke=\"#7a869a\"/><text x=\"288\" y=\"166\" text-anchor=\"middle\" font-weight=\"700\" font-size=\"18\">120</text><line x1=\"210\" y1=\"160\" x2=\"246\" y2=\"160\" stroke=\"#7a869a\" stroke-width=\"1.8\"/><polygon points=\"256,160 246,155 246,165\" fill=\"#7a869a\" stroke=\"#7a869a\"/><rect x=\"350\" y=\"46\" width=\"96\" height=\"46\" rx=\"8\" fill=\"#2F669022\" stroke=\"#2F6690\" stroke-width=\"1.6\"/><text x=\"398\" y=\"74\" text-anchor=\"middle\" font-weight=\"700\" font-size=\"18\">-20</text><line x1=\"398\" y1=\"92\" x2=\"398\" y2=\"128\" stroke=\"#7a869a\" stroke-width=\"1.8\"/><polygon points=\"398,138 403,128 393,128\" fill=\"#7a869a\" stroke=\"#7a869a\"/><text x=\"398\" y=\"166\" text-anchor=\"middle\" font-weight=\"700\" font-size=\"18\" fill=\"#009E73\">100</text><line x1=\"320\" y1=\"160\" x2=\"356\" y2=\"160\" stroke=\"#7a869a\" stroke-width=\"1.8\"/><polygon points=\"366,160 356,155 356,165\" fill=\"#7a869a\" stroke=\"#7a869a\"/><text x=\"20\" y=\"200\" text-anchor=\"start\" font-size=\"13\">replay, one event after another</text><rect x=\"352\" y=\"140\" width=\"90\" height=\"38\" rx=\"8\" fill=\"none\" stroke=\"#009E73\" stroke-width=\"2.5\"/><text x=\"470\" y=\"166\" text-anchor=\"start\" font-weight=\"700\" fill=\"#009E73\">balance now</text><rect x=\"180\" y=\"218\" width=\"220\" height=\"42\" rx=\"8\" fill=\"#E69F0022\" stroke=\"#E69F00\" stroke-width=\"1.6\"/><text x=\"290\" y=\"244\" text-anchor=\"middle\">snapshot after 2 events: 70</text><line x1=\"400\" y1=\"239\" x2=\"460\" y2=\"239\" stroke=\"#7a869a\" stroke-width=\"1.8\"/><polygon points=\"470,239 460,234 460,244\" fill=\"#7a869a\" stroke=\"#7a869a\"/><text x=\"480\" y=\"244\" text-anchor=\"start\" font-size=\"13\">then replay 2 events, not 4</text></g></svg>",
+        fr: "<svg viewBox=\"0 0 760 280\" width=\"760\" xmlns=\"http://www.w3.org/2000/svg\"><g font-size=\"14\" fill=\"currentColor\"><text x=\"20\" y=\"30\" text-anchor=\"start\" font-weight=\"700\">le journal : on ajoute seulement à la fin</text><rect x=\"20\" y=\"46\" width=\"96\" height=\"46\" rx=\"8\" fill=\"#2F669022\" stroke=\"#2F6690\" stroke-width=\"1.6\"/><text x=\"68\" y=\"74\" text-anchor=\"middle\" font-weight=\"700\" font-size=\"18\">+100</text><line x1=\"68\" y1=\"92\" x2=\"68\" y2=\"128\" stroke=\"#7a869a\" stroke-width=\"1.8\"/><polygon points=\"68,138 73,128 63,128\" fill=\"#7a869a\" stroke=\"#7a869a\"/><text x=\"68\" y=\"166\" text-anchor=\"middle\" font-weight=\"700\" font-size=\"18\">100</text><rect x=\"130\" y=\"46\" width=\"96\" height=\"46\" rx=\"8\" fill=\"#2F669022\" stroke=\"#2F6690\" stroke-width=\"1.6\"/><text x=\"178\" y=\"74\" text-anchor=\"middle\" font-weight=\"700\" font-size=\"18\">-30</text><line x1=\"178\" y1=\"92\" x2=\"178\" y2=\"128\" stroke=\"#7a869a\" stroke-width=\"1.8\"/><polygon points=\"178,138 183,128 173,128\" fill=\"#7a869a\" stroke=\"#7a869a\"/><text x=\"178\" y=\"166\" text-anchor=\"middle\" font-weight=\"700\" font-size=\"18\">70</text><line x1=\"100\" y1=\"160\" x2=\"136\" y2=\"160\" stroke=\"#7a869a\" stroke-width=\"1.8\"/><polygon points=\"146,160 136,155 136,165\" fill=\"#7a869a\" stroke=\"#7a869a\"/><rect x=\"240\" y=\"46\" width=\"96\" height=\"46\" rx=\"8\" fill=\"#2F669022\" stroke=\"#2F6690\" stroke-width=\"1.6\"/><text x=\"288\" y=\"74\" text-anchor=\"middle\" font-weight=\"700\" font-size=\"18\">+50</text><line x1=\"288\" y1=\"92\" x2=\"288\" y2=\"128\" stroke=\"#7a869a\" stroke-width=\"1.8\"/><polygon points=\"288,138 293,128 283,128\" fill=\"#7a869a\" stroke=\"#7a869a\"/><text x=\"288\" y=\"166\" text-anchor=\"middle\" font-weight=\"700\" font-size=\"18\">120</text><line x1=\"210\" y1=\"160\" x2=\"246\" y2=\"160\" stroke=\"#7a869a\" stroke-width=\"1.8\"/><polygon points=\"256,160 246,155 246,165\" fill=\"#7a869a\" stroke=\"#7a869a\"/><rect x=\"350\" y=\"46\" width=\"96\" height=\"46\" rx=\"8\" fill=\"#2F669022\" stroke=\"#2F6690\" stroke-width=\"1.6\"/><text x=\"398\" y=\"74\" text-anchor=\"middle\" font-weight=\"700\" font-size=\"18\">-20</text><line x1=\"398\" y1=\"92\" x2=\"398\" y2=\"128\" stroke=\"#7a869a\" stroke-width=\"1.8\"/><polygon points=\"398,138 403,128 393,128\" fill=\"#7a869a\" stroke=\"#7a869a\"/><text x=\"398\" y=\"166\" text-anchor=\"middle\" font-weight=\"700\" font-size=\"18\" fill=\"#009E73\">100</text><line x1=\"320\" y1=\"160\" x2=\"356\" y2=\"160\" stroke=\"#7a869a\" stroke-width=\"1.8\"/><polygon points=\"366,160 356,155 356,165\" fill=\"#7a869a\" stroke=\"#7a869a\"/><text x=\"20\" y=\"200\" text-anchor=\"start\" font-size=\"13\">rejeu, un événement après l'autre</text><rect x=\"352\" y=\"140\" width=\"90\" height=\"38\" rx=\"8\" fill=\"none\" stroke=\"#009E73\" stroke-width=\"2.5\"/><text x=\"470\" y=\"166\" text-anchor=\"start\" font-weight=\"700\" fill=\"#009E73\">solde actuel</text><rect x=\"180\" y=\"218\" width=\"220\" height=\"42\" rx=\"8\" fill=\"#E69F0022\" stroke=\"#E69F00\" stroke-width=\"1.6\"/><text x=\"290\" y=\"244\" text-anchor=\"middle\">snapshot après 2 événements : 70</text><line x1=\"400\" y1=\"239\" x2=\"460\" y2=\"239\" stroke=\"#7a869a\" stroke-width=\"1.8\"/><polygon points=\"470,239 460,234 460,244\" fill=\"#7a869a\" stroke=\"#7a869a\"/><text x=\"480\" y=\"244\" text-anchor=\"start\" font-size=\"13\">puis on rejoue 2 événements, pas 4</text></g></svg>",
+        aeb: "<svg viewBox=\"0 0 760 280\" width=\"760\" xmlns=\"http://www.w3.org/2000/svg\"><g font-size=\"14\" fill=\"currentColor\"><text x=\"20\" y=\"30\" text-anchor=\"end\" font-weight=\"700\" direction=\"rtl\">السجلّ: نزيدو كان في الآخر</text><rect x=\"20\" y=\"46\" width=\"96\" height=\"46\" rx=\"8\" fill=\"#2F669022\" stroke=\"#2F6690\" stroke-width=\"1.6\"/><text x=\"68\" y=\"74\" text-anchor=\"middle\" font-weight=\"700\" font-size=\"18\">+100</text><line x1=\"68\" y1=\"92\" x2=\"68\" y2=\"128\" stroke=\"#7a869a\" stroke-width=\"1.8\"/><polygon points=\"68,138 73,128 63,128\" fill=\"#7a869a\" stroke=\"#7a869a\"/><text x=\"68\" y=\"166\" text-anchor=\"middle\" font-weight=\"700\" font-size=\"18\">100</text><rect x=\"130\" y=\"46\" width=\"96\" height=\"46\" rx=\"8\" fill=\"#2F669022\" stroke=\"#2F6690\" stroke-width=\"1.6\"/><text x=\"178\" y=\"74\" text-anchor=\"middle\" font-weight=\"700\" font-size=\"18\">-30</text><line x1=\"178\" y1=\"92\" x2=\"178\" y2=\"128\" stroke=\"#7a869a\" stroke-width=\"1.8\"/><polygon points=\"178,138 183,128 173,128\" fill=\"#7a869a\" stroke=\"#7a869a\"/><text x=\"178\" y=\"166\" text-anchor=\"middle\" font-weight=\"700\" font-size=\"18\">70</text><line x1=\"100\" y1=\"160\" x2=\"136\" y2=\"160\" stroke=\"#7a869a\" stroke-width=\"1.8\"/><polygon points=\"146,160 136,155 136,165\" fill=\"#7a869a\" stroke=\"#7a869a\"/><rect x=\"240\" y=\"46\" width=\"96\" height=\"46\" rx=\"8\" fill=\"#2F669022\" stroke=\"#2F6690\" stroke-width=\"1.6\"/><text x=\"288\" y=\"74\" text-anchor=\"middle\" font-weight=\"700\" font-size=\"18\">+50</text><line x1=\"288\" y1=\"92\" x2=\"288\" y2=\"128\" stroke=\"#7a869a\" stroke-width=\"1.8\"/><polygon points=\"288,138 293,128 283,128\" fill=\"#7a869a\" stroke=\"#7a869a\"/><text x=\"288\" y=\"166\" text-anchor=\"middle\" font-weight=\"700\" font-size=\"18\">120</text><line x1=\"210\" y1=\"160\" x2=\"246\" y2=\"160\" stroke=\"#7a869a\" stroke-width=\"1.8\"/><polygon points=\"256,160 246,155 246,165\" fill=\"#7a869a\" stroke=\"#7a869a\"/><rect x=\"350\" y=\"46\" width=\"96\" height=\"46\" rx=\"8\" fill=\"#2F669022\" stroke=\"#2F6690\" stroke-width=\"1.6\"/><text x=\"398\" y=\"74\" text-anchor=\"middle\" font-weight=\"700\" font-size=\"18\">-20</text><line x1=\"398\" y1=\"92\" x2=\"398\" y2=\"128\" stroke=\"#7a869a\" stroke-width=\"1.8\"/><polygon points=\"398,138 403,128 393,128\" fill=\"#7a869a\" stroke=\"#7a869a\"/><text x=\"398\" y=\"166\" text-anchor=\"middle\" font-weight=\"700\" font-size=\"18\" fill=\"#009E73\">100</text><line x1=\"320\" y1=\"160\" x2=\"356\" y2=\"160\" stroke=\"#7a869a\" stroke-width=\"1.8\"/><polygon points=\"366,160 356,155 356,165\" fill=\"#7a869a\" stroke=\"#7a869a\"/><text x=\"20\" y=\"200\" text-anchor=\"end\" font-size=\"13\" direction=\"rtl\">نعاودو الأحداث وحدة بوحدة</text><rect x=\"352\" y=\"140\" width=\"90\" height=\"38\" rx=\"8\" fill=\"none\" stroke=\"#009E73\" stroke-width=\"2.5\"/><text x=\"470\" y=\"166\" text-anchor=\"end\" font-weight=\"700\" fill=\"#009E73\" direction=\"rtl\">الرصيد توّا</text><rect x=\"180\" y=\"218\" width=\"220\" height=\"42\" rx=\"8\" fill=\"#E69F0022\" stroke=\"#E69F00\" stroke-width=\"1.6\"/><text x=\"290\" y=\"244\" text-anchor=\"middle\" direction=\"rtl\">لقطة بعد حدثين: 70</text><line x1=\"400\" y1=\"239\" x2=\"460\" y2=\"239\" stroke=\"#7a869a\" stroke-width=\"1.8\"/><polygon points=\"470,239 460,234 460,244\" fill=\"#7a869a\" stroke=\"#7a869a\"/><text x=\"480\" y=\"244\" text-anchor=\"end\" font-size=\"13\" direction=\"rtl\">وبعد نعاودو 2 موش 4</text></g></svg>" },
+      caption: { en: "100, then 70, 120 and 100: the state is computed from the log. A snapshot keeps an intermediate state, so there is less to replay.",
+        fr: "100, puis 70, 120 et 100 : l'état est calculé à partir du journal. Un snapshot garde un état intermédiaire, il y a donc moins à rejouer.",
+        aeb: "من 100 لـ 70 وبعد 120 وبعد 100: الحالة تتحسب من السجلّ. واللقطة تحفظ حالة في الوسط، يعني نعاودو أقلّ." }
+    },
+    {
+      t: "table",
+      head: [
+        { en: "What you gain", fr: "Ce qu'on gagne", aeb: "شنوّة تربح" },
+        { en: "What you pay", fr: "Ce qu'on paie", aeb: "شنوّة تخلّص" }
+      ],
+      rows: [
+        [
+          { en: "Auditability: who did what, and when", fr: "Auditabilité : qui a fait quoi, et quand", aeb: "تتبّع: شكون عمل شنوّة ووقتاش" },
+          { en: "More storage, because everything is kept", fr: "Plus de stockage, car tout est gardé", aeb: "تخزين أكثر، خاطر كل شيء يتحفظ" }
+        ],
+        [
+          { en: "Debugging: rebuild any past state", fr: "Débogage : reconstruire n'importe quel état passé", aeb: "تصليح: نرجّعو أي حالة قديمة" },
+          { en: "The latest state must be computed, or kept in a projection",
+            fr: "Le dernier état doit être calculé, ou gardé dans une projection",
+            aeb: "آخر حالة لازم تتحسب ولا تتحفظ في <bdi dir=\"ltr\">projection</bdi>" }
+        ],
+        [
+          { en: "Fast writing: we only add", fr: "Écriture rapide : on ne fait qu'ajouter", aeb: "كتابة سريعة: نزيدو برك" },
+          { en: "Slow replay when the log is long: use snapshots or a cache",
+            fr: "Rejeu lent quand le journal est long : snapshots ou cache",
+            aeb: "إعادة بطيئة كي السجلّ يطوال: لقطات ولا <bdi dir=\"ltr\">cache</bdi>" }
+        ],
+        [
+          { en: "Other services can follow the events", fr: "D'autres services peuvent suivre les événements", aeb: "خدمات أخرى تنجّم تتبّع الأحداث" },
+          { en: "A single central log can become a bottleneck",
+            fr: "Un journal central unique peut devenir un goulot",
+            aeb: "سجلّ مركزي واحد ينجّم يولّي عنق زجاجة" }
+        ]
+      ],
+      caption: { en: "Microsoft Learn, Event Sourcing pattern, except the last point on the right, which is our reasoning.",
+        fr: "Microsoft Learn, Event Sourcing pattern, sauf le dernier point à droite, qui est notre raisonnement.",
+        aeb: "من <bdi dir=\"ltr\">Microsoft Learn</bdi>، ما عدا آخر نقطة في عمود الثمن، هاذي تحليلنا." }
+    },
+    {
+      t: "callout",
+      kind: "info",
+      title: { en: "Who does what in a layered application?", fr: "Qui fait quoi dans une application en couches ?", aeb: "شكون يعمل شنوّة في تطبيق بالطبقات؟" },
+      text: { en: "Presentation sends a command. <b>Application/service</b> loads the events, starts the replay and saves the new event. Domain knows how one event changes the state and checks the rules. Persistence only reads and adds lines in the event store.",
+        fr: "La présentation envoie une commande. La couche <b>application/service</b> charge les événements, lance le rejeu et enregistre le nouvel événement. Le domaine sait comment un événement change l'état et vérifie les règles. La persistance ne fait que lire et ajouter des lignes dans l'event store.",
+        aeb: "طبقة العرض تبعث أمر. طبقة <b>التطبيق والخدمات</b> تجيب الأحداث، تطلق الإعادة وتسجّل الحدث الجديد. الدومان يعرف كيفاش الحدث يبدّل الحالة ويثبّت في القواعد. وطبقة التخزين تقرا وتزيد سطور برك." }
+    }
+  ], VID_p05);
 
   /* ---------- p06 lab: Circuit Breaker & EDA Backpressure ---------- */
   pg("p06", ["Hands-on labs: trip a Circuit Breaker and test EDA absorption during a 30s outage", "Labs interactifs : déclenche un Circuit Breaker et teste la résilience EDA lors d'une panne", "مخبر تفاعلي: جرّب قاطع الدارة ومحاكاة الضغط العكسي"], [
@@ -206,6 +474,77 @@
         e: ["Clients talk to one gateway instead of tracking dozens of internal service endpoints.", "Les clients parlent à une seule passerelle.", "الكليون يتعامل مع بوابة وحدة عوض عشرات العناوين."] },
       { tf: false, q: ["Two-Phase Commit (2PC) is recommended for high-availability microservice transactions across independent databases.", "Le Two-Phase Commit (2PC) est recommandé pour les transactions haute disponibilité entre microservices.", "بروتوكول 2PC ينصحو بيه للمعاملات عالية التوفّر بين الخدمات المصغّرة."],
         e: ["2PC holds distributed locks and blocks on coordinator/network failure; Sagas are preferred in microservices.", "2PC verrouille les ressources et réduit la disponibilité ; on préfère les Sagas.", "بروتوكول 2PC يحبس الموارد ويطيّح التوفّر، فالبديل هو Saga."] }
-    ], true)
+    ], true),
+    { t: "h2", text: { en: "Flashcards", fr: "Cartes de révision", aeb: "بطاقات المراجعة" } },
+    {
+      t: "flash",
+      cards: [
+        {
+          id: "m3f1",
+          q: { en: "What does \"smart endpoints, dumb pipes\" mean?", fr: "Que veut dire « smart endpoints, dumb pipes » ?" },
+          a: { en: "The logic is in the services. The network only carries the messages, unlike a heavy ESB.",
+            fr: "La logique est dans les services. Le réseau ne fait que transporter les messages, contrairement à un ESB lourd." }
+        },
+        {
+          id: "m3f2",
+          q: { en: "Why one database per service?", fr: "Pourquoi une base par service ?" },
+          a: { en: "A shared table links the services: changing a column breaks the others, and they can no longer be deployed alone.",
+            fr: "Une table partagée lie les services : changer une colonne casse les autres, et on ne peut plus les déployer seuls." }
+        },
+        {
+          id: "m3f3",
+          q: { en: "What are the three states of a circuit breaker?", fr: "Quels sont les trois états d'un circuit breaker ?" },
+          a: { en: "Closed: calls pass. Open: calls fail at once, without touching the sick service. Half-open: a few test calls.",
+            fr: "Fermé : les appels passent. Ouvert : les appels échouent tout de suite, sans toucher le service malade. Semi-ouvert : quelques appels de test." }
+        },
+        {
+          id: "m3f4",
+          q: { en: "What does a bulkhead do?", fr: "Que fait un bulkhead (cloison) ?" },
+          a: { en: "It gives each dependency its own threads or connections, so one slow service cannot take everything.",
+            fr: "Il donne à chaque dépendance ses propres threads ou connexions : un service lent ne peut pas tout prendre." }
+        },
+        {
+          id: "m3f5",
+          q: { en: "What are the four properties of a reactive system?", fr: "Quelles sont les quatre propriétés d'un système réactif ?" },
+          a: { en: "Responsive, resilient, elastic, message-driven.", fr: "Réactif (responsive), résilient, élastique, orienté messages." }
+        },
+        {
+          id: "m3f6",
+          q: { en: "What is backpressure?", fr: "Qu'est-ce que la backpressure ?" },
+          a: { en: "The consumer tells the producer how much it can take, so the buffer does not overflow.",
+            fr: "Le consommateur dit au producteur combien il peut prendre, pour que le tampon ne déborde pas." }
+        },
+        {
+          id: "m3f7",
+          q: { en: "Event-driven or message-driven?", fr: "Orienté événements ou orienté messages ?" },
+          a: { en: "Event: a fact is published, the producer does not know who listens. Message: it is sent to a precise recipient.",
+            fr: "Événement : un fait est publié, le producteur ne sait pas qui écoute. Message : il est envoyé à un destinataire précis." }
+        },
+        {
+          id: "m3f8",
+          q: { en: "What do you gain and lose from REST to events?", fr: "Que gagne-t-on et que perd-on en passant de REST aux événements ?" },
+          a: { en: "You gain temporal decoupling: a stopped service catches up later. You pay with eventual consistency, duplicates and ordering.",
+            fr: "On gagne le découplage temporel : un service arrêté rattrape plus tard. On paie en cohérence à terme, doublons et ordre des messages." }
+        },
+        {
+          id: "m3f9",
+          q: { en: "How does a Saga cancel a failed workflow?", fr: "Comment une Saga annule-t-elle un processus qui échoue ?" },
+          a: { en: "Each step already done is undone by a compensating transaction, in reverse order. There is no global rollback.",
+            fr: "Chaque étape déjà faite est défaite par une transaction de compensation, en ordre inverse. Il n'y a pas de rollback global." }
+        },
+        {
+          id: "m3f10",
+          q: { en: "Choreography or orchestration?", fr: "Chorégraphie ou orchestration ?" },
+          a: { en: "Choreography: each service reacts to events, no chief. Orchestration: one component gives the orders and follows the flow.",
+            fr: "Chorégraphie : chaque service réagit aux événements, sans chef. Orchestration : un composant donne les ordres et suit le processus." }
+        },
+        {
+          id: "m3f11",
+          q: { en: "What does CQRS separate?", fr: "Que sépare CQRS ?" },
+          a: { en: "The write model (commands) and the read model (queries). Reading may lag a little behind writing.",
+            fr: "Le modèle d'écriture (commandes) et le modèle de lecture (requêtes). La lecture peut avoir un léger retard sur l'écriture." }
+        }
+      ]
+    }
   ]);
 })();
