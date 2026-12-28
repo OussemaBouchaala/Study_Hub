@@ -87,6 +87,7 @@ for (const s of subjects) {
       if (d.subtitle) tri(d.subtitle, `${p.key}.subtitle`);
       collect(d.subtitle, `${p.key}.subtitle`);
       checkBlocks(d.blocks, p.key, s);
+      if (d.video) { tri(d.video.title, `${p.key}.video.title`); checkBlocks([{ t: "scene", title: d.video.title, frames: d.video.frames }], `${p.key}.video`, s); if (!(d.video.frames || []).every((f) => f.svg)) P1.push(`video frame without drawing: ${p.key}`); }
       if (!fs.existsSync(path.join(ROOT, p.file))) P1.push(`html shell missing (run gen_pages): ${p.file}`);
       if (p.type === "lesson" && !(d.blocks || []).some((b) => b.t === "slide" || (b.blocks || []).some((x) => x.t === "slide"))) P2.push(`lesson without course slide: ${p.key}`);
     }

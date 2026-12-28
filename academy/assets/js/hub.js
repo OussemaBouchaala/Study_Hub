@@ -56,6 +56,7 @@
       box.innerHTML = "";
       list.forEach(function (s) {
         var h2 = el("h2"); h2.innerHTML = I.title(s.title); h2.style.setProperty("border-color", s.accent); box.appendChild(h2);
+        var rl = el("a", { "class": "btn ghost", href: A.href("resources.html?s=" + s.id) }); rl.textContent = I.tr(RES.title); box.appendChild(rl);
         s.modules.forEach(function (m) {
           var rows = m.pages.filter(function (p) { if (!needle) return true; return [p.title.en, p.title.fr, p.title.aeb].join(" ").toLowerCase().indexOf(needle) >= 0; });
           if (!rows.length) return;
@@ -121,11 +122,85 @@
     host.appendChild(A.renderBlock(t, "cr"));
   }
 
+  /* Source documents of a subject: files, exams and web pages the lessons were written from, with the pages that use each one. */
+  var RES = {
+    title: { en: "Sources and course files", fr: "Sources et fichiers du cours", aeb: "المصادر وملفّات الدروس" },
+    sub: { en: "Where the information comes from. Open a file to read its pages, or follow the links to the lessons that use it.", fr: "D'où viennent les informations. Ouvrez un fichier pour lire ses pages, ou suivez les liens vers les leçons qui l'utilisent.", aeb: "منين جات المعلومات. حلّ ملفّ باش تقرا صفحاتو، ولّا تبّع الروابط للدروس اللي تستعملو." },
+    choose: { en: "Choose a subject.", fr: "Choisissez une matière.", aeb: "اختار مادّة." },
+    course: { en: "Course files", fr: "Supports de cours", aeb: "ملفّات الدروس" },
+    td: { en: "Exercise and lab sheets", fr: "TD, TP et corrections", aeb: "التمارين والأشغال التطبيقية" },
+    student: { en: "Student summaries and reports (not from the teacher)", fr: "Résumés et comptes rendus d'étudiants (pas de l'enseignant)", aeb: "ملخّصات وتقارير متاع طلبة (موش من عند الأستاذ)" },
+    official: { en: "Official documents", fr: "Documents officiels", aeb: "وثائق رسمية" },
+    exams: { en: "Exams and exercise sheets solved here", fr: "Examens et sujets résolus ici", aeb: "الامتحانات والتمارين المحلولة هنا" },
+    origex: { en: "Original exam files", fr: "Fichiers originaux des examens", aeb: "ملفّات الامتحانات الأصلية" },
+    web: { en: "Web pages used", fr: "Pages web utilisées", aeb: "صفحات الواب المستعملة" },
+    pages: { en: "pages", fr: "pages", aeb: "صفحات" },
+    used: { en: "Used in", fr: "Utilisé dans", aeb: "مستعمل في" },
+    unused: { en: "Read for context, not quoted in a lesson.", fr: "Lu pour le contexte, pas cité dans une leçon.", aeb: "تقرا للسياق، ما هوش مذكور في درس." },
+    open: { en: "Open the original file", fr: "Ouvrir le fichier original", aeb: "حلّ الملفّ الأصلي" }
+  };
+  function renderResources(host, A) {
+    var el = A.el, R = window.SHResources || {}, F = window.SHFiles || {}, sid = q("s"), s = C.get(sid);
+    var h1 = el("h1"); h1.innerHTML = I.title(RES.title); host.appendChild(h1);
+    if (!s) {
+      host.appendChild(el("p", { "class": "page-sub" }, I.tr(RES.choose)));
+      var ul = el("ul", { "class": "card res-list" });
+      C.subjects.forEach(function (x) { var li = el("li"), a = el("a", { href: A.href("resources.html?s=" + x.id) }); a.innerHTML = I.title(x.title); li.appendChild(a); ul.appendChild(li); });
+      host.appendChild(ul); return;
+    }
+    var h = el("p", { "class": "page-sub" }); h.innerHTML = "<b>" + I.title(s.title) + "</b>"; host.appendChild(h);
+    host.appendChild(el("p", { "class": "page-sub" }, I.tr(RES.sub)));
+    var r = R[sid]; if (!r) return;
+    function usedIn(keys) {
+      var p = el("p", { "class": "res-used" });
+      if (!keys.length) { p.textContent = I.tr(RES.unused); return p; }
+      p.appendChild(document.createTextNode(I.tr(RES.used) + ": "));
+      keys.forEach(function (k, i) {
+        var pg = C.page(k); if (!pg) return; if (i) p.appendChild(document.createTextNode(" | "));
+        var a = el("a", { href: A.href(pg.file) }); a.innerHTML = I.esc(pg.module.toUpperCase()) + " " + I.sanitizeHtml(I.tr(pg.title)); p.appendChild(a);
+      });
+      return p;
+    }
+    ["course", "td", "official", "student"].forEach(function (kind) {
+      var fs = r.files.filter(function (f) { return f.kind === kind; }), more = (r.more || []).filter(function (m) { return m.kind === kind; });
+      if (!fs.length && !more.length) return;
+      var h2 = el("h2"); h2.innerHTML = I.title(RES[kind]); host.appendChild(h2);
+      fs.forEach(function (f) {
+        var d = el("details", { "class": "card res-file" }), sm = el("summary"), n = el("bdi", { dir: "ltr" }); n.textContent = f.name; sm.appendChild(n);
+        var c = el("small"); c.textContent = " " + f.pages + " " + I.tr(RES.pages); sm.appendChild(c); d.appendChild(sm);
+        var orig = F[sid + "/" + f.code]; if (orig) { var o = el("a", { "class": "btn ghost", href: A.root + orig, target: "_blank", rel: "noopener" }); o.textContent = I.tr(RES.open); d.appendChild(o); }
+        d.appendChild(usedIn(f.used));
+        d.addEventListener("toggle", function () {
+          if (!d.open || d.getAttribute("data-filled")) return; d.setAttribute("data-filled", "1");
+          var g = el("div", { "class": "res-pages" }), dir = A.root + (f.dir || "assets/img/cours/" + sid + "/" + f.code) + "/";
+          f.imgs.forEach(function (im) { g.appendChild(el("img", { src: dir + im + ".webp", loading: "lazy", alt: f.name + " " + im })); }); d.appendChild(g);
+        });
+        host.appendChild(d);
+      });
+      more.forEach(function (m) { var p = el("p", { "class": "card" }), a = el("a", { href: m.url, target: "_blank", rel: "noopener" }); a.textContent = m.name; p.appendChild(a); host.appendChild(p); });
+    });
+    var ex = ((F._exams || {})[sid] || []).concat(F._common || []);
+    if (ex.length) {
+      var hx = el("h2"); hx.innerHTML = I.title(RES.origex); host.appendChild(hx);
+      var ux = el("ul", { "class": "card res-list" });
+      ex.forEach(function (e) { var li = el("li"), a = el("a", { href: A.root + e[1], target: "_blank", rel: "noopener", dir: "ltr" }); a.textContent = e[0]; li.appendChild(a); ux.appendChild(li); });
+      host.appendChild(ux);
+    }
+    [["exams", r.exams], ["web", r.web]].forEach(function (x) {
+      if (!x[1].length) return;
+      var h2 = el("h2"); h2.innerHTML = I.title(RES[x[0]]); host.appendChild(h2);
+      x[1].forEach(function (e) {
+        var c = el("div", { "class": "card res-file" }), n = el(x[0] === "web" ? "a" : "b", x[0] === "web" ? { href: e.name, target: "_blank", rel: "noopener", dir: "ltr" } : { dir: "ltr" }); n.textContent = e.name; c.appendChild(n);
+        c.appendChild(usedIn(e.used)); host.appendChild(c);
+      });
+    });
+  }
+
   function run() {
     var A = window.SHAcademy; var host = document.getElementById("hub"); if (!host) return;
     var kind = A.hub;
     host.innerHTML = "";
-    ({ index: renderIndex, map: renderMap, glossary: renderGlossary, cheat: renderCheat, credits: renderCredits }[kind] || renderIndex)(host, A);
+    ({ index: renderIndex, map: renderMap, glossary: renderGlossary, cheat: renderCheat, credits: renderCredits, resources: renderResources }[kind] || renderIndex)(host, A);
     A.bindGloss(host); A.observeReveal(host);
   }
   window.addEventListener("academyready", run);

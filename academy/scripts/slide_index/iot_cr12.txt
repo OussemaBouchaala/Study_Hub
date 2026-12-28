@@ -1,55 +1,20 @@
 # Compte_rendu_TP1_TP2_IoT.pdf  (30 pages)  -> assets/img/cours/iot/cr12/pNNN_k.webp
-p001_1.webp | INSAT · Université de Carthage · RT5 Technologies et Protocoles pour l'IoT · Enseignant : Ouni Sofiane COMPTE RENDU DE TRAVAUX PRATIQUES MQTT, Raspberry Pi edge et réduction de données vers le cloud GROUPE El Dabbabi Mouine Lakhder Mohamed Helmi Saddoud Mohamed Amine Bouchaala Oussema TP TRAITÉS TP1
-p002_1.webp | ÉLÉMENT RÔLE ADRESSE LOGICIELS Raspberry Pi (VMware) Nœud edge : broker, filtrage, dashboard local 192.168.174.1 33 Raspberry Pi Desktop (Debian 11 i386), Mosquitto 2.0.11, paho 1.5.1, Node.js 20, Node-RED 4 EC2 (eu-north-1) IoT Cloud : broker + dashboard web 13.60.75.46 Ubuntu 26.04, Mosquitto 2.0.
-p003_1.webp | 
-p004_1.webp | 
 p005_1.webp | 
 p006_1.webp | 
 p006_2.webp | 
 p006_3.webp | 
 p006_4.webp | 
 p006_5.webp | 
-p007_1.webp | 
-p007_2.webp | 
-p007_3.webp | 
 p008_1.webp | 
 p008_2.webp | Fig. 13 — mosquitto_pub -h 192.168.174.133 -t test -m
 p008_3.webp | 
-p009_1.webp | 
-p009_2.webp | 
-p009_3.webp | 
 p010_1.webp | 
-p011_1.webp | TP2 Edge computing et filtrage de données pour l'IIoT La maquette du TP2 est celle de la figure d'architecture : le PC génère les données d'un capteur et les publie vers le broker edge du Pi. Une application sur le Pi les réduit et publie le résultat vers le broker cloud (EC2). Wireshark sur le PC, 
 p012_1.webp | Fig. 20 — PC : publications espacées de 0,1 s.
 p012_2.webp | 
 p013_1.webp | Fig. 23 — Intervalles dt aléatoires (de 0 à plus de 250 ms)
 p013_2.webp | 
 p014_1.webp | 1.5 Comparaison. Pour le même nombre de messages et le même débit moyen, l'arrivée poissonnienne fait fluctuer fortement le débit instantané, ce qui est plus réaliste pour un parc de capteurs. Fig. 25 — Publication poissonnienne : débit de 4 à 18 messages par seconde (500 o/s à 2,4 ko/s). CAPTURE (3
-p015_1.webp | 
-p016_1.webp | 
-p016_2.webp | 
 p017_1.webp | 
 p017_2.webp | 
-p018_1.webp | 
-p018_2.webp | 
 p019_1.webp | 
 p019_2.webp | 
-p020_1.webp | 94,0 % octets économisés, échantillonnage 92,1 % octets économisés, moyenne glissante 0,14 °C RMSE de la moyenne glissante centrée ≈ 20 → 1 messages fusionnés par envoi cloud MÉTHODE À L'EDGE PUBLISH BRUT OCTETS BRUT PUBLISH CLOUD OCTETS CLOUD GAIN OCTETS RMSE (°C) GIGUE (°C) Échantillonnage, daté f
-p021_1.webp | TRAVAIL SUPPLÉMENTAIRE Chaîne complète : simulateur, edge, dashboards En plus des TP, la chaîne a été rendue permanente et observable de bout en bout, avec quatre capteurs (température et humidité DHT, pression, qualité d'air MQ135 en ppm de CO₂). Passerelle edge sur le Raspberry Pi edge/edge_gatewa
-p022_1.webp | BROKER ADRESSE RÔLE PC (Windows) 192.168.174.1:1883 Utilisé seulement pour les essais du TP1 (pub/sub Windows, Pi → PC « module principal »). TOPIC BROKER ÉMETTEUR → LECTEURS CONTENU sensors/<capteur>/raw Pi simulateur → passerelle, Node-RED {"seq": 204, "ts": 1792628205.884, "value": 18.446, "unit"
-p023_1.webp | 
-p023_2.webp | 
-p024_1.webp | 
-p024_2.webp | 
-p024_3.webp | 
-p024_4.webp | 
-p024_5.webp | 
-p025_1.webp | PC → Pi : il compte lui-même chaque message qu'il publie et la taille du paquet PUBLISH (en-tête fixe + topic + charge utile). Reçu par le Pi : il lit les compteurs que la passerelle publie chaque seconde sur edge/stats , sur le broker du Pi. Arrivé sur l'EC2 : il est abonné à cloud/# sur le broker 
-p026_1.webp | 
-p027_1.webp | 
-p028_1.webp | 
-p028_2.webp | 
-p028_3.webp | Fig. 46 — Vue 3D : trajectoire dans l'espace des capteurs, et
-p029_1.webp | 
-p029_2.webp | Fig. 48 — Journal brut des messages reçus par le broker EC2,
-p030_1.webp | compte : la moyenne glissante centrée suit la courbe du capteur nettement mieux qu'une simple moyenne par période, pour le même débit. Le simulateur, la passerelle permanente et les deux tableaux de bord rendent ce gain visible en temps réel, du capteur jusqu'au navigateur. Le simulateur permet en p

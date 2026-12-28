@@ -1,0 +1,141 @@
+{
+ "conduite": {
+  "virtual": {
+   "cours_intro": {
+    "name": "Conduite du changement_introd.pdf"
+   },
+   "cours_resist": {
+    "name": "Cours_Conduite_Changement_resistances.pdf"
+   },
+   "cours_models": {
+    "name": "LES MODELES DE CHANGEMENT.pdf"
+   },
+   "cours_projet": {
+    "name": "Projet_Conduite_du_changement.pdf",
+    "kind": "td"
+   },
+   "arch_dem": {
+    "name": "demarche du changement étudiant.pdf (2023-24)"
+   },
+   "arch_diag": {
+    "name": "chap 2 Le Diagnostic étudiant.pdf (2023-24)"
+   },
+   "arch_gerer": {
+    "name": "Gérer le changement_étudiants.pdf (2023-24)"
+   },
+   "corr_danone": {
+    "name": "ETUDE DE CAS DANONE correction.pdf (2023-24)",
+    "kind": "td"
+   },
+   "corr_derapage": {
+    "name": "Proposition de correction dérapage.pdf (2023-24)",
+    "kind": "td"
+   },
+   "corr_td5": {
+    "name": "Proposition correction TD 5.pdf (2023-24)",
+    "kind": "td"
+   }
+  },
+  "hide": [
+   "intro",
+   "models",
+   "projet",
+   "resist"
+  ]
+ },
+ "iot": {
+  "course": {
+   "cr12": {
+    "name": "Compte rendu TP1-TP2 IoT (extraits)",
+    "kind": "student"
+   },
+   "resume": {
+    "kind": "student"
+   }
+  },
+  "virtual": {
+   "mtp1": {
+    "name": "TP1 IoT 2026 (MQTT, Raspberry Pi)",
+    "kind": "td"
+   },
+   "mtp2": {
+    "name": "TP2 IoT 2026 (edge computing, filtrage)",
+    "kind": "td"
+   }
+  }
+ },
+ "eco": {
+  "course": {
+   "res34": {
+    "kind": "student"
+   }
+  }
+ },
+ "mobiles": {
+  "course": {
+   "cc": {
+    "kind": "td"
+   },
+   "proj": {
+    "kind": "td"
+   }
+  }
+ },
+ "arch": {},
+ "planif": {},
+ "entrepreneuriat": {},
+ "indexation": {},
+ "apprentissage": {},
+ "devops": {},
+ "ethical": {
+  "course": {
+   "ch1": {
+    "name": "Chapter 1 - Ethical Hacking.pptx"
+   },
+   "ch2": {
+    "name": "Chapter 2 - Social engineering and Hacking.pptx"
+   },
+   "ch3": {
+    "name": "Chapter 3 - Hacking, Ethical Hacking & Reconnaissance.pptx"
+   },
+   "ch4": {
+    "name": "Chapter 4 - Penetration testing.pptx"
+   },
+   "ch5": {
+    "name": "Chapter 5 -Vulnerabilities and Common Attack Vectors.pptx"
+   },
+   "ch6": {
+    "name": "Chapter 6 - Network Security and Network Attacks.pptx"
+   }
+  }
+ },
+ "normes": {
+  "course": {
+   "iso27002": {
+    "name": "ISO 27002.pdf (cours, Dr. Adlen Loukil)"
+   },
+   "csf": {
+    "name": "NIST.CSWP.29.fre.pdf (NIST CSF 2.0, français)",
+    "kind": "official"
+   }
+  },
+  "more": [
+   {
+    "name": "ISO/IEC 27001:2022",
+    "url": "https://www.iso.org/standard/27001",
+    "kind": "official"
+   },
+   {
+    "name": "NIST Cybersecurity Framework 2.0",
+    "url": "https://www.nist.gov/cyberframework",
+    "kind": "official"
+   },
+   {
+    "name": "EBIOS Risk Manager (ANSSI)",
+    "url": "https://cyber.gouv.fr/securisation/analyse-des-risques/methode-ebios-rm/",
+    "kind": "official"
+   }
+  ]
+ },
+ "cyberops": {}
+}

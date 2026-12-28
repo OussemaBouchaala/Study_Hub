@@ -110,7 +110,7 @@
         li.appendChild(a); ol.appendChild(li);
       });
       sb.appendChild(ol);
-      [["index.html", "nav_home"], ["glossary.html", "nav_glossary"], ["cheatsheet.html", "nav_cheatsheet"], ["credits.html", "nav_credits"]].forEach(function (x) {
+      [["index.html", "nav_home"], ["glossary.html", "nav_glossary"], ["cheatsheet.html", "nav_cheatsheet"], ["resources.html", "nav_resources"], ["credits.html", "nav_credits"]].forEach(function (x) {
         var a = el("a", { href: href(x[0]), "class": "btn ghost", style: "margin:.2rem" }); a.textContent = T(x[1]); sb.appendChild(a);
       });
       return sb;
@@ -120,7 +120,7 @@
     var small = el("small"); small.textContent = T("progress_pct", { n: pct(subject) }); head.appendChild(small);
     var bar = el("div", { "class": "mini-bar" }); var bi = el("i"); bi.style.inlineSize = pct(subject) + "%"; bar.appendChild(bi); head.appendChild(bar);
     var links = el("div", { style: "display:flex;flex-wrap:wrap;gap:.3rem;margin-block-start:.6rem" });
-    [["curriculum.html?s=" + subject.id, "nav_map"], ["glossary.html?s=" + subject.id, "nav_glossary"], ["cheatsheet.html?s=" + subject.id, "nav_cheatsheet"]].forEach(function (x) {
+    [["curriculum.html?s=" + subject.id, "nav_map"], ["glossary.html?s=" + subject.id, "nav_glossary"], ["cheatsheet.html?s=" + subject.id, "nav_cheatsheet"], ["resources.html?s=" + subject.id, "nav_resources"]].forEach(function (x) {
       var a = el("a", { href: href(x[0]), "class": "btn ghost" }); a.textContent = T(x[1]); links.appendChild(a);
     });
     head.appendChild(links);
@@ -276,7 +276,7 @@
   /* ---------- voice ----------
      1. recorded narration: assets/data/audio.js lists the files made by scripts/narrate.py (key = page.block, value = languages)
      2. "Read aloud": the voice installed on the device reads the lesson text (offline, no file needed) */
-  var voice = { audio: null, reading: false, btn: null };
+  var voice = { audio: null, reading: false, run: 0 };
   function recorded(part) {
     var k = PAGE_KEY + "." + part, l = (window.SHAudio || {})[k];
     return l && l.split(" ").indexOf(I.lang) >= 0 ? "assets/audio/" + subjectId + "/" + k + "_" + I.lang + ".mp3" : null;
@@ -292,9 +292,11 @@
     b.onclick = function () { var on = b.textContent !== b._idle; stopVoice(); if (!on) { b.textContent = T("stop_voice"); start(function () { b.textContent = b._idle; }); } };
     return b;
   }
-  function listenBar(src) {
+  /* src: recorded file; without it the device voice reads the texts */
+  function listenBar(src, texts) {
     var d = el("div", { "class": "toolbar" });
     d.appendChild(voiceBtn(T("listen"), function (end) {
+      if (!src) { speakList(texts, end); return; }
       var a = voice.audio = new Audio(ROOT + src);
       a.playbackRate = parseFloat(S.get("rate", 1)); a.onended = end; a.onerror = end;
       a.play().catch(end);
@@ -320,16 +322,19 @@
     });
     return out;
   }
-  function readAloud(end) {
-    var v = deviceVoice(), list = pageSentences(), i = 0;
+  function plain(html) { var d = el("div", null, html); return d.textContent.replace(/\s+/g, " ").trim(); }
+  function readAloud(end) { speakList(pageSentences(), end); }
+  function speakList(list, end) {
+    var v = deviceVoice(), i = 0;
     if (!v || !list.length) { end(); return; }
     voice.reading = true;
+    var run = ++voice.run;               /* a late "end" event of a stopped reading must not restart it */
     (function next() {
-      if (!voice.reading) return;
+      if (!voice.reading || run !== voice.run) return;
       if (i >= list.length) { voice.reading = false; end(); return; }
       var u = new SpeechSynthesisUtterance(list[i++]);
       u.voice = v; u.lang = v.lang; u.rate = parseFloat(S.get("rate", 1));
-      u.onend = next; u.onerror = function () { if (voice.reading) next(); };
+      u.onend = next; u.onerror = next;
       voice.utter = u; speechSynthesis.speak(u);
     })();
   }
@@ -430,13 +435,17 @@
         pn.appendChild(bb); w.appendChild(pn);
       });
       var rec = recorded("c" + bi);
-      if (rec) w.insertBefore(listenBar(rec), w.firstChild);
+      var lines = (b.panels || []).map(function (p) { return plain(I.tr((cast[p.who] || { name: p.who }).name)) + ". " + plain(I.tr(p.say)); });
+      function addListen() { if (!w.querySelector(".voice-btn") && (rec || deviceVoice())) w.insertBefore(listenBar(rec, lines), w.firstChild); }
+      addListen();
+      if (!rec && window.speechSynthesis) speechSynthesis.addEventListener("voiceschanged", addListen);
       return w;
     },
     scene: function (b, bi) {
       var key = "s" + bi;
       var st = state.scenes[key] || (state.scenes[key] = { i: 0, watched: false, playing: false });
-      var w = el("div", { "class": "scene" + (b.required ? " required" : "") + (st.watched ? " watched" : ""), role: "group", "aria-label": I.tr(b.title) });
+      var w = el("div", { "class": "scene" + (b.video ? " video" : "") + (b.required ? " required" : "") + (st.watched ? " watched" : ""), role: "group", "aria-label": I.tr(b.title) });
+      if (b.video) { var vt = el("div", { "class": "vtag" }); vt.textContent = T("video"); w.appendChild(vt); }
       if (b.title) { var h = el("h3", { style: "margin:0;padding:.7rem 1rem 0" }); h.innerHTML = I.title(b.title); w.appendChild(h); }
       var stage = el("div", { "class": "stage" }); w.appendChild(stage);
       var say = el("div", { "class": "say", "aria-live": "polite" }); w.appendChild(say);
@@ -447,6 +456,10 @@
       var dots = el("div", { "class": "dots", "aria-hidden": "true" });
       var cnt = el("span");
       bar.appendChild(prev); bar.appendChild(play); bar.appendChild(next); bar.appendChild(dots); bar.appendChild(cnt);
+      if (b.video && w.requestFullscreen) {
+        var fs = el("button", { "class": "btn", type: "button" }); fs.textContent = T("fullscreen");
+        fs.onclick = function () { if (document.fullscreenElement) document.exitFullscreen(); else w.requestFullscreen(); }; bar.appendChild(fs);
+      }
       w.appendChild(bar);
       var frames = b.frames || [];
       var audio = null, timer = null;
@@ -459,7 +472,7 @@
         play.textContent = st.playing ? T("pause") : T("play");
         if (st.i === frames.length - 1 && !st.watched) { st.watched = true; w.classList.add("watched"); checkComplete(); }
       }
-      function stopAudio() { if (audio) { audio.pause(); audio = null; } clearTimeout(timer); }
+      function stopAudio() { if (audio) { audio.pause(); audio = null; } if (voice.reading) stopVoice(); clearTimeout(timer); }
       function step() {
         stopAudio();
         if (!st.playing) return;
@@ -467,6 +480,7 @@
         var a = (f.audio && f.audio[I.lang]) || recorded(key + "f" + st.i);
         var go = function () { if (!st.playing) return; if (st.i < frames.length - 1) { st.i++; draw(); step(); } else { st.playing = false; draw(); } };
         if (a) { stopVoice(); audio = new Audio(ROOT + a); voice.audio = audio; audio.playbackRate = parseFloat(S.get("rate", 1)); audio.onended = go; audio.onerror = function () { timer = setTimeout(go, f.ms || 4200); }; audio.play().catch(function () { timer = setTimeout(go, f.ms || 4200); }); }
+        else if (deviceVoice()) { stopVoice(); speakList([plain(I.tr(f.say || ""))], go); }
         else timer = setTimeout(go, f.ms || 4200);
       }
       prev.onclick = function () { st.playing = false; stopAudio(); if (st.i > 0) st.i--; draw(); };
@@ -685,6 +699,7 @@
     meta.appendChild(badge(st));
     contentEl.appendChild(meta);
     addReadButton(meta);
+    if (data.video) contentEl.appendChild(renderBlock({ t: "scene", video: true, title: data.video.title, frames: data.video.frames }, "v"));
     (data.blocks || []).forEach(function (b, i) { contentEl.appendChild(renderBlock(b, i)); });
 
     var cz = el("div", { "class": "complete-zone" + (isDone(page.key) ? " done" : "") });

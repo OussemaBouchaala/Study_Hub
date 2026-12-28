@@ -334,3 +334,22 @@ dfn[data-g] { font-style: normal; border-block-end: 2px dotted var(--accent); cu
 
 /* exam statements: keep the line breaks typed in the data */
 .exo .stmt { white-space: pre-line; }
+
+/* narrated video explanations (page field "video") */
+.scene.video { border: 2px solid var(--accent); margin-block-end: 1.6rem; background: var(--surface); }
+.scene .vtag { font-family: var(--font-ui); font-size: .78rem; font-weight: 700; color: var(--accent); padding: .8rem 1rem 0; }
+.scene.video:fullscreen { display: flex; flex-direction: column; justify-content: center; padding: 1.5rem; overflow: auto; }
+.scene.video:fullscreen .stage svg { max-block-size: 66vh; inline-size: 100%; }
+.scene.video:fullscreen .say { font-size: 1.35rem; text-align: center; }
+.scene.video .frame { animation: vfade .5s ease; }
+@keyframes vfade { from { opacity: 0; } to { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .scene.video .frame { animation: none; } }
+
+/* sources page */
+.res-file { padding: .7rem .9rem; margin-block: .6rem; overflow-wrap: anywhere; }
+.res-file summary { cursor: pointer; font-weight: 700; }
+.res-file summary small { font-weight: 400; opacity: .75; }
+.res-file .btn { margin-block-start: .5rem; display: inline-block; }
+.res-used { font-size: .86rem; margin-block: .5rem 0; }
+.res-pages { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); gap: .7rem; margin-block-start: .8rem; }
+.res-pages img { inline-size: 100%; block-size: auto; background: #fff; border-radius: 6px; }
