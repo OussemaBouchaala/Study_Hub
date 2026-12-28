@@ -1,0 +1,103 @@
+# 2- Chapitre 2 - Principes_conception_orientee_objet_.pdf  (59 pages)  -> assets/img/cours/arch/oo/pNNN_k.webp
+p001_1.webp | Chapitre 2 : Conception Logicielle OO d’Or : SOLID, Cohésion & Couplage Dr. Asma BEN HASSOUNA Assistant Professor
+p002_1.webp | Principes d'Or (SOLID, Cohésion & Couplage)
+p002_2.webp | 
+p003_1.webp | LES PRINCIPES SOLID Part 1: Class Level
+p004_1.webp | par 'pourrir' a à maintenir après structure des dép s observés sur le te ON #1 & DIAGN
+p005_1.webp | 
+p005_2.webp | 'Perfe • Il n'exi d'archit • L'objec pour m facile à (variables globale) pourrit-il ?
+p005_3.webp | Sur-ingénierie)
+p005_4.webp | 
+p006_1.webp | igidité fication entraîne un effet s. Produit' oblige à réécrire ules indépendants Question d'Auto-Évaluation : Comment pouvons-nous découpler nos modules pour isoler l'impact des futurs changements ?
+p007_1.webp | ragilité qui n'ont aucune relation directe avec la modification effectuée. sur le bouton de profil utilisateur désactive mystérieusement le tunnel de paiement. Question d'Auto-Évaluation : Pourquoi une modification locale provoque-t-elle des effets secondaires inattendus ailleurs ?
+p008_1.webp | mobilité ants ou des fonctionnalités dans d'autres projets. S ne peut pas être extrait pour un nouveau projet car il est soudé à la logique uelle. Question : Corriger l’immobilité d’un composant ? nt
+p009_1.webp | iscosité ont plus aisées à réaliser que de respecter le design ou l'architecture d'origine. transférer rapidement une information plutôt que de modifier proprement la signature d'une Question d'Auto-Évaluation : Comment corriger ? En résumé : la viscosité ne se corrige pas en interdisant le raccourc
+p010_1.webp | e anque cruel de formatage dupliquée à res différents Question d'Auto-Évaluation : Où chercher les duplications de logique majeures qui méritent d'être centralisées ? le principe DRY (Don't Repeat Yourself): une même logique, règle métier ou donnée est dupliquée épétition moindre
+p011_1.webp | pe aujourd'hui, combien e ?
+p011_2.webp |    
+p012_1.webp | n es ple i ne Le principe YAGNI ("You Aren't Gonna Need It") : construire pour le besoin réel d'aujourd'hui, pas pour un futur imaginé Cette couche d'abstraction apporte-t- elle une valeur immédiate? ou répond- elle à un besoin fantôme ? omplexité Inutile
+p013_1.webp | ution S s Objet:
+p013_2.webp | ment client a interfac 'fourre-
+p013_3.webp | 
+p014_1.webp | ? Bonne Conception
+p015_1.webp | Chaque modu doit être : →Ouvert aux être étendu comportemen initialement. →Fermé aux extensions introduites s code initial.
+p015_2.webp | le ? Bonne Conceptio
+p015_3.webp | 
+p016_1.webp | rinciple
+p017_1.webp | ? Bonne Conceptio
+p018_1.webp | ution Principle Ne pas obliger Pingouin à l'implémenter ne pas violer LSP)
+p019_1.webp | 
+p019_2.webp | 
+p019_3.webp | 
+p020_1.webp | egation Principle Quel est le problème de cet exemple? 1. Trop de fonctions et de Clients 2. Des classes dépendent de méthodes qu’ils n’ont pas besoin 3. Il n’y a pas de client A 4. Pas de problème
+p021_1.webp | 
+p021_2.webp | ? e Conception
+p021_3.webp | 
+p021_4.webp | 
+p022_1.webp | 
+p023_1.webp | nversion Principle Quel est le problème de cet exemple? 1. Trop de fonctions 2. Les fonctions bas niveau dépendent fortement des fonction haut niveau 3. Les fonctions haut niveau dépendent fortement des fonction bas niveau 4. Pas de problème
+p024_1.webp | nception t niveau, indépe
+p024_2.webp | n Principle
+p024_3.webp | • Idée: util des mod
+p025_1.webp | ent les évolutions sans impacter le code client existant d Principle (OCP) Liskov Substitution Principle (LSP)
+p026_1.webp | acter le code clien espectant OCP/LSP (G morphisme via interfaces hapeInterface.draw()`). rmes ajoutées sans mod seule ligne du client. especté par toutes les so (LSP).
+p026_2.webp | lutions sa D n les No à Cont des
+p027_1.webp | ides vers l
+p027_2.webp | 
+p027_3.webp | 
+p027_4.webp | épendances rigi
+p027_5.webp | 
+p027_6.webp | 
+p028_1.webp | 026-09-16T10:47:23.904
+p029_1.webp | 
+p030_1.webp | ackages s du cycle de vie du logiciel
+p030_2.webp | 
+p030_3.webp | 
+p030_4.webp | 
+p030_5.webp | 
+p031_1.webp | ages équilibre la réutilisabilité et la fréquence de maintenance
+p032_1.webp | 
+p033_1.webp | CRP Reu e packa
+p033_2.webp | • Équivalent d Taille des Packag
+p033_3.webp | 
+p034_1.webp | ease reuse Equivalency Principle l : a réutilisation est la ease. ble doit être géré t avec un suivi par ng (Semantic Version). xigent un suivi des ntien des anciennes
+p035_1.webp | rmatage me de r sur la Réflexio • Que se passe-t-il pour l’Équ • Comment le principe REP r ? En versionnant le package, sur la v1.x pendant que l’Équ ? Leur système risque de ca nécessiter des tests imprévus mise à jour qu’ils n’ont pas
+p035_2.webp | <
+p036_1.webp | Princip
+p036_2.webp | 
+p037_1.webp | ifier : parties s Réflexio • Quel est le coût de déploie • Comment réorganiser selo ? Vous devez ouvrir, modifier redéployer trois packages Regrouper ces classes dans
+p037_2.webp | ? seule raison de changer en ca légale
+p038_1.webp | e Princ e, re de
+p038_2.webp | 
+p039_1.webp | : e données ue pur. lication rtez ce iques. Réflexio • Pourquoi est-ce dangereux • Quelle charge inutile subis ? Votre calculatrice hérite de massives vers des drivers SQ que faire Temps de compilation allo
+p039_2.webp | ? chaque fois que la logique données évolu
+p040_1.webp | atrice de Synthèse des 3 Principes
+p041_1.webp | nsion iné
+p042_1.webp | mme de L’Architecte: La tension inévitable
+p043_1.webp | Cohésion selon la Maturité LORATION #2 ial (MVP), vaut-il (Common Closure) ou micro-packages dès RECOMMANDATION D'INGÉNIERIE 1. Phase de Démarrage : Favoriser CCP ! En début de projet, le domaine métier change constamment. Regrouper les classes dans de grands packages facilite les développements et 
+p044_1.webp | commandée : L'Évolution Temporelle
+p045_1.webp | 
+p046_1.webp | 
+p046_2.webp | 
+p046_3.webp | 
+p047_1.webp | Le Check-list de l’Architecte
+p048_1.webp | ckages impose des dépendances acycliques guidées par la
+p049_1.webp | Les 3 Principes de Couplage 1. ADP (Acyclic Dependencies) Le graphe de dépendances entre packages doit être un DAG (sans cycle). Rompre les cycles via interfaces ou packages intermédiaires. 2. SDP (Stable Dependencies) Dépendre uniquement de packages PLUS STABLES que soi (vers I plus faible). Les mo
+p050_1.webp | es de Couplag
+p050_2.webp | 
+p050_3.webp | 
+p050_4.webp | incipe
+p050_5.webp | 
+p050_6.webp | 
+p051_1.webp | pendencies Principle & Gestion des Cycles Règle ADP : Pas de Cycles ! • Syndrome du lendemain matin : Lorsqu'un cycle existe entre packages (ABA), une modification par un développeur casse les builds de tout le monde sans préavis. • Solution 1 : Inversion de Dépendance (DIP) : Créer une interface 
+p052_1.webp | endencies Principle & Notion de Volatilité Règle SDP : Dépendre dans le Sens de la Stabilité ! Règle : un package ne dépend que de ce qui est plus stable que lui. Stabilité : un module est stable s'il est difficile à modifier. Plus il a de dépendants (responsabilité) et moins il dépend des autres (i
+p053_1.webp | ractions Principle Règle SAP : Alignement entre Stabilité et Abstraction ! Règle : plus un package est stableplus il doit être abstrait. Un package instable doit être concret. Pourquoi : un package stable est difficile à modifier. S'il était concret, il serait rigide. Abstrait, il reste extensible.
+p054_1.webp | D, COHESION et COUP ation Cœur IP e métier via Phase Éc Modularisation • Découpe
+p054_2.webp | e des tests matisés sans • Isoler spécifiqu les client • Intégrer dans les es rigides, mais des boussoles pragmatiques exité croissante. es rigides, mais des boussoles pragmatiques exité croissante.
+p054_3.webp | 
+p055_1.webp | tecture : Mesurer l'Instabilité et l'Abstraction Afférent (Ca) : Ca = Nombre de classes extérieures qui dépendent de ce package. ge Efférent (Ce) : Ce = Nombre de classes extérieures dont dépend ce package. 3. Facteur d'Instabilité (I) : I = Ce / (Ca + Ce) ∈[0, 1] é). 4. Facteur d'Abstraction (A) : 
+p056_1.webp | tecture : Mesurer l'Instabilité et l'Abstraction
+p057_1.webp | ce Principale et la Ana • Zone de Rigidi très stable et trè sans casser le sy • Zone d'Inutilité très instable et t contient que des • Séquence Prin entre abstractio • Distance D = | l'axe idéal (valeu en CI/CD !
+p057_2.webp | 
+p058_1.webp | e : QCM d'Examen d'Architecture TEST DE CONNAISSANCES / EVALUATION SYNTHÉTIQUE Ca = 15 et Ce = 0. Quelle est son instabilité I ? la (modification de) 'Zone de Rigidité' (I = 0, A = 0) ? age correspond au SRP appliqué aux composants ? ) = 0. Le package est totalement STABLE (fortement responsable). e
+p059_1.webp | DU COURS & DISCUSSION rche pas la perfection immédiate, ma apable de changer sans s'effondrer. »

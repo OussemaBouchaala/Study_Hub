@@ -1,0 +1,8 @@
+# Microservices-2.pdf  (7 pages)  -> assets/img/cours/arch/ms2/pNNN_k.webp
+p001_1.webp | 
+p002_1.webp | 
+p003_1.webp | 
+p004_1.webp | 
+p005_1.webp | 
+p006_1.webp | 
+p007_1.webp | 

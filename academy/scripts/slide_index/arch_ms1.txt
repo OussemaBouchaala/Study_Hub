@@ -1,0 +1,15 @@
+# Microservices-1.pdf  (13 pages)  -> assets/img/cours/arch/ms1/pNNN_k.webp
+p001_1.webp | 
+p002_1.webp | 
+p003_1.webp | 
+p004_1.webp | 
+p005_1.webp | 
+p006_1.webp | 
+p007_1.webp | 
+p007_2.webp | 
+p008_1.webp | 
+p009_1.webp | 
+p010_1.webp | 
+p011_1.webp | 
+p012_1.webp | 
+p013_1.webp | 

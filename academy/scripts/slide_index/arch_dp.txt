@@ -1,0 +1,83 @@
+# Chapitre 1 - Design Patterns.pdf  (46 pages)  -> assets/img/cours/arch/dp/pNNN_k.webp
+p001_1.webp | ces eption 1
+p002_1.webp | Plan 1 Introduction aux patrons de conce Patrons de création Patrons structurels P t d t t 2 3 4
+p002_2.webp | 
+p003_1.webp (duplicate, skipped) | Plan 1 Introduction aux patrons de conce Patrons de création Patrons structurels P t d t t 2 3 4
+p003_2.webp | 
+p004_1.webp | gn Pattern) est u evient souvent lo
+p005_1.webp | n finie qui peut de, plutôt: pour résoudre lisé dans de e que les pour résoudre de zéro.
+p006_1.webp | 
+p006_2.webp | 
+p006_3.webp | 
+p006_4.webp | 
+p006_5.webp | 
+p007_1.webp | entiels s de conception 6 on peut être décrit à travers 4 éléments complémentaires: oblème ? → Quelle solution ? → Quels effets ? ation. mun. ation. . es. • Solution • Éléments d'architecture. • Interactions/Relations. • Abstraction conceptuelle. • Conséquences • Avantages obtenus. • Limites techniq
+p008_1.webp | 
+p008_2.webp | ont des solutions éprou onnel)
+p009_1.webp | 
+p009_2.webp | 
+p009_3.webp | 
+p010_1.webp | 
+p011_1.webp (duplicate, skipped) | Plan 1 Introduction aux patrons de conce Patrons de création Patrons structurels P t d t t 2 3 4
+p011_2.webp | 
+p012_1.webp | 10 rmettent de: ssus d'instanciation. me indépendant de la manière dont ses objets sont créés, composés et de classes utilisent l'héritage pour faire varier la classe qui est instanciée. d'objets délèguent l'instanciation à un autre objet.
+p013_1.webp | 
+p013_2.webp | 
+p013_3.webp | 
+p014_1.webp | 11 e instance d'une classe est cès global à l'objet
+p015_1.webp | e est créée la méthode appartient instance particulière (u Un objet Verrouille la méthode p puisse l'exécuter à la f passer l’une a la suite
+p015_2.webp | 
+p016_1.webp | 12 isation urer qu'une seule instance d'une classe est créée doit être disponible à travers tout le code ements multi-thread, lorsque plusieurs threads doivent accéder aux es par le biais d'un même objet singleton. ces en mode partagé(ex: compteur partagé) e conception mis en œuvre en tant que Singl
+p017_1.webp | 12 isation e conception mis en œuvre en tant que Singletons : bstract Factories, Builder, Prototype ( lorsque l'application a besoin d'une ue et partagée de ces composants.) dique comment créer les objets/Singleton → garantit qu'il existe une seule Factory.
+p018_1.webp | 13 s exposer la logique d'instanciation au client et nouvellement créé par le biais d'une interface
+p019_1.webp | éation d'obje r ajouter de
+p019_2.webp | ry
+p020_1.webp | n
+p020_2.webp | 
+p021_1.webp | 14 ation é de combinaison des Patrons de création: → indique comment créer les objets on → garantit qu'il existe une seule instance de la
+p022_1.webp | Plan 1 Introduction aux patrons de conce Patrons de création Patrons structurels P t d t t 2 3 4
+p022_2.webp | 
+p023_1.webp | t.ucar.tn; 2026-09-02T09:04:27.251
+p024_1.webp | la façon dont le
+p024_2.webp | 
+p024_3.webp | 
+p024_4.webp | 
+p025_1.webp | 17 'une classe en une autre interface que les clients de travailler ensemble, ce qui n'est normalement pas le faces incompatibles
+p026_1.webp | 18
+p027_1.webp | 19 permet au client de manipuler AudioPlayer à travers une interface commune MediaAdapter permet au client de manipuler MP4/VMC à travers une interface commune AdvancerMediaPlayer
+p028_1.webp | 
+p028_2.webp | 
+p029_1.webp | 
+p030_1.webp | 22
+p031_1.webp | 
+p031_2.webp | 
+p032_1.webp | 23 en arborescence pour représenter des hiérarchies es. e traiter des objets individuels et des compositions uniforme.
+p033_1.webp | 24
+p034_1.webp | 
+p034_2.webp | 
+p035_1.webp (duplicate, skipped) | Plan 1 Introduction aux patrons de conce Patrons de création Patrons structurels P t d t t 2 3 4
+p035_2.webp | 
+p036_1.webp | attribution des ment de l’exécu
+p036_2.webp | 
+p036_3.webp | concernent le (choisir le typ
+p036_4.webp | 
+p036_5.webp | es patrons comport sponsabilités entre
+p036_6.webp | 
+p037_1.webp | Comman de
+p037_2.webp | 
+p037_3.webp | 
+p037_4.webp | 
+p038_1.webp | 
+p038_2.webp | 
+p039_1.webp | aux 30
+p040_1.webp | aux Type of Order
+p041_1.webp | 31 aux nce de un à plusieurs objets de sorte que lorsqu'un outes ses dépendances sont notifiées et mises à jour
+p042_1.webp | 31 aux nce de un à plusieurs objets de sorte que lorsqu'un outes ses dépendances sont notifiées et mises à jour
+p043_1.webp | 
+p043_2.webp | 
+p043_3.webp | 
+p044_1.webp | 
+p044_2.webp | 
+p045_1.webp | 
+p045_2.webp | 
+p046_1.webp | aux
