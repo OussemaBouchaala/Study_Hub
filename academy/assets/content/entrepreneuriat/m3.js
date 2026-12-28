@@ -34,7 +34,7 @@
 
   /* ---------- p01 story ---------- */
   pg("p01", ["Generate wild ideas first, filter rigorously second", "Générer des idées folles d'abord, filtrer avec rigueur ensuite", "ولّد أفكار جريئة الأوّل وبعد صفّيهم بدقّة"], [
-    { t: "hero", src: "assets/img/gen/entrepreneuriat/m3_hero.webp", title: X(["Stage 3: Ideate and Feasibility", "Étape 3 : Idéation et Faisabilité", "المرحلة 3: توليد الأفكار ودراسة الجدوى"]), text: X(["How to diverge widely with 6-3-5 and SCAMPER, innovate beyond the product, and test feasibility.", "Diverger largement avec 6-3-5 et SCAMPER, innover au-delà du produit et vérifier la faisabilité.", "كيفاش توسّع الأفكار بـ " + Bd("6-3-5") + " و " + Bd("SCAMPER") + "، تبتكر في نموذج العمل، وتثبّت في الجدوى."]) },
+    { t: "hero", src: "assets/img/schem/entrepreneuriat/m3_hero.svg", title: X(["Stage 3: Ideate and Feasibility", "Étape 3 : Idéation et Faisabilité", "المرحلة 3: توليد الأفكار ودراسة الجدوى"]), text: X(["How to diverge widely with 6-3-5 and SCAMPER, innovate beyond the product, and test feasibility.", "Diverger largement avec 6-3-5 et SCAMPER, innover au-delà du produit et vérifier la faisabilité.", "كيفاش توسّع الأفكار بـ " + Bd("6-3-5") + " و " + Bd("SCAMPER") + "، تبتكر في نموذج العمل، وتثبّت في الجدوى."]) },
     { t: "comic", panels: [
       { who: "youssef", say: X(["Dr. Karim, during our brainstorm one loud teammate shot down every idea in 10 seconds, so we ended up with only one boring idea.", "Dr. Karim, pendant notre brainstorming un coéquipier a critiqué chaque idée en 10 secondes, et on s'est retrouvés avec une seule idée banale.", "دكتور كريم، في جلسة العصف الذهني واحد في الفريق طيّح كل فكرة في 10 ثواني، فبقينا بفكرة وحدة عادية برك."]) },
       { who: "karim", say: X(["You mixed Divergence and Convergence at the same time! Slide 22 says Stage 3 starts with 'all ideas worthy, yes-and thinking' — zero judgement while creating choices.", "Vous avez mélangé Divergence et Convergence ! La slide 22 rappelle qu'on commence sans jugement (« Oui, et... ») pour créer un maximum de choix.", "خلّطتو بين التشعّب والتقارب! السلايد 22 تقول المرحلة الثالثة تبدا بلا أحكام باش نولّدو أكبر عدد من الأفكار."]) },
@@ -140,7 +140,19 @@
     + '</g></svg>';
 
   pg("p04", ["Desirability, Feasibility, Viability and Sustainable Scalability", "Désirabilité, Faisabilité, Viabilité et Scalabilité durable", "الرغبة، الإمكانية التقنية، الجدوى الاقتصادية وقابلية التوسّع"], [
-    { t: "figure", src: "assets/img/gen/entrepreneuriat/m3_feasibility.webp", caption: X(["True Experience Innovation only lives where People, Technology and Business overlap.", "L'innovation d'expérience n'existe qu'au croisement de l'Humain, la Technologie et le Business.", "الابتكار الناجح يعيش كان في تقاطع الإنسان والتكنولوجيا والبيزنس."]) },
+    {
+ "t": "svg",
+ "svg": {
+  "en": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 800 330\" role=\"img\" aria-label=\"What happens when one pillar is missing\" font-family=\"Segoe UI, Arial, sans-serif\" direction=\"ltr\"><rect width=\"800\" height=\"330\" rx=\"14\" fill=\"#F7F9FC\"/><g transform=\"rotate(0 107 74)\"><rect x=\"25\" y=\"62\" width=\"165\" height=\"20\" rx=\"4\" fill=\"#1B2430\"/></g><rect x=\"35\" y=\"84\" width=\"40\" height=\"136\" rx=\"4\" fill=\"#0072B2\"/><rect x=\"87\" y=\"84\" width=\"40\" height=\"136\" rx=\"4\" fill=\"#009E73\"/><rect x=\"139\" y=\"84\" width=\"40\" height=\"136\" rx=\"4\" fill=\"#E69F00\"/><text x=\"107\" y=\"250\" font-size=\"18\" text-anchor=\"middle\" fill=\"#009E73\" font-weight=\"700\">Solid</text><g transform=\"rotate(-9 302 74)\"><rect x=\"220\" y=\"62\" width=\"165\" height=\"20\" rx=\"4\" fill=\"#1B2430\"/></g><rect x=\"230\" y=\"90\" width=\"40\" height=\"130\" rx=\"4\" fill=\"#F7F9FC\" stroke=\"#D55E00\" stroke-width=\"2.5\" stroke-dasharray=\"6 6\"/><rect x=\"282\" y=\"88\" width=\"40\" height=\"132\" rx=\"4\" fill=\"#009E73\"/><rect x=\"334\" y=\"84\" width=\"40\" height=\"136\" rx=\"4\" fill=\"#E69F00\"/><text x=\"302\" y=\"250\" font-size=\"18\" text-anchor=\"middle\" fill=\"#D55E00\" font-weight=\"700\">Useless gadget</text><g transform=\"rotate(0 497 74)\"><rect x=\"415\" y=\"72\" width=\"165\" height=\"20\" rx=\"4\" fill=\"#1B2430\"/></g><rect x=\"425\" y=\"92\" width=\"40\" height=\"128\" rx=\"4\" fill=\"#0072B2\"/><rect x=\"477\" y=\"96\" width=\"40\" height=\"124\" rx=\"4\" fill=\"#F7F9FC\" stroke=\"#D55E00\" stroke-width=\"2.5\" stroke-dasharray=\"6 6\"/><rect x=\"529\" y=\"92\" width=\"40\" height=\"128\" rx=\"4\" fill=\"#E69F00\"/><path d=\"M480,72 l10,10 l-8,8 l12,4\" fill=\"none\" stroke=\"#D55E00\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><text x=\"497\" y=\"250\" font-size=\"18\" text-anchor=\"middle\" fill=\"#D55E00\" font-weight=\"700\">Dream</text><g transform=\"rotate(9 692 74)\"><rect x=\"610\" y=\"62\" width=\"165\" height=\"20\" rx=\"4\" fill=\"#1B2430\"/></g><rect x=\"620\" y=\"84\" width=\"40\" height=\"136\" rx=\"4\" fill=\"#0072B2\"/><rect x=\"672\" y=\"88\" width=\"40\" height=\"132\" rx=\"4\" fill=\"#009E73\"/><rect x=\"724\" y=\"90\" width=\"40\" height=\"130\" rx=\"4\" fill=\"#F7F9FC\" stroke=\"#D55E00\" stroke-width=\"2.5\" stroke-dasharray=\"6 6\"/><text x=\"692\" y=\"250\" font-size=\"18\" text-anchor=\"middle\" fill=\"#D55E00\" font-weight=\"700\">Bankruptcy</text><rect x=\"60\" y=\"286\" width=\"22\" height=\"22\" rx=\"4\" fill=\"#0072B2\"/><text x=\"92\" y=\"303\" font-size=\"18\" text-anchor=\"start\" fill=\"#1B2430\">Desirable (people)</text><rect x=\"310\" y=\"286\" width=\"22\" height=\"22\" rx=\"4\" fill=\"#009E73\"/><text x=\"342\" y=\"303\" font-size=\"18\" text-anchor=\"start\" fill=\"#1B2430\">Feasible (technology)</text><rect x=\"570\" y=\"286\" width=\"22\" height=\"22\" rx=\"4\" fill=\"#E69F00\"/><text x=\"602\" y=\"303\" font-size=\"18\" text-anchor=\"start\" fill=\"#1B2430\">Viable (business)</text></svg>",
+  "fr": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 800 330\" role=\"img\" aria-label=\"Ce qui arrive quand un pilier manque\" font-family=\"Segoe UI, Arial, sans-serif\" direction=\"ltr\"><rect width=\"800\" height=\"330\" rx=\"14\" fill=\"#F7F9FC\"/><g transform=\"rotate(0 107 74)\"><rect x=\"25\" y=\"62\" width=\"165\" height=\"20\" rx=\"4\" fill=\"#1B2430\"/></g><rect x=\"35\" y=\"84\" width=\"40\" height=\"136\" rx=\"4\" fill=\"#0072B2\"/><rect x=\"87\" y=\"84\" width=\"40\" height=\"136\" rx=\"4\" fill=\"#009E73\"/><rect x=\"139\" y=\"84\" width=\"40\" height=\"136\" rx=\"4\" fill=\"#E69F00\"/><text x=\"107\" y=\"250\" font-size=\"18\" text-anchor=\"middle\" fill=\"#009E73\" font-weight=\"700\">Solide</text><g transform=\"rotate(-9 302 74)\"><rect x=\"220\" y=\"62\" width=\"165\" height=\"20\" rx=\"4\" fill=\"#1B2430\"/></g><rect x=\"230\" y=\"90\" width=\"40\" height=\"130\" rx=\"4\" fill=\"#F7F9FC\" stroke=\"#D55E00\" stroke-width=\"2.5\" stroke-dasharray=\"6 6\"/><rect x=\"282\" y=\"88\" width=\"40\" height=\"132\" rx=\"4\" fill=\"#009E73\"/><rect x=\"334\" y=\"84\" width=\"40\" height=\"136\" rx=\"4\" fill=\"#E69F00\"/><text x=\"302\" y=\"250\" font-size=\"18\" text-anchor=\"middle\" fill=\"#D55E00\" font-weight=\"700\">Gadget inutile</text><g transform=\"rotate(0 497 74)\"><rect x=\"415\" y=\"72\" width=\"165\" height=\"20\" rx=\"4\" fill=\"#1B2430\"/></g><rect x=\"425\" y=\"92\" width=\"40\" height=\"128\" rx=\"4\" fill=\"#0072B2\"/><rect x=\"477\" y=\"96\" width=\"40\" height=\"124\" rx=\"4\" fill=\"#F7F9FC\" stroke=\"#D55E00\" stroke-width=\"2.5\" stroke-dasharray=\"6 6\"/><rect x=\"529\" y=\"92\" width=\"40\" height=\"128\" rx=\"4\" fill=\"#E69F00\"/><path d=\"M480,72 l10,10 l-8,8 l12,4\" fill=\"none\" stroke=\"#D55E00\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><text x=\"497\" y=\"250\" font-size=\"18\" text-anchor=\"middle\" fill=\"#D55E00\" font-weight=\"700\">Rêve</text><g transform=\"rotate(9 692 74)\"><rect x=\"610\" y=\"62\" width=\"165\" height=\"20\" rx=\"4\" fill=\"#1B2430\"/></g><rect x=\"620\" y=\"84\" width=\"40\" height=\"136\" rx=\"4\" fill=\"#0072B2\"/><rect x=\"672\" y=\"88\" width=\"40\" height=\"132\" rx=\"4\" fill=\"#009E73\"/><rect x=\"724\" y=\"90\" width=\"40\" height=\"130\" rx=\"4\" fill=\"#F7F9FC\" stroke=\"#D55E00\" stroke-width=\"2.5\" stroke-dasharray=\"6 6\"/><text x=\"692\" y=\"250\" font-size=\"18\" text-anchor=\"middle\" fill=\"#D55E00\" font-weight=\"700\">Faillite</text><rect x=\"60\" y=\"286\" width=\"22\" height=\"22\" rx=\"4\" fill=\"#0072B2\"/><text x=\"92\" y=\"303\" font-size=\"18\" text-anchor=\"start\" fill=\"#1B2430\">Désirable (humain)</text><rect x=\"310\" y=\"286\" width=\"22\" height=\"22\" rx=\"4\" fill=\"#009E73\"/><text x=\"342\" y=\"303\" font-size=\"18\" text-anchor=\"start\" fill=\"#1B2430\">Faisable (technologie)</text><rect x=\"570\" y=\"286\" width=\"22\" height=\"22\" rx=\"4\" fill=\"#E69F00\"/><text x=\"602\" y=\"303\" font-size=\"18\" text-anchor=\"start\" fill=\"#1B2430\">Viable (business)</text></svg>",
+  "aeb": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 800 330\" role=\"img\" aria-label=\"شنوّة يصير كي ينقص ركيزة\" font-family=\"Segoe UI, Arial, sans-serif\" direction=\"ltr\"><rect width=\"800\" height=\"330\" rx=\"14\" fill=\"#F7F9FC\"/><g transform=\"rotate(0 107 74)\"><rect x=\"25\" y=\"62\" width=\"165\" height=\"20\" rx=\"4\" fill=\"#1B2430\"/></g><rect x=\"35\" y=\"84\" width=\"40\" height=\"136\" rx=\"4\" fill=\"#0072B2\"/><rect x=\"87\" y=\"84\" width=\"40\" height=\"136\" rx=\"4\" fill=\"#009E73\"/><rect x=\"139\" y=\"84\" width=\"40\" height=\"136\" rx=\"4\" fill=\"#E69F00\"/><text x=\"107\" y=\"250\" font-size=\"18\" text-anchor=\"middle\" direction=\"rtl\" fill=\"#009E73\" font-weight=\"700\">صحيح</text><g transform=\"rotate(-9 302 74)\"><rect x=\"220\" y=\"62\" width=\"165\" height=\"20\" rx=\"4\" fill=\"#1B2430\"/></g><rect x=\"230\" y=\"90\" width=\"40\" height=\"130\" rx=\"4\" fill=\"#F7F9FC\" stroke=\"#D55E00\" stroke-width=\"2.5\" stroke-dasharray=\"6 6\"/><rect x=\"282\" y=\"88\" width=\"40\" height=\"132\" rx=\"4\" fill=\"#009E73\"/><rect x=\"334\" y=\"84\" width=\"40\" height=\"136\" rx=\"4\" fill=\"#E69F00\"/><text x=\"302\" y=\"250\" font-size=\"18\" text-anchor=\"middle\" direction=\"rtl\" fill=\"#D55E00\" font-weight=\"700\">حاجة بلا فايدة</text><g transform=\"rotate(0 497 74)\"><rect x=\"415\" y=\"72\" width=\"165\" height=\"20\" rx=\"4\" fill=\"#1B2430\"/></g><rect x=\"425\" y=\"92\" width=\"40\" height=\"128\" rx=\"4\" fill=\"#0072B2\"/><rect x=\"477\" y=\"96\" width=\"40\" height=\"124\" rx=\"4\" fill=\"#F7F9FC\" stroke=\"#D55E00\" stroke-width=\"2.5\" stroke-dasharray=\"6 6\"/><rect x=\"529\" y=\"92\" width=\"40\" height=\"128\" rx=\"4\" fill=\"#E69F00\"/><path d=\"M480,72 l10,10 l-8,8 l12,4\" fill=\"none\" stroke=\"#D55E00\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><text x=\"497\" y=\"250\" font-size=\"18\" text-anchor=\"middle\" direction=\"rtl\" fill=\"#D55E00\" font-weight=\"700\">حلمة</text><g transform=\"rotate(9 692 74)\"><rect x=\"610\" y=\"62\" width=\"165\" height=\"20\" rx=\"4\" fill=\"#1B2430\"/></g><rect x=\"620\" y=\"84\" width=\"40\" height=\"136\" rx=\"4\" fill=\"#0072B2\"/><rect x=\"672\" y=\"88\" width=\"40\" height=\"132\" rx=\"4\" fill=\"#009E73\"/><rect x=\"724\" y=\"90\" width=\"40\" height=\"130\" rx=\"4\" fill=\"#F7F9FC\" stroke=\"#D55E00\" stroke-width=\"2.5\" stroke-dasharray=\"6 6\"/><text x=\"692\" y=\"250\" font-size=\"18\" text-anchor=\"middle\" direction=\"rtl\" fill=\"#D55E00\" font-weight=\"700\">إفلاس</text><rect x=\"60\" y=\"286\" width=\"22\" height=\"22\" rx=\"4\" fill=\"#0072B2\"/><text x=\"92\" y=\"303\" font-size=\"18\" text-anchor=\"end\" direction=\"rtl\" fill=\"#1B2430\">مرغوب (الناس)</text><rect x=\"310\" y=\"286\" width=\"22\" height=\"22\" rx=\"4\" fill=\"#009E73\"/><text x=\"342\" y=\"303\" font-size=\"18\" text-anchor=\"end\" direction=\"rtl\" fill=\"#1B2430\">ممكن (التقنية)</text><rect x=\"570\" y=\"286\" width=\"22\" height=\"22\" rx=\"4\" fill=\"#E69F00\"/><text x=\"602\" y=\"303\" font-size=\"18\" text-anchor=\"end\" direction=\"rtl\" fill=\"#1B2430\">مربح (التجارة)</text></svg>"
+ },
+ "caption": {
+  "en": "Three filled pillars carry the project. Take one away and the result has a name: a useless gadget, a dream, or a bankruptcy.",
+  "fr": "Trois piliers remplis portent le projet. Enlevez-en un et le résultat a un nom : gadget inutile, rêve, ou faillite.",
+  "aeb": "ثلاثة ركايز معبّين يهزّوا المشروع. نحّي وحدة والنتيجة عندها اسم: حاجة بلا فايدة، حلمة، وإلّا إفلاس."
+ }
+},
     H(["1. The Feasibility Wheel (La Roue de la Faisabilité)", "1. La Roue de la faisabilité", "1. عجلة الجدوى"]),
     P(["Slide 26 presents IDEO's <dfn data-g=\"feasibility_wheel\">Feasibility Wheel</dfn>. A lasting innovation must satisfy three overlapping pillars simultaneously: (1) <b>Desirability (People)</b> — do real users actually want and adopt it? (2) <b>Feasibility (Technology)</b> — can we build and supply it reliably at reasonable cost? (3) <b>Viability (Business)</b> — can it fund itself and survive financially over time? Where all three meet lies <b>Experience Innovation</b>.", "La slide 26 présente la <dfn data-g=\"feasibility_wheel\">roue de la faisabilité</dfn> d'IDEO. Une innovation durable doit satisfaire trois piliers : <b>Désirabilité (Humain)</b>, <b>Faisabilité (Technologie)</b> et <b>Viabilité (Business)</b>. Leur intersection centrale est l'<b>Innovation d'expérience</b>.", "السلايد 26 تورّي <dfn data-g=\"feasibility_wheel\">عجلة الجدوى</dfn>: باش الابتكار ينجح لازم يجمع ثلاث ركائز: الرغبة عند الناس، الإمكانية التقنية، والجدوى الاقتصادية، وتقاطعهم هو ابتكار التجربة."]),
     SL("assets/img/cours/entrepreneuriat/dt/p026_1.webp", "DESIGN THINKING_INSAT2026 · Slide 26", ["Slide 26: The Feasibility Wheel — People (Desirability), Technology (Feasibility), Business (Viability) -> Experience Innovation.", "Slide 26 : La roue de la faisabilité — Désirabilité, Faisabilité, Viabilité -> Innovation d'expérience.", "السلايد 26: عجلة الجدوى وتقاطع الدوائر الثلاثة."]),
@@ -153,7 +165,7 @@
       [["Social adoption", "Risques d'adoption", "قبول المستعملين"], ["Will target users actually trust and adopt the product in daily life?", "Les consommateurs vont-ils réellement adopter le produit ?", "هل المستعملين باش يقبلوه ويثيقو فيه في حياتهم اليومية؟"], ["Q9 (consumer adoption risks)", "Q9 (risques d'adoption par les consommateurs)", "السؤال " + Bd("Q9")]]
     ], ["Complete feasibility checklist", "Grille complète d'étude de faisabilité", "قائمة التحقّق من الجدوى"]),
     C("intuition", ["Why 'cheap' does NOT equal 'feasible'", "Pourquoi « pas cher » ne suffit pas à prouver la faisabilité", "علاش الرخيص موش كافي وحده لإثبات الجدوى"], ["Exam 2025 Q9 asks what feasibility analysis matters most for an SDG product: NOT 'cutting production costs while ignoring the environment', but analysing consumer adoption risks together with legal and technological constraints!", "L'examen 2025 Q9 le rappelle : pour un produit ODD, il faut analyser les risques d'adoption par les consommateurs ET les contraintes légales et technologiques, jamais les coûts seuls.", "امتحان 2025 " + Bd("Q9") + " يؤكّد إلّي دراسة الجدوى لازم تشمل مخاطر قبول المستعملين والقيود القانونية والتقنية."]),
-    C("example", ["Worked example: Wasla's technical + financial + legal feasibility", "Exemple : faisabilité de Wasla (technique, financière, légale)", "مثال: دراسة الجدوى لمشروع وصلة"], ["Technical: 868 MHz LoRa simulation on real Kasserine SRTM terrain gives 99 % household coverage with 6 solar relays and 19.7 days autonomy. Legal: ETSI EN 300 220 (25 mW, 1 % duty cycle) + ANF compliance. Financial: pilot capex ~14 674 DT funded by municipalities/Ministry of ICT.", "Technique : 99 % de couverture simulée sur relief SRTM, 19,7 jours d'autonomie. Légal : ETSI EN 300 220 (868 MHz, 25 mW). Financier : pilote ~14 674 DT financé par communes/Ministère TIC.", "تقنيا: تغطية 99 % بـ 6 مرحّلات شمسية؛ قانونيا: مطابقة معيار " + Bd("ETSI 868 MHz") + "؛ ماليا: تمويل بلدي ووزاري."]),
+    C("example", ["Worked example: Wasla's technical + financial + legal feasibility", "Exemple : faisabilité de Wasla (technique, financière, légale)", "مثال: دراسة الجدوى لمشروع وصلة"], ["Technical: 868 MHz LoRa simulation on real Kasserine SRTM terrain gives 99 % household coverage with 6 solar relays and 19.7 days autonomy. Legal: ETSI EN 300 220 (25 mW, 1 % duty cycle) + ANF compliance. Financial: estimated pilot 17 461 DT, to be funded by municipalities and the Ministry of ICT.", "Technique : 99 % de couverture simulée sur relief SRTM, 19,7 jours d'autonomie. Légal : ETSI EN 300 220 (868 MHz, 25 mW). Financier : pilote estimé à 17 461 DT, à financer par les communes et le ministère des TIC.", "تقنيا: تغطية 99 % بـ 6 مرحّلات شمسية؛ قانونيا: مطابقة معيار " + Bd("ETSI 868 MHz") + "؛ ماليا: تمويل بلدي ووزاري."]),
     Q(["Quick check", "Vérification rapide", "تثبّت بسرعة"], [
       { q: ["What sits at the very centre of the Feasibility Wheel (Slide 26)?", "Qu'est-ce qui se trouve au centre de la roue de la faisabilité (Slide 26) ?", "شنوّة اللي في وسط عجلة الجدوى حسب السلايد 26؟"],
         o: [["Experience Innovation", "Innovation d'expérience (Experience Innovation)", "ابتكار التجربة " + Bd("Experience Innovation")], ["Rigid Planning", "Planification rigide", "التخطيط الجامد"], ["Waterfall coding", "Codage waterfall", "البرمجة الخطّية"]], a: 0,
@@ -212,34 +224,297 @@
         o: [["Analysing consumer adoption risks alongside legal and technological constraints", "Analyser les risques d'adoption par les consommateurs et les contraintes légales et technologiques", "تحليل مخاطر قبول المستعملين مع القيود القانونية والتكنولوجية"], ["Analysing production cost while ignoring the environment", "Analyser les coûts sans considérer l'environnement", "تحليل الكلفة وتجاهل البيئة"], ["Choosing the most expensive technology possible", "Choisir l'innovation la plus coûteuse possible", "اختيار أغلى تكنولوجيا ممكنة"]], a: 0,
         w: [OK, ["Ignores sustainability.", "Ignore l'environnement.", "يتجاهل البيئة."], ["High cost hurts viability.", "Un coût excessif détruit la viabilité.", "الكلفة العالية تقتل الجدوى الاقتصادية."]],
         e: ["Exam 2025 Q9: adoption risks + legal + technological constraints.", "Examen 2025 Q9 : adoption + contraintes légales et technologiques.", "امتحان 2025 " + Bd("Q9") + ": القبول والقيود القانونية والتقنية."] }
-    ], true)
+    ], true),
+      {
+ "t": "h2",
+ "text": {
+  "en": "Flashcards",
+  "fr": "Cartes de révision",
+  "aeb": "بطاقات المراجعة"
+ }
+},
+      {
+ "t": "flash",
+ "cards": [
+  {
+   "id": "entrepreneuriat-m3-f01",
+   "q": {
+    "en": "Diverge or converge: which comes first, and why?",
+    "fr": "Diverger ou converger : lequel vient d'abord, et pourquoi ?"
+   },
+   "a": {
+    "en": "Diverge first, to create choices without judging. Then converge, to choose with criteria.",
+    "fr": "Diverger d'abord, pour créer des choix sans juger. Converger ensuite, pour choisir avec des critères."
+   }
+  },
+  {
+   "id": "entrepreneuriat-m3-f02",
+   "q": {
+    "en": "What does 6-3-5 mean?",
+    "fr": "Que veut dire 6-3-5 ?"
+   },
+   "a": {
+    "en": "6 people write 3 ideas in 5 minutes, then pass their sheet to the next person.",
+    "fr": "6 personnes écrivent 3 idées en 5 minutes, puis passent leur feuille au voisin."
+   }
+  },
+  {
+   "id": "entrepreneuriat-m3-f03",
+   "q": {
+    "en": "What is SCAMPER used for?",
+    "fr": "À quoi sert SCAMPER ?"
+   },
+   "a": {
+    "en": "To transform an existing idea: substitute, combine, adapt, modify, put to another use, eliminate, reverse.",
+    "fr": "À transformer une idée existante : substituer, combiner, adapter, modifier, autre usage, éliminer, renverser."
+   }
+  },
+  {
+   "id": "entrepreneuriat-m3-f04",
+   "q": {
+    "en": "ICE score of an idea with impact 9, confidence 8, ease 7?",
+    "fr": "Score ICE d'une idée avec impact 9, confiance 8, facilité 7 ?"
+   },
+   "a": {
+    "en": "(9 + 8 + 7) / 3 = 8, with the average used in this course.",
+    "fr": "(9 + 8 + 7) / 3 = 8, avec la moyenne utilisée dans ce cours."
+   }
+  },
+  {
+   "id": "entrepreneuriat-m3-f05",
+   "q": {
+    "en": "What do the letters of MoSCoW mean?",
+    "fr": "Que signifient les lettres de MoSCoW ?"
+   },
+   "a": {
+    "en": "Must, Should, Could, Won't.",
+    "fr": "Must, Should, Could, Won't (indispensable, important, possible, exclu)."
+   }
+  },
+  {
+   "id": "entrepreneuriat-m3-f06",
+   "q": {
+    "en": "What are the three groups of the ten types of innovation?",
+    "fr": "Quels sont les trois groupes des dix types d'innovation ?"
+   },
+   "a": {
+    "en": "Configuration (4 types), offering (2), experience (4).",
+    "fr": "Configuration (4 types), offre (2), expérience (4)."
+   }
+  },
+  {
+   "id": "entrepreneuriat-m3-f07",
+   "q": {
+    "en": "A digital platform lends money to small businesses. Which type of innovation?",
+    "fr": "Une plateforme numérique prête de l'argent aux petites entreprises. Quel type d'innovation ?"
+   },
+   "a": {
+    "en": "Business model innovation: the way value is created and exchanged changes (Q17 of 2025).",
+    "fr": "Innovation de modèle d'affaires : la façon de créer et d'échanger la valeur change (Q17 de 2025)."
+   }
+  },
+  {
+   "id": "entrepreneuriat-m3-f08",
+   "q": {
+    "en": "Name the three pillars of the feasibility wheel.",
+    "fr": "Citez les trois piliers de la roue de la faisabilité."
+   },
+   "a": {
+    "en": "Desirability (people), feasibility (technology), viability (business).",
+    "fr": "Désirabilité (humain), faisabilité (technologie), viabilité (business)."
+   }
+  },
+  {
+   "id": "entrepreneuriat-m3-f09",
+   "q": {
+    "en": "Must a feasibility study cover both technical and financial aspects?",
+    "fr": "Une étude de faisabilité couvre-t-elle les aspects techniques et financiers ?"
+   },
+   "a": {
+    "en": "Yes, both (Q29 of 2025), plus the legal constraints and the adoption risks.",
+    "fr": "Oui, les deux (Q29 de 2025), plus les contraintes légales et les risques d'adoption."
+   }
+  },
+  {
+   "id": "entrepreneuriat-m3-f10",
+   "q": {
+    "en": "A product is wanted and works, but nobody pays. Which pillar is missing?",
+    "fr": "Un produit est désiré et fonctionne, mais personne ne paie. Quel pilier manque ?"
+   },
+   "a": {
+    "en": "Viability.",
+    "fr": "La viabilité."
+   }
+  }
+ ]
+}
   ]);
 
   /* ---------- p07 exam 2025 part 4 ---------- */
   pg("p07", ["Past exam QCM (2025) — Innovation Types and Feasibility", "Examen QCM 2025 — Types d'innovation et Faisabilité", "امتحان 2025 — أنواع الابتكار ودراسة الجدوى"], [
-    EXR({
+    {
+ "t": "callout",
+ "kind": "warning",
+ "title": {
+  "en": "No official correction",
+  "fr": "Pas de correction officielle",
+  "aeb": "ما فمّاش تصحيح رسمي"
+ },
+ "text": {
+  "en": "The 2025 paper (version V1, 35 questions) was found without an official correction. The yellow marks on the scan were added by an unknown person: they are <b>not</b> a correction. Our answers are justified one by one; they agree with these marks. The marking scale (points per question, negative marks) is not printed on the pages we have.",
+  "fr": "L'épreuve 2025 (version V1, 35 questions) a été trouvée sans correction officielle. Les marques jaunes sur le scan ont été ajoutées par une personne inconnue : ce n'est <b>pas</b> une correction. Nos réponses sont justifiées une par une ; elles concordent avec ces marques. Le barème (points par question, points négatifs) n'est pas imprimé sur les pages que nous avons.",
+  "aeb": "امتحان 2025 (35 سؤال) لقيناه من غير تصحيح رسمي. العلامات الصفراء في السكان زادها شخص ما نعرفوهش: <b>موش</b> تصحيح. أجوبتنا مفسّرة سؤال بسؤال وتتماشى مع العلامات. توزيع النقاط موش مكتوب في الصفحات إلّي عندنا."
+ }
+},
+      EXR({
       title: ["Exam 2025, Part 4: Questions 9, 17, 18, 29, 31, 32", "Examen 2025, Partie 4 : Questions 9, 17, 18, 29, 31, 32", "امتحان 2025، الجزء 4: الأسئلة 9، 17، 18، 29، 31، 32"],
       source: "Examen Création d'Entreprise 2025 (INSAT) · QCM Q9, Q17, Q18, Q29, Q31, Q32",
-      points: "6 / 35 QCM",
+      points: "6 / 35 questions",
       scan: "assets/img/exams/entrepreneuriat/ent2025_p3.webp",
       scanCaption: ["Original scan of Exam 2025 (page 3, showing Q17 and Q18 alongside Q13-Q23).", "Scan original de l'examen 2025 (page 3, dont Q17 et Q18).", "نسخة من امتحان 2025 (الصفحة 3، فيها السؤالين 17 و 18)."],
-      statement: [
-        "<b>Q9.</b> Pour évaluer la faisabilité d'un projet en lien avec un produit respectueux des ODD, quelle analyse est la plus pertinente à réaliser ?<br>a) L'analyse des coûts de production sans considérer l'impact environnemental.<br>b) L'analyse des risques d'adoption par les consommateurs et des contraintes légales et technologiques.<br>c) L'évaluation de la demande des consommateurs sans tenir compte des tendances sociales.<br>d) La recherche de l'innovation la plus coûteuse possible.<br><br><b>Q17.</b> Votre start-up développe une solution de micro-crédit pour aider les petites entreprises dans les pays en développement. Cette solution utilise une plateforme numérique pour prêter de l'argent rapidement et à faible taux d'intérêt. Quel type d'innovation est le mieux décrit par ce produit ?<br>a) Innovation de produit. b) Innovation incrémentale. c) Innovation de modèle d'affaires. d) Innovation organisationnelle.<br><br><b>Q18.</b> Imaginons que vous développez un dispositif technologique pour surveiller la qualité de l'air dans les zones urbaines. Vous devez évaluer la faisabilité de ce projet. Quelle analyse est la plus pertinente à effectuer pour vérifier la faisabilité d'un tel projet ?<br>a) L'analyse des technologies disponibles pour mesurer la qualité de l'air à un coût raisonnable.<br>b) L'évaluation de la capacité à attirer un large public dès le lancement.<br>c) La recherche de partenariats avec des institutions gouvernementales locales pour l'intégration du produit.<br>d) L'évaluation des canaux de distribution.<br><br><b>Q29.</b> Une évaluation de faisabilité doit-elle inclure une analyse approfondie des aspects techniques et financiers d'un projet ? a) Oui  b) Non<br><br><b>Q31.</b> Si votre entreprise développe une nouvelle plateforme numérique permettant à des agriculteurs d'acheter des semences bio directement auprès de producteurs, quel type d'innovation s'agit-il ?<br>a) Innovation de produit. b) Innovation de modèle d'affaires. c) Innovation technologique. d) Innovation de processus.<br><br><b>Q32.</b> Votre start-up développe une solution pour l'électrification des zones rurales par des panneaux solaires. Lors de l'analyse de faisabilité, vous devez évaluer les matériaux nécessaires pour produire les panneaux. Quelle question devez-vous poser pour évaluer la faisabilité technique du projet ?<br>a) Quels sont les coûts des panneaux solaires dans les pays cibles ?<br>b) Existe-t-il une source locale de matériaux pour produire ces panneaux de manière durable et économique ?<br>c) Quelle est la politique des gouvernements concernant les subventions pour ce type de projet ?<br>d) Quels sont les besoins énergétiques spécifiques de chaque village ?",
-        "<b>Q9, Q17, Q18, Q29, Q31, Q32</b> de l'examen 2025 (texte intégral ci-dessus en français et scans originaux).",
-        "الأسئلة " + Bd("Q9, Q17, Q18, Q29, Q31, Q32") + " من امتحان 2025: تغطّي أنواع الابتكار (خاصّة نموذج العمل) ودراسة الجدوى التقنية والمالية والقانونية."
-      ],
+      statement: {
+ "en": "<b>Q9.</b> To assess the feasibility of a project linked to a product that respects the SDGs, which analysis is the most relevant?<br>a) The analysis of production costs without considering the environmental impact.<br>b) The analysis of consumer adoption risks and of legal and technological constraints.<br>c) The evaluation of consumer demand without taking social trends into account.<br>d) The search for the most expensive innovation possible.<br><br><b>Q17.</b> Your start-up develops a micro-credit solution to help small businesses in developing countries. This solution uses a digital platform to lend money quickly and at a low interest rate. Which type of innovation is best described by this product?<br>a) Product innovation.<br>b) Incremental innovation.<br>c) Business model innovation.<br>d) Organisational innovation.<br><br><b>Q18.</b> Imagine that you are developing a technological device to monitor air quality in urban areas. You must assess the feasibility of this project. Which analysis is the most relevant to check the feasibility of such a project?<br>a) The analysis of the technologies available to measure air quality at a reasonable cost.<br>b) The evaluation of the ability to attract a large public from the launch.<br>c) The search for partnerships with local government institutions to integrate the product.<br>d) The evaluation of the distribution channels.<br><br><b>Q29.</b> Must a feasibility assessment include an in-depth analysis of the technical and financial aspects of a project?<br>a) Yes<br>b) No<br><br><b>Q31.</b> If your company develops a new digital platform that allows farmers to buy organic seeds directly from producers, which type of innovation is it?<br>a) Product innovation.<br>b) Business model innovation.<br>c) Technological innovation.<br>d) Process innovation.<br><br><b>Q32.</b> Your start-up develops a solution for the electrification of rural areas with solar panels. During the feasibility analysis, you must evaluate the materials needed to produce the panels. Which question must you ask to assess the technical feasibility of the project?<br>a) What are the costs of solar panels in the target countries?<br>b) Is there a local source of materials to produce these panels in a sustainable and economical way?<br>c) What is the governments' policy on subsidies for this type of project?<br>d) What are the specific energy needs of each village?",
+ "fr": "<b>Q9.</b> Pour évaluer la faisabilité d'un projet en lien avec un produit respectueux des ODD, quelle analyse est la plus pertinente à réaliser ?<br>a) L'analyse des coûts de production sans considérer l'impact environnemental.<br>b) L'analyse des risques d'adoption par les consommateurs et des contraintes légales et technologiques.<br>c) L'évaluation de la demande des consommateurs sans tenir compte des tendances sociales.<br>d) La recherche de l'innovation la plus coûteuse possible.<br><br><b>Q17.</b> Votre start-up développe une solution de micro-crédit pour aider les petites entreprises dans les pays en développement. Cette solution utilise une plateforme numérique pour prêter de l'argent rapidement et à faible taux d'intérêt. Quel type d'innovation est le mieux décrit par ce produit ?<br>a) Innovation de produit.<br>b) Innovation incrémentale.<br>c) Innovation de modèle d'affaires.<br>d) Innovation organisationnelle.<br><br><b>Q18.</b> Imaginons que vous développez un dispositif technologique pour surveiller la qualité de l'air dans les zones urbaines. Vous devez évaluer la faisabilité de ce projet. Quelle analyse est la plus pertinente à effectuer pour vérifier la faisabilité d'un tel projet ?<br>a) L'analyse des technologies disponibles pour mesurer la qualité de l'air à un coût raisonnable.<br>b) L'évaluation de la capacité à attirer un large public dès le lancement.<br>c) La recherche de partenariats avec des institutions gouvernementales locales pour l'intégration du produit.<br>d) L'évaluation des canaux de distribution.<br><br><b>Q29.</b> Une évaluation de faisabilité doit-elle inclure une analyse approfondie des aspects techniques et financiers d'un projet ?<br>a) Oui<br>b) Non<br><br><b>Q31.</b> Si votre entreprise développe une nouvelle plateforme numérique permettant à des agriculteurs d'acheter des semences bio directement auprès de producteurs, quel type d'innovation s'agit-il ?<br>a) Innovation de produit.<br>b) Innovation de modèle d'affaires.<br>c) Innovation technologique.<br>d) Innovation de processus.<br><br><b>Q32.</b> Votre start-up développe une solution pour l'électrification des zones rurales par des panneaux solaires. Lors de l'analyse de faisabilité, vous devez évaluer les matériaux nécessaires pour produire les panneaux. Quelle question devez-vous poser pour évaluer la faisabilité technique du projet ?<br>a) Quels sont les coûts des panneaux solaires dans les pays cibles ?<br>b) Existe-t-il une source locale de matériaux pour produire ces panneaux de manière durable et économique ?<br>c) Quelle est la politique des gouvernements concernant les subventions pour ce type de projet ?<br>d) Quels sont les besoins énergétiques spécifiques de chaque village ?"
+},
       hint: ["Both platform questions (Q17 micro-credit, Q31 direct seed marketplace) transform how value is delivered/financed -> Business Model Innovation. Feasibility questions combine technology, cost, materials, law and adoption.", "Les deux plateformes (Q17 et Q31) transforment la façon de créer/financer la valeur -> Innovation de modèle d'affaires. La faisabilité couvre technique, finance, légal et adoption.", "سؤالي المنصّات (17 و 31) هما ابتكار نموذج عمل، وأسئلة الجدوى تجمع التقني والمالي والقانوني والقبول."],
       official: false,
       sol: [
-        TB([["Question", "Question", "السؤال"], ["Answer", "Réponse", "الإجابة"], ["Why", "Justification", "التعليل"]], [
-          [["Q9", "Q9", "السؤال 9"], ["b", "b", "ب"], ["Combines adoption risks (Desirability) with legal and technological constraints (Feasibility).", "Combine risques d'adoption (Désirabilité) et contraintes légales/technologiques (Faisabilité).", "تجمع مخاطر القبول مع القيود القانونية والتقنية."]],
-          [["Q17", "Q17", "السؤال 17"], ["c", "c", "ج"], ["Digital low-interest micro-lending innovates on the financing/value exchange mechanism -> Business Model Innovation.", "Le micro-crédit numérique rapide à faible taux transforme le mécanisme de valeur -> Innovation de modèle d'affaires.", "القرض الصغير الرقمي بفائدة ضعيفة هو ابتكار في نموذج العمل."]],
-          [["Q18", "Q18", "السؤال 18"], ["a", "a", "أ"], ["Checking available sensing tech at reasonable cost directly verifies technical + economic feasibility.", "Vérifier les technologies disponibles à coût raisonnable teste directement la faisabilité.", "التثبّت في التكنولوجيات المتوفّرة بسوم معقول يثبت الجدوى."]],
-          [["Q29", "Q29", "السؤال 29"], ["a (Oui)", "a (Oui)", "أ (نعم)"], ["Feasibility requires both technical (can we build it?) and financial (can it survive?) analyses.", "La faisabilité couvre impérativement technique et finance.", "دراسة الجدوى تشمل الجانب التقني والمالي معا."]],
-          [["Q31", "Q31", "السؤال 31"], ["b", "b", "ب"], ["Direct farmer-to-producer marketplace eliminates middlemen -> Business Model Innovation.", "La plateforme directe supprime les intermédiaires -> Innovation de modèle d'affaires.", "ربط الفلاّح مباشرة بالمنتج يبدّل نموذج العمل."]],
-          [["Q32", "Q32", "السؤال 32"], ["b", "b", "ب"], ["Checking local sustainable material supply directly answers technical production feasibility (a is market price, c is subsidies, d is demand).", "La disponibilité locale de matériaux durables répond directement à la faisabilité technique de production.", "توفر المواد المحلّية المستدامة يجاوب مباشرة على الجدوى التقنية للتصنيع."]]
-        ], ["Proposed correction for Exam 2025 Part 4", "Corrigé proposé de la Partie 4 de l'examen 2025", "الإصلاح المقترح للجزء 4 من امتحان 2025"])
-      ]
+ {
+  "t": "table",
+  "head": [
+   {
+    "en": "Question",
+    "fr": "Question"
+   },
+   {
+    "en": "Answer",
+    "fr": "Réponse"
+   },
+   {
+    "en": "Why",
+    "fr": "Justification"
+   },
+   {
+    "en": "Source",
+    "fr": "Source"
+   }
+  ],
+  "rows": [
+   [
+    {
+     "en": "Q9",
+     "fr": "Q9"
+    },
+    {
+     "en": "b",
+     "fr": "b"
+    },
+    {
+     "en": "It covers the user (adoption) and the technical and legal limits. a and c exclude an essential factor on purpose.",
+     "fr": "Elle couvre l'utilisateur (adoption) et les limites techniques et légales. a et c excluent volontairement un facteur essentiel."
+    },
+    {
+     "en": "<i>DESIGN THINKING_INSAT2026, slide 26</i> (desirability, feasibility, viability); <i>TemplatePitching_INSAT2025, slide 11</i> (legal constraints).",
+     "fr": "<i>DESIGN THINKING_INSAT2026, slide 26</i> (désirabilité, faisabilité, viabilité) ; <i>TemplatePitching_INSAT2025, slide 11</i> (contraintes légales)."
+    }
+   ],
+   [
+    {
+     "en": "Q17",
+     "fr": "Q17"
+    },
+    {
+     "en": "c",
+     "fr": "c"
+    },
+    {
+     "en": "What is new is the way of lending and earning: platform, speed, low rate.",
+     "fr": "La nouveauté est la façon de prêter et de gagner de l'argent : plateforme, rapidité, taux faible."
+    },
+    {
+     "en": "<i>DESIGN THINKING_INSAT2026, slide 23</i> (\"Profit Model\" and \"Network\" among the ten types). <i>Internet source:</i> BCG, Business Model Innovation, https://www.bcg.com/en-hu/capabilities/innovation-strategy-delivery/business-model-innovation",
+     "fr": "<i>DESIGN THINKING_INSAT2026, slide 23</i> (« Profit Model » et « Network » parmi les dix types). <i>Source internet :</i> BCG, Business Model Innovation, https://www.bcg.com/en-hu/capabilities/innovation-strategy-delivery/business-model-innovation"
+    }
+   ],
+   [
+    {
+     "en": "Q18",
+     "fr": "Q18"
+    },
+    {
+     "en": "a",
+     "fr": "a"
+    },
+    {
+     "en": "Feasibility asks first whether the technology exists at an acceptable cost.",
+     "fr": "La faisabilité demande d'abord si la technologie existe à un coût acceptable."
+    },
+    {
+     "en": "<i>DESIGN THINKING_INSAT2026, slide 26</i> (\"Technology (feasibility)\").",
+     "fr": "<i>DESIGN THINKING_INSAT2026, slide 26</i> (« Technology (feasibility) »)."
+    }
+   ],
+   [
+    {
+     "en": "Q29",
+     "fr": "Q29"
+    },
+    {
+     "en": "a (Oui)",
+     "fr": "a (Oui)"
+    },
+    {
+     "en": "A project that works technically but cannot be paid for is not feasible, and the reverse is true.",
+     "fr": "Un projet qui marche techniquement mais qu'on ne peut pas payer n'est pas faisable, et inversement."
+    },
+    {
+     "en": "<i>DESIGN THINKING_INSAT2026, slide 26</i> (technology and business).",
+     "fr": "<i>DESIGN THINKING_INSAT2026, slide 26</i> (technologie et business)."
+    }
+   ],
+   [
+    {
+     "en": "Q31",
+     "fr": "Q31"
+    },
+    {
+     "en": "b",
+     "fr": "b"
+    },
+    {
+     "en": "Farmers buy directly from producers: the way value is delivered changes, not the seed.",
+     "fr": "Les agriculteurs achètent directement aux producteurs : la façon de livrer la valeur change, pas la semence."
+    },
+    {
+     "en": "<i>DESIGN THINKING_INSAT2026, slide 23</i> (\"Channel\", \"Network\"). <i>Internet source:</i> BCG, Business Model Innovation, https://www.bcg.com/en-hu/capabilities/innovation-strategy-delivery/business-model-innovation",
+     "fr": "<i>DESIGN THINKING_INSAT2026, slide 23</i> (« Channel », « Network »). <i>Source internet :</i> BCG, Business Model Innovation, https://www.bcg.com/en-hu/capabilities/innovation-strategy-delivery/business-model-innovation"
+    }
+   ],
+   [
+    {
+     "en": "Q32",
+     "fr": "Q32"
+    },
+    {
+     "en": "b",
+     "fr": "b"
+    },
+    {
+     "en": "The question is about materials and technical feasibility; a is about price, c about policy, d about needs.",
+     "fr": "La question porte sur les matériaux et la faisabilité technique ; a parle de prix, c de politique, d de besoins."
+    },
+    {
+     "en": "<i>DESIGN THINKING_INSAT2026, slide 26</i> (\"Technology (feasibility)\"); <i>Grille Scoring</i> (necessary resources and constraints).",
+     "fr": "<i>DESIGN THINKING_INSAT2026, slide 26</i> (« Technology (feasibility) ») ; <i>Grille Scoring</i> (ressources nécessaires et contraintes)."
+    }
+   ]
+  ],
+  "caption": {
+   "en": "Proposed answers. No official correction was found.",
+   "fr": "Réponses proposées. Aucune correction officielle n'a été trouvée."
+  }
+ }
+]
     })
   ]);
 })();

@@ -9,7 +9,7 @@
   SHContent.page("conduite.m0.p01", {
     subtitle: L("Why a whole course about changing things?", "Pourquoi tout un cours pour changer les choses ?", "علاش كورس كامل باش نبدّلو حاجة؟"),
     blocks: [
-      { t: "hero", src: G + "m0_hero.webp", title: L("A Tunisian textile plant, Monday 8:00", "Une usine textile tunisienne, lundi 8 h", "معمل خياطة في تونس، نهار الاثنين مع 8"),
+      { t: "hero", src: "assets/img/schem/conduite/m0_hero.svg", title: L("A Tunisian textile plant, Monday 8:00", "Une usine textile tunisienne, lundi 8 h", "معمل خياطة في تونس، نهار الاثنين مع 8"),
         text: L(" The paper order forms are gone. Tablets everywhere. Half the workshop smiles, the other half crosses its arms.",
           " Les bons de commande papier ont disparu. Des tablettes partout. La moitié de l'atelier sourit, l'autre moitié croise les bras.",
           " الأوراق متاع الطلبيات تنحّات. تابلات في كل بلاصة. نصّ الورشة فرحانة، والنصّ الآخر مكتّف يديه.") },
@@ -37,8 +37,20 @@
           "Chaque année : définitions, modèles, résistances, et une étude de cas où vous jouez le consultant. On commence par les bases : qu'est-ce que le changement, pourquoi il arrive et quels types existent.",
           "كل عام: تعريفات، نماذج، مقاومة، ودراسة حالة تلعب فيها دور المستشار. نبداو بالأساس: شنوّة التغيير، علاش يصير، وشنوّة أنواعو.") }
       ] },
-      { t: "photo", src: G + "m0_photo_factory.webp", caption: L("A production floor in transition: new screens, old habits.", "Un atelier en transition : nouveaux écrans, anciennes habitudes.", "ورشة في مرحلة انتقال: شاشات جديدة وعادات قديمة."), credit: L("Illustration", "Illustration", "صورة توضيحية") },
-      { t: "callout", kind: "info", title: L("Your map for this course", "Votre carte pour ce cours", "الخريطة متاعك في الكورس هذا"),
+      {
+ "t": "svg",
+ "svg": {
+  "en": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 800 330\" role=\"img\" aria-label=\"Software against people\" font-family=\"Segoe UI, Arial, sans-serif\" direction=\"ltr\"><rect width=\"800\" height=\"330\" rx=\"14\" fill=\"#F7F9FC\"/><line x1=\"80\" y1=\"270\" x2=\"770\" y2=\"270\" stroke=\"#1B2430\" stroke-width=\"3\" stroke-linecap=\"round\"/><line x1=\"80\" y1=\"270\" x2=\"80\" y2=\"40\" stroke=\"#1B2430\" stroke-width=\"3\" stroke-linecap=\"round\"/><text x=\"425\" y=\"304\" font-size=\"18\" text-anchor=\"middle\" fill=\"#1B2430\">time (weeks)</text><path d=\"M110,80 C260,80 300,80 700,80 L700,95 C520,105 420,240 110,258 Z\" fill=\"#FBE3D6\"/><path d=\"M110,270 L110,80 L740,80\" fill=\"none\" stroke=\"#0072B2\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M110,258 C420,240 520,105 740,92\" fill=\"none\" stroke=\"#009E73\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><text x=\"420\" y=\"64\" font-size=\"18\" text-anchor=\"middle\" fill=\"#0072B2\" font-weight=\"700\">the software works from day 1</text><text x=\"270\" y=\"160\" font-size=\"20\" text-anchor=\"middle\" fill=\"#A34700\" font-weight=\"700\">the gap to manage</text><text x=\"610\" y=\"215\" font-size=\"18\" text-anchor=\"middle\" fill=\"#00704F\" font-weight=\"700\">people adopt it little by little</text></svg>",
+  "fr": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 800 330\" role=\"img\" aria-label=\"Le logiciel et les personnes\" font-family=\"Segoe UI, Arial, sans-serif\" direction=\"ltr\"><rect width=\"800\" height=\"330\" rx=\"14\" fill=\"#F7F9FC\"/><line x1=\"80\" y1=\"270\" x2=\"770\" y2=\"270\" stroke=\"#1B2430\" stroke-width=\"3\" stroke-linecap=\"round\"/><line x1=\"80\" y1=\"270\" x2=\"80\" y2=\"40\" stroke=\"#1B2430\" stroke-width=\"3\" stroke-linecap=\"round\"/><text x=\"425\" y=\"304\" font-size=\"18\" text-anchor=\"middle\" fill=\"#1B2430\">temps (semaines)</text><path d=\"M110,80 C260,80 300,80 700,80 L700,95 C520,105 420,240 110,258 Z\" fill=\"#FBE3D6\"/><path d=\"M110,270 L110,80 L740,80\" fill=\"none\" stroke=\"#0072B2\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M110,258 C420,240 520,105 740,92\" fill=\"none\" stroke=\"#009E73\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><text x=\"420\" y=\"64\" font-size=\"18\" text-anchor=\"middle\" fill=\"#0072B2\" font-weight=\"700\">le logiciel fonctionne dès le jour 1</text><text x=\"270\" y=\"160\" font-size=\"20\" text-anchor=\"middle\" fill=\"#A34700\" font-weight=\"700\">l'écart à conduire</text><text x=\"610\" y=\"215\" font-size=\"18\" text-anchor=\"middle\" fill=\"#00704F\" font-weight=\"700\">les personnes l'adoptent peu à peu</text></svg>",
+  "aeb": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 800 330\" role=\"img\" aria-label=\"السوفتوير والناس\" font-family=\"Segoe UI, Arial, sans-serif\" direction=\"ltr\"><rect width=\"800\" height=\"330\" rx=\"14\" fill=\"#F7F9FC\"/><line x1=\"80\" y1=\"270\" x2=\"770\" y2=\"270\" stroke=\"#1B2430\" stroke-width=\"3\" stroke-linecap=\"round\"/><line x1=\"80\" y1=\"270\" x2=\"80\" y2=\"40\" stroke=\"#1B2430\" stroke-width=\"3\" stroke-linecap=\"round\"/><text x=\"425\" y=\"304\" font-size=\"18\" text-anchor=\"middle\" direction=\"rtl\" fill=\"#1B2430\">الوقت (بالجمعات)</text><path d=\"M110,80 C260,80 300,80 700,80 L700,95 C520,105 420,240 110,258 Z\" fill=\"#FBE3D6\"/><path d=\"M110,270 L110,80 L740,80\" fill=\"none\" stroke=\"#0072B2\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M110,258 C420,240 520,105 740,92\" fill=\"none\" stroke=\"#009E73\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><text x=\"420\" y=\"64\" font-size=\"18\" text-anchor=\"middle\" direction=\"rtl\" fill=\"#0072B2\" font-weight=\"700\">السوفتوير يخدم من أوّل نهار</text><text x=\"270\" y=\"160\" font-size=\"20\" text-anchor=\"middle\" direction=\"rtl\" fill=\"#A34700\" font-weight=\"700\">الفرق إلّي لازمنا نتلهاو بيه</text><text x=\"610\" y=\"215\" font-size=\"18\" text-anchor=\"middle\" direction=\"rtl\" fill=\"#00704F\" font-weight=\"700\">الناس تتعلّمو شويّة بشويّة</text></svg>"
+ },
+ "caption": {
+  "en": "Illustration: the tool is ready at once, adoption takes time. The coloured gap is the subject of this course (schematic curves, not measured data).",
+  "fr": "Illustration : l'outil est prêt tout de suite, l'adoption prend du temps. L'écart coloré est l'objet de ce cours (courbes schématiques, pas des mesures).",
+  "aeb": "رسم توضيحي: الأداة حاضرة من أوّل نهار، أما الناس يلزمها وقت. المساحة الملوّنة هي موضوع الكورس (رسم تقريبي، موش قياسات)."
+ }
+},
+      { t: "callout", kind: "tip", title: L("Your map for this course", "Votre carte pour ce cours", "الخريطة متاعك في الكورس هذا"),
         text: L("Six modules, in the order of the course and of the exam:", "Six modules, dans l'ordre du cours et de l'examen :", "ستّة موديلات، بنفس الترتيب متاع الكورس والامتحان:"),
         blocks: [{ t: "list", ordered: true, items: [
           L("Foundations: what change is, why it happens, its types.", "Fondations : ce qu'est le changement, pourquoi il arrive, ses types.", "الأساسيات: شنوّة التغيير، علاش يصير، وأنواعو."),
@@ -48,7 +60,7 @@
           L("Diagnostic and the CREER method, used in every written case study since 2022.", "Le diagnostic et la démarche CREER, utilisée dans chaque étude de cas écrite depuis 2022.", "التشخيص والمنهجية " + B("CREER") + " اللي تطيح في كل دراسة حالة مكتوبة من 2022."),
           L("The project: the engineer as a change agent.", "Le projet : l'ingénieur acteur du changement.", "المشروع: المهندس فاعل في التغيير.")
         ] }] },
-      { t: "callout", kind: "warn", title: L("How the exam looks", "À quoi ressemble l'examen", "كيفاش يجي الامتحان"),
+      { t: "callout", kind: "warning", title: L("How the exam looks", "À quoi ressemble l'examen", "كيفاش يجي الامتحان"),
         text: L("1h30, no documents. Since 2026: a part with sentences to complete and MCQs, then several short cases with MCQs. From 2022 to 2025: one long case study where you must do cadrage, modélisation des acteurs, réflexion stratégique and actions. Both formats are trained in this academy.",
           "1h30, sans documents. Depuis 2026 : une partie avec phrases à compléter et QCM, puis plusieurs cas courts avec QCM. De 2022 à 2025 : une longue étude de cas où il faut faire le cadrage, la modélisation des acteurs, la réflexion stratégique et les actions. Les deux formats sont entraînés ici.",
           "ساعة ونصف، بلا وثائق. من 2026: جزء فيه جمل تكمّلها و " + B("QCM") + " ومن بعد برشا حالات قصيرة بالـ " + B("QCM") + " ومن 2022 لـ 2025: دراسة حالة طويلة لازم تعمل فيها التأطير، نمذجة الفاعلين، التفكير الاستراتيجي والأفعال. الزوز أشكال موجودين هنا.") }
@@ -90,7 +102,7 @@
         "The course opens with three quotes. Madame du Châtelet: the happiest person is the one who wishes least to change their state. Kettering: the world hates change, yet it is the only thing that has made it progress. Nathan Malory: change can frighten, which is human, and frightens even more when it falls on us without warning; doing nothing is running away, while <b>anticipating</b> change means knowing how to face it and succeed.",
         "Le cours s'ouvre sur trois citations. Mme du Châtelet : le plus heureux des hommes est celui qui désire le moins le changement de son état. Kettering : le monde déteste le changement, c'est pourtant la seule chose qui lui a permis de progresser. Nathan Malory : le changement peut faire peur, c'est humain, et d'autant plus s'il nous tombe dessus sans prévenir ; ne rien faire, c'est fuir, alors qu'<b>anticiper</b> le changement, c'est savoir y faire face et le réussir.",
         "الكورس يبدا بثلاثة مقولات. مدام دو شاتليه: أسعد إنسان هو اللي ما يحبّش يبدّل حالتو. كيترينغ: الدنيا تكره التغيير، أما هو الحاجة الوحيدة اللي خلاتها تتقدّم. ناثان مالوري: التغيير يخوّف وهذا طبيعي، ويخوّف أكثر كي يطيح عليك بلا ما تعرف؛ إذا ما عملت شي راك هربت، أما كي <b>تستبق</b> التغيير تعرف كيفاش تواجهو وتنجح فيه.") },
-      { t: "callout", kind: "info", title: L("Why it matters for the exam", "Pourquoi c'est important pour l'examen", "علاش هذا مهمّ للامتحان"),
+      { t: "callout", kind: "tip", title: L("Why it matters for the exam", "Pourquoi c'est important pour l'examen", "علاش هذا مهمّ للامتحان"),
         text: L("The three quotes carry the whole logic of the course: people naturally prefer stability (resistance is normal), progress needs change (change is necessary), and the answer is <b>anticipation</b> (prepare people before, not after). In a case study, a brutal announcement without preparation is always a mistake you should point out.",
           "Les trois citations portent toute la logique du cours : les personnes préfèrent naturellement la stabilité (la résistance est normale), le progrès a besoin du changement (le changement est nécessaire), et la réponse est l'<b>anticipation</b> (préparer les personnes avant, pas après). Dans une étude de cas, une annonce brutale sans préparation est toujours une erreur à relever.",
           "الثلاثة مقولات فيهم المنطق الكلّ متاع الكورس: الناس بطبيعتها تحبّ الاستقرار (المقاومة طبيعية)، التقدّم يستحقّ التغيير (التغيير ضروري)، والحلّ هو <b>الاستباق</b> (نحضّرو الناس قبل موش بعد). في دراسة حالة، إعلان مفاجئ بلا تحضير ديما غلطة لازم تذكرها.") },
@@ -203,7 +215,7 @@
           "السلوك هو الراس اللي يبان من جبل الثلج. الثقافة هي الجزء الكبير المخبّي تحت الماء: أبطأ وأصعب باش يتحرّك. التنظيم هو الشكل متاع الجبل. السلوك تبدّلو في جمعات؛ الثقافة في سنين. " + B("Microsoft") + " مع نادالا (دراسة الحالة 1) تغيير ثقافي وخذا سنين.") },
       { t: "h2", text: L("2. Organisational change: the official definition", "2. Le changement organisationnel : la définition officielle", "2. التغيير التنظيمي: التعريف الرسمي") },
       SL("cours_intro_p08.webp", 8, "Introduction", L("Definition of organisational change, and global versus partial change.", "Définition du changement organisationnel, et changement global ou partiel.", "تعريف التغيير التنظيمي، والتغيير الشامل والجزئي.")),
-      { t: "callout", kind: "info", title: L("Learn it by heart", "À savoir par cœur", "احفظها بالحرف"),
+      { t: "callout", kind: "tip", title: L("Learn it by heart", "À savoir par cœur", "احفظها بالحرف"),
         text: L("« Modification <b>durable</b> apportée à l'<b>environnement</b>, la <b>structure</b> ou au <b>personnel</b> d'une organisation en vue d'une <b>amélioration significative</b> de son fonctionnement et de ses résultats. » Four keywords to quote: lasting, environment / structure / personnel, significant improvement, functioning and results.",
           "« Modification <b>durable</b> apportée à l'<b>environnement</b>, la <b>structure</b> ou au <b>personnel</b> d'une organisation en vue d'une <b>amélioration significative</b> de son fonctionnement et de ses résultats. » Quatre mots-clés à citer : durable, environnement / structure / personnel, amélioration significative, fonctionnement et résultats.",
           "« Modification <b>durable</b> apportée à l'<b>environnement</b>, la <b>structure</b> ou au <b>personnel</b> d'une organisation en vue d'une <b>amélioration significative</b> de son fonctionnement et de ses résultats. » أربعة كلمات مفاتيح لازم تذكرهم: دائم، المحيط / الهيكلة / الأفراد، تحسين واضح، السير والنتائج.") },
@@ -224,7 +236,7 @@
         [L("Strategic and cultural", "Stratégique et culturel", "استراتيجي وثقافي"), L("changes the business model and the identity", "modifie le modèle d'affaires et l'identité", "يبدّل نموذج العمل والهوية"), L("'merger', 'new positioning', 'two cultures'", "« fusion », « nouveau positionnement », « deux cultures »", "'اندماج'، 'تموقع جديد'، 'زوز ثقافات'")],
         [L("Rupture (radical)", "De rupture (radical)", "قطيعة (جذري)"), L("breaks with the past quickly; high resistance", "rompt rapidement avec le passé ; forte résistance", "يقطع مع الماضي بسرعة؛ مقاومة قوية"), L("'urgency', 'the house is burning', 'within 6 months'", "« urgence », « la maison brûle », « sous 6 mois »", "'استعجال'، 'الدار تشعل'، 'في 6 شهور'")]
       ] },
-      { t: "callout", kind: "warn", title: L("Classic trap", "Piège classique", "فخّ معروف"),
+      { t: "callout", kind: "warning", title: L("Classic trap", "Piège classique", "فخّ معروف"),
         text: L("A change is rarely of a single type. A new digital tool deployed on 3 sites without consultation is <b>technological with organisational impact</b>, not purely technological. In MCQs, the most complete correct answer usually wins; in written answers, combine types and justify.",
           "Un changement est rarement d'un seul type. Un nouvel outil numérique déployé sur 3 sites sans concertation est <b>technologique avec impact organisationnel</b>, pas purement technologique. Dans les QCM, la réponse juste la plus complète l'emporte généralement ; à l'écrit, combinez les types et justifiez.",
           "التغيير نادرا ما يكون من نوع واحد. أداة رقمية جديدة في 3 مواقع بلا تشاور هي <b>تكنولوجية بتأثير تنظيمي</b>، موش تكنولوجية برك. في الـ " + B("QCM") + " عادة الجواب الصحيح الأكمل هو اللي يربح؛ في الكتابة، جمّع الأنواع وبرّر.") },
@@ -298,7 +310,141 @@
           options: [L("ANTICIPER", "ANTICIPER", "ANTICIPER"), L("IMPOSER", "IMPOSER", "IMPOSER"), L("RÉSISTER", "RÉSISTER", "RÉSISTER")], answer: 0,
           why: [L("Correct.", "Exact.", "صحيح."), L("The opposite of what the course teaches.", "L'inverse de ce qu'enseigne le cours.", "العكس متاع اللي يعلّمو الكورس."), L("Resisting is the human reflex, not the advice.", "Résister est le réflexe humain, pas le conseil.", "المقاومة ردّة فعل طبيعية موش نصيحة.")],
           explain: L("Anticipate to face and succeed.", "Anticiper pour faire face et réussir.", "نستبقو باش نواجهو وننجحو.") }
-      ] }
+      ] },
+      {
+ "t": "h2",
+ "text": {
+  "en": "Flashcards",
+  "fr": "Cartes de révision",
+  "aeb": "بطاقات المراجعة"
+ }
+},
+      {
+ "t": "flash",
+ "cards": [
+  {
+   "id": "conduite-m0-f01",
+   "q": {
+    "en": "How does the course define change?",
+    "fr": "Comment le cours définit-il le changement ?"
+   },
+   "a": {
+    "en": "A transition: a process that takes you from one state (A) to another (B).",
+    "fr": "Une transition : un processus qui fait qu'on passe d'un état (A) à un autre (B)."
+   }
+  },
+  {
+   "id": "conduite-m0-f02",
+   "q": {
+    "en": "Which key word links the three opening quotations?",
+    "fr": "Quel mot-clé relie les trois citations d'ouverture ?"
+   },
+   "a": {
+    "en": "Anticipate: prepare people before the change, not after it.",
+    "fr": "Anticiper : préparer les personnes avant le changement, pas après."
+   }
+  },
+  {
+   "id": "conduite-m0-f03",
+   "q": {
+    "en": "Which three stakeholders push a company to change (slide 3)?",
+    "fr": "Quelles sont les trois parties prenantes qui poussent l'entreprise à changer (diapositive 3) ?"
+   },
+   "a": {
+    "en": "The client, the shareholder and the employee.",
+    "fr": "Le client, l'actionnaire et le collaborateur."
+   }
+  },
+  {
+   "id": "conduite-m0-f04",
+   "q": {
+    "en": "Rondeau (1999): what are the four sources of transformation?",
+    "fr": "Rondeau (1999) : quelles sont les quatre sources de transformation ?"
+   },
+   "a": {
+    "en": "Economic, technological, political and social.",
+    "fr": "Économique, technologique, politique et sociale."
+   }
+  },
+  {
+   "id": "conduite-m0-f05",
+   "q": {
+    "en": "A new law forces every company to use electronic invoices. Which source of Rondeau is it?",
+    "fr": "Une nouvelle loi impose la facture électronique à toutes les entreprises. Quelle source de Rondeau ?"
+   },
+   "a": {
+    "en": "The political source (regulation).",
+    "fr": "La source politique (réglementation)."
+   }
+  },
+  {
+   "id": "conduite-m0-f06",
+   "q": {
+    "en": "What are the five main factors that trigger change?",
+    "fr": "Quels sont les cinq principaux facteurs suscitant le changement ?"
+   },
+   "a": {
+    "en": "Technology, strategy, culture, power, configuration.",
+    "fr": "Technologie, stratégie, culture, pouvoir, configuration."
+   }
+  },
+  {
+   "id": "conduite-m0-f07",
+   "q": {
+    "en": "Factor \"power\" or factor \"configuration\": what is the difference?",
+    "fr": "Facteur « pouvoir » ou facteur « configuration » : quelle différence ?"
+   },
+   "a": {
+    "en": "Power: adapting to the regulations in force. Configuration: adapting to structural constraints (sites, size, merger).",
+    "fr": "Pouvoir : adaptation à la réglementation en vigueur. Configuration : adaptation à des contraintes structurelles (sites, taille, fusion)."
+   }
+  },
+  {
+   "id": "conduite-m0-f08",
+   "q": {
+    "en": "What are the three types of change on slide 7?",
+    "fr": "Quels sont les trois types de changements de la diapositive 7 ?"
+   },
+   "a": {
+    "en": "Change of behaviour, change of culture, organisational change.",
+    "fr": "Changement de comportement, de culture, changement organisationnel."
+   }
+  },
+  {
+   "id": "conduite-m0-f09",
+   "q": {
+    "en": "Which four ideas must the definition of organisational change contain?",
+    "fr": "Quelles quatre idées la définition du changement organisationnel doit-elle contenir ?"
+   },
+   "a": {
+    "en": "A durable modification; of the environment, structure or staff; for a significant improvement; of functioning and results.",
+    "fr": "Une modification durable ; de l'environnement, de la structure ou du personnel ; pour une amélioration significative ; du fonctionnement et des résultats."
+   }
+  },
+  {
+   "id": "conduite-m0-f10",
+   "q": {
+    "en": "Is a two-week emergency plan an organisational change?",
+    "fr": "Un plan d'urgence de deux semaines est-il un changement organisationnel ?"
+   },
+   "a": {
+    "en": "No: the modification must be durable.",
+    "fr": "Non : la modification doit être durable."
+   }
+  },
+  {
+   "id": "conduite-m0-f11",
+   "q": {
+    "en": "Incremental change or change of rupture?",
+    "fr": "Changement incrémental ou changement de rupture ?"
+   },
+   "a": {
+    "en": "Incremental: small steps that improve what exists. Rupture: radical, breaks quickly with the past, strong resistance.",
+    "fr": "Incrémental : petits pas qui améliorent l'existant. Rupture : radical, rompt rapidement avec le passé, forte résistance."
+   }
+  }
+ ]
+}
     ]
   });
 
@@ -306,22 +452,41 @@
   SHContent.page("conduite.m0.p06", {
     subtitle: L("TD 1 of the introductory chapter: apply factors and types of change to a real company", "TD 1 du chapitre introductif : appliquer facteurs et types de changement à une vraie entreprise", "TD 1 متاع الفصل التمهيدي: نطبّقو العوامل والأنواع على شركة حقيقية"),
     blocks: [
-      { t: "photo", src: G + "m0_photo_cloud.webp", caption: L("Data centres: the cloud bet at the heart of Microsoft's turnaround.", "Centres de données : le pari du cloud au cœur du redressement de Microsoft.", "مراكز البيانات: الرهان على الكلاود في قلب رجوع مايكروسوفت."), credit: L("Illustration", "Illustration", "صورة توضيحية") },
+      {
+ "t": "svg",
+ "svg": {
+  "en": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 800 340\" role=\"img\" aria-label=\"Microsoft before and after\" font-family=\"Segoe UI, Arial, sans-serif\" direction=\"ltr\"><rect width=\"800\" height=\"340\" rx=\"14\" fill=\"#F7F9FC\"/><text x=\"145\" y=\"40\" font-size=\"20\" text-anchor=\"middle\" fill=\"#1B2430\" font-weight=\"700\">before</text><rect x=\"50\" y=\"70\" width=\"190\" height=\"130\" rx=\"10\" fill=\"#0072B2\"/><rect x=\"62\" y=\"82\" width=\"166\" height=\"106\" rx=\"4\" fill=\"#DCEBF7\"/><rect x=\"82\" y=\"100\" width=\"126\" height=\"70\" rx=\"10\" fill=\"#56B4E9\"/><text x=\"145\" y=\"142\" font-size=\"20\" text-anchor=\"middle\" fill=\"#1B2430\" font-weight=\"700\">Windows</text><rect x=\"120\" y=\"200\" width=\"50\" height=\"22\" rx=\"0\" fill=\"#0072B2\"/><rect x=\"90\" y=\"220\" width=\"110\" height=\"12\" rx=\"4\" fill=\"#0072B2\"/><text x=\"145\" y=\"266\" font-size=\"18\" text-anchor=\"middle\" fill=\"#1B2430\">one PC in every home</text><text x=\"145\" y=\"292\" font-size=\"18\" text-anchor=\"middle\" fill=\"#A34700\" font-weight=\"700\">saturated market</text><line x1=\"262\" y1=\"140\" x2=\"328.4\" y2=\"140\" stroke=\"#D55E00\" stroke-width=\"6\" stroke-linecap=\"round\"/><polygon points=\"350,140 328.4,152 328.4,128\" fill=\"#D55E00\"/><text x=\"306\" y=\"112\" font-size=\"18\" text-anchor=\"middle\" fill=\"#1B2430\" font-weight=\"700\">Nadella</text><text x=\"575\" y=\"40\" font-size=\"20\" text-anchor=\"middle\" fill=\"#1B2430\" font-weight=\"700\">after</text><line x1=\"575\" y1=\"170\" x2=\"440\" y2=\"100\" stroke=\"#8A94A3\" stroke-width=\"3\" stroke-linecap=\"round\"/><line x1=\"575\" y1=\"170\" x2=\"710\" y2=\"100\" stroke=\"#8A94A3\" stroke-width=\"3\" stroke-linecap=\"round\"/><line x1=\"575\" y1=\"170\" x2=\"440\" y2=\"250\" stroke=\"#8A94A3\" stroke-width=\"3\" stroke-linecap=\"round\"/><line x1=\"575\" y1=\"170\" x2=\"710\" y2=\"250\" stroke=\"#8A94A3\" stroke-width=\"3\" stroke-linecap=\"round\"/><circle cx=\"530\" cy=\"180\" r=\"42\" fill=\"#009E73\"/><circle cx=\"580\" cy=\"155\" r=\"54\" fill=\"#009E73\"/><circle cx=\"628\" cy=\"182\" r=\"38\" fill=\"#009E73\"/><rect x=\"525\" y=\"178\" width=\"108\" height=\"44\" rx=\"22\" fill=\"#009E73\"/><text x=\"578\" y=\"170\" font-size=\"20\" text-anchor=\"middle\" fill=\"#fff\" font-weight=\"700\">Azure</text><text x=\"578\" y=\"196\" font-size=\"20\" text-anchor=\"middle\" fill=\"#fff\" font-weight=\"700\">+68 %</text><rect x=\"372\" y=\"70\" width=\"130\" height=\"56\" rx=\"10\" fill=\"#FFFFFF\" stroke=\"#0072B2\" stroke-width=\"2.5\"/><text x=\"437\" y=\"104.3\" font-size=\"18\" text-anchor=\"middle\" fill=\"#1B2430\" font-weight=\"700\">Office 365</text><rect x=\"650\" y=\"70\" width=\"134\" height=\"56\" rx=\"10\" fill=\"#FFFFFF\" stroke=\"#0072B2\" stroke-width=\"2.5\"/><text x=\"717\" y=\"93.3\" font-size=\"17\" text-anchor=\"middle\" fill=\"#1B2430\" font-weight=\"700\">LinkedIn</text><text x=\"717\" y=\"114.6\" font-size=\"17\" text-anchor=\"middle\" fill=\"#1B2430\">26 bn $</text><rect x=\"372\" y=\"235\" width=\"130\" height=\"56\" rx=\"10\" fill=\"#FFFFFF\" stroke=\"#E69F00\" stroke-width=\"2.5\"/><text x=\"437\" y=\"258.3\" font-size=\"17\" text-anchor=\"middle\" fill=\"#1B2430\" font-weight=\"700\">100+ iOS</text><text x=\"437\" y=\"279.6\" font-size=\"17\" text-anchor=\"middle\" fill=\"#1B2430\">apps</text><rect x=\"650\" y=\"235\" width=\"134\" height=\"56\" rx=\"10\" fill=\"#FFFFFF\" stroke=\"#E69F00\" stroke-width=\"2.5\"/><text x=\"717\" y=\"269.3\" font-size=\"18\" text-anchor=\"middle\" fill=\"#1B2430\" font-weight=\"700\">Linux</text><text x=\"578\" y=\"318\" font-size=\"18\" text-anchor=\"middle\" fill=\"#00704F\" font-weight=\"700\">cloud, services, openness</text></svg>",
+  "fr": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 800 340\" role=\"img\" aria-label=\"Microsoft avant et après\" font-family=\"Segoe UI, Arial, sans-serif\" direction=\"ltr\"><rect width=\"800\" height=\"340\" rx=\"14\" fill=\"#F7F9FC\"/><text x=\"145\" y=\"40\" font-size=\"20\" text-anchor=\"middle\" fill=\"#1B2430\" font-weight=\"700\">avant</text><rect x=\"50\" y=\"70\" width=\"190\" height=\"130\" rx=\"10\" fill=\"#0072B2\"/><rect x=\"62\" y=\"82\" width=\"166\" height=\"106\" rx=\"4\" fill=\"#DCEBF7\"/><rect x=\"82\" y=\"100\" width=\"126\" height=\"70\" rx=\"10\" fill=\"#56B4E9\"/><text x=\"145\" y=\"142\" font-size=\"20\" text-anchor=\"middle\" fill=\"#1B2430\" font-weight=\"700\">Windows</text><rect x=\"120\" y=\"200\" width=\"50\" height=\"22\" rx=\"0\" fill=\"#0072B2\"/><rect x=\"90\" y=\"220\" width=\"110\" height=\"12\" rx=\"4\" fill=\"#0072B2\"/><text x=\"145\" y=\"266\" font-size=\"18\" text-anchor=\"middle\" fill=\"#1B2430\">un PC dans chaque foyer</text><text x=\"145\" y=\"292\" font-size=\"18\" text-anchor=\"middle\" fill=\"#A34700\" font-weight=\"700\">marché saturé</text><line x1=\"262\" y1=\"140\" x2=\"328.4\" y2=\"140\" stroke=\"#D55E00\" stroke-width=\"6\" stroke-linecap=\"round\"/><polygon points=\"350,140 328.4,152 328.4,128\" fill=\"#D55E00\"/><text x=\"306\" y=\"112\" font-size=\"18\" text-anchor=\"middle\" fill=\"#1B2430\" font-weight=\"700\">Nadella</text><text x=\"575\" y=\"40\" font-size=\"20\" text-anchor=\"middle\" fill=\"#1B2430\" font-weight=\"700\">après</text><line x1=\"575\" y1=\"170\" x2=\"440\" y2=\"100\" stroke=\"#8A94A3\" stroke-width=\"3\" stroke-linecap=\"round\"/><line x1=\"575\" y1=\"170\" x2=\"710\" y2=\"100\" stroke=\"#8A94A3\" stroke-width=\"3\" stroke-linecap=\"round\"/><line x1=\"575\" y1=\"170\" x2=\"440\" y2=\"250\" stroke=\"#8A94A3\" stroke-width=\"3\" stroke-linecap=\"round\"/><line x1=\"575\" y1=\"170\" x2=\"710\" y2=\"250\" stroke=\"#8A94A3\" stroke-width=\"3\" stroke-linecap=\"round\"/><circle cx=\"530\" cy=\"180\" r=\"42\" fill=\"#009E73\"/><circle cx=\"580\" cy=\"155\" r=\"54\" fill=\"#009E73\"/><circle cx=\"628\" cy=\"182\" r=\"38\" fill=\"#009E73\"/><rect x=\"525\" y=\"178\" width=\"108\" height=\"44\" rx=\"22\" fill=\"#009E73\"/><text x=\"578\" y=\"170\" font-size=\"20\" text-anchor=\"middle\" fill=\"#fff\" font-weight=\"700\">Azure</text><text x=\"578\" y=\"196\" font-size=\"20\" text-anchor=\"middle\" fill=\"#fff\" font-weight=\"700\">+68 %</text><rect x=\"372\" y=\"70\" width=\"130\" height=\"56\" rx=\"10\" fill=\"#FFFFFF\" stroke=\"#0072B2\" stroke-width=\"2.5\"/><text x=\"437\" y=\"104.3\" font-size=\"18\" text-anchor=\"middle\" fill=\"#1B2430\" font-weight=\"700\">Office 365</text><rect x=\"650\" y=\"70\" width=\"134\" height=\"56\" rx=\"10\" fill=\"#FFFFFF\" stroke=\"#0072B2\" stroke-width=\"2.5\"/><text x=\"717\" y=\"93.3\" font-size=\"17\" text-anchor=\"middle\" fill=\"#1B2430\" font-weight=\"700\">LinkedIn</text><text x=\"717\" y=\"114.6\" font-size=\"17\" text-anchor=\"middle\" fill=\"#1B2430\">26 Md$</text><rect x=\"372\" y=\"235\" width=\"130\" height=\"56\" rx=\"10\" fill=\"#FFFFFF\" stroke=\"#E69F00\" stroke-width=\"2.5\"/><text x=\"437\" y=\"258.3\" font-size=\"17\" text-anchor=\"middle\" fill=\"#1B2430\" font-weight=\"700\">100+ applis</text><text x=\"437\" y=\"279.6\" font-size=\"17\" text-anchor=\"middle\" fill=\"#1B2430\">iOS</text><rect x=\"650\" y=\"235\" width=\"134\" height=\"56\" rx=\"10\" fill=\"#FFFFFF\" stroke=\"#E69F00\" stroke-width=\"2.5\"/><text x=\"717\" y=\"269.3\" font-size=\"18\" text-anchor=\"middle\" fill=\"#1B2430\" font-weight=\"700\">Linux</text><text x=\"578\" y=\"318\" font-size=\"18\" text-anchor=\"middle\" fill=\"#00704F\" font-weight=\"700\">cloud, services, ouverture</text></svg>",
+  "aeb": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 800 340\" role=\"img\" aria-label=\"مايكروسوفت قبل وبعد\" font-family=\"Segoe UI, Arial, sans-serif\" direction=\"ltr\"><rect width=\"800\" height=\"340\" rx=\"14\" fill=\"#F7F9FC\"/><text x=\"145\" y=\"40\" font-size=\"20\" text-anchor=\"middle\" direction=\"rtl\" fill=\"#1B2430\" font-weight=\"700\">قبل</text><rect x=\"50\" y=\"70\" width=\"190\" height=\"130\" rx=\"10\" fill=\"#0072B2\"/><rect x=\"62\" y=\"82\" width=\"166\" height=\"106\" rx=\"4\" fill=\"#DCEBF7\"/><rect x=\"82\" y=\"100\" width=\"126\" height=\"70\" rx=\"10\" fill=\"#56B4E9\"/><text x=\"145\" y=\"142\" font-size=\"20\" text-anchor=\"middle\" fill=\"#1B2430\" font-weight=\"700\">Windows</text><rect x=\"120\" y=\"200\" width=\"50\" height=\"22\" rx=\"0\" fill=\"#0072B2\"/><rect x=\"90\" y=\"220\" width=\"110\" height=\"12\" rx=\"4\" fill=\"#0072B2\"/><text x=\"145\" y=\"266\" font-size=\"18\" text-anchor=\"middle\" direction=\"rtl\" fill=\"#1B2430\">بي سي في كل دار</text><text x=\"145\" y=\"292\" font-size=\"18\" text-anchor=\"middle\" direction=\"rtl\" fill=\"#A34700\" font-weight=\"700\">سوق معبّي</text><line x1=\"262\" y1=\"140\" x2=\"328.4\" y2=\"140\" stroke=\"#D55E00\" stroke-width=\"6\" stroke-linecap=\"round\"/><polygon points=\"350,140 328.4,152 328.4,128\" fill=\"#D55E00\"/><text x=\"306\" y=\"112\" font-size=\"18\" text-anchor=\"middle\" fill=\"#1B2430\" font-weight=\"700\">Nadella</text><text x=\"575\" y=\"40\" font-size=\"20\" text-anchor=\"middle\" direction=\"rtl\" fill=\"#1B2430\" font-weight=\"700\">بعد</text><line x1=\"575\" y1=\"170\" x2=\"440\" y2=\"100\" stroke=\"#8A94A3\" stroke-width=\"3\" stroke-linecap=\"round\"/><line x1=\"575\" y1=\"170\" x2=\"710\" y2=\"100\" stroke=\"#8A94A3\" stroke-width=\"3\" stroke-linecap=\"round\"/><line x1=\"575\" y1=\"170\" x2=\"440\" y2=\"250\" stroke=\"#8A94A3\" stroke-width=\"3\" stroke-linecap=\"round\"/><line x1=\"575\" y1=\"170\" x2=\"710\" y2=\"250\" stroke=\"#8A94A3\" stroke-width=\"3\" stroke-linecap=\"round\"/><circle cx=\"530\" cy=\"180\" r=\"42\" fill=\"#009E73\"/><circle cx=\"580\" cy=\"155\" r=\"54\" fill=\"#009E73\"/><circle cx=\"628\" cy=\"182\" r=\"38\" fill=\"#009E73\"/><rect x=\"525\" y=\"178\" width=\"108\" height=\"44\" rx=\"22\" fill=\"#009E73\"/><text x=\"578\" y=\"170\" font-size=\"20\" text-anchor=\"middle\" fill=\"#fff\" font-weight=\"700\">Azure</text><text x=\"578\" y=\"196\" font-size=\"20\" text-anchor=\"middle\" fill=\"#fff\" font-weight=\"700\">+68 %</text><rect x=\"372\" y=\"70\" width=\"130\" height=\"56\" rx=\"10\" fill=\"#FFFFFF\" stroke=\"#0072B2\" stroke-width=\"2.5\"/><text x=\"437\" y=\"104.3\" font-size=\"18\" text-anchor=\"middle\" fill=\"#1B2430\" font-weight=\"700\">Office 365</text><rect x=\"650\" y=\"70\" width=\"134\" height=\"56\" rx=\"10\" fill=\"#FFFFFF\" stroke=\"#0072B2\" stroke-width=\"2.5\"/><text x=\"717\" y=\"93.3\" font-size=\"17\" text-anchor=\"middle\" fill=\"#1B2430\" font-weight=\"700\">LinkedIn</text><text x=\"717\" y=\"114.6\" font-size=\"17\" text-anchor=\"middle\" direction=\"rtl\" fill=\"#1B2430\">26 مليار $</text><rect x=\"372\" y=\"235\" width=\"130\" height=\"56\" rx=\"10\" fill=\"#FFFFFF\" stroke=\"#E69F00\" stroke-width=\"2.5\"/><text x=\"437\" y=\"258.3\" font-size=\"17\" text-anchor=\"middle\" direction=\"rtl\" fill=\"#1B2430\" font-weight=\"700\">100+ تطبيق</text><text x=\"437\" y=\"279.6\" font-size=\"17\" text-anchor=\"middle\" fill=\"#1B2430\">iOS</text><rect x=\"650\" y=\"235\" width=\"134\" height=\"56\" rx=\"10\" fill=\"#FFFFFF\" stroke=\"#E69F00\" stroke-width=\"2.5\"/><text x=\"717\" y=\"269.3\" font-size=\"18\" text-anchor=\"middle\" fill=\"#1B2430\" font-weight=\"700\">Linux</text><text x=\"578\" y=\"318\" font-size=\"18\" text-anchor=\"middle\" direction=\"rtl\" fill=\"#00704F\" font-weight=\"700\">كلاود، خدمات، انفتاح</text></svg>"
+ },
+ "caption": {
+  "en": "The turnaround told in the case: from Windows at the centre to cloud and services, open to former rivals. Figures from the case text.",
+  "fr": "Le redressement raconté dans le cas : de Windows au centre vers le cloud et les services, ouverts aux anciens rivaux. Chiffres du texte du cas.",
+  "aeb": "التحوّل متاع الحالة: من <bdi dir=\"ltr\">(Windows)</bdi> في الوسط للكلاود والخدمات، مع انفتاح على المنافسين. الأرقام من نصّ الحالة."
+ }
+},
       { t: "p", text: L("Read the text first (two scanned pages below), then answer the four reflection questions. Try on paper before opening the solution: in the exam you will have to produce this kind of structured answer alone.",
         "Lisez d'abord le texte (deux pages scannées ci-dessous), puis répondez aux quatre questions de réflexion. Essayez sur papier avant d'ouvrir la solution : à l'examen, vous devrez produire seul ce type de réponse structurée.",
         "اقرا النصّ في الأوّل (زوز صفحات مسكانين لتحت)، ومن بعد جاوب على الأربعة أسئلة. جرّب على ورقة قبل ما تحلّ الحلّ: في الامتحان لازم تكتب جواب منظّم كيف هذا وحدك.") },
       { t: "exercise", title: L("Case study 1: the come-back of Microsoft", "Étude de cas 1 : le come-back de Microsoft", "دراسة حالة 1: رجوع مايكروسوفت"),
-        source: L("TD 1, Conduite du changement RT5 (text) + teacher's 'pistes de réflexion'", "TD 1, Conduite du changement RT5 (texte) + « pistes de réflexion » de l'enseignante", "TD 1، قيادة التغيير RT5 + 'مسالك تفكير' متاع الأستاذة"),
+        source: {
+ "en": "TD 1, Conduite du changement (case text) + \"ETUDE DE CAS 1 reflexions\" (teacher's slides, 2023-24 and 2024-25)",
+ "fr": "TD 1, Conduite du changement (texte) + « ETUDE DE CAS 1 reflexions » (diapositives de l'enseignante, 2023-24 et 2024-25)"
+},
         scan: S + "td1_p01.webp",
-        statement: L("Satya Nadella, when he took the reins of Microsoft in 2014, put in place different changes. According to you: (1) Why? What was wrong? (2) Which change factors had an influence? (3) What changes were made? (4) What types of change were implemented?",
-          "« Satya Nadella en prenant les rênes de Microsoft, a mis en place différents changements. Selon vous : • Pourquoi ? Qu'est-ce qui n'allait pas ? • Quels facteurs de changement ont-ils influé ? • Quels sont les changements opérés ? • Quels sont les types de changements mis en place ? »",
-          "« Satya Nadella en prenant les rênes de Microsoft, a mis en place différents changements. Selon vous : • Pourquoi ? Qu'est-ce qui n'allait pas ? • Quels facteurs de changement ont-ils influé ? • Quels sont les changements opérés ? • Quels sont les types de changements mis en place ? » (السؤال بالفرنسي كيف في الورقة)"),
+        statement: {
+ "en": "Satya Nadella, when taking the reins of Microsoft, made various changes. In your opinion:<ul><li>Which factors of change influenced Nadella's thinking?</li><li>Why did he make these changes? What was wrong?</li><li>What changes were made?</li><li>What types of changes were put in place</li></ul>",
+ "fr": "Satya Nadella en prenant les rênes de Microsoft, a mis en place différents changements. Selon vous:<ul><li>Quels facteurs de changement ont influé la pensée de Nadella?</li><li>Pourquoi a-t-il fait ces changements? Qu'est ce qui n'allait pas?</li><li>Quels sont les changements opérés?</li><li>Quels sont les types de changements mis en place</li></ul>"
+},
         blocks: [{ t: "slide", src: S + "td1_p02.webp", ref: "TD 1 · Microsoft · page 2", caption: L("Second page of the text.", "Deuxième page du texte.", "الصفحة الثانية من النصّ.") }],
         hint: L("Use the five factors of slide 5 and the types of slide 7. For each answer, quote a fact from the text (a number, a decision).", "Utilisez les cinq facteurs de la diapositive 5 et les types de la diapositive 7. Pour chaque réponse, citez un fait du texte (un chiffre, une décision).", "استعمل الخمسة عوامل متاع السلايد 5 والأنواع متاع السلايد 7. في كل جواب، اذكر معلومة من النصّ (رقم، قرار)."),
         official: true,
         solution: { blocks: [
-          { t: "callout", kind: "info", title: L("Source of this correction", "Source de cette correction", "مصدر الحلّ"), text: L("The bullet points below reproduce the teacher's 'pistes de réflexion' slides for this case. The sentences in italics are added explanations to help you write full answers.", "Les puces ci-dessous reprennent les diapositives « pistes de réflexion » de l'enseignante pour ce cas. Les phrases en italique sont des explications ajoutées pour vous aider à rédiger.", "النقاط لتحت ناقلينها من سلايدات 'مسالك التفكير' متاع الأستاذة. الجمل المائلة شروحات زايدة باش تعاونك تكتب.") },
-          { t: "h3", text: L("1. Why? What was wrong with Microsoft?", "1. Pourquoi ? Qu'est-ce qui n'allait pas ?", "1. علاش؟ شنوّة اللي ما كانش ماشي؟") },
+          { t: "callout", kind: "tip", title: L("Source of this correction", "Source de cette correction", "مصدر الحلّ"), text: L("The bullet points below reproduce the teacher's 'pistes de réflexion' slides for this case. The sentences in italics are added explanations to help you write full answers.", "Les puces ci-dessous reprennent les diapositives « pistes de réflexion » de l'enseignante pour ce cas. Les phrases en italique sont des explications ajoutées pour vous aider à rédiger.", "النقاط لتحت ناقلينها من سلايدات 'مسالك التفكير' متاع الأستاذة. الجمل المائلة شروحات زايدة باش تعاونك تكتب.") },
+          { t: "h3", text: {
+ "en": "Why? What was wrong? (teacher's slide 5)",
+ "fr": "Pourquoi ? Qu'est-ce qui n'allait pas ? (diapositive 5 de l'enseignante)"
+} },
           { t: "list", items: [
             L("Absent from social networks.", "Absence des réseaux sociaux.", "غايب على الشبكات الاجتماعية."),
             L("Missed the smartphone market.", "A raté le marché des smartphones.", "فاتو سوق السمارتفون."),
@@ -330,14 +495,20 @@
             L("Trial against the US state 20 years earlier.", "Procès avec l'État américain il y a 20 ans.", "قضية مع الدولة الأمريكية قبل 20 عام."),
             L("Human management of teams.", "La gestion humaine des équipes.", "التصرّف في الفرق.")
           ] },
-          { t: "h3", text: L("2. Which factors influenced the change?", "2. Quels facteurs ont influé ?", "2. شنوّة العوامل اللي أثّرو؟") },
+          { t: "h3", text: {
+ "en": "Which factors influenced Nadella? (teacher's slide 4)",
+ "fr": "Quels facteurs ont influé la pensée de Nadella ? (diapositive 4 de l'enseignante)"
+} },
           { t: "list", items: [
             L("Marshall Rosenberg: non-violent communication, the language of benevolence.", "Marshall Rosenberg : la communication non violente, le langage de la bienveillance.", "مارشال روزنبرغ: التواصل اللاعنفي، لغة الطيبة."),
             L("Carol Dweck: growth mindset (welcome challenges, persist, see effort as the path to mastery, learn from criticism).", "Carol Dweck : l'état d'esprit de développement (accueillir les défis, persister, voir l'effort comme chemin vers la maîtrise, apprendre des critiques).", "كارول دويك: عقلية النموّ (نرحّبو بالتحدّيات، نصبرو، الجهد هو الثنية للإتقان، نتعلّمو من النقد)."),
             L("His private life: 'my personal life influenced what I became professionally'.", "Sa vie privée : « ma vie personnelle a influé sur ce que je suis devenu professionnellement ».", "حياتو الشخصية: 'حياتي الشخصية أثّرت على شكون وليت في الخدمة'."),
             L("<i>Added, with the five factors of the course: technology (cloud, mobile, AI), strategy (core business moving from Windows licences to cloud services), culture (new values), power (competition authorities, data-protection laws), configuration (Nokia division closed).</i>", "<i>Ajout, avec les cinq facteurs du cours : technologie (cloud, mobile, IA), stratégie (cœur de métier passant des licences Windows aux services cloud), culture (nouvelles valeurs), pouvoir (autorités de la concurrence, lois sur les données), configuration (division Nokia fermée).</i>", "<i>زيادة بالخمسة عوامل متاع الكورس: تكنولوجيا (كلاود، موبايل، ذكاء اصطناعي)، استراتيجية (المهنة الأساسية من ليسانسات ويندوز لخدمات الكلاود)، ثقافة (قيم جديدة)، سلطة (هيئات المنافسة، قوانين المعطيات)، تشكيلة (قسم نوكيا تسكّر).</i>")
           ] },
-          { t: "h3", text: L("3. What changes were made?", "3. Quels changements ont été opérés ?", "3. شنوّة التغييرات اللي صارت؟") },
+          { t: "h3", text: {
+ "en": "What changes were made? (teacher's slide 6; the figures come from the case text)",
+ "fr": "Quels changements ont été opérés ? (diapositive 6 de l'enseignante ; les chiffres viennent du texte du cas)"
+} },
           { t: "list", items: [
             L("Opens Microsoft products to competitors (Google, Apple), almost for free.", "Ouverture des produits Microsoft à la concurrence (Google, Apple), presque gratuitement.", "حلّ منتوجات مايكروسوفت للمنافسين (غوغل، آبل) تقريبا بلاش."),
             L("Diversifies products and services (mobile applications: more than 100 iOS apps).", "Diversifie les produits et services (applications mobiles : plus de 100 applications iOS).", "نوّع المنتوجات والخدمات (أكثر من 100 تطبيقة " + B("iOS") + ")."),
@@ -347,7 +518,10 @@
             L("Accelerates the move to cloud computing (Azure: +68 percent in one year).", "Accélère la transition vers le cloud (Azure : +68 % en un an).", "سرّع الانتقال للكلاود (" + B("Azure") + " +68 بالمية في عام)."),
             L("New work culture: motivation, benevolence, no prejudice, learning from mistakes ('learn it all' instead of 'know it all').", "Nouvelle culture de travail : motivation, bienveillance, pas de préjugés, on apprend de ses erreurs (« learn it all » au lieu de « know it all »).", "ثقافة خدمة جديدة: تحفيز، طيبة، بلا أحكام مسبقة، نتعلّمو من الغلطات.")
           ] },
-          { t: "h3", text: L("4. Which types of change?", "4. Quels types de changements ?", "4. شنوّة أنواع التغيير؟") },
+          { t: "h3", text: {
+ "en": "What types of changes? (teacher's slide 7)",
+ "fr": "Quels types de changements ? (diapositive 7 de l'enseignante)"
+} },
           { t: "table", head: [L("Type", "Type", "النوع"), L("Content (teacher)", "Contenu (enseignante)", "المحتوى (الأستاذة)")], rows: [
             [L("Strategy", "Stratégie", "استراتيجية"), L("agile, innovation; technology; extension of the activity; brand image", "agile, d'innovation ; de technologie ; extension de l'activité ; image de marque", "مرونة وابتكار؛ تكنولوجيا؛ توسيع النشاط؛ صورة العلامة")],
             [L("Culture", "Culture", "ثقافة"), L("more empathy; mindset; ethics", "plus d'empathie ; mindset (état d'esprit) ; éthique", "تعاطف أكثر؛ عقلية؛ أخلاقيات")]

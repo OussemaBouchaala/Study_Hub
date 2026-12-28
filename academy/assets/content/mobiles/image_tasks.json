@@ -1,62 +1,8 @@
 [
-  {
-    "kind": "image",
-    "out": "assets/img/gen/mobiles/hero.webp",
-    "aspect": "16:9",
-    "prompt": "Photorealistic, editorial telecom illustration: modern Mediterranean coastal city skyline at golden hour with sleek 5G Massive MIMO antenna arrays on rooftops, subtle glowing cyan radio beams linking autonomous vehicles, smart factory cranes, and IoT sensors across the skyline, clean architectural photography style, no text, no logos, no watermark"
-  },
-  {
-    "kind": "image",
-    "out": "assets/img/gen/mobiles/m0_hero.webp",
-    "aspect": "16:9",
-    "prompt": "Photorealistic, high quality: a modern 4G LTE macro cellular tower overlooking an urban North African avenue at dusk, sleek white sector antennas and fibre cabinet at the base, crisp natural lighting, no text, no logos, no watermark"
-  },
-  {
-    "kind": "image",
-    "out": "assets/img/gen/mobiles/m0_epc_datacentre.webp",
-    "aspect": "16:9",
-    "prompt": "Photorealistic, high quality: clean telecom core data centre aisle with blue LED server racks and neatly bundled yellow and cyan fibre-optic patch cables representing an all-IP Evolved Packet Core, no text, no logos, no watermark"
-  },
-  {
-    "kind": "image",
-    "out": "assets/img/gen/mobiles/m1_hero.webp",
-    "aspect": "16:9",
-    "prompt": "Clean editorial illustration: an aerial view of a bustling Tunisian city avenue with smartphones, buses, and cafes sharing a glowing grid of colour-coded radio time-frequency blocks radiating from a rooftop base station, crisp modern vector-photoreal hybrid, no text, no logos, no watermark"
-  },
-  {
-    "kind": "image",
-    "out": "assets/img/gen/mobiles/m2_hero.webp",
-    "aspect": "16:9",
-    "prompt": "Photorealistic, high quality: a compact 5G Massive MIMO active antenna panel mounted on a modern glass building facade, next to a high-speed train and smart port cranes in the distance, clear blue sky, no text, no logos, no watermark"
-  },
-  {
-    "kind": "image",
-    "out": "assets/img/gen/mobiles/m2_mmwave_street.webp",
-    "aspect": "16:9",
-    "prompt": "Photorealistic, high quality: a sleek 5G millimetre-wave small cell mounted on a modern street lamp in a busy downtown plaza, warm sunlight, shallow depth of field, no text, no logos, no watermark"
-  },
-  {
-    "kind": "image",
-    "out": "assets/img/gen/mobiles/m3_hero.webp",
-    "aspect": "16:9",
-    "prompt": "Clean editorial tech illustration: a bridge transforming from a monolithic 4G telecom cabinet into modular cloud-native microservices cubes connected by glowing cyan light buses inside a modern server room, no text, no logos, no watermark"
-  },
-  {
-    "kind": "image",
-    "out": "assets/img/gen/mobiles/m4_hero.webp",
-    "aspect": "16:9",
-    "prompt": "Clean editorial illustration: a single fibre-and-radio highway splitting cleanly into three parallel translucent glowing lanes serving a surgical robot in a hospital, an autonomous car on a test track, and a crowd streaming video, no text, no logos, no watermark"
-  },
-  {
-    "kind": "image",
-    "out": "assets/img/gen/mobiles/m4_edge_cabinet.webp",
-    "aspect": "16:9",
-    "prompt": "Photorealistic, high quality: a compact edge computing micro-data-centre cabinet installed directly at the foot of a 5G cellular mast near an automated industrial warehouse, clean engineering photography, no text, no logos, no watermark"
-  },
-  {
-    "kind": "image",
-    "out": "assets/img/gen/mobiles/m5_hero.webp",
-    "aspect": "16:9",
-    "prompt": "Photorealistic, high quality: multiple sleek Remote Radio Heads on urban rooftops connected by glowing underground optical fibre lines converging into a centralised Cloud-RAN baseband server pool hall, architectural cutaway style, no text, no logos, no watermark"
-  }
+ {
+  "kind": "image",
+  "out": "assets/img/gen/mobiles/hero.webp",
+  "aspect": "16:9",
+  "prompt": "Photorealistic, editorial telecom illustration: modern Mediterranean coastal city skyline at golden hour with sleek 5G Massive MIMO antenna arrays on rooftops, subtle glowing cyan radio beams linking autonomous vehicles, smart factory cranes, and IoT sensors across the skyline, clean architectural photography style, no text, no logos, no watermark"
+ }
 ]

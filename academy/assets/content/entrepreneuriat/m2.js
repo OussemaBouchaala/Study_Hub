@@ -1,5 +1,86 @@
 /* entrepreneuriat m2: Stage 2 - Define (POV, HMW, Benchmark, Positioning, USP) */
 (function () {
+  /* video drawings: one function draws every frame of a video, frame i keeps what frame i-1 showed */
+  var VK = (function () {
+    var INK = "#1B2430", C = { b: "#0072B2", s: "#56B4E9", o: "#E69F00", g: "#009E73", r: "#D55E00", p: "#CC79A7", y: "#F0E442", n: "#8A94A3", w: "#FFFFFF", k: INK, l: "#C9D1DC" };
+    function esc(s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;"); }
+    function tx(x, y, s, o) {
+      o = o || {}; var rt = /[\u0600-\u06ff]/.test(s), a = o.a || "middle";
+      if (rt) a = a === "start" ? "end" : a === "end" ? "start" : a;
+      return '<text x="' + x + '" y="' + y + '" font-size="' + (o.fs || 19) + '" text-anchor="' + a + '"' + (rt ? ' direction="rtl"' : "") + ' fill="' + (o.f || INK) + '"' + (o.b ? ' font-weight="700"' : "") + ">" + esc(s) + "</text>";
+    }
+    function at(o) { o = o || {}; return (o.st ? ' stroke="' + o.st + '" stroke-width="' + (o.sw || 3) + '"' : "") + (o.d ? ' stroke-dasharray="' + o.d + '"' : "") + (o.op ? ' opacity="' + o.op + '"' : "") + (o.cls ? ' class="' + o.cls + '"' : ""); }
+    function rc(x, y, w, h, f, o) { o = o || {}; return '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="' + (o.rx == null ? 10 : o.rx) + '" fill="' + f + '"' + at(o) + "/>"; }
+    function bx(x, y, w, h, f, ls, o) {
+      o = o || {}; ls = [].concat(ls); var fs = o.fs || 19, lh = fs * 1.25, y0 = y + h / 2 - (ls.length - 1) * lh / 2 + fs * 0.35;
+      var tc = o.tc || (/^#(F|E|56|C9|D)/.test(f) ? INK : "#FFFFFF");
+      return rc(x, y, w, h, f, o) + ls.map(function (s, i) { return tx(x + w / 2, (y0 + i * lh).toFixed(1), s, { fs: fs, f: tc, b: !i && o.b !== 0 }); }).join("");
+    }
+    function ln(x1, y1, x2, y2, c, w, o) { return '<line x1="' + x1 + '" y1="' + y1 + '" x2="' + x2 + '" y2="' + y2 + '" stroke="' + c + '" stroke-width="' + (w || 3) + '" stroke-linecap="round"' + at(o) + "/>"; }
+    function ar(x1, y1, x2, y2, c, w, o) {
+      w = w || 4; var a = Math.atan2(y2 - y1, x2 - x1), L = 6 + w * 2.6, W = 3 + w * 1.5, bx1 = x2 - L * Math.cos(a), by1 = y2 - L * Math.sin(a), f = function (n) { return n.toFixed(1); };
+      return ln(x1, y1, f(bx1), f(by1), c, w, o) + '<polygon points="' + x2 + "," + y2 + " " + f(bx1 - W * Math.sin(a)) + "," + f(by1 + W * Math.cos(a)) + " " + f(bx1 + W * Math.sin(a)) + "," + f(by1 - W * Math.cos(a)) + '" fill="' + c + '"/>';
+    }
+    function ci(x, y, r, f, o) { return '<circle cx="' + x + '" cy="' + y + '" r="' + r + '" fill="' + f + '"' + at(o) + "/>"; }
+    function pa(d, f, o) { return '<path d="' + d + '" fill="' + (f || "none") + '" stroke-linecap="round" stroke-linejoin="round"' + at(o) + "/>"; }
+    /* appear after a wait (seconds); the drawn state is the final one */
+    function ap(s, wait) { var T = (wait || 0) + 0.7; return '<g><animate attributeName="opacity" values="0;0;1" keyTimes="0;' + ((wait || 0) / T).toFixed(3) + ';1" dur="' + T + 's" fill="freeze"/>' + s + "</g>"; }
+    /* slide in from an offset */
+    function sl(s, dx, dy, dur) { return '<g><animateTransform attributeName="transform" type="translate" values="' + dx + " " + dy + ';0 0" dur="' + (dur || 1) + 's" calcMode="spline" keySplines=".3 0 .2 1" fill="freeze"/>' + s + "</g>"; }
+    /* thing drawn at its start point that travels again and again */
+    function mv(s, path, dur) { return "<g>" + s + '<animateMotion path="' + path + '" dur="' + dur + 's" repeatCount="indefinite"/></g>'; }
+    function pu(s) { return '<g class="pulse">' + s + "</g>"; }
+    function video(title, says, draw) {
+      return { title: title, frames: says.map(function (s, i) {
+        var o = {};
+        ["en", "fr", "aeb"].forEach(function (l, k) {
+          var t = function () { return arguments.length === 1 ? arguments[0] : arguments[k]; };
+          var on = function (n, g, wait) { return i < n ? "" : i === n ? ap(g, wait) : g; };
+          o[l] = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450" role="img" aria-label="' + esc(title[l]) + '" font-family="Segoe UI, Arial, sans-serif" direction="ltr"><rect width="800" height="450" rx="14" fill="#F7F9FC"/>' + draw(i, t, on) + "</svg>";
+        });
+        return { svg: o, say: { en: s[0], fr: s[1], aeb: s[2] }, ms: Math.round(s[1].length * 68) };
+      }) };
+    }
+    return { INK: INK, C: C, tx: tx, rc: rc, bx: bx, ln: ln, ar: ar, ci: ci, pa: pa, ap: ap, sl: sl, mv: mv, pu: pu, video: video };
+  })();
+  var vidPov = (function () {
+    var K = VK, C = K.C, tx = K.tx, bx = K.bx, ar = K.ar, rc = K.rc;
+    var N = [[30, 60], [120, 120], [30, 180], [120, 240], [30, 300]];
+    return K.video({ en: "From the POV to the HMW question", fr: "Du POV à la question HMW", aeb: "من الـ POV لسؤال الـ HMW" }, [
+      ["A city wants people to recycle more. The first idea of the team is an application. But which problem does it solve? Nobody can say.", "Une ville veut que les habitants recyclent plus. Première idée de l'équipe : une application. Mais quel problème résout-elle ? Personne ne sait le dire.", "مدينة تحب السكّان يفرزوا الزبلة أكثر. أوّل فكرة متاع الفريق: تطبيق. أما شنوّة المشكل إلّي يحلّو؟ حتّى حد ما ينجّم يقول."],
+      ["Before the ideas, you need one framing sentence. It is called the POV, the point of view. It squeezes all the field notes into a single precise problem.", "Avant les idées, il faut une phrase de cadrage. Elle s'appelle le POV, le point de vue. Elle serre toutes les notes du terrain en un seul problème précis.", "قبل الأفكار، يلزمك جملة تحدّد المشكل. إسمها POV، وجهة النظر. تلمّ الملاحظات الكل متاع الميدان في مشكل واحد واضح."],
+      ["It has three ingredients. A real user. A need, written as a result and never as a technology. And an insight: what the field has taught you.", "Elle a trois ingrédients. Un utilisateur réel. Un besoin, écrit comme un résultat et jamais comme une technologie. Et un insight : ce que le terrain vous a appris.", "فيها ثلاثة مكوّنات. مستعمل حقيقي. حاجة، مكتوبة كنتيجة وعمرها ما تكون تكنولوجيا. و insight: إلّي علّمهولك الميدان."],
+      ["Here is an invented example. A family on the third floor needs to sort its waste without effort, because the sorting point is eight hundred metres away and the bag stays in the kitchen.", "Voici un exemple inventé. Une famille du troisième étage a besoin de trier sans effort, parce que le point de tri est à huit cents mètres et que le sac reste dans la cuisine.", "هاو مثال من عندنا. عايلة في الطابق الثالث تستحق تفرز بلا تعب، على خاطر بلاصة الفرز بعيدة ثمانية مية متر والساشي يقعد في الكوجينة."],
+      ["Look at the word because. Without it, you only have a wish. With it, the team knows where to search: the distance, and the bag in the kitchen.", "Regardez le mot parce que. Sans lui, vous n'avez qu'un souhait. Avec lui, l'équipe sait où chercher : la distance, et le sac dans la cuisine.", "أغزر لكلمة على خاطر. بلاش بيها، عندك كان أمنية. وبيها، الفريق يعرف وين يلوّج: البعد، والساشي في الكوجينة."],
+      ["Now turn the sentence into a question. How might we let this family sort at home, without walking eight hundred metres? This is the HMW question.", "Maintenant, on retourne la phrase en question. Comment pourrions-nous permettre à cette famille de trier chez elle, sans marcher huit cents mètres ? C'est la question HMW.", "توّة نقلبوا الجملة لسؤال. كيفاش ننجّموا نخلّيوا العايلة هذي تفرز في دارها، من غير ما تمشي ثمانية مية متر؟ هذا هو سؤال الـ HMW."],
+      ["This question opens doors. One bin per building, a collection every Tuesday, a bag with two pockets. Several answers are possible, and they all aim at the same problem.", "Cette question ouvre des portes. Un bac par immeuble, un ramassage le mardi, un sac à deux poches. Plusieurs réponses sont possibles, et toutes visent le même problème.", "السؤال هذا يحل بيبان. حاوية في كل عمارة، تجميع نهار الثلاثاء، ساشي بزوز جيوب. برشة أجوبة ممكنة، والكل تستهدف نفس المشكل."],
+      ["The exam trap is the setting. Make everybody recycle: too broad. Lower the price of the green bag: too narrow. Keep the user and the constraint, and leave the solution open.", "Le piège à l'examen, c'est le réglage. Faire recycler tout le monde : trop large. Baisser le prix du sac vert : trop étroit. Gardez l'utilisateur et la contrainte, et laissez la solution ouverte.", "الفخ في الامتحان هو العيار. نخلّيوا الناس الكل تفرز: واسع برشة. ننقّصوا سوم الساشي الأخضر: ضيّق برشة. حافظ على المستعمل والقيد، وخلّي الحل مفتوح."],
+      ["The POV closes, to aim well. The HMW opens, to search well. First the problem, then the ideas.", "Le POV ferme, pour bien viser. Le HMW ouvre, pour bien chercher. D'abord le problème, ensuite les idées.", "الـ POV يسكّر، باش تصوّب بالباهي. والـ HMW يحل، باش تلوّج بالباهي. المشكل الأوّل، ومن بعد الأفكار."]
+    ], function (i, t, on) {
+      var s = "";
+      if (i >= 1) s += on(1, K.pa("M16,30 L250,150 L250,270 L16,390 Z", "#DCEBF7", { st: C.s, sw: 2 }));
+      if (i >= 6) s += on(6, K.pa("M550,150 L784,30 L784,390 L550,270 Z", "#DFF3EC", { st: C.g, sw: 2 }));
+      N.forEach(function (p, k) { var g = rc(p[0], p[1], 74, 44, C.y, { rx: 3, st: C.k, sw: 1.5 }) + K.ln(p[0] + 10, p[1] + 16, p[0] + 62, p[1] + 16, C.k, 2) + K.ln(p[0] + 10, p[1] + 29, p[0] + 46, p[1] + 29, C.k, 2); s += i === 1 ? K.sl(g, -14, (k - 2) * 12, 1.6) : g; });
+      if (i === 0) s += K.pu(bx(520, 150, 200, 110, C.n, t("Application", "Application", "تطبيق"), { fs: 24 })) + tx(430, 232, "?", { fs: 90, b: 1, f: C.r }) + tx(112, 396, t("field notes", "notes de terrain", "ملاحظات الميدان"), { fs: 20 });
+      if (i >= 1 && i < 6) s += K.mv(K.ci(205, 210, 7, C.b), "M0,0 L52,0", 1.2);
+      if (i >= 1) s += on(1, rc(262, 40, 276, 230, "#FFFFFF", { st: C.b, sw: 4 }) + tx(400, 72, "POV", { b: 1, fs: 26, f: C.b }), 1);
+      if (i === 1) s += K.pu(K.ci(400, 170, 44, C.b)) + K.ci(400, 170, 24, "#FFFFFF") + K.ci(400, 170, 9, C.r);
+      var L = [t("User", "Utilisateur", "المستعمل"), t("Need", "Besoin", "الحاجة"), "Insight"], E = [t("a family", "une famille", "عايلة"), t("sort without effort", "trier sans effort", "تفرز بلا تعب"), t("800 m, bag at home", "800 m, sac à la maison", "800 متر، ساشي في الدار")], cc = [C.b, C.g, C.o];
+      for (var k = 0; k < 3; k++) {
+        if (i === 2) s += K.ap(bx(278, 86 + k * 60, 244, 50, cc[k], L[k], { tc: k === 2 ? C.k : "#FFFFFF", fs: 21 }), k * 2.4);
+        if (i >= 3) s += on(3, bx(278, 86 + k * 60, 244, 50, cc[k], [L[k], E[k]], { tc: k === 2 ? C.k : "#FFFFFF", fs: 18 }), k * 1.8);
+      }
+      if (i === 4) s += K.pu(rc(270, 198, 260, 66, "none", { st: C.r, sw: 6 })) + K.ap(ar(640, 231, 538, 231, C.r, 6) + tx(655, 238, t("because", "parce que", "على خاطر"), { b: 1, fs: 24, f: C.r, a: "start" }), 0.4);
+      if (i >= 5) s += on(5, ar(400, 274, 400, 304, C.k, 5) + rc(262, 308, 276, 96, C.k) + tx(400, 338, "HMW", { b: 1, fs: 24, f: C.y }) + tx(400, 364, t("How might we sort", "Comment trier chez soi,", "كيفاش نفرزوا في الدار"), { f: "#FFFFFF", fs: 18 }) + tx(400, 388, t("at home, no walk?", "sans marcher ?", "بلا مشي؟"), { f: "#FFFFFF", fs: 18 }), 0.6);
+      if (i >= 6) {
+        [t("1 bin per block", "1 bac par immeuble", "حاوية في كل عمارة"), t("Tuesday pick-up", "ramassage mardi", "تجميع الثلاثاء"), t("2-pocket bag", "sac à 2 poches", "ساشي بزوز جيوب")].forEach(function (x, j) { s += on(6, bx(590, 90 + j * 90, 186, 56, "#FFFFFF", x, { st: C.g, fs: 18 }), 0.6 + j * 1.6); });
+        s += K.mv(K.ci(545, 210, 7, C.g), "M0,0 L42,0", 1.2);
+      }
+      if (i === 7) s += K.ap(K.ln(270, 430, 530, 430, C.g, 8) + K.ln(20, 430, 250, 430, C.r, 8, { d: "3 14" }) + K.ln(550, 430, 780, 430, C.r, 8, { d: "3 14" }) + tx(135, 418, t("too broad", "trop large", "واسع برشة"), { b: 1, f: C.r, fs: 20 }) + tx(665, 418, t("too narrow", "trop étroit", "ضيّق برشة"), { b: 1, f: C.r, fs: 20 }), 0.2) + "<g>" + K.ci(400, 430, 14, C.k) + '<animateTransform attributeName="transform" type="translate" values="-300 0;-300 0;300 0;300 0;0 0" dur="7s" fill="freeze"/></g>';
+      if (i === 8) s += tx(135, 430, t("close", "fermer", "يسكّر"), { b: 1, f: C.b, fs: 24 }) + tx(665, 430, t("open", "ouvrir", "يحل"), { b: 1, f: C.g, fs: 24 });
+      return s;
+    });
+  })();
   var FA = function (s, noPre) {
     if (typeof s !== "string") return s;
     var parts = s.split(/(<bdi[^>]*>[\s\S]*?<\/bdi>|<[^>]+>)/);
@@ -28,12 +109,12 @@
     }) };
   };
   var OK = ["Correct.", "Correct.", "صحيح."];
-  var pg = function (id, sub, blocks) { SHContent.page("entrepreneuriat.m2." + id, { subtitle: X(sub), blocks: blocks }); };
+  var pg = function (id, sub, blocks, video) { SHContent.page("entrepreneuriat.m2." + id, { subtitle: X(sub), blocks: blocks, video: video }); };
   var EXR = function (o) { return { t: "exercise", title: X(o.title), source: o.source, points: o.points, scan: o.scan, scanCaption: o.scanCaption ? X(o.scanCaption) : undefined, statement: X(o.statement), hint: X(o.hint), solution: { blocks: o.sol }, official: o.official }; };
 
   /* ---------- p01 story ---------- */
   pg("p01", ["A well-defined problem is already half solved", "Un problème bien défini est déjà à moitié résolu", "مشكل محدّد بالباهي راهو نصّ الحلّ"], [
-    { t: "hero", src: "assets/img/gen/entrepreneuriat/m2_hero.webp", title: X(["Stage 2: Define", "Étape 2 : Définir", "المرحلة 2: تحديد الإشكالية"]), text: X(["Turning raw field notes into a razor-sharp POV, open HMW questions, an honest benchmark and a winning USP.", "Transformer les notes terrain en un POV précis, des questions HMW ouvertes, un benchmark honnête et un USP gagnant.", "تحويل معطيات الميدان لـ " + Bd("POV") + " دقيق، أسئلة " + Bd("HMW") + " مفتوحة، مقارنة منافسين و " + Bd("USP") + " رابح."]) },
+    { t: "hero", src: "assets/img/schem/entrepreneuriat/m2_hero.svg", title: X(["Stage 2: Define", "Étape 2 : Définir", "المرحلة 2: تحديد الإشكالية"]), text: X(["Turning raw field notes into a razor-sharp POV, open HMW questions, an honest benchmark and a winning USP.", "Transformer les notes terrain en un POV précis, des questions HMW ouvertes, un benchmark honnête et un USP gagnant.", "تحويل معطيات الميدان لـ " + Bd("POV") + " دقيق، أسئلة " + Bd("HMW") + " مفتوحة، مقارنة منافسين و " + Bd("USP") + " رابح."]) },
     { t: "comic", panels: [
       { who: "youssef", say: X(["Dr. Karim, we finished our interviews! Our problem statement is: 'We need to build a LoRaWAN antenna in Kasserine.'", "Dr. Karim, on a fini nos entretiens ! Notre problématique est : « Il faut installer une antenne LoRaWAN à Kasserine. »", "دكتور كريم، كمّلنا المقابلات! الإشكالية متاعنا: لازم نركّبو هوائي " + Bd("LoRaWAN") + " في القصرين."]) },
       { who: "karim", say: X(["Stop right there! That is NOT a problem statement — that is a technical solution in disguise!", "Arrête tout de suite ! Ce n'est PAS une problématique — c'est une solution technique déguisée !", "أقف هوني! هاذي موش إشكالية، هاذي حلّ تقني متخفّي!"]) },
@@ -78,7 +159,7 @@
         w: [OK, ["Financial/procurement parameters.", "Paramètres financiers.", "معطيات مالية."], ["Branding elements.", "Éléments de marque.", "عناصر هوية بصرية."]],
         e: ["Stage 2 Slide 6 & DT Slide 16: [User] + [Need] + [Insight].", "Slide 16 et Étape 2 Slide 6 : Utilisateur + Besoin + Insight.", "السلايد 16: المستعمل + الحاجة + الفهم الميداني."] }
     ])
-  ]);
+  ], vidPov);
 
   /* ---------- p03 benchmark & positioning map ---------- */
   var svgPos = '<svg viewBox="0 0 560 220" xmlns="http://www.w3.org/2000/svg"><g font-size="11.5" font-family="system-ui,sans-serif">'
@@ -95,7 +176,19 @@
     + '</g></svg>';
 
   pg("p03", ["Comparing real competitors and finding the underserved market gap", "Comparer les vrais concurrents et repérer l'espace mal couvert", "مقارنة المنافسين الحقيقيين ولقيان الفراغ في السوق"], [
-    { t: "figure", src: "assets/img/gen/entrepreneuriat/m2_benchmark.webp", caption: X(["Benchmarking compares real existing offers on criteria that matter to your persona.", "Le benchmarking compare des offres existantes réelles selon des critères issus du persona.", "المقارنة المرجعية تقارن حلول حقيقية حسب معايير تهمّ المستعمل."]) },
+    {
+ "t": "svg",
+ "svg": {
+  "en": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 800 340\" role=\"img\" aria-label=\"A benchmark on persona criteria\" font-family=\"Segoe UI, Arial, sans-serif\" direction=\"ltr\"><rect width=\"800\" height=\"340\" rx=\"14\" fill=\"#F7F9FC\"/><rect x=\"16\" y=\"262\" width=\"768\" height=\"56\" rx=\"10\" fill=\"#FCE9DD\" stroke=\"#D55E00\" stroke-width=\"2.5\"/><rect x=\"290\" y=\"20\" width=\"140\" height=\"42\" rx=\"10\" fill=\"#0072B2\"/><text x=\"360\" y=\"47.3\" font-size=\"18\" text-anchor=\"middle\" fill=\"#fff\" font-weight=\"700\">Offer A</text><rect x=\"460\" y=\"20\" width=\"140\" height=\"42\" rx=\"10\" fill=\"#0072B2\"/><text x=\"530\" y=\"47.3\" font-size=\"18\" text-anchor=\"middle\" fill=\"#fff\" font-weight=\"700\">Offer B</text><rect x=\"630\" y=\"20\" width=\"140\" height=\"42\" rx=\"10\" fill=\"#0072B2\"/><text x=\"700\" y=\"47.3\" font-size=\"18\" text-anchor=\"middle\" fill=\"#fff\" font-weight=\"700\">Offer C</text><text x=\"30\" y=\"106\" font-size=\"18\" text-anchor=\"start\" fill=\"#1B2430\">Cost</text><circle cx=\"325\" cy=\"100\" r=\"11\" fill=\"#009E73\" stroke=\"#009E73\" stroke-width=\"3\"/><circle cx=\"360\" cy=\"100\" r=\"11\" fill=\"#009E73\" stroke=\"#009E73\" stroke-width=\"3\"/><circle cx=\"395\" cy=\"100\" r=\"11\" fill=\"#009E73\" stroke=\"#009E73\" stroke-width=\"3\"/><circle cx=\"495\" cy=\"100\" r=\"11\" fill=\"#009E73\" stroke=\"#009E73\" stroke-width=\"3\"/><circle cx=\"530\" cy=\"100\" r=\"11\" fill=\"#009E73\" stroke=\"#009E73\" stroke-width=\"3\"/><circle cx=\"565\" cy=\"100\" r=\"11\" fill=\"#FFFFFF\" stroke=\"#009E73\" stroke-width=\"3\"/><circle cx=\"665\" cy=\"100\" r=\"11\" fill=\"#009E73\" stroke=\"#009E73\" stroke-width=\"3\"/><circle cx=\"700\" cy=\"100\" r=\"11\" fill=\"#009E73\" stroke=\"#009E73\" stroke-width=\"3\"/><circle cx=\"735\" cy=\"100\" r=\"11\" fill=\"#009E73\" stroke=\"#009E73\" stroke-width=\"3\"/><line x1=\"20\" y1=\"131\" x2=\"780\" y2=\"131\" stroke=\"#DDE3EA\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"30\" y=\"169\" font-size=\"18\" text-anchor=\"start\" fill=\"#1B2430\">Ease of use</text><circle cx=\"325\" cy=\"163\" r=\"11\" fill=\"#009E73\" stroke=\"#009E73\" stroke-width=\"3\"/><circle cx=\"360\" cy=\"163\" r=\"11\" fill=\"#009E73\" stroke=\"#009E73\" stroke-width=\"3\"/><circle cx=\"395\" cy=\"163\" r=\"11\" fill=\"#FFFFFF\" stroke=\"#009E73\" stroke-width=\"3\"/><circle cx=\"495\" cy=\"163\" r=\"11\" fill=\"#009E73\" stroke=\"#009E73\" stroke-width=\"3\"/><circle cx=\"530\" cy=\"163\" r=\"11\" fill=\"#009E73\" stroke=\"#009E73\" stroke-width=\"3\"/><circle cx=\"565\" cy=\"163\" r=\"11\" fill=\"#009E73\" stroke=\"#009E73\" stroke-width=\"3\"/><circle cx=\"665\" cy=\"163\" r=\"11\" fill=\"#009E73\" stroke=\"#009E73\" stroke-width=\"3\"/><circle cx=\"700\" cy=\"163\" r=\"11\" fill=\"#009E73\" stroke=\"#009E73\" stroke-width=\"3\"/><circle cx=\"735\" cy=\"163\" r=\"11\" fill=\"#FFFFFF\" stroke=\"#009E73\" stroke-width=\"3\"/><line x1=\"20\" y1=\"194\" x2=\"780\" y2=\"194\" stroke=\"#DDE3EA\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"30\" y=\"232\" font-size=\"18\" text-anchor=\"start\" fill=\"#1B2430\">Reliability</text><circle cx=\"325\" cy=\"226\" r=\"11\" fill=\"#009E73\" stroke=\"#009E73\" stroke-width=\"3\"/><circle cx=\"360\" cy=\"226\" r=\"11\" fill=\"#009E73\" stroke=\"#009E73\" stroke-width=\"3\"/><circle cx=\"395\" cy=\"226\" r=\"11\" fill=\"#009E73\" stroke=\"#009E73\" stroke-width=\"3\"/><circle cx=\"495\" cy=\"226\" r=\"11\" fill=\"#009E73\" stroke=\"#009E73\" stroke-width=\"3\"/><circle cx=\"530\" cy=\"226\" r=\"11\" fill=\"#009E73\" stroke=\"#009E73\" stroke-width=\"3\"/><circle cx=\"565\" cy=\"226\" r=\"11\" fill=\"#009E73\" stroke=\"#009E73\" stroke-width=\"3\"/><circle cx=\"665\" cy=\"226\" r=\"11\" fill=\"#009E73\" stroke=\"#009E73\" stroke-width=\"3\"/><circle cx=\"700\" cy=\"226\" r=\"11\" fill=\"#009E73\" stroke=\"#009E73\" stroke-width=\"3\"/><circle cx=\"735\" cy=\"226\" r=\"11\" fill=\"#FFFFFF\" stroke=\"#009E73\" stroke-width=\"3\"/><line x1=\"20\" y1=\"257\" x2=\"780\" y2=\"257\" stroke=\"#DDE3EA\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"30\" y=\"295\" font-size=\"18\" text-anchor=\"start\" fill=\"#1B2430\" font-weight=\"700\">Environmental impact</text><circle cx=\"325\" cy=\"289\" r=\"11\" fill=\"#D55E00\" stroke=\"#D55E00\" stroke-width=\"3\"/><circle cx=\"360\" cy=\"289\" r=\"11\" fill=\"#FFFFFF\" stroke=\"#D55E00\" stroke-width=\"3\"/><circle cx=\"395\" cy=\"289\" r=\"11\" fill=\"#FFFFFF\" stroke=\"#D55E00\" stroke-width=\"3\"/><circle cx=\"495\" cy=\"289\" r=\"11\" fill=\"#D55E00\" stroke=\"#D55E00\" stroke-width=\"3\"/><circle cx=\"530\" cy=\"289\" r=\"11\" fill=\"#FFFFFF\" stroke=\"#D55E00\" stroke-width=\"3\"/><circle cx=\"565\" cy=\"289\" r=\"11\" fill=\"#FFFFFF\" stroke=\"#D55E00\" stroke-width=\"3\"/><circle cx=\"665\" cy=\"289\" r=\"11\" fill=\"#D55E00\" stroke=\"#D55E00\" stroke-width=\"3\"/><circle cx=\"700\" cy=\"289\" r=\"11\" fill=\"#FFFFFF\" stroke=\"#D55E00\" stroke-width=\"3\"/><circle cx=\"735\" cy=\"289\" r=\"11\" fill=\"#FFFFFF\" stroke=\"#D55E00\" stroke-width=\"3\"/></svg>",
+  "fr": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 800 340\" role=\"img\" aria-label=\"Un benchmark sur les critères du persona\" font-family=\"Segoe UI, Arial, sans-serif\" direction=\"ltr\"><rect width=\"800\" height=\"340\" rx=\"14\" fill=\"#F7F9FC\"/><rect x=\"16\" y=\"262\" width=\"768\" height=\"56\" rx=\"10\" fill=\"#FCE9DD\" stroke=\"#D55E00\" stroke-width=\"2.5\"/><rect x=\"290\" y=\"20\" width=\"140\" height=\"42\" rx=\"10\" fill=\"#0072B2\"/><text x=\"360\" y=\"47.3\" font-size=\"18\" text-anchor=\"middle\" fill=\"#fff\" font-weight=\"700\">Offre A</text><rect x=\"460\" y=\"20\" width=\"140\" height=\"42\" rx=\"10\" fill=\"#0072B2\"/><text x=\"530\" y=\"47.3\" font-size=\"18\" text-anchor=\"middle\" fill=\"#fff\" font-weight=\"700\">Offre B</text><rect x=\"630\" y=\"20\" width=\"140\" height=\"42\" rx=\"10\" fill=\"#0072B2\"/><text x=\"700\" y=\"47.3\" font-size=\"18\" text-anchor=\"middle\" fill=\"#fff\" font-weight=\"700\">Offre C</text><text x=\"30\" y=\"106\" font-size=\"18\" text-anchor=\"start\" fill=\"#1B2430\">Coût</text><circle cx=\"325\" cy=\"100\" r=\"11\" fill=\"#009E73\" stroke=\"#009E73\" stroke-width=\"3\"/><circle cx=\"360\" cy=\"100\" r=\"11\" fill=\"#009E73\" stroke=\"#009E73\" stroke-width=\"3\"/><circle cx=\"395\" cy=\"100\" r=\"11\" fill=\"#009E73\" stroke=\"#009E73\" stroke-width=\"3\"/><circle cx=\"495\" cy=\"100\" r=\"11\" fill=\"#009E73\" stroke=\"#009E73\" stroke-width=\"3\"/><circle cx=\"530\" cy=\"100\" r=\"11\" fill=\"#009E73\" stroke=\"#009E73\" stroke-width=\"3\"/><circle cx=\"565\" cy=\"100\" r=\"11\" fill=\"#FFFFFF\" stroke=\"#009E73\" stroke-width=\"3\"/><circle cx=\"665\" cy=\"100\" r=\"11\" fill=\"#009E73\" stroke=\"#009E73\" stroke-width=\"3\"/><circle cx=\"700\" cy=\"100\" r=\"11\" fill=\"#009E73\" stroke=\"#009E73\" stroke-width=\"3\"/><circle cx=\"735\" cy=\"100\" r=\"11\" fill=\"#009E73\" stroke=\"#009E73\" stroke-width=\"3\"/><line x1=\"20\" y1=\"131\" x2=\"780\" y2=\"131\" stroke=\"#DDE3EA\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"30\" y=\"169\" font-size=\"18\" text-anchor=\"start\" fill=\"#1B2430\">Facilité d'usage</text><circle cx=\"325\" cy=\"163\" r=\"11\" fill=\"#009E73\" stroke=\"#009E73\" stroke-width=\"3\"/><circle cx=\"360\" cy=\"163\" r=\"11\" fill=\"#009E73\" stroke=\"#009E73\" stroke-width=\"3\"/><circle cx=\"395\" cy=\"163\" r=\"11\" fill=\"#FFFFFF\" stroke=\"#009E73\" stroke-width=\"3\"/><circle cx=\"495\" cy=\"163\" r=\"11\" fill=\"#009E73\" stroke=\"#009E73\" stroke-width=\"3\"/><circle cx=\"530\" cy=\"163\" r=\"11\" fill=\"#009E73\" stroke=\"#009E73\" stroke-width=\"3\"/><circle cx=\"565\" cy=\"163\" r=\"11\" fill=\"#009E73\" stroke=\"#009E73\" stroke-width=\"3\"/><circle cx=\"665\" cy=\"163\" r=\"11\" fill=\"#009E73\" stroke=\"#009E73\" stroke-width=\"3\"/><circle cx=\"700\" cy=\"163\" r=\"11\" fill=\"#009E73\" stroke=\"#009E73\" stroke-width=\"3\"/><circle cx=\"735\" cy=\"163\" r=\"11\" fill=\"#FFFFFF\" stroke=\"#009E73\" stroke-width=\"3\"/><line x1=\"20\" y1=\"194\" x2=\"780\" y2=\"194\" stroke=\"#DDE3EA\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"30\" y=\"232\" font-size=\"18\" text-anchor=\"start\" fill=\"#1B2430\">Fiabilité</text><circle cx=\"325\" cy=\"226\" r=\"11\" fill=\"#009E73\" stroke=\"#009E73\" stroke-width=\"3\"/><circle cx=\"360\" cy=\"226\" r=\"11\" fill=\"#009E73\" stroke=\"#009E73\" stroke-width=\"3\"/><circle cx=\"395\" cy=\"226\" r=\"11\" fill=\"#009E73\" stroke=\"#009E73\" stroke-width=\"3\"/><circle cx=\"495\" cy=\"226\" r=\"11\" fill=\"#009E73\" stroke=\"#009E73\" stroke-width=\"3\"/><circle cx=\"530\" cy=\"226\" r=\"11\" fill=\"#009E73\" stroke=\"#009E73\" stroke-width=\"3\"/><circle cx=\"565\" cy=\"226\" r=\"11\" fill=\"#009E73\" stroke=\"#009E73\" stroke-width=\"3\"/><circle cx=\"665\" cy=\"226\" r=\"11\" fill=\"#009E73\" stroke=\"#009E73\" stroke-width=\"3\"/><circle cx=\"700\" cy=\"226\" r=\"11\" fill=\"#009E73\" stroke=\"#009E73\" stroke-width=\"3\"/><circle cx=\"735\" cy=\"226\" r=\"11\" fill=\"#FFFFFF\" stroke=\"#009E73\" stroke-width=\"3\"/><line x1=\"20\" y1=\"257\" x2=\"780\" y2=\"257\" stroke=\"#DDE3EA\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"30\" y=\"295\" font-size=\"18\" text-anchor=\"start\" fill=\"#1B2430\" font-weight=\"700\">Impact environnemental</text><circle cx=\"325\" cy=\"289\" r=\"11\" fill=\"#D55E00\" stroke=\"#D55E00\" stroke-width=\"3\"/><circle cx=\"360\" cy=\"289\" r=\"11\" fill=\"#FFFFFF\" stroke=\"#D55E00\" stroke-width=\"3\"/><circle cx=\"395\" cy=\"289\" r=\"11\" fill=\"#FFFFFF\" stroke=\"#D55E00\" stroke-width=\"3\"/><circle cx=\"495\" cy=\"289\" r=\"11\" fill=\"#D55E00\" stroke=\"#D55E00\" stroke-width=\"3\"/><circle cx=\"530\" cy=\"289\" r=\"11\" fill=\"#FFFFFF\" stroke=\"#D55E00\" stroke-width=\"3\"/><circle cx=\"565\" cy=\"289\" r=\"11\" fill=\"#FFFFFF\" stroke=\"#D55E00\" stroke-width=\"3\"/><circle cx=\"665\" cy=\"289\" r=\"11\" fill=\"#D55E00\" stroke=\"#D55E00\" stroke-width=\"3\"/><circle cx=\"700\" cy=\"289\" r=\"11\" fill=\"#FFFFFF\" stroke=\"#D55E00\" stroke-width=\"3\"/><circle cx=\"735\" cy=\"289\" r=\"11\" fill=\"#FFFFFF\" stroke=\"#D55E00\" stroke-width=\"3\"/></svg>",
+  "aeb": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 800 340\" role=\"img\" aria-label=\"مقارنة بمعايير الشخصية\" font-family=\"Segoe UI, Arial, sans-serif\" direction=\"ltr\"><rect width=\"800\" height=\"340\" rx=\"14\" fill=\"#F7F9FC\"/><rect x=\"16\" y=\"262\" width=\"768\" height=\"56\" rx=\"10\" fill=\"#FCE9DD\" stroke=\"#D55E00\" stroke-width=\"2.5\"/><rect x=\"290\" y=\"20\" width=\"140\" height=\"42\" rx=\"10\" fill=\"#0072B2\"/><text x=\"360\" y=\"47.3\" font-size=\"18\" text-anchor=\"middle\" direction=\"rtl\" fill=\"#fff\" font-weight=\"700\">عرض 1</text><rect x=\"460\" y=\"20\" width=\"140\" height=\"42\" rx=\"10\" fill=\"#0072B2\"/><text x=\"530\" y=\"47.3\" font-size=\"18\" text-anchor=\"middle\" direction=\"rtl\" fill=\"#fff\" font-weight=\"700\">عرض 2</text><rect x=\"630\" y=\"20\" width=\"140\" height=\"42\" rx=\"10\" fill=\"#0072B2\"/><text x=\"700\" y=\"47.3\" font-size=\"18\" text-anchor=\"middle\" direction=\"rtl\" fill=\"#fff\" font-weight=\"700\">عرض 3</text><text x=\"30\" y=\"106\" font-size=\"18\" text-anchor=\"end\" direction=\"rtl\" fill=\"#1B2430\">الكلفة</text><circle cx=\"325\" cy=\"100\" r=\"11\" fill=\"#009E73\" stroke=\"#009E73\" stroke-width=\"3\"/><circle cx=\"360\" cy=\"100\" r=\"11\" fill=\"#009E73\" stroke=\"#009E73\" stroke-width=\"3\"/><circle cx=\"395\" cy=\"100\" r=\"11\" fill=\"#009E73\" stroke=\"#009E73\" stroke-width=\"3\"/><circle cx=\"495\" cy=\"100\" r=\"11\" fill=\"#009E73\" stroke=\"#009E73\" stroke-width=\"3\"/><circle cx=\"530\" cy=\"100\" r=\"11\" fill=\"#009E73\" stroke=\"#009E73\" stroke-width=\"3\"/><circle cx=\"565\" cy=\"100\" r=\"11\" fill=\"#FFFFFF\" stroke=\"#009E73\" stroke-width=\"3\"/><circle cx=\"665\" cy=\"100\" r=\"11\" fill=\"#009E73\" stroke=\"#009E73\" stroke-width=\"3\"/><circle cx=\"700\" cy=\"100\" r=\"11\" fill=\"#009E73\" stroke=\"#009E73\" stroke-width=\"3\"/><circle cx=\"735\" cy=\"100\" r=\"11\" fill=\"#009E73\" stroke=\"#009E73\" stroke-width=\"3\"/><line x1=\"20\" y1=\"131\" x2=\"780\" y2=\"131\" stroke=\"#DDE3EA\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"30\" y=\"169\" font-size=\"18\" text-anchor=\"end\" direction=\"rtl\" fill=\"#1B2430\">سهولة الاستعمال</text><circle cx=\"325\" cy=\"163\" r=\"11\" fill=\"#009E73\" stroke=\"#009E73\" stroke-width=\"3\"/><circle cx=\"360\" cy=\"163\" r=\"11\" fill=\"#009E73\" stroke=\"#009E73\" stroke-width=\"3\"/><circle cx=\"395\" cy=\"163\" r=\"11\" fill=\"#FFFFFF\" stroke=\"#009E73\" stroke-width=\"3\"/><circle cx=\"495\" cy=\"163\" r=\"11\" fill=\"#009E73\" stroke=\"#009E73\" stroke-width=\"3\"/><circle cx=\"530\" cy=\"163\" r=\"11\" fill=\"#009E73\" stroke=\"#009E73\" stroke-width=\"3\"/><circle cx=\"565\" cy=\"163\" r=\"11\" fill=\"#009E73\" stroke=\"#009E73\" stroke-width=\"3\"/><circle cx=\"665\" cy=\"163\" r=\"11\" fill=\"#009E73\" stroke=\"#009E73\" stroke-width=\"3\"/><circle cx=\"700\" cy=\"163\" r=\"11\" fill=\"#009E73\" stroke=\"#009E73\" stroke-width=\"3\"/><circle cx=\"735\" cy=\"163\" r=\"11\" fill=\"#FFFFFF\" stroke=\"#009E73\" stroke-width=\"3\"/><line x1=\"20\" y1=\"194\" x2=\"780\" y2=\"194\" stroke=\"#DDE3EA\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"30\" y=\"232\" font-size=\"18\" text-anchor=\"end\" direction=\"rtl\" fill=\"#1B2430\">الموثوقية</text><circle cx=\"325\" cy=\"226\" r=\"11\" fill=\"#009E73\" stroke=\"#009E73\" stroke-width=\"3\"/><circle cx=\"360\" cy=\"226\" r=\"11\" fill=\"#009E73\" stroke=\"#009E73\" stroke-width=\"3\"/><circle cx=\"395\" cy=\"226\" r=\"11\" fill=\"#009E73\" stroke=\"#009E73\" stroke-width=\"3\"/><circle cx=\"495\" cy=\"226\" r=\"11\" fill=\"#009E73\" stroke=\"#009E73\" stroke-width=\"3\"/><circle cx=\"530\" cy=\"226\" r=\"11\" fill=\"#009E73\" stroke=\"#009E73\" stroke-width=\"3\"/><circle cx=\"565\" cy=\"226\" r=\"11\" fill=\"#009E73\" stroke=\"#009E73\" stroke-width=\"3\"/><circle cx=\"665\" cy=\"226\" r=\"11\" fill=\"#009E73\" stroke=\"#009E73\" stroke-width=\"3\"/><circle cx=\"700\" cy=\"226\" r=\"11\" fill=\"#009E73\" stroke=\"#009E73\" stroke-width=\"3\"/><circle cx=\"735\" cy=\"226\" r=\"11\" fill=\"#FFFFFF\" stroke=\"#009E73\" stroke-width=\"3\"/><line x1=\"20\" y1=\"257\" x2=\"780\" y2=\"257\" stroke=\"#DDE3EA\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"30\" y=\"295\" font-size=\"18\" text-anchor=\"end\" direction=\"rtl\" fill=\"#1B2430\" font-weight=\"700\">الأثر البيئي</text><circle cx=\"325\" cy=\"289\" r=\"11\" fill=\"#D55E00\" stroke=\"#D55E00\" stroke-width=\"3\"/><circle cx=\"360\" cy=\"289\" r=\"11\" fill=\"#FFFFFF\" stroke=\"#D55E00\" stroke-width=\"3\"/><circle cx=\"395\" cy=\"289\" r=\"11\" fill=\"#FFFFFF\" stroke=\"#D55E00\" stroke-width=\"3\"/><circle cx=\"495\" cy=\"289\" r=\"11\" fill=\"#D55E00\" stroke=\"#D55E00\" stroke-width=\"3\"/><circle cx=\"530\" cy=\"289\" r=\"11\" fill=\"#FFFFFF\" stroke=\"#D55E00\" stroke-width=\"3\"/><circle cx=\"565\" cy=\"289\" r=\"11\" fill=\"#FFFFFF\" stroke=\"#D55E00\" stroke-width=\"3\"/><circle cx=\"665\" cy=\"289\" r=\"11\" fill=\"#D55E00\" stroke=\"#D55E00\" stroke-width=\"3\"/><circle cx=\"700\" cy=\"289\" r=\"11\" fill=\"#FFFFFF\" stroke=\"#D55E00\" stroke-width=\"3\"/><circle cx=\"735\" cy=\"289\" r=\"11\" fill=\"#FFFFFF\" stroke=\"#D55E00\" stroke-width=\"3\"/></svg>"
+ },
+ "caption": {
+  "en": "Schematic benchmark: one column per real offer, one row per criterion taken from the persona. The filled dots are only an example of scores. The row where all offers are weak shows the place to take.",
+  "fr": "Benchmark schématique : une colonne par offre réelle, une ligne par critère issu du persona. Les points remplis sont un simple exemple de notes. La ligne où toutes les offres sont faibles montre la place à prendre.",
+  "aeb": "مقارنة مبسّطة: عمود لكل عرض حقيقي، وسطر لكل معيار جاي من الشخصية. النقاط المعبّية مجرّد مثال. السطر إلّي فيه العروض الكل ضعيفة يورّيك البلاصة الفارغة."
+ }
+},
     H(["1. Competitive Benchmarking (Benchmark)", "1. Le Benchmarking concurrentiel", "1. المقارنة المرجعية للمنافسين"]),
     P(["Never say 'we have no competitors'! Even if no identical startup exists, users always have an existing alternative or workaround (doing it manually, calling a neighbour, using an old tool). <dfn data-g=\"benchmark\">Benchmarking</dfn> compares 3 to 5 existing offers on criteria drawn from the persona: cost, accessibility, reliability, ease of use, and — in SDG-driven projects (Exam 2025 Q7 & Q20) — sustainability, carbon footprint and social impact.", "Ne dites jamais « nous n'avons aucun concurrent » ! Les utilisateurs ont toujours une alternative actuelle. Le <dfn data-g=\"benchmark\">benchmarking</dfn> compare 3 à 5 offres existantes selon des critères issus du persona : coût, accessibilité, fiabilité, facilité d'usage et — dans un projet ODD (Examen 2025 Q7 et Q20) — durabilité, empreinte carbone et engagement social.", "عمرك ما تقول ما عندناش منافسين! ديما فمّا بديل حالي. <dfn data-g=\"benchmark\">المقارنة المرجعية</dfn> تقارن 3 لـ 5 حلول موجودة حسب معايير المستعمل، وفي مشاريع " + Bd("ODD") + " نقارنو زادة الإنتاج المستدام والبصمة الكربونية والأثر الاجتماعي."]),
     SL("assets/img/cours/entrepreneuriat/e2/p003_1.webp", "Etape_2_Definition_Classroom · Slide 3", ["Stage 2 Slide 3: Benchmarking 3 to 5 existing offers or practices on persona-driven criteria.", "Étape 2 Slide 3 : Benchmarking de 3 à 5 offres existantes sur des critères issus du persona.", "السلايد 3 من المرحلة الثانية: جدول المقارنة المرجعية."]),
@@ -190,62 +283,472 @@
         o: [["The 1 differentiating element (USP)", "L'élément différenciant (USP)", "العنصر المميّز الفريد " + Bd("USP")], ["The team's university grades", "Les notes universitaires de l'équipe", "أعداد الفريق في الجامعة"], ["The office address", "L'adresse du bureau", "عنوان المكتب"]], a: 0,
         w: [OK, ["Not part of the value proposition.", "Hors sujet pour la proposition de valeur.", "خارج الموضوع."], ["Not a differentiator.", "Pas un facteur différenciant.", "موش ميزة تنافسية."]],
         e: ["Pitch Slide 7: 'Pour... qui..., notre solution... contrairement à...' + 3 benefits + 1 USP.", "Pitch Slide 7 : formule en une phrase + 1 USP.", "سلايد العرض 7: جملة وحدة تبرز الـ " + Bd("USP") + "."] }
-    ], true)
+    ], true),
+      {
+ "t": "h2",
+ "text": {
+  "en": "Flashcards",
+  "fr": "Cartes de révision",
+  "aeb": "بطاقات المراجعة"
+ }
+},
+      {
+ "t": "flash",
+ "cards": [
+  {
+   "id": "entrepreneuriat-m2-f01",
+   "q": {
+    "en": "What are the three ingredients of a POV?",
+    "fr": "Quels sont les trois ingrédients d'un POV ?"
+   },
+   "a": {
+    "en": "User, need, insight.",
+    "fr": "Utilisateur, besoin, insight."
+   }
+  },
+  {
+   "id": "entrepreneuriat-m2-f02",
+   "q": {
+    "en": "Give the sentence model of the POV.",
+    "fr": "Donnez le modèle de phrase du POV."
+   },
+   "a": {
+    "en": "[Persona] needs [result] because [field insight].",
+    "fr": "[Persona] a besoin de [résultat] parce que [insight terrain]."
+   }
+  },
+  {
+   "id": "entrepreneuriat-m2-f03",
+   "q": {
+    "en": "What is the aim of a POV (Q11 of 2025)?",
+    "fr": "Quel est l'objectif d'un POV (Q11 de 2025) ?"
+   },
+   "a": {
+    "en": "To define a specific problem that the design team will try to solve.",
+    "fr": "Définir une problématique spécifique que l'équipe de conception cherchera à résoudre."
+   }
+  },
+  {
+   "id": "entrepreneuriat-m2-f04",
+   "q": {
+    "en": "What makes a good HMW question?",
+    "fr": "Qu'est-ce qu'une bonne question HMW ?"
+   },
+   "a": {
+    "en": "It is centred on the user, open enough for several solutions, and precise enough to keep the real constraint.",
+    "fr": "Elle est centrée sur l'utilisateur, assez ouverte pour plusieurs solutions, et assez précise pour garder la contrainte réelle."
+   }
+  },
+  {
+   "id": "entrepreneuriat-m2-f05",
+   "q": {
+    "en": "\"How might we make everyone eat healthily?\" What is wrong?",
+    "fr": "« Comment faire en sorte que tout le monde mange sain ? » Quel est le défaut ?"
+   },
+   "a": {
+    "en": "Too broad: no precise user and no constraint.",
+    "fr": "Trop large : ni utilisateur précis, ni contrainte."
+   }
+  },
+  {
+   "id": "entrepreneuriat-m2-f06",
+   "q": {
+    "en": "On what criteria do you compare offers in a benchmark?",
+    "fr": "Sur quels critères compare-t-on les offres dans un benchmark ?"
+   },
+   "a": {
+    "en": "On criteria that come from the persona: cost, accessibility, reliability, ease of use, environmental impact.",
+    "fr": "Sur des critères issus du persona : coût, accessibilité, fiabilité, facilité d'usage, impact environnemental."
+   }
+  },
+  {
+   "id": "entrepreneuriat-m2-f07",
+   "q": {
+    "en": "Which rows did the benchmark table of the 2026 exam have?",
+    "fr": "Quelles lignes avait le tableau de benchmark de l'examen 2026 ?"
+   },
+   "a": {
+    "en": "Identification, targeting, offer, business model, key feature #1.",
+    "fr": "Identification, ciblage, offre, business model, fonctionnalité clé #1."
+   }
+  },
+  {
+   "id": "entrepreneuriat-m2-f08",
+   "q": {
+    "en": "What is the winning zone of the USP diagram?",
+    "fr": "Quelle est la zone gagnante du diagramme USP ?"
+   },
+   "a": {
+    "en": "What the user wants, that you do well and that competitors do not do well.",
+    "fr": "Ce que veut l'utilisateur, que vous faites bien et que les concurrents ne font pas bien."
+   }
+  },
+  {
+   "id": "entrepreneuriat-m2-f09",
+   "q": {
+    "en": "What is the \"Who cares?\" zone?",
+    "fr": "Qu'est-ce que la zone « Who cares ? »"
+   },
+   "a": {
+    "en": "Features that nobody needs, even if you do them well.",
+    "fr": "Des fonctions dont personne n'a besoin, même si vous les faites bien."
+   }
+  },
+  {
+   "id": "entrepreneuriat-m2-f10",
+   "q": {
+    "en": "Exam trap: can the USP of an SDG project be only \"the lowest price\"?",
+    "fr": "Piège d'examen : l'USP d'un projet ODD peut-elle être seulement « le prix le plus bas » ?"
+   },
+   "a": {
+    "en": "No. It must show how the product solves a social or environmental problem and why it is unique.",
+    "fr": "Non. Elle doit montrer comment le produit résout un problème social ou environnemental et pourquoi il est unique."
+   }
+  }
+ ]
+}
   ]);
 
   /* ---------- p06 exam 2025 part 3 ---------- */
   pg("p06", ["Past exam QCM (2025) — POV, HMW, Benchmark and USP", "Examen QCM 2025 — POV, HMW, Benchmark et USP", "امتحان 2025 — POV، HMW، المقارنة المرجعية و USP"], [
-    EXR({
+    {
+ "t": "callout",
+ "kind": "warning",
+ "title": {
+  "en": "No official correction",
+  "fr": "Pas de correction officielle",
+  "aeb": "ما فمّاش تصحيح رسمي"
+ },
+ "text": {
+  "en": "The 2025 paper (version V1, 35 questions) was found without an official correction. The yellow marks on the scan were added by an unknown person: they are <b>not</b> a correction. Our answers are justified one by one; they agree with these marks. The marking scale (points per question, negative marks) is not printed on the pages we have.",
+  "fr": "L'épreuve 2025 (version V1, 35 questions) a été trouvée sans correction officielle. Les marques jaunes sur le scan ont été ajoutées par une personne inconnue : ce n'est <b>pas</b> une correction. Nos réponses sont justifiées une par une ; elles concordent avec ces marques. Le barème (points par question, points négatifs) n'est pas imprimé sur les pages que nous avons.",
+  "aeb": "امتحان 2025 (35 سؤال) لقيناه من غير تصحيح رسمي. العلامات الصفراء في السكان زادها شخص ما نعرفوهش: <b>موش</b> تصحيح. أجوبتنا مفسّرة سؤال بسؤال وتتماشى مع العلامات. توزيع النقاط موش مكتوب في الصفحات إلّي عندنا."
+ }
+},
+      EXR({
       title: ["Exam 2025, Part 3: Questions 2, 7, 11, 14, 15, 20, 27", "Examen 2025, Partie 3 : Questions 2, 7, 11, 14, 15, 20, 27", "امتحان 2025، الجزء 3: الأسئلة 2، 7، 11، 14، 15، 20، 27"],
       source: "Examen Création d'Entreprise 2025 (INSAT) · QCM Q2, Q7, Q11, Q14, Q15, Q20, Q27",
-      points: "7 / 35 QCM",
+      points: "7 / 35 questions",
       scan: "assets/img/exams/entrepreneuriat/ent2025_p3.webp",
       scanCaption: ["Original scan of Exam 2025 (page 3, showing Q13 to Q23 including Q14, Q15 and Q20).", "Scan original de l'examen 2025 (page 3, Q13 à Q23 dont Q14, Q15 et Q20).", "نسخة من امتحان 2025 (الصفحة 3، فيها الأسئلة 14 و 15 و 20)."],
-      statement: [
-        "<b>Q2.</b> Quel est le rôle de l'USP Matrix dans la stratégie de développement produit pour un projet centré sur les ODD ?<br>a) Identifier les innovations techniques possibles.<br>b) Évaluer la pertinence et la singularité de la proposition de valeur du produit sur un marché concurrentiel, en se concentrant sur l'impact social et environnemental.<br>c) Calculer les marges bénéficiaires sur chaque produit.<br>d) Distinguer les différents segments de consommateurs.<br><br><b>Q7.</b> Dans quel cas un benchmarking est particulièrement utile lors de l'élaboration d'un modèle d'affaires dans le cadre des ODD ?<br>a) Lors de la recherche d'un produit ayant des caractéristiques techniques semblables à celles d'un produit déjà existant.<br>b) Lors de la comparaison de la performance de votre entreprise avec celle des leaders du marché en termes de durabilité et d'impact social.<br>c) Lors de la recherche de financements pour un projet sans tenir compte de la concurrence.<br>d) Lors de l'évaluation de l'expérience utilisateur d'un produit uniquement.<br><br><b>Q11.</b> L'objectif d'un POV est de :<br>a) Résumer les insights clés du marché.<br>b) Définir une problématique spécifique que l'équipe de conception cherchera à résoudre.<br>c) Déterminer les coûts associés à la solution.<br>d) Analyser les opportunités de marché.<br><br><b>Q14.</b> Dans le cadre du lancement d'un produit innovant pour les ODD, vous devez déterminer la proposition de valeur unique (USP) de votre produit par rapport à la concurrence. En utilisant l'USP Matrix, quel facteur est le plus important lorsque vous proposez un produit ayant un fort impact environnemental ?<br>a) L'USP devrait se concentrer uniquement sur les coûts d'achat les plus bas.<br>b) L'USP devrait démontrer clairement comment le produit résout un problème social ou environnemental tout en étant unique par rapport aux solutions existantes.<br>c) L'USP doit être uniquement axée sur les performances techniques du produit.<br>d) L'USP ne doit prendre en compte que la rentabilité à court terme.<br><br><b>Q15.</b> Dans le cadre de la création d'une application pour aider les habitants de quartiers défavorisés à améliorer leur alimentation, vous avez formulé la problématique : « Comment aider les familles à accéder à une alimentation saine malgré leur faible budget ? » Quelle est la meilleure question « How Might We » pour stimuler l'innovation dans ce contexte ?<br>a) « Comment concevoir une application qui recommande des recettes à moindre coût ? »<br>b) « Comment rendre les produits alimentaires bio moins chers ? »<br>c) « Comment faire en sorte que l'ensemble des utilisateurs adoptent une alimentation saine ? »<br>d) « Comment aider les familles à mieux comprendre les étiquettes nutritionnelles des produits alimentaires ? »<br><br><b>Q20.</b> Vous êtes en train de développer un produit alimentaire respectueux de l'environnement et bio. Avant de lancer votre produit, vous réalisez un benchmarking pour analyser la concurrence. Parmi les éléments suivants, quel serait l'objectif principal de ce benchmarking dans un projet axé sur les ODD ?<br>a) Comparer le prix de votre produit à ceux des leaders du marché sans prendre en compte leur impact environnemental.<br>b) Étudier les pratiques des concurrents en matière de production durable, d'empreinte carbone et d'engagement social, afin d'améliorer votre propre produit.<br>c) Analyser les préférences des consommateurs pour déterminer les goûts populaires.<br>d) Mesurer les marges bénéficiaires des entreprises concurrentes.<br><br><b>Q27.</b> Dans le développement d'une application visant à améliorer la gestion des déchets dans une grande ville, quel Point de Vue pourrait être formulé ?<br>a) « Les citadins veulent une manière rapide de se débarrasser de leurs déchets. »<br>b) « Les citadins veulent un moyen efficace et accessible pour recycler leurs déchets, tout en étant conscients de l'impact environnemental. »<br>c) « Les citadins ont besoin d'un système de collecte des déchets plus rapide et moins cher. »<br>d) « Les citadins souhaitent simplement réduire la quantité de déchets qu'ils produisent. »",
-        "<b>Q2, Q7, Q11, Q14, Q15, Q20, Q27</b> de l'examen 2025 (texte intégral ci-dessus en français et scans originaux).",
-        "الأسئلة " + Bd("Q2, Q7, Q11, Q14, Q15, Q20, Q27") + " من امتحان 2025 (النص الأصلي بالفرنسية والسكان): تغطّي " + Bd("POV") + "، " + Bd("HMW") + "، المقارنة المرجعية ومصفوفة " + Bd("USP") + "."
-      ],
+      statement: {
+ "en": "<b>Q2.</b> What is the role of the USP Matrix in the product development strategy of a project centred on the SDGs?<br>a) Identify the possible technical innovations.<br>b) Assess the relevance and uniqueness of the product's value proposition in a competitive market, focusing on social and environmental impact.<br>c) Calculate the profit margins on each product.<br>d) Distinguish the different consumer segments.<br><br><b>Q7.</b> In which case is benchmarking particularly useful when building a business model within the SDGs?<br>a) When looking for a product with technical characteristics similar to those of an existing product.<br>b) When comparing your company's performance with that of the market leaders in terms of sustainability and social impact.<br>c) When looking for funding for a project without taking the competition into account.<br>d) When evaluating the user experience of a product only.<br><br><b>Q11.</b> The objective of a POV is to:<br>a) Summarise the key insights of the market.<br>b) Define a specific problem that the design team will try to solve.<br>c) Determine the costs associated with the solution.<br>d) Analyse the market opportunities.<br><br><b>Q14.</b> For the launch of an innovative product for the SDGs, you must determine the unique selling proposition (USP) of your product compared with the competition. Using the USP Matrix, which factor is the most important when you offer a product with a strong environmental impact?<br>a) The USP should focus only on the lowest purchase costs.<br>b) The USP should clearly show how the product solves a social or environmental problem while being unique compared with existing solutions.<br>c) The USP must focus only on the technical performance of the product.<br>d) The USP must take into account only short-term profitability.<br><br><b>Q15.</b> While creating an application to help the inhabitants of deprived neighbourhoods improve their diet, you formulated the problem: \"How can we help families get healthy food despite their low budget?\" What is the best \"How Might We\" question to stimulate innovation in this context?<br>a) \"How might we design an application that recommends low-cost recipes?\"<br>b) \"How might we make organic food products cheaper?\"<br>c) \"How might we make sure that all users adopt a healthy diet?\"<br>d) \"How might we help families better understand the nutrition labels of food products?\"<br><br><b>Q20.</b> You are developing an organic, environmentally friendly food product. Before launching it, you carry out a benchmarking to analyse the competition. Among the following, what would be the main objective of this benchmarking in a project focused on the SDGs?<br>a) Compare the price of your product with those of the market leaders without taking their environmental impact into account.<br>b) Study the competitors' practices in sustainable production, carbon footprint and social commitment, in order to improve your own product.<br>c) Analyse consumer preferences to determine popular tastes.<br>d) Measure the profit margins of the competing companies.<br><br><b>Q27.</b> In the development of an application to improve waste management in a large city, which Point of View could be formulated?<br>a) \"City dwellers want a quick way to get rid of their waste.\"<br>b) \"City dwellers want an effective and accessible way to recycle their waste, while being aware of the environmental impact.\"<br>c) \"City dwellers need a faster and cheaper waste collection system.\"<br>d) \"City dwellers simply want to reduce the amount of waste they produce.\"",
+ "fr": "<b>Q2.</b> Quel est le rôle de l'USP Matrix dans la stratégie de développement produit pour un projet centré sur les ODD ?<br>a) Identifier les innovations techniques possibles.<br>b) Évaluer la pertinence et la singularité de la proposition de valeur du produit sur un marché concurrentiel, en se concentrant sur l'impact social et environnemental.<br>c) Calculer les marges bénéficiaires sur chaque produit.<br>d) Distinguer les différents segments de consommateurs.<br><br><b>Q7.</b> Dans quel cas un benchmarking est particulièrement utile lors de l'élaboration d'un modèle d'affaires dans le cadre des ODD ?<br>a) Lors de la recherche d'un produit ayant des caractéristiques techniques semblables à celles d'un produit déjà existant.<br>b) Lors de la comparaison de la performance de votre entreprise avec celle des leaders du marché en termes de durabilité et d'impact social.<br>c) Lors de la recherche de financements pour un projet sans tenir compte de la concurrence.<br>d) Lors de l'évaluation de l'expérience utilisateur d'un produit uniquement.<br><br><b>Q11.</b> L'objectif d'un POV est de :<br>a) Résumer les insights clés du marché.<br>b) Définir une problématique spécifique que l'équipe de conception cherchera à résoudre.<br>c) Déterminer les coûts associés à la solution.<br>d) Analyser les opportunités de marché.<br><br><b>Q14.</b> Dans le cadre du lancement d'un produit innovant pour les ODD, vous devez déterminer la proposition de valeur unique (USP) de votre produit par rapport à la concurrence. En utilisant l'USP Matrix, quel facteur est le plus important lorsque vous proposez un produit ayant un fort impact environnemental ?<br>a) L'USP devrait se concentrer uniquement sur les coûts d'achat les plus bas.<br>b) L'USP devrait démontrer clairement comment le produit résout un problème social ou environnemental tout en étant unique par rapport aux solutions existantes.<br>c) L'USP doit être uniquement axée sur les performances techniques du produit.<br>d) L'USP ne doit prendre en compte que la rentabilité à court terme.<br><br><b>Q15.</b> Dans le cadre de la création d'une application pour aider les habitants de quartiers défavorisés à améliorer leur alimentation, vous avez formulé la problématique : \"Comment aider les familles à accéder à une alimentation saine malgré leur faible budget ?\" Quelle est la meilleure question \"How Might We\" pour stimuler l'innovation dans ce contexte ?<br>a) \"Comment concevoir une application qui recommande des recettes à moindre coût ?\"<br>b) \"Comment rendre les produits alimentaires bio moins chers ?\"<br>c) \"Comment faire en sorte que l'ensemble des utilisateurs adoptent une alimentation saine ?\"<br>d) \"Comment aider les familles à mieux comprendre les étiquettes nutritionnelles des produits alimentaires ?\"<br><br><b>Q20.</b> Vous êtes en train de développer un produit alimentaire respectueux de l'environnement et bio. Avant de lancer votre produit, vous réalisez un benchmarking pour analyser la concurrence. Parmi les éléments suivants, quel serait l'objectif principal de ce benchmarking dans un projet axé sur les ODD ?<br>a) Comparer le prix de votre produit à ceux des leaders du marché sans prendre en compte leur impact environnemental.<br>b) Étudier les pratiques des concurrents en matière de production durable, d'empreinte carbone et d'engagement social, afin d'améliorer votre propre produit.<br>c) Analyser les préférences des consommateurs pour déterminer les goûts populaires.<br>d) Mesurer les marges bénéficiaires des entreprises concurrentes.<br><br><b>Q27.</b> Dans le développement d'une application visant à améliorer la gestion des déchets dans une grande ville, quel Point de Vue pourrait être formulé ?<br>a) \"Les citadins veulent une manière rapide de se débarrasser de leurs déchets.\"<br>b) \"Les citadins veulent un moyen efficace et accessible pour recycler leurs déchets, tout en étant conscients de l'impact environnemental.\"<br>c) \"Les citadins ont besoin d'un système de collecte des déchets plus rapide et moins cher.\"<br>d) \"Les citadins souhaitent simplement réduire la quantité de déchets qu'ils produisent.\""
+},
       hint: ["For Q2/Q14 (USP) and Q7/Q20 (Benchmark), pick the option linking competitive comparison with sustainability/social impact. For Q11/Q27 (POV), look for specific user + need + insight.", "Pour Q2/Q14 (USP) et Q7/Q20 (Benchmark), reliez concurrence et impact durable. Pour Q11/Q27 (POV), cherchez utilisateur + besoin + insight.", "في أسئلة " + Bd("USP") + " والمقارنة اربط المنافسة بالأثر المستدام، وفي " + Bd("POV") + " ثبّت في المستعمل والحاجة والفهم."],
       official: false,
       sol: [
-        TB([["Question", "Question", "السؤال"], ["Answer", "Réponse", "الإجابة"], ["Why", "Justification", "التعليل"]], [
-          [["Q2", "Q2", "السؤال 2"], ["b", "b", "ب"], ["USP Matrix evaluates relevance and uniqueness of the value proposition on a competitive market with social/environmental focus.", "Évalue pertinence et singularité de la proposition de valeur face à la concurrence avec focus social/environnemental.", "تقيم ملاءمة وتفرّد مقترح القيمة مع التركيز على الأثر الاجتماعي والبيئي."]],
-          [["Q7", "Q7", "السؤال 7"], ["b", "b", "ب"], ["Benchmarking compares your performance against market leaders on sustainability and social impact.", "Compare votre performance à celle des leaders en durabilité et impact social.", "تقارن أداءك مع الروّاد في الاستدامة والأثر الاجتماعي."]],
-          [["Q11", "Q11", "السؤال 11"], ["b", "b", "ب"], ["A POV defines the specific problem the design team will solve.", "Un POV définit la problématique spécifique à résoudre.", "الـ " + Bd("POV") + " يحدّد الإشكالية الدقيقة اللي يخدم عليها الفريق."]],
-          [["Q14", "Q14", "السؤال 14"], ["b", "b", "ب"], ["USP must clearly demonstrate how the product solves a social/environmental problem uniquely vs rivals.", "Démontre comment le produit résout un problème social/environnemental de manière unique.", "يوضّح كيفاش المنتوج يحلّ مشكل اجتماعي/بيئي بطريقة فريدة."]],
-          [["Q15", "Q15", "السؤال 15"], ["a", "a", "أ"], ["Matches both constraints of the prompt (creating an app + low budget for healthy eating), whereas c is too vague, b targets organic supply pricing, and d narrows to labels only.", "Répond aux deux contraintes de l'énoncé (application + faible budget) pour stimuler des idées concrètes, alors que c est trop vague et b/d s'écartent du cadrage.", "تجمع قيدي السؤال (التطبيق والميزانية الضعيفة) باش تفتح أفكار عملية."]],
-          [["Q20", "Q20", "السؤال 20"], ["b", "b", "ب"], ["SDG benchmarking studies rivals' sustainable production, carbon footprint and social commitment to improve your offer.", "Étudie production durable, empreinte carbone et engagement social des concurrents.", "تدرس الإنتاج المستدام والبصمة الكربونية والالتزام الاجتماعي للمنافسين."]],
-          [["Q27", "Q27", "السؤال 27"], ["b", "b", "ب"], ["Only option b combines Persona (city residents) + Need (efficient, accessible recycling) + Insight (awareness of environmental impact).", "Seule b réunit Persona + Besoin (recyclage efficace et accessible) + Insight environnemental.", "الوحيدة اللي تجمع المستعمل والحاجة والوعي البيئي."] ]
-        ], ["Proposed correction for Exam 2025 Part 3", "Corrigé proposé de la Partie 3 de l'examen 2025", "الإصلاح المقترح للجزء 3 من امتحان 2025"])
-      ]
+ {
+  "t": "table",
+  "head": [
+   {
+    "en": "Question",
+    "fr": "Question"
+   },
+   {
+    "en": "Answer",
+    "fr": "Réponse"
+   },
+   {
+    "en": "Why",
+    "fr": "Justification"
+   },
+   {
+    "en": "Source",
+    "fr": "Source"
+   }
+  ],
+  "rows": [
+   [
+    {
+     "en": "Q2",
+     "fr": "Q2"
+    },
+    {
+     "en": "b",
+     "fr": "b"
+    },
+    {
+     "en": "The matrix compares what the consumer wants, what you do well and what the competitor does well, to find a distinctive value.",
+     "fr": "La matrice croise ce que veut le consommateur, ce que vous faites bien et ce que fait bien le concurrent, pour trouver une valeur distinctive."
+    },
+    {
+     "en": "<i>DESIGN THINKING_INSAT2026, slide 20, 21</i>; <i>Etape_2_Definition_Classroom, slide 5</i>.",
+     "fr": "<i>DESIGN THINKING_INSAT2026, slide 20, 21</i> ; <i>Etape_2_Definition_Classroom, slide 5</i>."
+    }
+   ],
+   [
+    {
+     "en": "Q7",
+     "fr": "Q7"
+    },
+    {
+     "en": "b",
+     "fr": "b"
+    },
+    {
+     "en": "Benchmarking compares real offers on chosen criteria; for the SDGs these criteria include sustainability.",
+     "fr": "Le benchmarking compare des offres réelles selon des critères choisis ; pour les ODD, la durabilité en fait partie."
+    },
+    {
+     "en": "<i>Etape_2_Definition_Classroom, slide 3</i> (criteria: cost, accessibility, reliability, ease of use, environmental impact).",
+     "fr": "<i>Etape_2_Definition_Classroom, slide 3</i> (critères : coût, accessibilité, fiabilité, facilité d'usage, impact environnemental)."
+    }
+   ],
+   [
+    {
+     "en": "Q11",
+     "fr": "Q11"
+    },
+    {
+     "en": "b",
+     "fr": "b"
+    },
+    {
+     "en": "The POV states the problem from the user's point of view: user, need, insight.",
+     "fr": "Le POV formule le problème du point de vue de l'utilisateur : utilisateur, besoin, insight."
+    },
+    {
+     "en": "<i>DESIGN THINKING_INSAT2026, slide 16</i>; <i>Etape_2_Definition_Classroom, slide 6</i>.",
+     "fr": "<i>DESIGN THINKING_INSAT2026, slide 16</i> ; <i>Etape_2_Definition_Classroom, slide 6</i>."
+    }
+   ],
+   [
+    {
+     "en": "Q14",
+     "fr": "Q14"
+    },
+    {
+     "en": "b",
+     "fr": "b"
+    },
+    {
+     "en": "A USP is a clear point of difference that meets a need.",
+     "fr": "Une USP est un point de différence clair qui répond à un besoin."
+    },
+    {
+     "en": "<i>DESIGN THINKING_INSAT2026, slide 20</i> (\"Winning Zone\"); <i>Etape_2_Definition_Classroom, slide 5</i>.",
+     "fr": "<i>DESIGN THINKING_INSAT2026, slide 20</i> (« Winning Zone ») ; <i>Etape_2_Definition_Classroom, slide 5</i>."
+    }
+   ],
+   [
+    {
+     "en": "Q15",
+     "fr": "Q15"
+    },
+    {
+     "en": "a",
+     "fr": "a"
+    },
+    {
+     "en": "It keeps both constraints of the problem, the application and the low budget. b and d change the subject; c forgets the budget.",
+     "fr": "Elle garde les deux contraintes du problème, l'application et le faible budget. b et d changent de sujet ; c oublie le budget."
+    },
+    {
+     "en": "<i>DESIGN THINKING_INSAT2026, slide 17</i> (open enough, precise enough to stay linked to the problem); <i>Etape_2_Definition_Classroom, slide 7</i>. Debatable: a already names a solution, so it is less open than the slide advises; it remains the closest to the problem.",
+     "fr": "<i>DESIGN THINKING_INSAT2026, slide 17</i> (assez ouverte, assez précise pour rester liée au problème) ; <i>Etape_2_Definition_Classroom, slide 7</i>. Discutable : a nomme déjà une solution, elle est donc moins ouverte que ne le conseille la diapositive ; elle reste la plus proche du problème."
+    }
+   ],
+   [
+    {
+     "en": "Q20",
+     "fr": "Q20"
+    },
+    {
+     "en": "b",
+     "fr": "b"
+    },
+    {
+     "en": "The aim is to learn from the competitors on the criteria that matter for the SDGs. a excludes them.",
+     "fr": "Le but est d'apprendre des concurrents sur les critères qui comptent pour les ODD. a les exclut."
+    },
+    {
+     "en": "<i>Etape_2_Definition_Classroom, slide 3</i>.",
+     "fr": "<i>Etape_2_Definition_Classroom, slide 3</i>."
+    }
+   ],
+   [
+    {
+     "en": "Q27",
+     "fr": "Q27"
+    },
+    {
+     "en": "b",
+     "fr": "b"
+    },
+    {
+     "en": "It contains the user, the need and an element of insight (awareness of the impact). a, c and d give only a wish or a solution.",
+     "fr": "Elle contient l'utilisateur, le besoin et un élément d'insight (conscience de l'impact). a, c et d ne donnent qu'un souhait ou une solution."
+    },
+    {
+     "en": "<i>DESIGN THINKING_INSAT2026, slide 16</i>; <i>Etape_2_Definition_Classroom, slide 6</i>. Note: even b has no explicit \"because\", so it is the best of the four, not a perfect POV.",
+     "fr": "<i>DESIGN THINKING_INSAT2026, slide 16</i> ; <i>Etape_2_Definition_Classroom, slide 6</i>. Remarque : même b n'a pas de « parce que » explicite ; c'est la meilleure des quatre, pas un POV parfait."
+    }
+   ]
+  ],
+  "caption": {
+   "en": "Proposed answers. No official correction was found.",
+   "fr": "Réponses proposées. Aucune correction officielle n'a été trouvée."
+  }
+ }
+]
     })
   ]);
 
   /* ---------- p07 exam 2026 section 2 ---------- */
   pg("p07", ["Past exam (Jan 2026) — Section 2: Competitive Benchmark (6 pts)", "Examen janvier 2026 — Section 2 : Benchmark concurrentiel (6 pts)", "امتحان جانفي 2026 — القسم 2: المقارنة المرجعية (6 نقاط)"], [
-    EXR({
+    {
+ "t": "callout",
+ "kind": "warning",
+ "title": {
+  "en": "Before you use this model answer",
+  "fr": "Avant d'utiliser cette réponse modèle",
+  "aeb": "قبل ما تستعمل هذا الجواب"
+ },
+ "text": {
+  "en": "There is no official correction, only the marking grid of page 1. The answer below uses the Wasla project as an example. In that report the persona is <b>fictional</b> and the performance figures are <b>simulated</b>: say so if you quote them, and answer with your own project.",
+  "fr": "Il n'y a pas de correction officielle, seulement la grille de notation de la page 1. La réponse ci-dessous prend le projet Wasla comme exemple. Dans ce rapport, le persona est <b>fictif</b> et les performances sont <b>simulées</b> : dites-le si vous les citez, et répondez avec votre propre projet.",
+  "aeb": "ما فمّاش تصحيح رسمي، كان جدول النقاط متاع الصفحة 1. الجواب التالي ياخو مشروع وصلة كمثال. في التقرير هذاكا الشخصية <b>خيالية</b> والأرقام <b>محاكاة</b>: قولها كي تستعملهم، وجاوب بمشروعك إنت."
+ }
+},
+      EXR({
       title: ["Exam 2026, Section 2: Benchmark (6 pts)", "Examen 2026, Section 2 : Benchmark (6 pts)", "امتحان 2026، القسم 2: المقارنة المرجعية (6 نقاط)"],
       source: "Examen Création d'Entreprise 07/01/2026 (Dr. Naouel Abdelmoula, INSAT) · Section 2",
       points: "6 pts",
       scan: "assets/img/exams/entrepreneuriat/ent2026_s2.webp",
       scanCaption: ["Original scan of Exam 2026 Section 2 (Q2: 2 real competitors vs Our Project across 5 criteria).", "Scan original de la Section 2 de l'examen 2026 (Q2 : 2 concurrents réels vs Notre Projet).", "نسخة من القسم 2 من امتحان 2026."],
-      statement: [
-        "<b>Section 2 — Benchmark (6 pts)</b><br><b>Q2.</b> Choisir 2 entreprises concurrentes réelles (ou solutions existantes) et remplir le tableau ci-dessous :<br>Colonnes : <i>Critère</i> | <i>Concurrent 1</i> | <i>Concurrent 2</i> | <i>Notre Projet</i>.<br>Lignes : <i>Identification</i> (2 pts) | <i>Ciblage</i> (1 pt) | <i>Offre</i> (1 pt) | <i>Business Model</i> (1 pt) | <i>Fonctionnalité clé #1</i> (1 pt).",
-        "<b>Section 2 — Benchmark (6 pts)</b><br><b>Q2.</b> Choisir 2 entreprises concurrentes réelles (ou solutions existantes) et remplir le tableau ci-dessous :<br>Colonnes : <i>Critère</i> | <i>Concurrent 1</i> | <i>Concurrent 2</i> | <i>Notre Projet</i>.<br>Lignes : <i>Identification</i> (2 pts) | <i>Ciblage</i> (1 pt) | <i>Offre</i> (1 pt) | <i>Business Model</i> (1 pt) | <i>Fonctionnalité clé #1</i> (1 pt).",
-        "القسم 2 (6 نقاط) — المقارنة المرجعية: اختار زوز شركات منافسة حقيقية (ولا حلول موجودة) وعمّر الجدول حسب 5 معايير: التعريف (2 نقاط)، الاستهداف (1 نقطة)، العرض (1 نقطة)، نموذج العمل (1 نقطة)، الميزة الرئيسية #1 (1 نقطة)."
-      ],
+      statement: {
+ "en": "<b>Section 2 — Benchmark (6 pts)</b><br><b>Q2.</b> Choose 2 real competing companies (or existing solutions) and fill in the table below:<br>Columns: Criterion | Competitor 1 | Competitor 2 | Our Project<br>Rows: Identification | Targeting | Offer | Business Model | Key feature #1",
+ "fr": "<b>Section 2 — Benchmark (6 pts)</b><br><b>Q2.</b> Choisir 2 entreprises concurrentes réelles (ou solutions existantes) et remplir le tableau ci-dessous :<br>Colonnes : Critère | Concurrent 1 | Concurrent 2 | Notre Projet<br>Lignes : Identification | Ciblage | Offre | Business Model | Fonctionnalite cle #1"
+},
       hint: ["Notice that Identification alone is worth 2 points! Name real existing companies/solutions (never 'Competitor A') and make sure every row highlights how your project differentiates cleanly.", "Attention : l'Identification vaut 2 points ! Citez de vraies entreprises ou solutions existantes (jamais « Concurrent A ») et montrez clairement votre différenciation.", "ردّ بالك: خانة التعريف عليها وحدها نقطتين! اذكر شركات ولا حلول حقيقية وبيّن التميّز متاع مشروعك."],
       official: false,
       sol: [
         P(["Model 6/6 answer illustrated with the RT5 project <b>Wasla</b> (adapt to your own project on exam day):", "Exemple de réponse 6/6 illustré avec le projet RT5 <b>Wasla</b> (à adapter à votre projet le jour J) :", "جواب نموذجي 6/6 على مثال مشروع " + Bd("Wasla") + ":"]),
-        TB([["Criterion", "Critère", "المعيار"], ["Competitor 1: Tunisie Telecom / Ooredoo (GSM/4G)", "Concurrent 1 : Opérateurs mobiles (GSM/4G)", "المنافس 1: مشغّلي الهاتف"], ["Competitor 2: Garmin inReach / Iridium (Satellite)", "Concurrent 2 : Garmin inReach / Iridium (Satellite)", "المنافس 2: الهاتف الفضائي"], ["Our Project: Wasla", "Notre Projet : Wasla", "مشروعنا: وصلة"]], [
-          [["Identification (2 pts)", "Identification (2 pts)", "التعريف (2 ن)"], ["National mobile operators (Tunisie Telecom, Ooredoo, Orange TN)", "Opérateurs mobiles nationaux (Tunisie Telecom, Ooredoo, Orange TN)", "مشغّلو الاتصالات في تونس"], ["International satellite SOS terminals (Garmin inReach / Iridium)", "Terminaux SOS satellites internationaux (Garmin inReach / Iridium)", "أجهزة إنذار فضائية دولية"], ["Wasla — community solar LoRa emergency alert network (Kasserine)", "Wasla — réseau communautaire solaire d'alerte LoRa (Kasserine)", "وصلة — شبكة إنذار شمسية محلية بالقصرين"]],
-          [["Targeting (1 pt)", "Ciblage (1 pt)", "الاستهداف (1 ن)"], ["General public in covered urban and peri-urban areas", "Grand public en zones couvertes urbaines et périurbaines", "عموم الناس في المناطق المغطّاة"], ["Hikers, maritime crews, high-income expeditions", "Randonneurs, marins, expéditions à fort budget", "الرحّالة والبحّارة وأصحاب الميزانيات الكبيرة"], ["Isolated rural mountain douars in white zones (end users) + municipalities (payers)", "Douars ruraux isolés en zones blanches (usagers) + communes (payeurs)", "الدواوير الجبلية المعزولة + البلديات"]],
-          [["Offer (1 pt)", "Offre (1 pt)", "العرض (1 ن)"], ["Voice, SMS and mobile data over cellular towers", "Voix, SMS et data via antennes cellulaires", "مكالمات ورسائل وأنترنت عبر الأبراج"], ["Global two-way satellite SOS messaging", "Messagerie SOS satellite bidirectionnelle mondiale", "رسائل طوارئ فضائية عالمية"], ["3-button SOS terminal + 100 % solar LoRa mesh relays + clinic/municipality gateway", "Borne/bip SOS 3 boutons + relais solaires LoRa maillés + passerelle mairie/CSB", "جهاز طوارئ بـ 3 أزرار + مرحّلات شمسية + بوابة بالبلدية والمستوصف"]],
-          [["Business Model (1 pt)", "Business Model (1 pt)", "نموذج العمل (1 ن)"], ["B2C prepaid/postpaid subscriptions paid by each citizen", "B2C : abonnements/recharges payés par chaque foyer", "اشتراكات " + Bd("B2C") + " يخلّصها المواطن"], ["B2C expensive hardware (> 1 000 DT) + monthly foreign-currency subscription", "B2C : matériel cher (> 1 000 DT) + abonnement mensuel en devises", "جهاز غالي واشتراك شهري بالعملة الصعبة"], ["B2G municipal/ministry/donor contract; 0 DT for rural families", "B2G : contrat communes / Ministère TIC / bailleurs ; 0 DT pour les familles", "عقد " + Bd("B2G") + " مع البلدية والوزارة، 0 دينار للعائلات"]],
-          [["Key Feature #1 (1 pt)", "Fonctionnalité clé #1 (1 pt)", "الميزة الرئيسية #1 (1 ن)"], ["High-speed voice/data — but fails when STEG power cuts the antenna", "Voix/data haut débit — mais coupe dès que la STEG tombe", "سريع أمّا يطيح كي يتقصّ الضوّ"], ["Global coverage — but unaffordable and complex for elderly rural users", "Couverture globale — mais hors de prix et complexe", "تغطية عالمية أمّا غالي ومعقّد"], ["Off-grid 19.7-day solar autonomy + instant 'RECU' confirmation in 5 s without smartphone", "Autonomie solaire 19,7 j hors réseau + accusé « REÇU » en 5 s sans smartphone", "استقلالية شمسية 19.7 يوم وتأكيد وصول في 5 ثواني بلا سمارتفون"]]
-        ], ["Model 6/6 answer for Exam 2026 Section 2", "Réponse modèle 6/6 pour la Section 2 de l'examen 2026", "جواب نموذجي 6/6 للقسم 2 من امتحان 2026"])
+        {
+ "t": "table",
+ "head": [
+  {
+   "en": "Criterion (points from the grid)",
+   "fr": "Critère (points de la grille)"
+  },
+  {
+   "en": "Competitor 1: mobile operator",
+   "fr": "Concurrent 1 : opérateur mobile"
+  },
+  {
+   "en": "Competitor 2: satellite messenger",
+   "fr": "Concurrent 2 : messager satellite"
+  },
+  {
+   "en": "Our project: Wasla",
+   "fr": "Notre projet : Wasla"
+  }
+ ],
+ "rows": [
+  [
+   {
+    "en": "Identification (2)",
+    "fr": "Identification (2)"
+   },
+   {
+    "en": "Tunisie Telecom (GSM/4G network)",
+    "fr": "Tunisie Telecom (réseau GSM/4G)"
+   },
+   {
+    "en": "Garmin inReach",
+    "fr": "Garmin inReach"
+   },
+   {
+    "en": "Wasla, solar LoRa alert network (Kasserine)",
+    "fr": "Wasla, réseau d'alerte solaire LoRa (Kasserine)"
+   }
+  ],
+  [
+   {
+    "en": "Targeting (1)",
+    "fr": "Ciblage (1)"
+   },
+   {
+    "en": "General public, in covered areas",
+    "fr": "Grand public, en zone couverte"
+   },
+   {
+    "en": "Individuals who go beyond the cellular networks",
+    "fr": "Particuliers qui sortent des réseaux cellulaires"
+   },
+   {
+    "en": "Isolated douars (users) and municipalities (payers)",
+    "fr": "Douars isolés (usagers) et communes (payeurs)"
+   }
+  ],
+  [
+   {
+    "en": "Offer (1)",
+    "fr": "Offre (1)"
+   },
+   {
+    "en": "Calls, SMS, mobile data",
+    "fr": "Appels, SMS, données mobiles"
+   },
+   {
+    "en": "Two-way messaging, SOS and location tracking by satellite",
+    "fr": "Messagerie bidirectionnelle, SOS et suivi de position par satellite"
+   },
+   {
+    "en": "SOS terminal with 3 buttons, solar relays, gateway at the school or town hall",
+    "fr": "Borne SOS à 3 boutons, relais solaires, passerelle au collège ou à la mairie"
+   }
+  ],
+  [
+   {
+    "en": "Business Model (1)",
+    "fr": "Business Model (1)"
+   },
+   {
+    "en": "Subscription or top-up paid by each user",
+    "fr": "Abonnement ou recharge payés par chaque usager"
+   },
+   {
+    "en": "Device bought, then a service plan paid by the user",
+    "fr": "Appareil acheté, puis forfait de service payé par l'usager"
+   },
+   {
+    "en": "28 000 DT per sector and 6 000 DT per year, paid by public bodies; free for families",
+    "fr": "28 000 DT par secteur et 6 000 DT par an, payés par le public ; gratuit pour les familles"
+   }
+  ],
+  [
+   {
+    "en": "Key feature #1 (1)",
+    "fr": "Fonctionnalité clé #1 (1)"
+   },
+   {
+    "en": "Voice and data, but depends on the antenna and the electricity",
+    "fr": "Voix et données, mais dépend de l'antenne et du courant"
+   },
+   {
+    "en": "SOS outside mobile coverage, but too expensive for these households",
+    "fr": "SOS hors couverture mobile, mais trop cher pour ces foyers"
+   },
+   {
+    "en": "Confirmation \"REÇU\" in about 5 s without network, electricity or smartphone (simulated)",
+    "fr": "Accusé « REÇU » en environ 5 s sans réseau, sans courant et sans smartphone (simulé)"
+   }
+  ]
+ ],
+ "caption": {
+  "en": "Model answer with one real company per column.",
+  "fr": "Réponse modèle avec une entreprise réelle par colonne."
+ }
+},
+      {
+ "t": "p",
+ "text": {
+  "en": "<b>Source:</b> Wasla column and limits of the mobile and satellite solutions: <i>Groupe1_ProjetDT_RT5.pdf, page 6, 8, 9 and 29</i>. Garmin column: <i>Internet source:</i> Garmin, Overview: inReach subscription plans, https://www.garmin.com/en-CA/blog/outdoor/overview-inreach-subscription-plans/. The first column is general knowledge, no document was used. Method: <i>Etape_2_Definition_Classroom, slide 3</i>.",
+  "fr": "<b>Source :</b> colonne Wasla et limites du mobile et du satellite : <i>Groupe1_ProjetDT_RT5.pdf, page 6, 8, 9 et 29</i>. Colonne Garmin : <i>Source internet :</i> Garmin, Overview: inReach subscription plans, https://www.garmin.com/en-CA/blog/outdoor/overview-inreach-subscription-plans/. La première colonne relève de la connaissance générale, sans document. Méthode : <i>Etape_2_Definition_Classroom, slide 3</i>."
+ }
+}
       ]
     })
   ]);

@@ -35,9 +35,42 @@
     }) };
   };
   var OK = ["Correct.", "Correct.", "صحيح."];
-  var pg = function (id, sub, blocks) { SHContent.page("eco.m2." + id, { subtitle: X(sub), blocks: blocks }); };
+  var pg = function (id, sub, blocks, video) { var o = { subtitle: X(sub) }; if (video) o.video = video; o.blocks = blocks; SHContent.page("eco.m2." + id, o); };
+  /* ---------- narrated video: drawing kit (viewBox 0 0 800 450) ---------- */
+  var VK = (function () {
+    var K = { ink: "#1B2430", soft: "#8794A5", b: "#0072B2", o: "#B87800", g: "#00805F", v: "#C44F00", p: "#A3487C", lb: "#CFE3F1", lo: "#FBE6BE", lg: "#CDE9E0", lv: "#F5D9C8", lp: "#F0DAE6", w: "#FFFFFF" };
+    K.T = function (x, y, s, c, z, a) { return '<text x="' + x + '" y="' + y + '" font-family="Segoe UI, Arial, sans-serif" font-size="' + (z || 20) + '" font-weight="600" fill="' + (c || K.ink) + '" text-anchor="' + (a || "middle") + '">' + s + "</text>"; };
+    K.R = function (x, y, w, h, f, st, r, sw) { return '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="' + (r == null ? 8 : r) + '" fill="' + f + '"' + (st ? ' stroke="' + st + '" stroke-width="' + (sw || 2.5) + '"' : "") + "/>"; };
+    K.C = function (x, y, r, f, st, sw) { return '<circle cx="' + x + '" cy="' + y + '" r="' + r + '" fill="' + f + '"' + (st ? ' stroke="' + st + '" stroke-width="' + (sw || 2.5) + '"' : "") + "/>"; };
+    K.L = function (d, c, w, dash, cl) { return '<path d="' + d + '" fill="none" stroke="' + c + '" stroke-width="' + (w || 3) + '" stroke-linecap="round" stroke-linejoin="round"' + (dash ? ' stroke-dasharray="' + dash + '"' : "") + (cl ? ' class="' + cl + '"' : "") + "/>"; };
+    K.A = function (x1, y1, x2, y2, c, w, dash, cl) {
+      var a = Math.atan2(y2 - y1, x2 - x1), f = function (r, d) { return (x2 - r * Math.cos(a + d)).toFixed(1) + "," + (y2 - r * Math.sin(a + d)).toFixed(1); };
+      return K.L("M" + x1 + " " + y1 + "L" + f(10, 0).replace(",", " "), c, w, dash, cl) + '<polygon points="' + x2 + "," + y2 + " " + f(16, 0.42) + " " + f(16, -0.42) + '" fill="' + c + '"/>';
+    };
+    /* something that travels along a path for ever */
+    K.M = function (path, c, dur, r, begin) { return '<circle r="' + (r || 8) + '" fill="' + c + '" stroke="#FFFFFF" stroke-width="2"><animateMotion dur="' + (dur || 2.5) + 's" begin="' + (begin || 0) + 's" repeatCount="indefinite" path="' + path + '"/></circle>'; };
+    /* a new object: it appears softly and stays; still visible when frozen */
+    K.N = function (s, d) { return '<g opacity="1"><animate attributeName="opacity" from="0.25" to="1" dur="' + (d || 0.9) + 's" fill="freeze"/>' + s + "</g>"; };
+    K.G = function (s, o) { return '<g opacity="' + (o || 0.25) + '">' + s + "</g>"; };
+    /* highlight ring that breathes */
+    K.H = function (x, y, w, h, c) { return '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="12" fill="none" stroke="' + c + '" stroke-width="4"><animate attributeName="stroke-width" values="3;8;3" dur="1.6s" repeatCount="indefinite"/></rect>'; };
+    K.X = function (x, y, s, c) { return K.L("M" + (x - s) + " " + (y - s) + "L" + (x + s) + " " + (y + s) + "M" + (x + s) + " " + (y - s) + "L" + (x - s) + " " + (y + s), c, 6); };
+    K.V = function (x, y, s, c) { return K.L("M" + (x - s) + " " + y + "L" + (x - s * 0.25) + " " + (y + s * 0.75) + "L" + (x + s) + " " + (y - s * 0.75), c, 6); };
+    K.tower = function (x, y, h, c) { var w = h * 0.2; return K.L("M" + (x - w) + " " + y + "L" + x + " " + (y - h) + "L" + (x + w) + " " + y + "M" + (x - w * 0.65) + " " + (y - h * 0.35) + "H" + (x + w * 0.65), K.ink, 4) + K.R(x - 17, y - h - 22, 9, 34, c, null, 2) + K.R(x - 4.5, y - h - 26, 9, 34, c, null, 2) + K.R(x + 8, y - h - 22, 9, 34, c, null, 2); };
+    K.phone = function (x, y) { return K.R(x, y, 40, 72, K.ink, null, 8) + K.R(x + 5, y + 9, 30, 48, K.lb, null, 3) + K.C(x + 20, y + 64, 3, K.lb); };
+    /* title: [en, fr, aeb]; frames: [draw(lang index), [en, fr, aeb], ms]. A drawing without words is stored once. */
+    K.make = function (title, frames) {
+      return { title: { en: title[0], fr: title[1], aeb: title[2] }, frames: frames.map(function (f) {
+        var s = [0, 1, 2].map(function (i) { return '<svg viewBox="0 0 800 450" xmlns="http://www.w3.org/2000/svg"><rect width="800" height="450" rx="14" fill="#F7F9FC"/>' + f[0](i) + "</svg>"; });
+        return { svg: s[0] === s[1] && s[1] === s[2] ? s[0] : { en: s[0], fr: s[1], aeb: s[2] }, say: { en: f[1][0], fr: f[1][1], aeb: f[1][2] }, ms: f[2] };
+      }) };
+    };
+    return K;
+  })();
+  /* exam pages: per-question justification (English and French only) */
+  var JU = function (items) { return [{ t: "h2", text: { en: "Justification, question by question", fr: "Justification, question par question" } }, { t: "list", items: items.map(function (a) { return { en: a[0], fr: a[1] }; }) }]; };
   var EXR = function (o) {
-    return { t: "exercise", title: X(o.title), source: o.source, points: o.points, scan: o.scan, scanCaption: o.scanCaption ? X(o.scanCaption) : undefined, statement: X(BRK(o.statement)), blocks: o.blocks, hint: X(o.hint), solution: { blocks: o.sol }, official: o.official };
+    return { t: "exercise", title: X(o.title), source: o.source, points: o.points, scan: o.scan, scanCaption: o.scanCaption ? X(o.scanCaption) : undefined, statement: X(BRK(o.statement)), blocks: o.blocks, hint: X(o.hint), solution: { blocks: o.just ? o.sol.concat(JU(o.just)) : o.sol }, official: o.official };
   };
   /* exam pages: exact-copy statement builder. Lines are [en, fr, aeb]; QCM items are { q: [en, fr, aeb], o: [[en, fr, aeb], ...], L: "A." or "a-" or "a)", labs: optional printed labels } */
   var BRK = function (a) { return Array.isArray(a) ? a.map(function (s) { return typeof s === "string" ? s.replace(/\n/g, "<br>") : s; }) : a; };
@@ -60,7 +93,7 @@
 
   /* ---------- p01 story ---------- */
   pg("p01", ["Why Tunisia imports copper, energy and parts to export cables and electronics", "Pourquoi la Tunisie importe du cuivre, de l'énergie et des composants pour exporter des câbles", "علاش تونس تورّد النحاس والطاقة والقطع باش تصدّر الكابلات"], [
-    { t: "hero", src: "assets/img/gen/eco/m2_hero.webp", title: X(["Tunisia: foreign trade, indicators and agreements", "Tunisie : commerce extérieur, indicateurs et accords", "تونس: التجارة الخارجية، المؤشّرات والاتفاقيات"]), text: X(["Every EEI exam tests foreign trade indicators (SC, TC, TO, TD, TE) and Tunisia's trade structure. Master the formulas, the 2025-2026 numbers, and the engineer's supplier decision.", "Chaque examen d'EEI teste les indicateurs du commerce extérieur (SC, TC, TO, TD, TE) et la structure tunisienne. Maîtrise les formules, les chiffres 2025-2026 et la décision fournisseur.", "كل امتحان متاع المادة يختبر مؤشّرات التجارة الخارجية وبنية التجارة التونسية. افهم القوانين وأرقام 2025-2026 ودراسة حالة اختيار المزوّد."]) },
+    { t: "hero", src: "assets/img/schem/eco/m2_hero.svg", title: X(["Tunisia: foreign trade, indicators and agreements", "Tunisie : commerce extérieur, indicateurs et accords", "تونس: التجارة الخارجية، المؤشّرات والاتفاقيات"]), text: X(["Every EEI exam tests foreign trade indicators (SC, TC, TO, TD, TE) and Tunisia's trade structure. Master the formulas, the 2025-2026 numbers, and the engineer's supplier decision.", "Chaque examen d'EEI teste les indicateurs du commerce extérieur (SC, TC, TO, TD, TE) et la structure tunisienne. Maîtrise les formules, les chiffres 2025-2026 et la décision fournisseur.", "كل امتحان متاع المادة يختبر مؤشّرات التجارة الخارجية وبنية التجارة التونسية. افهم القوانين وأرقام 2025-2026 ودراسة حالة اختيار المزوّد."]) },
     { t: "comic", panels: [
       { who: "youssef", say: X(["Dr. Karim, Tunisia had a 21.8 billion dinar trade deficit in 2025! Does that mean we should stop importing and make everything locally?", "Dr. Karim, la Tunisie a eu un déficit commercial de 21,8 milliards de dinars en 2025 ! Faut-il arrêter d'importer et tout fabriquer sur place ?", "دكتور كريم، تونس عملت عجز تجاري بـ 21.8 مليار دينار في 2025! يعني لازم نوقفو التوريد ونصنعو كل شيء في تونس؟"]) },
       { who: "karim", say: X(["Not so fast! Look at the composition of Tunisia's imports: energy (-11.1 Md TND), raw materials & semi-finished inputs (-5.9 Md), and equipment (-3.7 Md). Importing copper wire or chips can be rational when it lets COFICAB or LEONI export finished automotive cables to Europe!", "Doucement ! Regarde la composition du déficit : énergie (-11,1 Md), matières premières et intrants (-5,9 Md), biens d'équipement (-3,7 Md). Importer du cuivre est rationnel si cela permet à COFICAB ou LEONI d'exporter des câbles automobiles !", "بشويّة! شوف مكونات العجز: الطاقة (-11.1 مليار)، المواد الأوّلية (-5.9 مليار)، والتجهيزات (-3.7 مليار). توريد النحاس منطقي كي يخلي شركات كيف كوفيكاب وليوني تصدّر كابلات لأوروبا!"]) },
@@ -73,6 +106,42 @@
   ]);
 
   /* ---------- p02 lesson: Foreign trade indicators & Balance of Payments ---------- */
+  /* video of p02 */
+  var VIDEO_p02 = (function () {
+    var K = VK, TN = ["Tunisia", "Tunisie", "تونس"], MA = ["Morocco", "Maroc", "المغرب"], GDP = ["GDP", "PIB", "الناتج"];
+    var two = function (l) {
+      return K.L("M60 120H740", K.soft, 3) + K.T(230, 60, TN[l], K.b, 26) + K.T(570, 60, MA[l], K.o, 26)
+        + K.R(195, 120, 70, 58, K.lb, K.b, 4) + K.T(230, 208, "− 3,4".replace(",", l === 1 ? "," : "."), K.b, 26) + K.R(535, 120, 70, 199, K.lo, K.o, 4) + K.T(570, 350, "− 11,7".replace(",", l === 1 ? "," : "."), K.o, 26);
+    };
+    /* 100 bought, n paid by sales */
+    var strip = function (x, y, n, c, bg) { return K.R(x, y, 260, 44, bg, c, 6) + K.R(x, y, 260 * n / 100, 44, c, null, 6); };
+    var f = function (l, s) { return l === 1 ? s : s.replace(/,/g, "."); };
+    /* exam data: 1 unit = 2 px */
+    var ex = function (l) { return K.R(60, 240, 360, 60, K.lb, K.b) + K.T(240, 278, GDP[l] + " = 180", K.b, 24) + K.R(60, 60, 124, 60, K.lg, K.g) + K.T(122, 98, "X = 62", K.g, 24) + K.R(60, 150, 170, 60, K.lo, K.o) + K.T(145, 188, "M = 85", K.o, 24); };
+    var box = function (y, s, c, bg) { return K.R(460, y, 300, 60, bg, c) + K.T(610, y + 39, s, c, 24); };
+    var SC = function (l) { return box(60, "62 − 85 = − 23", K.v, K.lv); }, TC = function (l) { return box(150, f(l, "62 / 85 = 72,9 %"), K.g, K.lg); }, TO = function (l) { return box(240, f(l, "147 / 180 = 81,7 %"), K.b, K.lb); };
+    return K.make(["The deficit in dollars can fool you", "Le déficit en dollars peut te tromper", "العجز بالدولار ينجّم يغلّطك"], [
+      [function (l) { return two(l); },
+        ["Tunisia has a trade deficit of three point four billion dollars, Morocco of eleven point seven. Is Morocco really doing three times worse?", "La Tunisie a un déficit commercial de trois virgule quatre milliards de dollars, le Maroc de onze virgule sept. Le Maroc va-t-il vraiment trois fois plus mal ?", "تونس عندها عجز تجاري ثلاثة فاصل أربعة مليار دولار، والمغرب حداش فاصل سبعة. بالحقّ المغرب حالتو أتعس ثلاثة مرّات؟"], 11000],
+      [function (l) { return K.T(230, 60, TN[l], K.b, 26) + K.T(570, 60, MA[l], K.o, 26) + K.N(K.C(230, 230, 45, K.lb, K.b, 4) + K.C(570, 230, 110, K.lo, K.o, 4) + K.T(230, 239, "X + M", K.b, 22) + K.T(570, 242, "X + M", K.o, 34)); },
+        ["Careful: Morocco buys and sells much more. A big shop and a small shop do not lose the same number of dollars. The balance depends on size.", "Attention : le Maroc achète et vend beaucoup plus. Un grand magasin et une petite boutique ne perdent pas le même nombre de dollars. Le solde dépend de la taille.", "ردّ بالك: المغرب يشري ويبيع أكثر برشا. مغازة كبيرة وحانوت صغير ما يخسروش نفس الفلوس. الرصيد مربوط بالحجم."], 11000],
+      [function (l) { return K.T(400, 70, "M = 100", K.o, 28) + K.R(140, 95, 520, 64, K.lo, K.o, 8) + K.T(400, 250, "X = ?", K.g, 28) + K.R(140, 275, 520, 64, K.w, K.g, 8) + K.R(140, 275, 390, 64, K.g, null, 8) + K.L("M530 170V350", K.g, 4, "8 8", "flow"); },
+        ["So ask a better question. When the country buys for one hundred, how much of it is paid by what it sells? That is the coverage rate.", "Posons une meilleure question. Quand le pays achète pour cent, quelle part est payée par ce qu'il vend ? C'est le taux de couverture.", "نسألو سؤال خير. كي البلاد تشري بمية، قدّاش منهم تنجّم تخلّصهم بالفلوس اللي تبيع بيهم؟ هاذي نسبة التغطية."], 10000],
+      [function (l) { return K.T(130, 130, TN[l], K.b, 26) + strip(230, 98, 88, K.b, K.w) + K.T(570, 130, f(l, "87,9 %"), K.b, 28) + K.T(130, 270, MA[l], K.o, 26) + strip(230, 238, 84, K.o, K.w) + K.T(570, 270, f(l, "84,1 %"), K.o, 28) + K.L("M490 70V310", K.v, 3, "6 7") + K.T(490, 340, "100 %", K.v, 22); },
+        ["Tunisia reaches about eighty-eight percent, Morocco eighty-four. The two countries are close. The size has disappeared, because we divided.", "La Tunisie atteint environ quatre-vingt-huit pour cent, le Maroc quatre-vingt-quatre. Les deux pays sont proches. La taille a disparu, parce qu'on a divisé.", "تونس توصل قريب ثمانية وثمانين في المية، والمغرب أربعة وثمانين. الزوز قراب لبعضهم. الحجم غاب خاطر قسمنا."], 11000],
+      [function (l) { return ex(l) + K.N(SC(l)); },
+        ["Now the numbers of the 2026 exam. Exports sixty-two, imports eighty-five, GDP one hundred and eighty. The balance is sixty-two minus eighty-five: minus twenty-three.", "Prenons les chiffres de l'examen 2026. Exportations soixante-deux, importations quatre-vingt-cinq, PIB cent quatre-vingts. Le solde : soixante-deux moins quatre-vingt-cinq, donc moins vingt-trois.", "ناخذو أرقام امتحان 2026. الصادرات اثنين وستين، الواردات خمسة وثمانين، والناتج مية وثمانين. الرصيد: اثنين وستين ناقص خمسة وثمانين، يعني ناقص ثلاثة وعشرين."], 14000],
+      [function (l) { return ex(l) + SC(l) + K.N(TC(l)) + K.H(52, 52, 186, 166, K.g); },
+        ["Coverage rate: sixty-two divided by eighty-five, about seventy-three percent. Out of one hundred dinars bought abroad, sales pay seventy-three.", "Taux de couverture : soixante-deux divisé par quatre-vingt-cinq, environ soixante-treize pour cent. Sur cent dinars achetés à l'étranger, les ventes en paient soixante-treize.", "نسبة التغطية: اثنين وستين على خمسة وثمانين، قريب ثلاثة وسبعين في المية. من كل مية دينار نشريوهم من برّا، المبيعات تخلّص ثلاثة وسبعين."], 12000],
+      [function (l) { return ex(l) + SC(l) + TC(l) + K.N(TO(l)) + K.M("M184 90C300 90 300 230 300 236", K.g, 2.5, 9) + K.M("M230 180C290 190 340 220 340 236", K.o, 2.5, 9); },
+        ["Opening rate: add exports and imports, one hundred and forty-seven, and divide by GDP. Nearly eighty-two percent: this economy is very open to the world.", "Taux d'ouverture : on additionne exportations et importations, cent quarante-sept, et on divise par le PIB. Presque quatre-vingt-deux pour cent : l'économie est très ouverte.", "نسبة الانفتاح: نجمعو الصادرات والواردات، مية وسبعة وأربعين، ونقسمو على الناتج. قريب اثنين وثمانين في المية: الاقتصاد محلول برشا على العالم."], 13000],
+      [function (l) { return K.R(110, 335, 580, 56, K.lg, K.g) + K.T(400, 371, ["write the formula first", "écris d'abord la formule", "اكتب القاعدة قبل"][l], K.g, 26) + K.R(60, 90, 320, 150, K.lb, K.b, 12) + K.T(220, 145, "(X + M) / " + GDP[l], K.b, 24) + K.T(220, 200, f(l, "81,7 %"), K.b, 32) + K.R(420, 90, 320, 150, K.lp, K.p, 12) + K.T(580, 145, "(X + M) / 2 / " + GDP[l], K.p, 24) + K.T(580, 200, f(l, "40,8 %"), K.p, 32) + K.N(K.A(220, 330, 220, 252, K.g, 5) + K.A(580, 330, 580, 252, K.g, 5)); },
+        ["Here is the trap. Some years the opening rate is divided by two, which gives about forty-one. Both exist, so write your formula before the result.", "Voici le piège. Certaines années, on divise le taux d'ouverture par deux, ce qui donne environ quarante et un. Les deux existent : écris ta formule avant le résultat.", "هاذا الفخّ. فمّا أعوام نسبة الانفتاح يقسموها على زوز، وتولّي قريب واحد وأربعين. الزوز موجودين: اكتب القاعدة قبل النتيجة."], 12000],
+      [function (l) { return ex(l) + SC(l) + TC(l) + TO(l) + K.H(452, 142, 316, 76, K.g) + K.R(60, 340, 700, 60, K.lg, K.g) + K.T(410, 379, TN[l] + "  /  " + MA[l] + "  :  X / M", K.g, 26); },
+        ["To say how much is missing, use the balance. To compare two countries of different size, use the coverage rate. That is the answer the exam wants.", "Pour dire combien il manque, prends le solde. Pour comparer deux pays de tailles différentes, prends le taux de couverture. C'est la réponse attendue à l'examen.", "باش تقول قدّاش ناقص، خوذ الرصيد. باش تقارن زوز بلدان ما هومش قدّ بعضهم، خوذ نسبة التغطية. هاذا الجواب اللي يستنّاو فيه في الامتحان."], 12000]
+    ]);
+  })();
+  /* end video */
   pg("p02", ["The 6 foreign trade indicators and the Balance of Payments structure", "Les 6 indicateurs du commerce extérieur et la structure de la balance des paiements", "المؤشّرات الستّة للتجارة الخارجية وبنية ميزان المدفوعات"], [
     H(["1. The 6 essential foreign trade indicators", "1. Les 6 indicateurs essentiels du commerce extérieur", "1. المؤشّرات الستّة الأساسية للتجارة الخارجية"]),
     P(["Let $X$ be exports, $M$ be imports, and $\\text{PIB}$ be Gross Domestic Product, all in the same currency and year. Notice the GDP identity: $\\text{PIB} = C + G + I + (X - M)$.", "Soient $X$ les exportations, $M$ les importations et $\\text{PIB}$ le produit intérieur brut, dans la même unité. Rappel de l'équation du PIB : $\\text{PIB} = C + G + I + (X - M)$.", "خلّي $X$ تكون الصادرات، $M$ الواردات، و $\\text{PIB}$ الناتج الداخلي الخام بنفس العملة، وتفكّر معادلة الناتج: $\\text{PIB} = C + G + I + (X - M)$."]),
@@ -98,11 +167,11 @@
       { q: ["If the Capital and Financial Account of a country is in SURPLUS, then (Exam 2024 Q5)", "Lorsque la balance des opérations financières et de capital est EXCÉDENTAIRE, cela signifie que (Examen 2024 Q5)", "كي يكون حساب العمليات المالية ورأس المال في فائض، هذا يعني إلّي"], o: [["the current account is in DEFICIT (net capital inflows finance the current deficit)", "la balance des opérations courantes est DÉFICITAIRE", "ميزان العمليات الجارية في عجز"], ["the current account is also in surplus", "la balance des opérations courantes est aussi excédentaire", "ميزان العمليات الجارية في فائض زادة"], ["the country is a net lender to the world", "le pays est prêteur net", "البلاد مقرضة للعالم"]], a: 0,
         w: [OK, ["The sum of current + financial accounts is zero!", "La somme des deux soldes s'équilibre à zéro !", "مجموع الحسابين لازم يتوازن للصفر!"], ["A net lender has a financial account DEFICIT (capital outflows).", "Un prêteur net a des sorties de capitaux (solde financier négatif).", "المقرض يخرّج رؤوس أموال يعني حسابو المالي سالب."]], e: ["Balance of payments accounting identity: Current Account + Capital & Financial Account = 0.", "Identité comptable : Compte courant + Compte financier/capital = 0.", "القاعدة المحاسبية: الحساب الجاري + الحساب المالي = 0."] }
     ])
-  ]);
+  ], VIDEO_p02);
 
   /* ---------- p03 lesson: Diagnostic of Tunisia foreign trade 2025-2026 ---------- */
   pg("p03", ["Tunisia's 2025-2026 trade numbers, sectoral composition, EU concentration, COVID paradox and BCT", "Chiffres 2025-2026 de la Tunisie, structure sectorielle, concentration UE, paradoxe Covid et BCT", "تشخيص التجارة الخارجية التونسية 2025-2026، القطاعات، كوفيد ونظام الصرف"], [
-    { t: "photo", src: "assets/img/gen/eco/m2_rades_port.webp", caption: X(["Port of Rades: gateway for Tunisia's automotive, electrical, textile and agri-food trade with Europe.", "Port de Radès : porte d'entrée et de sortie des échanges tunisiens avec l'Europe.", "ميناء رادس: البوّابة الرئيسية لتجارة تونس مع أوروبا."]) },
+    SL("c2", "p005_1.webp", "Chapitre II Tunisie Commerce Extérieur · Slide 5", ["Slide 5: the first 8 customers of Tunisia (INS). In 2024 France, Italy and Germany alone take 21.7 %, 18.8 % and 13.3 % of the exports.", "Slide 5 : les 8 premiers clients de la Tunisie (INS). En 2024, la France, l'Italie et l'Allemagne prennent à elles seules 21,7 %, 18,8 % et 13,3 % des exportations.", "الـ slide 5: أوّل 8 حرفاء لتونس (INS). في 2024 فرنسا وإيطاليا وألمانيا وحدهم ياخذو 21.7 % و 18.8 % و 13.3 % من الصادرات."]),
     H(["1. Tunisia's 2025-2026 trade diagnostic (INS data)", "1. Diagnostic 2025-2026 du commerce extérieur tunisien (INS)", "1. تشخيص التجارة الخارجية التونسية 2025-2026"]),
     P(["Tunisia has a relatively diversified export base centred on medium-value-added manufactured goods — led by **mechanical and electrical industries (IME)** (wiring harnesses, cables, electrical components), followed by textile/clothing and agri-food (olive oil, dates). However, two structural weaknesses stand out:", "La Tunisie dispose d'une base exportatrice assez diversifiée, centrée sur des produits manufacturés à valeur ajoutée moyenne — dominés par les **industries mécaniques et électriques (IME)** (câblage, composants), suivis du textile et de l'agroalimentaire. Mais deux fragilités majeures dominent :", "تونس عندها قاعدة تصدير متنوّعة شويّة ومبنية أساسا على **الصناعات الميكانيكية والكهربائية** (الكابلات والقطع)، ومن بعدها النسيج والفلاحة. أمّا فمّا زوز نقاط ضعف هيكلية:"]),
     LI([
@@ -184,11 +253,28 @@
         w: [OK, ["France, Italy and Germany are Tunisia's top EU clients.", "France, Italie et Allemagne sont les premiers clients.", "فرنسا وإيطاليا وألمانيا هما أوّل الحرفاء."], ["Italy, France, China, Germany, Turkey/Algeria lead suppliers.", "Italie, France, Chine, Allemagne dominent.", "إيطاليا وفرنسا والصين وألمانيا هما أوّل المزوّدين."]], e: ["Official TD answer: No — intra-Maghreb trade is very small compared to Europe and China.", "Réponse TD : Non, les échanges Tunisie-Maroc restent marginaux.", "التجارة بين تونس والمغرب مازالت ضعيفة برشا مقارنة بأوروبا."] },
       { q: ["The Balance of Payments is defined as (Exam 2025)", "La balance des paiements se définit comme (Examen 2025)", "ميزان المدفوعات يتعرّف على أنو"], o: [["a systematic record of all economic transactions between residents and non-residents over a period", "un enregistrement systématique de toutes les transactions économiques entre résidents et non-résidents sur une période donnée", "تسجيل منظّم لكل المعاملات الاقتصادية بين المقيمين وغير المقيمين في فترة معيّنة"], ["the difference between State tax revenues and public spending", "la différence entre recettes et dépenses de l'État", "الفرق بين مداخيل ونفقات الدولة"], ["a company's annual accounting balance sheet", "un document comptable d'entreprise", "وثيقة محاسبية متاع شركة"]], a: 0,
         w: [OK, ["That is the State budget balance ('solde budgétaire').", "C'est le solde budgétaire de l'État.", "هذاك الرصيد الميزاني متاع الدولة."], ["BoP is macroeconomic, for the whole country.", "Elle est macroéconomique (niveau pays).", "ميزان المدفوعات للبلاد الكل موش لشركة."]], e: ["Slide 10 (Dossier 1) & Exam 2025 Part I.", "Slide 10 (Dossier 1) & Examen 2025 Partie I.", "تعريف رسمي من الدرس وامتحان 2025."] }
-    ], true)
+    ], true),
+    { t: "h2", text: { en: "Flashcards", fr: "Cartes de révision", aeb: "بطاقات المراجعة" } },
+    { t: "flash", cards: [
+      { id: "m2-sc", q: { en: "Trade balance: formula?", fr: "Solde commercial : formule ?" }, a: { en: "$SC = X - M$. Negative means a deficit.", fr: "$SC = X - M$. Négatif veut dire déficit." } },
+      { id: "m2-tc", q: { en: "Coverage rate: formula and reading?", fr: "Taux de couverture : formule et lecture ?" }, a: { en: "$TC = X / M \\times 100$. Below 100 % there is a deficit.", fr: "$TC = X / M \\times 100$. Sous 100 %, il y a déficit." } },
+      { id: "m2-to", q: { en: "Opening rate: which formula does the course use?", fr: "Taux d'ouverture : quelle formule du cours ?" }, a: { en: "$TO = (X + M) / PIB \\times 100$. Some years divide by 2, so always write your formula.", fr: "$TO = (X + M) / PIB \\times 100$. Certaines années divisent par 2, donc écris toujours ta formule." } },
+      { id: "m2-td", q: { en: "Dependence rate and export effort: what is the difference?", fr: "Taux de dépendance et taux d'effort : quelle différence ?" }, a: { en: "Dependence is $M / PIB$. Export effort is $X / PIB$.", fr: "La dépendance est $M / PIB$. L'effort à l'exportation est $X / PIB$." } },
+      { id: "m2-tp", q: { en: "Penetration rate: what is the denominator?", fr: "Taux de pénétration : quel dénominateur ?" }, a: { en: "The home market: $PIB + M - X$.", fr: "Le marché intérieur : $PIB + M - X$." } },
+      { id: "m2-size", q: { en: "Which indicator compares two countries of different size?", fr: "Quel indicateur compare deux pays de tailles différentes ?" }, a: { en: "The coverage rate: it is a ratio, so size disappears.", fr: "Le taux de couverture : c'est un rapport, donc la taille disparaît." } },
+      { id: "m2-calc", q: { en: "X = 62, M = 85: balance and coverage rate?", fr: "X = 62, M = 85 : solde et taux de couverture ?" }, a: { en: "Balance: 62 − 85 = −23. Coverage: 62 / 85 = 72.94 %.", fr: "Solde : 62 − 85 = −23. Couverture : 62 / 85 = 72,94 %." } },
+      { id: "m2-bop", q: { en: "The capital and financial accounts are in surplus. What about the current account?", fr: "Les comptes de capital et financier sont excédentaires. Et le compte courant ?" }, a: { en: "It is in deficit: the balance of payments always balances in accounting terms.", fr: "Il est déficitaire : la balance des paiements est toujours équilibrée au sens comptable." } },
+      { id: "m2-covid", q: { en: "Why did Tunisia's coverage rate rise during Covid-19?", fr: "Pourquoi le taux de couverture tunisien a-t-il monté pendant le Covid-19 ?" }, a: { en: "Imports fell faster than exports. It was a recession, not a real improvement.", fr: "Les importations ont baissé plus vite que les exportations. C'était une récession, pas un vrai progrès." } },
+      { id: "m2-fx", q: { en: "How does the IMF classify Tunisia's exchange rate regime?", fr: "Comment le FMI classe-t-il le régime de change tunisien ?" }, a: { en: "Managed float: the central bank steps in when needed.", fr: "Flottement dirigé : la banque centrale intervient quand il le faut." } },
+      { id: "m2-aleca", q: { en: "1995 agreement and ALECA: what does ALECA add?", fr: "Accord de 1995 et ALECA : qu'ajoute l'ALECA ?" }, a: { en: "Services and agriculture. The 1995 agreement covers mainly industrial goods.", fr: "Les services et l'agriculture. L'accord de 1995 couvre surtout les produits industriels." } },
+      { id: "m2-cof", q: { en: "COFICAB: why not simply take the cheapest supplier?", fr: "COFICAB : pourquoi ne pas prendre le fournisseur le moins cher ?" }, a: { en: "Its delay can go from 40 to 70 days in a crisis. A stopped line costs more than the saving.", fr: "Son délai peut passer de 40 à 70 jours en crise. Une chaîne arrêtée coûte plus que l'économie faite." } }
+    ] }
   ]);
 
   /* ---------- p07 exam: Exam Jan 2026 Part II ---------- */
   pg("p07", ["January 2026 INSAT EEI Exam — Part II: Tunisia Foreign Trade (10 pts / 30)", "Examen EEI janvier 2026 — Partie II : Tunisie Commerce Extérieur (10 pts / 30)", "امتحان جانفي 2026، الجزء الثاني: التجارة الخارجية التونسية"], [
+    C("warning", ["Notice about this exam copy", "Remarque sur cette copie d'examen", "ملاحظة على نسخة الامتحان هاذي"],
+      ["There is no official correction for this exam: the answers are proposed and justified with the course. The copy has no printed header: the subject, teacher and duration are handwritten, and the year 2026 comes only from the file name (examens 2026.pdf). In question 4, a mention is crossed out on the original. The course and the 2017 correction use two different formulas for the opening rate: both results are given.", "Il n'existe pas de corrigé officiel pour cet examen : les réponses sont proposées et justifiées par le cours. La copie n'a pas d'en-tête imprimé : la matière, l'enseignante et la durée sont écrites à la main, et l'année 2026 vient seulement du nom du fichier (examens 2026.pdf). Dans la question 4, une mention est barrée sur l'original. Le cours et le corrigé de 2017 utilisent deux formules différentes du taux d'ouverture : les deux résultats sont donnés.", "ما فمّاش إصلاح رسمي للامتحان هذا: الأجوبة مقترحة ومبرّرة بالدرس. النسخة ما فيهاش راس مطبوع: المادّة والأستاذة والمدّة مكتوبين باليد، والعام 2026 جاي كان من اسم الملف. وفي السؤال 4 فمّا كلمة مشطّبة في الأصل. الدرس وإصلاح 2017 يستعملو زوز معادلات مختلفة لنسبة الانفتاح: عطينا الزوز نتائج."]),
     EXR({
       title: ["Exam Jan 2026 — Part II: Tunisia Foreign Trade", "Examen janvier 2026 — Partie II : Tunisie Commerce Extérieur", "امتحان جانفي 2026 — الجزء الثاني: التجارة الخارجية التونسية"],
       source: "Examen EEI Janvier 2026 · Anissa Tarchouna (Partie II)",
@@ -216,12 +302,24 @@
         "ديما اكتب القانون قبل ما تعوّض الأرقام، وزيد جملة تفسير اقتصادي لكل مؤشّر!"
       ],
       official: false,
+      just: [
+        ["**1)**: formulas of ChapII Tn Commerce Ext, slide 11 (SC, TC, TO, TD). For TO, slide 11 writes (X+M)/PIB x 100, which gives 81.67 %; the official correction of the 2017 test divides by 2, which gives 40.83 %.",
+         "**1)** : formules de ChapII Tn Commerce Ext, slide 11 (SC, TC, TO, TD). Pour TO, la slide 11 écrit (X+M)/PIB x 100, soit 81,67 % ; le corrigé officiel du DS 2017 divise par 2, soit 40,83 %."],
+        ["**2)**: ChapII Tn Commerce Ext, slide 3 (strong geographic concentration, the EU absorbs about 70 % of exports; medium value added) and slide 29 (exporting requires imported inputs, so dependencies).",
+         "**2)** : ChapII Tn Commerce Ext, slide 3 (forte concentration géographique, l'UE absorbe environ 70 % des exportations ; valeur ajoutée moyenne) et slide 29 (exporter implique d'importer des intrants, donc des dépendances)."],
+        ["**3)**: ChapII Tn Commerce Ext, slide 17 asks this question for 2019-2020 but gives no written answer. The explanation is ours, from the formulas of slide 11: if M falls faster than X, then X - M and X/M improve without any real progress.",
+         "**3)** : ChapII Tn Commerce Ext, slide 17 pose cette question pour 2019-2020 mais ne donne pas de réponse écrite. L'explication est la nôtre, à partir des formules de la slide 11 : si M baisse plus vite que X, alors X - M et X/M s'améliorent sans progrès réel."],
+        ["**4a)**: ChapII Tn Commerce Ext, slide 20 (1995 agreement, industrial free trade area completed in 2008) and slide 21 (ALECA: services, agriculture, regulations, non-tariff barriers); D1 Commerce Ext Tunisie, slide 16 (1995: duties removed for industrial products only).",
+         "**4a)** : ChapII Tn Commerce Ext, slide 20 (accord de 1995, zone de libre-échange industrielle achevée en 2008) et slide 21 (ALECA : services, agriculture, réglementations, obstacles non tarifaires) ; D1 Commerce Ext Tunisie, slide 16 (1995 : tarifs supprimés pour les seuls produits industriels)."],
+        ["**4b)**: ChapII Tn Commerce Ext, slide 22 (conditions asked by Tunisia: movement of professionals, upgrading of agriculture) and slide 29 (strong insertion in European value chains, but dependencies, standards and risks remain).",
+         "**4b)** : ChapII Tn Commerce Ext, slide 22 (conditions demandées par la Tunisie : circulation des professionnels, mise à niveau agricole) et slide 29 (forte insertion dans les chaînes de valeur européennes, mais dépendances, normes et risques demeurent)."]
+      ],
       sol: [
         H(["1. Indicators and interpretation", "1. Calculs et interprétations", "1. الحسابات والتحليل"]),
         ST([
           [["Trade balance (SC): structural trade deficit of 23 Md TND (imports exceed exports by 23 Md).", "Solde commercial (SC) : déficit commercial structurel de 23 Md TND.", "الميزان التجاري: عجز تجاري بـ 23 مليار دينار."], "\\text{SC} = X - M = 62 - 85 = -23\\text{ Md TND}"],
           [["Coverage rate (TC): exports cover only 72.94 % of imports (far below 100 % equilibrium).", "Taux de couverture (TC) : les exportations ne couvrent que 72,94 % des importations (< 100 %).", "نسبة التغطية: الصادرات تغطّي 72.94 % برك من الواردات."], "\\text{TC} = \\frac{X}{M} \\times 100 = \\frac{62}{85} \\times 100 = 72.94\\%"],
-          [["Openness rate (TO): with the formula used in the official DS 2017 correction, [(X+M)/2] x 100 / PIB = 40.83 %; with the other common convention (X+M)/PIB it is 81.67 %. Either way, a large part of GDP is tied to trade: Tunisia is a strongly open economy, therefore exposed to external shocks. State the formula you use.", "Taux d'ouverture (TO) : avec la formule du corrigé officiel du DS 2017, [(X+M)/2] x 100 / PIB = 40,83 % ; avec l'autre convention courante (X+M)/PIB on obtient 81,67 %. Dans les deux cas, une grande part du PIB est liée aux échanges : la Tunisie est une économie fortement ouverte, donc exposée aux chocs extérieurs. Indiquez la formule utilisée.", "نسبة الانفتاح: بالقانون متاع الإصلاح الرسمي لفرض 2017 النتيجة 40,83 %، وبالطريقة الأخرى (X+M)/PIB النتيجة 81,67 %. في الزوز حالات جزء كبير من الناتج مربوط بالمبادلات، يعني تونس اقتصاد منفتح برشا وبالتالي معرّض للصدمات الخارجية. اكتب ديما القانون اللي استعملتو."], "\\text{TO} = \\frac{(X + M)/2}{\\text{PIB}} \\times 100 = \\frac{(62 + 85)/2}{180} \\times 100 = 40.83\\%"],
+          [["Openness rate (TO): with the formula of the current course (ChapII, slide 11), (X+M)/PIB x 100 = 81.67 %; with the older formula of the official DS 2017 correction, [(X+M)/2] x 100 / PIB = 40.83 %. Either way, a large part of GDP is tied to trade: Tunisia is a strongly open economy, therefore exposed to external shocks. State the formula you use.", "Taux d'ouverture (TO) : avec la formule du cours actuel (ChapII, slide 11), (X+M)/PIB x 100 = 81,67 % ; avec l'ancienne formule du corrigé officiel du DS 2017, [(X+M)/2] x 100 / PIB = 40,83 %. Dans les deux cas, une grande part du PIB est liée aux échanges : la Tunisie est une économie fortement ouverte, donc exposée aux chocs extérieurs. Indiquez la formule utilisée.", "نسبة الانفتاح: بالقانون متاع الإصلاح الرسمي لفرض 2017 النتيجة 40,83 %، وبالطريقة الأخرى (X+M)/PIB النتيجة 81,67 %. في الزوز حالات جزء كبير من الناتج مربوط بالمبادلات، يعني تونس اقتصاد منفتح برشا وبالتالي معرّض للصدمات الخارجية. اكتب ديما القانون اللي استعملتو."], "\\text{TO} = \\frac{X + M}{\\text{PIB}} \\times 100 = \\frac{62 + 85}{180} \\times 100 = 81.67\\%"],
           [["Dependence rate (TD): nearly half of GDP value corresponds to imported goods/inputs -> high external vulnerability.", "Taux de dépendance (TD) : près de la moitié du PIB correspond à des importations -> forte dépendance extérieure.", "نسبة التبعية: قريب نصّ الناتج الداخلي يمشي في الواردات، يعني تبعية عالية للخارج."], "\\text{TD} = \\frac{M}{\\text{PIB}} \\times 100 = \\frac{85}{180} \\times 100 = 47.22\\%"]
         ]),
         H(["2, 3 & 4 — Analytical answers", "2, 3 et 4 — Réponses analytiques", "2 و 3 و 4 — الأجوبة التحليلية"]),
@@ -237,6 +335,8 @@
 
   /* ---------- p08 exam: Exam Jan 2024 Part II (China vs USA) ---------- */
   pg("p08", ["January 2024 INSAT EEI Exam — Part II: China vs USA 2022 Trade Indicators (6 pts)", "Examen EEI janvier 2024 — Partie II : Indicateurs Chine vs USA 2022 (6 pts)", "امتحان جانفي 2024، الجزء الثاني: مقارنة الصين وأمريكا 2022"], [
+    C("warning", ["Notice about this exam copy", "Remarque sur cette copie d'examen", "ملاحظة على نسخة الامتحان هاذي"],
+      ["There is no official correction for this exam: the answers are proposed. The copy shows no date and no teacher name: the year 2024 is deduced from the content (article of 19/12/2023, « from 2024 »). The highlights and white typed labels on the scan are a student's answers, and some of them are wrong.", "Il n'existe pas de corrigé officiel pour cet examen : les réponses sont proposées. La copie ne porte ni date ni nom d'enseignante : l'année 2024 est déduite du contenu (article du 19/12/2023, « à partir de 2024 »). Les surlignages et les étiquettes blanches tapées sur le scan sont les réponses d'un étudiant, et certaines sont fausses.", "ما فمّاش إصلاح رسمي للامتحان هذا: الأجوبة مقترحة. النسخة ما فيهاش تاريخ ولا اسم الأستاذة: العام 2024 استنتجناه من المحتوى. الألوان والكتيبة البيضاء على السكان هي أجوبة طالب، وفيها غلطات."]),
     EXR({
       title: ["Exam Jan 2024 — Part II: China vs USA (2022)", "Examen janvier 2024 — Partie II : Chine vs USA (2022)", "امتحان جانفي 2024 — الجزء الثاني: الصين ضدّ أمريكا"],
       source: "Examen EEI Janvier 2024 · Anissa Tarchouna (Partie II)",
@@ -261,6 +361,14 @@
         "تفكّر إلّي الدول الكبرى كيف الصين وأمريكا نسبة انفتاحها أقل من الدول الصغرى خاطر سوقها الداخلية كبيرة برشا."
       ],
       official: false,
+      just: [
+        ["**All four formulas** (TO, TC, TD, TE): ChapII Tn Commerce Ext, slide 11. The values are computed from Table 1 of the exam and were recalculated.",
+         "**Les quatre formules** (TO, TC, TD, TE) : ChapII Tn Commerce Ext, slide 11. Les valeurs sont calculées à partir du Tableau 1 de l'examen et ont été recalculées."],
+        ["**Opening rate**: slide 11 gives (X+M)/PIB x 100; the value in brackets is the version divided by 2 of the official 2017 correction.",
+         "**Taux d'ouverture** : la slide 11 donne (X+M)/PIB x 100 ; la valeur entre crochets est la version divisée par 2 du corrigé officiel de 2017."],
+        ["**Conclusions**: slide 11 (SC > 0 surplus, SC < 0 deficit) and ChapI Mondialisation, slides 23 and 26 (China « workshop of the world »).",
+         "**Conclusions** : slide 11 (SC > 0 excédent, SC < 0 déficit) et ChapI Mondialisation, slides 23 et 26 (Chine « atelier du monde »)."]
+      ],
       sol: [
         TB([["Indicator (+ Formula)", "Indicateur (+ Formule)", "المؤشّر والقانون"], ["China", "Chine", "الصين"], ["USA", "USA", "أمريكا"], ["Conclusion", "Conclusion", "الاستنتاج"]], [
           [["Openness TO = (X+M)/PIB x 100 [or /2]", "Taux d'ouverture TO = (X+M)/PIB x 100 [ou /2]", "نسبة الانفتاح " + Bd("TO")], ["38.14 % [19.07 %]", "38,14 % [19,07 %]", "38.14 % [19.07 %]"], ["23.35 % [11.68 %]", "23,35 % [11,68 %]", "23.35 % [11.68 %]"], ["China is significantly more integrated into world trade than the USA.", "La Chine est nettement plus ouverte et insérée dans le commerce mondial que les USA.", "الصين أكثر اندماجا في التجارة العالمية من أمريكا."]],
@@ -274,6 +382,8 @@
 
   /* ---------- p09 td: course application Tunisia vs Morocco (slide 16) ---------- */
   pg("p09", ["Course application (Chapter II, slide 16): comparing Tunisia and Morocco foreign trade indicators", "Application du cours (Chapitre II, slide 16) : comparaison du commerce extérieur Tunisie vs Maroc", "تطبيق من الدرس (الفصل الثاني، الشريحة 16): مقارنة التجارة الخارجية بين تونس والمغرب"], [
+    C("warning", ["Notice about this application", "Remarque sur cette application", "ملاحظة على التطبيق هذا"],
+      ["The slides give no correction for this application: the answers are proposed. The year of the figures is not written on the slide.", "Les slides ne donnent pas de corrigé pour cette application : les réponses sont proposées. L'année des chiffres n'est pas écrite sur la slide.", "الدرس ما يعطيش إصلاح للتطبيق هذا: الأجوبة مقترحة. وعام الأرقام موش مكتوب في الشريحة."]),
     EXR({
       title: ["Application: Tunisia vs Morocco (Chapter II, slide 16)", "Application : Tunisie vs Maroc (Chapitre II, slide 16)", "تطبيق: تونس والمغرب (الفصل الثاني، الشريحة 16)"],
       source: "Chapitre II · Slide 16 (Application I) · Anissa Tarchouna (mêmes questions que Appli-CH34corr.docx, sans corrigé de ces questions)",
@@ -297,6 +407,12 @@
         "الأوّل نسبة الانفتاح، الثاني نسبة التغطية (موش الميزان التجاري!)، الثالث نسبة التبعية، والرابع التجارة المغاربية ضعيفة."
       ],
       official: false,
+      just: [
+        ["**1), 2), 3)**: formulas TO, TC and TD of ChapII Tn Commerce Ext, slide 11; the figures come from slide 16 and were recalculated. TC does not depend on the size of the country, which is what question 2 asks.",
+         "**1), 2), 3)** : formules TO, TC et TD de ChapII Tn Commerce Ext, slide 11 ; les chiffres viennent de la slide 16 et ont été recalculés. TC ne dépend pas de la taille du pays, ce que demande la question 2."],
+        ["**4)**: ChapII Tn Commerce Ext, slide 5 (first five customers in 2024: France, Italy, Germany, Spain, Libya) and slide 6 (first five suppliers in 2024: Italy, China, France, Algeria, Germany). Morocco is not even in the first eight.",
+         "**4)** : ChapII Tn Commerce Ext, slide 5 (cinq premiers clients en 2024 : France, Italie, Allemagne, Espagne, Libye) et slide 6 (cinq premiers fournisseurs en 2024 : Italie, Chine, France, Algérie, Allemagne). Le Maroc n'est même pas dans les huit premiers."]
+      ],
       sol: [
         TB([["Question / Indicator", "Question / Indicateur", "السؤال والمؤشّر"], ["Tunisia", "Tunisie", "تونس"], ["Morocco", "Maroc", "المغرب"], ["Conclusion", "Conclusion", "الاستنتاج"]], [
           [["1) Openness TO = (X+M)/PIB x 100 [or /2]", "1) Ouverture TO = (X+M)/PIB x 100 [ou /2]", "1) الانفتاح " + Bd("TO")], ["109.20 % [54.60 %]", "109,20 % [54,60 %]", "109.20 % [54.60 %]"], ["96.30 % [48.15 %]", "96,30 % [48,15 %]", "96.30 % [48.15 %]"], ["Tunisia is more open/integrated in world trade than Morocco.", "La Tunisie est plus ouverte au commerce mondial que le Maroc.", "تونس أكثر انفتاحا على التجارة العالمية من المغرب."]],

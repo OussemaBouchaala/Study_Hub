@@ -26,7 +26,7 @@
       ["AMF", X("Access & mobility, slice selection, N1/N2", "Accès et mobilité, sélection de tranche, N1/N2", "النفاذ والتنقّل واختيار الشريحة"), "MME (mobility part)"],
       ["SMF", X("PDU session management, IP, UPF control (N4)", "Gestion de session PDU, IP, contrôle UPF (N4)", "تسيير الجلسات والتحكّم في UPF"), "MME (session) + S/P-GW-C"],
       ["UPF", X("User-plane routing & forwarding (N3/N6)", "Routage et transfert plan usager (N3/N6)", "توجيه ونقل بيانات المستعمل"), "S-GW-U + P-GW-U"],
-      ["AUSF", X("Authentication server", "Serveur d'authentification", "خادم التوثيق"), "HSS (AUC part)"],
+      ["AUSF", X("Authentication server", "Serveur d'authentification", "خادم التوثيق"), "MME (authentication)"],
       ["UDM", X("Unified subscriber profiles (fixed + mobile)", "Profils abonnés unifiés (fixe + mobile)", "بيانات المشتركين الموحّدة"), "HSS"],
       ["PCF", X("Policy control, slicing, roaming rules", "Contrôle de politique, slicing, itinérance", "قواعد السياسة والتقطيع"), "PCRF"],
       ["NRF / NSSF / NEF", X("NF discovery / Slice selection / API exposure", "Découverte NF / Sélection tranche / Exposition API", "اكتشاف الوظائف / اختيار الشريحة / كشف API"), X("New in 5G SBA", "Nouveaux en 5G SBA", "جديد في 5G SBA")]

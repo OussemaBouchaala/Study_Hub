@@ -28,12 +28,45 @@
     }) };
   };
   var OK = ["Correct.", "Correct.", "صحيح."];
-  var pg = function (id, sub, blocks) { SHContent.page("mobiles.m5." + id, { subtitle: X(sub), blocks: blocks }); };
-  var EXR = function (o) { return { t: "exercise", title: X(o.title), source: o.source, points: o.points, scan: o.scan, statement: X(o.statement), blocks: o.blocks, hint: X(o.hint), solution: { blocks: o.sol }, official: o.official }; };
+  var pg = function (id, sub, blocks, video) { var o = { subtitle: X(sub) }; if (video) o.video = video; o.blocks = blocks; SHContent.page("mobiles.m5." + id, o); };
+  /* ---------- narrated video: drawing kit (viewBox 0 0 800 450) ---------- */
+  var VK = (function () {
+    var K = { ink: "#1B2430", soft: "#8794A5", b: "#0072B2", o: "#B87800", g: "#00805F", v: "#C44F00", p: "#A3487C", lb: "#CFE3F1", lo: "#FBE6BE", lg: "#CDE9E0", lv: "#F5D9C8", lp: "#F0DAE6", w: "#FFFFFF" };
+    K.T = function (x, y, s, c, z, a) { return '<text x="' + x + '" y="' + y + '" font-family="Segoe UI, Arial, sans-serif" font-size="' + (z || 20) + '" font-weight="600" fill="' + (c || K.ink) + '" text-anchor="' + (a || "middle") + '">' + s + "</text>"; };
+    K.R = function (x, y, w, h, f, st, r, sw) { return '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="' + (r == null ? 8 : r) + '" fill="' + f + '"' + (st ? ' stroke="' + st + '" stroke-width="' + (sw || 2.5) + '"' : "") + "/>"; };
+    K.C = function (x, y, r, f, st, sw) { return '<circle cx="' + x + '" cy="' + y + '" r="' + r + '" fill="' + f + '"' + (st ? ' stroke="' + st + '" stroke-width="' + (sw || 2.5) + '"' : "") + "/>"; };
+    K.L = function (d, c, w, dash, cl) { return '<path d="' + d + '" fill="none" stroke="' + c + '" stroke-width="' + (w || 3) + '" stroke-linecap="round" stroke-linejoin="round"' + (dash ? ' stroke-dasharray="' + dash + '"' : "") + (cl ? ' class="' + cl + '"' : "") + "/>"; };
+    K.A = function (x1, y1, x2, y2, c, w, dash, cl) {
+      var a = Math.atan2(y2 - y1, x2 - x1), f = function (r, d) { return (x2 - r * Math.cos(a + d)).toFixed(1) + "," + (y2 - r * Math.sin(a + d)).toFixed(1); };
+      return K.L("M" + x1 + " " + y1 + "L" + f(10, 0).replace(",", " "), c, w, dash, cl) + '<polygon points="' + x2 + "," + y2 + " " + f(16, 0.42) + " " + f(16, -0.42) + '" fill="' + c + '"/>';
+    };
+    /* something that travels along a path for ever */
+    K.M = function (path, c, dur, r, begin) { return '<circle r="' + (r || 8) + '" fill="' + c + '" stroke="#FFFFFF" stroke-width="2"><animateMotion dur="' + (dur || 2.5) + 's" begin="' + (begin || 0) + 's" repeatCount="indefinite" path="' + path + '"/></circle>'; };
+    /* a new object: it appears softly and stays; still visible when frozen */
+    K.N = function (s, d) { return '<g opacity="1"><animate attributeName="opacity" from="0.25" to="1" dur="' + (d || 0.9) + 's" fill="freeze"/>' + s + "</g>"; };
+    K.G = function (s, o) { return '<g opacity="' + (o || 0.25) + '">' + s + "</g>"; };
+    /* highlight ring that breathes */
+    K.H = function (x, y, w, h, c) { return '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="12" fill="none" stroke="' + c + '" stroke-width="4"><animate attributeName="stroke-width" values="3;8;3" dur="1.6s" repeatCount="indefinite"/></rect>'; };
+    K.X = function (x, y, s, c) { return K.L("M" + (x - s) + " " + (y - s) + "L" + (x + s) + " " + (y + s) + "M" + (x + s) + " " + (y - s) + "L" + (x - s) + " " + (y + s), c, 6); };
+    K.V = function (x, y, s, c) { return K.L("M" + (x - s) + " " + y + "L" + (x - s * 0.25) + " " + (y + s * 0.75) + "L" + (x + s) + " " + (y - s * 0.75), c, 6); };
+    K.tower = function (x, y, h, c) { var w = h * 0.2; return K.L("M" + (x - w) + " " + y + "L" + x + " " + (y - h) + "L" + (x + w) + " " + y + "M" + (x - w * 0.65) + " " + (y - h * 0.35) + "H" + (x + w * 0.65), K.ink, 4) + K.R(x - 17, y - h - 22, 9, 34, c, null, 2) + K.R(x - 4.5, y - h - 26, 9, 34, c, null, 2) + K.R(x + 8, y - h - 22, 9, 34, c, null, 2); };
+    K.phone = function (x, y) { return K.R(x, y, 40, 72, K.ink, null, 8) + K.R(x + 5, y + 9, 30, 48, K.lb, null, 3) + K.C(x + 20, y + 64, 3, K.lb); };
+    /* title: [en, fr, aeb]; frames: [draw(lang index), [en, fr, aeb], ms]. A drawing without words is stored once. */
+    K.make = function (title, frames) {
+      return { title: { en: title[0], fr: title[1], aeb: title[2] }, frames: frames.map(function (f) {
+        var s = [0, 1, 2].map(function (i) { return '<svg viewBox="0 0 800 450" xmlns="http://www.w3.org/2000/svg"><rect width="800" height="450" rx="14" fill="#F7F9FC"/>' + f[0](i) + "</svg>"; });
+        return { svg: s[0] === s[1] && s[1] === s[2] ? s[0] : { en: s[0], fr: s[1], aeb: s[2] }, say: { en: f[1][0], fr: f[1][1], aeb: f[1][2] }, ms: f[2] };
+      }) };
+    };
+    return K;
+  })();
+  /* exam pages: per-question justification (English and French only) */
+  var JU = function (items) { return [{ t: "h2", text: { en: "Justification, question by question", fr: "Justification, question par question" } }, { t: "list", items: items.map(function (a) { return { en: a[0], fr: a[1] }; }) }]; };
+  var EXR = function (o) { return { t: "exercise", title: X(o.title), source: o.source, points: o.points, scan: o.scan, statement: X(o.statement), blocks: o.blocks, hint: X(o.hint), solution: { blocks: o.just ? o.sol.concat(JU(o.just)) : o.sol }, official: o.official }; };
 
   /* ---------- p01 story ---------- */
   pg("p01", ["Why 5G moves baseband computing off the tower into virtualised BBU pools and O-RAN", "Pourquoi la 5G sort le traitement bande de base de la tour vers des pools BBU et O-RAN", "علاش 5G تنقل معالجة الإشارة من البرج لمجمّعات سحابية BBU و O-RAN"], [
-    { t: "hero", src: "assets/img/gen/mobiles/m5_hero.webp",
+    { t: "hero", src: "assets/img/schem/mobiles/m5_hero.svg",
       title: X(["5G C-RAN, gNB Split and O-RAN", "5G C-RAN, découpage gNB et O-RAN", "بنية C-RAN وتقسيم gNB و O-RAN"]),
       text: X(["Part 3 of the course: gNB protocol stack (SDAP, RRC, PDCP, RLC, MAC, PHY), CU/DU functional split, RRH + Fronthaul (CPRI/eCPRI) + BBU pools, NFV/MANO and O-RAN RIC.", "Partie 3 du cours : pile gNB (SDAP, RRC, PDCP, RLC, MAC, PHY), découpage CU/DU, RRH + Fronthaul (CPRI/eCPRI) + pools BBU, NFV/MANO et O-RAN RIC.", "الجزء الثالث من الدرس: مكدّس gNB، تقسيم CU/DU، بنية C-RAN مع CPRI و eCPRI، الافتراضية MANO، ومتحكّمات O-RAN RIC."]) },
     { t: "comic", panels: [
@@ -72,6 +105,41 @@
     + '<text x="223" y="106" font-weight="bold">F1</text><text x="435" y="106" font-size="10.5">eCPRI</text>'
     + '</g><g fill="none" stroke="currentColor" stroke-width="2"><path class="flow" d="M211 114 L255 114"/><path class="flow" d="M430 114 L472 114"/></g></svg>';
 
+  /* video of p02 */
+  var VIDEO_p02 = (function () {
+    var K = VK;
+    var LAY = [["SDAP", K.b, K.lb], ["PDCP", K.b, K.lb], ["RLC", K.o, K.lo], ["MAC", K.o, K.lo], ["PHY", K.o, K.lo]];
+    /* two boxes of layers, F1 between them, fronthaul, antenna */
+    var CUx = 60, DUx = 330;
+    var chip = function (x, y, k, on) { var a = LAY[k]; return K.R(x, y, 150, 44, on ? a[1] : a[2], a[1]) + K.T(x + 75, y + 31, a[0], on ? K.w : a[1], 24); };
+    var PY = [[CUx + 25, 170], [CUx + 25, 235], [DUx + 25, 130], [DUx + 25, 195], [DUx + 25, 260]];
+    var frame = function () { return K.R(CUx, 80, 200, 270, K.w, K.b, 14, 4) + K.T(CUx + 100, 109, "CU", K.b, 26) + K.R(DUx, 80, 200, 270, K.w, K.o, 14, 4) + K.T(DUx + 100, 118, "DU", K.o, 28) + K.L("M260 260H330", K.p, 6) + K.T(295, 246, "F1", K.p, 22) + K.L("M530 282C580 282 590 340 640 340", "#E69F00", 6) + K.tower(660, 340, 170, "#56B4E9") + K.T(660, 372, "RRH", K.ink, 22) + K.phone(740, 262); };
+    var st = function (on) { return frame() + PY.map(function (p, k) { return chip(p[0], p[1], k, k === on); }).join(""); };
+    var pk = function (x, y, s, c, w) { return K.R(x, y, w || 70, 34, c, K.ink, 5, 2) + K.T(x + (w || 70) / 2, y + 25, s, K.w, 18); };
+    return K.make(["Follow one packet through a 5G station", "Suis un paquet dans une station 5G", "تبع باكي وحدة داخل محطّة 5G"], [
+      [function () { return [0, 1, 2, 3].map(function (i) { var x = 140 + i * 175; return K.tower(x, 330, 180, "#56B4E9") + K.R(x + 42, 262, 56, 68, K.v, null, 5) + K.L("M" + (x + 50) + " 280H" + (x + 90) + "M" + (x + 50) + " 298H" + (x + 90) + "M" + (x + 50) + " 316H" + (x + 90), K.w, 4); }).join("") + K.L("M40 332H770", K.soft, 3) + K.T(400, 400, "BBU + BBU + BBU + BBU", K.v, 24); },
+        ["For years, each antenna had its own computing cabinet at its foot. A thousand sites, a thousand cabinets, often half asleep. Could we share that brain?", "Pendant des années, chaque antenne avait son armoire de calcul à ses pieds. Mille sites, mille armoires, souvent à moitié endormies. Peut-on partager ce cerveau ?", "سنين وكل هوائي عندو خزانة حساب تحتو. ألف موقع، ألف خزانة، وبرشا منهم نص راقدين. ننجّمو نتشاركو في المخّ هاذا؟"], 12000],
+      [function () { return st(-1); },
+        ["5G cuts the station into two units: the CU, the central unit, and the DU, the distributed unit. On the mast, only the radio head remains. Let us follow one packet.", "La 5G coupe la station en deux unités : la CU, unité centrale, et la DU, unité distribuée. Sur le mât, il ne reste que la tête radio. Suivons un paquet.", "الـ 5G تقصّ المحطّة على زوز وحدات: CU المركزية و DU الموزّعة. وعلى البرج يبقى كان راس الراديو. إيّا نتبّعو باكي وحدة."], 12000],
+      [function () { return st(0) + K.N(pk(110, 372, "IP", K.ink) + pk(180, 372, "QoS 1", K.g, 80)) + K.M("M20 192H85", K.ink, 1.6, 9); },
+        ["The packet of a video call arrives from the core. First layer, SDAP. It reads the quality it needs and puts it on the right radio bearer, like a priority label.", "Le paquet d'un appel vidéo arrive du coeur. Première couche, SDAP : elle regarde la qualité demandée et le place sur le bon support radio, comme une étiquette de priorité.", "باكي متاع مكالمة فيديو توصل من القلب. أوّل طبقة SDAP: تشوف الجودة المطلوبة وتحطّها على الحامل الراديو المناسب، كيف تيكي متاع أولوية."], 13000],
+      [function () { return st(1) + pk(60, 372, "42", K.p, 50) + K.N(K.R(114, 372, 150, 34, K.ink, null, 5) + K.L("M126 389H252", "#F2C14E", 6, "4 8")) + K.M("M160 214V235", K.v, 1.2, 8); },
+        ["Second layer, PDCP. It compresses the header, gives the packet a number and ciphers it. From here on, nobody on the way can read the content.", "Deuxième couche, PDCP. Elle compresse l'en-tête, donne un numéro au paquet et le chiffre. À partir d'ici, personne sur le trajet ne peut lire le contenu.", "الطبقة الثانية PDCP. تصغّر الراس، تعطي نومرو للباكي وتشفّرها. من هنا، حتى حدّ في الطريق ما ينجّم يقرا المحتوى."], 12000],
+      [function () { return st(2) + K.H(255, 220, 80, 62, K.p) + K.M("M210 257H260H330V152H355", K.p, 2.6, 10) + K.N(pk(340, 372, "42 a", K.o, 62) + pk(410, 372, "42 b", K.o, 62) + pk(480, 372, "42 c", K.o, 62)); },
+        ["It crosses the F1 interface and enters the DU. There, RLC cuts it into pieces of the right size, and asks again for a piece that got lost.", "Il traverse l'interface F1 et entre dans la DU. Là, RLC le découpe en morceaux de la bonne taille, et fait renvoyer un morceau perdu.", "تقطع الواجهة F1 وتدخل للـ DU. غادي RLC تقصّها طروف على القياس، وتعاود تبعث الطرف اللي ضاع."], 11000],
+      [function () { return st(3) + [0, 1, 2, 3, 4, 5, 6].map(function (i) { return K.R(300 + i * 38, 372, 34, 34, ["#56B4E9", "#E69F00", "#56B4E9", "#2FBF8F", "#E69F00", "#56B4E9", "#2FBF8F"][i], null, 3); }).join("") + '<rect x="298" y="370" width="38" height="38" rx="4" fill="none" stroke="#C44F00" stroke-width="5"><animate attributeName="x" values="298;336;374;412;450;488;526" calcMode="discrete" dur="3.5s" repeatCount="indefinite"/></rect>'; },
+        ["MAC decides who is served in each slot, for example every half millisecond, and repeats at once a block received badly. This is the fastest decision of the station.", "MAC choisit qui est servi à chaque slot, par exemple toutes les demi-millisecondes, et répète aussitôt un bloc mal reçu. C'est la décision la plus rapide de la station.", "الـ MAC يختار شكون يتخدم في كل slot، مثلا كل نصف ميليثانية، ويعاود فيسع البلوك اللي وصل غالط. هاذا أسرع قرار في المحطّة."], 13000],
+      [function () { return st(4) + K.M("M530 282C580 282 590 340 640 340", "#E69F00", 1.6, 10) + K.L("M690 150Q720 190 745 250M676 140Q735 170 765 250", K.b, 4, "6 9", "flow"); },
+        ["PHY turns the bits into a protected signal. The radio head amplifies it and sends it over the air. The phone does the same layers in the reverse order.", "PHY transforme les bits en un signal protégé. La tête radio l'amplifie et l'envoie dans l'air. Le téléphone refait les mêmes couches dans l'ordre inverse.", "الـ PHY تحوّل البيتات لإشارة محميّة. راس الراديو يقوّيها ويبعثها في الهواء. والتليفون يعاود نفس الطبقات بالمقلوب."], 11000],
+      [function () { return st(3) + K.L("M60 400H260", K.p, 4) + K.A(100, 400, 60, 400, K.p, 4) + K.A(220, 400, 262, 400, K.p, 4) + K.T(160, 432, "100 km  =  1 ms", K.p, 22) + K.H(348, 188, 164, 58, K.v) + K.T(430, 400, "0.5 ms", K.v, 26); },
+        ["Why cut exactly there? One hundred kilometres of fibre cost one millisecond, there and back. MAC cannot wait that long, so it stays near. PDCP can live farther away.", "Pourquoi couper là ? Cent kilomètres de fibre coûtent une milliseconde aller-retour. MAC ne peut pas attendre si longtemps : elle reste près. PDCP peut vivre plus loin.", "علاش نقصّو هنا بالذات؟ مية كيلومتر فيبر تكلّف ميليثانية ماشي وجاي. الـ MAC ما تنجّمش تستنّى هكّا، تبقى قريبة. الـ PDCP تنجّم تعيش أبعد."], 13000],
+      [function () { return st(-1) + K.N(K.R(CUx + 25, 126, 150, 38, K.p, K.p) + K.T(CUx + 100, 153, "RRC", K.w, 24)) + K.H(CUx + 17, 119, 166, 52, K.p) + K.T(160, 392, "C : RRC + PDCP", K.p, 22) + K.T(160, 424, "U : SDAP + PDCP", K.b, 22); },
+        ["Exam trap: signalling does not go through SDAP. For control, the top layer is RRC. For user data, it is SDAP. Both sit in the CU, and both use PDCP.", "Piège d'examen : la signalisation ne passe pas par SDAP. Pour le contrôle, la couche du haut est RRC. Pour les données, c'est SDAP. Les deux sont dans la CU et utilisent PDCP.", "فخّ الامتحان: الإشارة ما تتعدّاش من SDAP. للتحكّم الطبقة الفوقانية هي RRC، وللبيانات هي SDAP. الزوز في الـ CU، والزوز يستعملو PDCP."], 13000],
+      [function () { return st(-1) + K.R(CUx + 25, 126, 150, 38, K.lp, K.p) + K.T(CUx + 100, 153, "RRC", K.p, 24) + K.M("M20 192H85", K.b, 2, 9) + K.M("M210 257H355", K.p, 2, 9) + K.M("M530 282C580 282 590 340 640 340", "#E69F00", 2, 9); },
+        ["Remember the picture: RRC, SDAP and PDCP think in the centre. RLC, MAC and PHY react near the antenna. Between them, the F1 interface.", "Garde cette image : RRC, SDAP et PDCP réfléchissent au centre. RLC, MAC et PHY réagissent près de l'antenne. Entre les deux, l'interface F1.", "شدّ الصورة هاذي: RRC و SDAP و PDCP يخمّمو في المركز. RLC و MAC و PHY يجاوبو بحذا الهوائي. وبيناتهم الواجهة F1."], 11000]
+    ]);
+  })();
+  /* end video */
   pg("p02", ["Every layer of the 5G gNB stack (RRC, SDAP, PDCP, RLC, MAC, PHY) and the Release 15 CU/DU split", "Chaque couche de la pile gNB 5G (RRC, SDAP, PDCP, RLC, MAC, PHY) et découpage CU/DU", "كل طبقات مكدّس gNB في 5G وتقسيم CU و DU"], [
     H(["1. The gNB tasks and the new SDAP sublayer (Slides 112-117)", "1. Rôles du gNB et nouvelle sous-couche SDAP (Slides 112-117)", "1. مهام المحطّة gNB والطبقة الجديدة SDAP"]),
     C("intuition", ["Why 5G added SDAP on top of the 4G radio stack", "Pourquoi la 5G a ajouté SDAP au sommet de la pile radio", "علاش 5G زادت طبقة SDAP فوق المكدّس"], [
@@ -101,7 +169,7 @@
         w: [OK, ["SDAP maps IP QoS flows to radio bearers.", "SDAP mappe les flux QoS IP.", "الـ SDAP لتدفّقات QoS."], ["PDCP handles security, compression and dual-connectivity routing.", "PDCP gère sécurité, compression et routage DC.", "الـ PDCP للتشفير والضغط."]],
         e: ["Slide 115: MAC handles HARQ, logical-to-transport mapping, mux/demux and UE/channel priorities.", "Slide 115 : MAC assure HARQ, correspondance canaux et priorités.", "الـ slide 115: دور طبقة MAC."] }
     ])
-  ]);
+  ], VIDEO_p02);
 
   /* ---------- p03 lesson: C-RAN, Fronthaul, CPRI/eCPRI & MOCN ---------- */
   var svgCran = '<svg viewBox="0 0 580 195" xmlns="http://www.w3.org/2000/svg"><g font-size="11.5" fill="currentColor" font-family="system-ui,sans-serif">'
@@ -282,11 +350,28 @@
         e: ["Slide 128 lists all three CPRI advantages.", "Slide 128 cite exactement ces avantages de CPRI.", "الـ slide 128 تذكرها صراحة."] },
       { tf: false, q: ["In O-RAN, the Non-RT RIC directly executes millisecond-level packet scheduling inside the PHY layer.", "Dans O-RAN, le RIC non-RT exécute directement l'ordonnancement à la milliseconde dans la couche PHY.", "في O-RAN، المتحكّم Non-RT RIC يعمل التجدول في الميلي-ثانية داخل الطبقة الفيزيائية."],
         e: ["Non-RT RIC handles SLA and slice lifecycle; Near-RT RIC handles RRM; real-time scheduling stays in gNB-DU MAC.", "RIC non-RT gère SLA/déploiement ; RIC near-RT gère RRM ; l'ordonnancement temps réel reste dans le MAC du gNB-DU.", "الـ Non-RT RIC للـ SLA برك، والتجدول اللحظي في MAC متاع DU."] }
-    ], true)
+    ], true),
+    { t: "h2", text: { en: "Flashcards", fr: "Cartes de révision", aeb: "بطاقات المراجعة" } },
+    { t: "flash", cards: [
+      { id: "m5-sdap", q: { en: "Which layer is new in the 5G user plane, and for what?", fr: "Quelle couche est nouvelle dans le plan usager 5G, et pour quoi ?" }, a: { en: "SDAP: it links each QoS flow to a radio bearer.", fr: "SDAP : elle associe chaque flux de QoS à un support radio." } },
+      { id: "m5-cu", q: { en: "Which layers are in the gNB-CU?", fr: "Quelles couches sont dans le gNB-CU ?" }, a: { en: "RRC, SDAP, PDCP.", fr: "RRC, SDAP, PDCP." } },
+      { id: "m5-du", q: { en: "Which layers are in the gNB-DU?", fr: "Quelles couches sont dans le gNB-DU ?" }, a: { en: "RLC, MAC, PHY.", fr: "RLC, MAC, PHY." } },
+      { id: "m5-f1", q: { en: "Which interface joins CU and DU?", fr: "Quelle interface relie CU et DU ?" }, a: { en: "F1.", fr: "F1." } },
+      { id: "m5-arq", q: { en: "ARQ and HARQ: in which layers?", fr: "ARQ et HARQ : dans quelles couches ?" }, a: { en: "ARQ in RLC. HARQ, faster, in MAC.", fr: "ARQ dans RLC. HARQ, plus rapide, dans MAC." } },
+      { id: "m5-sec", q: { en: "Which layer ciphers and protects integrity?", fr: "Quelle couche chiffre et protège l'intégrité ?" }, a: { en: "PDCP.", fr: "PDCP." } },
+      { id: "m5-cran", q: { en: "Three parts of a C-RAN?", fr: "Trois composants d'un C-RAN ?" }, a: { en: "Remote radio heads, fronthaul, BBU pool.", fr: "Têtes radio distantes (RRH), fronthaul, pool de BBU." } },
+      { id: "m5-pool", q: { en: "How many radio heads can one BBU pool serve?", fr: "Combien de têtes radio un pool BBU peut-il servir ?" }, a: { en: "10 to 1000.", fr: "10 à 1000." } },
+      { id: "m5-cpri", q: { en: "Why is CPRI replaced by eCPRI?", fr: "Pourquoi remplacer CPRI par eCPRI ?" }, a: { en: "CPRI carries raw I/Q samples: too much traffic for 5G. eCPRI needs less and runs on Ethernet.", fr: "CPRI transporte les échantillons I/Q bruts : trop de trafic en 5G. eCPRI en demande moins et passe sur Ethernet." } },
+      { id: "m5-rrh", q: { en: "Which part cannot be virtualized?", fr: "Quelle partie ne peut pas être virtualisée ?" }, a: { en: "The remote radio head (RRH).", fr: "La tête radio (RRH)." } },
+      { id: "m5-ric", q: { en: "Non-RT RIC or near-RT RIC?", fr: "RIC non-RT ou RIC near-RT ?" }, a: { en: "Non-RT: SLA and life of the slices. Near-RT: radio resources between CU and DU.", fr: "Non-RT : SLA et vie des tranches. Near-RT : ressources radio entre CU et DU." } },
+      { id: "m5-mocn", q: { en: "DAS or MOCN?", fr: "DAS ou MOCN ?" }, a: { en: "DAS: antennas for one private company. MOCN: several operators share the radio access.", fr: "DAS : antennes pour une entreprise privée. MOCN : plusieurs opérateurs partagent l'accès radio." } }
+    ] }
   ]);
 
   /* ---------- p07 exam: Jan 2024 Exercise 2 (12 pts!) ---------- */
   pg("p07", ["Past exam (Jan 2024, Exercise 2, 12 points): Multi-RAT 3GPP/WiFi, C/U plane split, SBA migration and C-RAN protocol stacks", "Examen passé (janvier 2024, Exercice 2, 12 pts) : Multi-RAT 3GPP/WiFi, séparation C/U, migration SBA et piles C-RAN", "امتحان جانفي 2024، التمرين 2 (12 نقطة): Multi-RAT، فصل C/U، SBA و C-RAN"], [
+    C("warning", ["Before you rely on these answers", "Avant de te fier à ces réponses", "قبل ما تعتمد على الأجوبة هاذي"],
+      ["No official correction exists: the answers are proposed. The statement speaks of « figure 1 », but the only figure printed in this exercise is numbered Figure 3: we take it as the figure meant. Question 3 leaves the scenario free, so another well argued migration can also get full marks.", "Il n'existe pas de corrigé officiel : les réponses sont proposées. L'énoncé parle de « figure 1 », mais la seule figure imprimée dans cet exercice porte le numéro 3 : nous considérons que c'est elle. La question 3 laisse le scénario libre, donc une autre migration bien argumentée peut aussi avoir tous les points.", "ما فمّاش إصلاح رسمي: الأجوبة مقترحة. النصّ يحكي على « figure 1 »، أمّا الصورة الوحيدة المطبوعة في التمرين نومروها 3: اعتبرناها هي المقصودة. السؤال 3 يخلّي السيناريو حرّ، يعني هجرة أخرى مبرّرة بالباهي تنجّم تاخذ النقاط الكل."]),
     EXR({
       title: ["Exam Jan 2024 · Exercise 2 (12 pts = 0.5 + 1 + 2.5 + 1.5 + 2 + 3 + 1.5)", "Examen Janvier 2024 · Exercice 2 (12 pts = 0,5 + 1 + 2,5 + 1,5 + 2 + 3 + 1,5)", "امتحان جانفي 2024 · التمرين 2 (12 نقطة)"],
       source: "Examen Futurs Réseaux Mobiles (Dr. Mériem Afif) · 05/01/2024 · Exercice 2",
@@ -307,6 +392,22 @@
         "Suivez les 7 questions méthodiquement : (1) délestage trafic, couverture indoor, agrégation ; (2) fiabilité ancre macro C-plane + débit U-plane ; (3) migration NSA 3x -> SA Option 2 + accès non-3GPP ; (4) causes et conséquences SBA ; (5-6) correspondance EPC->5GC + C-RAN CU/DU ; (7) rôle de chaque couche.",
         "جاوب على الـ 7 أسئلة بالترتيب: (1) تخفيف الضغط والتغطية الداخلية؛ (2) موثوقية التحكّم وصبّ البيانات؛ (3) الانتقال من NSA لـ SA Option 2؛ (4) أسباب ونتائج SBA؛ (5-6) تحويل EPC لـ 5GC مع C-RAN وتقسيم CU/DU؛ (7) دور كل طبقة."
       ],
+      just: [
+        ["**Question 1**: Futurs Réseauxmobiles 5G_FirstPart.pdf, slide 58 (5G services over different access systems such as WLAN) and Futurs Réseauxmobiles 5G_SecondPart.pdf, slide 93. The offload argument is not in the slides. Internet source: Mobile data offloading (Wikipedia), en.wikipedia.org/wiki/Mobile_data_offloading (Wi-Fi costs less to build and frees the cellular band).",
+         "**Question 1** : Futurs Réseauxmobiles 5G_FirstPart.pdf, slide 58 (services 5G sur différents systèmes d'accès comme le WLAN) et Futurs Réseauxmobiles 5G_SecondPart.pdf, slide 93. L'argument du délestage n'est pas dans les slides. Source internet : Mobile data offloading (Wikipedia), en.wikipedia.org/wiki/Mobile_data_offloading (le Wi-Fi coûte moins cher à déployer et libère la bande cellulaire)."],
+        ["**Question 2**: Futurs Réseauxmobiles 5G_FirstPart.pdf, slide 6 (separation of signalling and data), slides 54 and 58 (double connectivity). « Fewer handovers » is our reasoning from the figure of the exam (macro cell for control, small cells for data).",
+         "**Question 2** : Futurs Réseauxmobiles 5G_FirstPart.pdf, slide 6 (séparation signalisation et données), slides 54 et 58 (double connectivité). « Moins de handovers » est notre raisonnement à partir de la figure de l'examen (macro pour le contrôle, petites cellules pour les données)."],
+        ["**Question 3**: Futurs Réseauxmobiles 5G_SecondPart.pdf, slides 77 to 87 (options and calendar) and slide 93. For the entry of Wi-Fi into the 5G core, Internet source: N3IWF, Non-3GPP Interworking Function (Mpirical glossary), www.mpirical.com/glossary/n3iwf-non-3gpp-interworking-function (untrusted non-3GPP access, connected by N2 and N3).",
+         "**Question 3** : Futurs Réseauxmobiles 5G_SecondPart.pdf, slides 77 à 87 (options et calendrier) et slide 93. Pour l'entrée du Wi-Fi dans le coeur 5G, source internet : N3IWF, Non-3GPP Interworking Function (glossaire Mpirical), www.mpirical.com/glossary/n3iwf-non-3gpp-interworking-function (accès non-3GPP non fiable, relié par N2 et N3)."],
+        ["**Question 4**: Futurs Réseauxmobiles 5G_SecondPart.pdf, slides 91 to 93 (service-based core) and slide 98 (monolithic EPC against small functions). The last consequence (more complex orchestration and security) is our remark, not a sentence of the course.",
+         "**Question 4** : Futurs Réseauxmobiles 5G_SecondPart.pdf, slides 91 à 93 (coeur orienté services) et slide 98 (EPC monolithique face aux petites fonctions). La dernière conséquence (orchestration et sécurité plus complexes) est notre remarque, pas une phrase du cours."],
+        ["**Question 5**: Futurs Réseauxmobiles 5G_SecondPart.pdf, slides 88 to 93 (functions and service bus) and slide 103 (user plane at the edge); N3IWF: same source as question 3.",
+         "**Question 5** : Futurs Réseauxmobiles 5G_SecondPart.pdf, slides 88 à 93 (fonctions et bus de services) et slide 103 (plan usager en périphérie) ; N3IWF : même source qu'à la question 3."],
+        ["**Question 6**: Futurs Réseauxmobiles 5G_SecondPart.pdf, slide 97 (4G to 5G names) and slide 104 (CU, DU, F1, Xn, NG); Futurs Réseauxmobiles 5G_ThirdPart.pdf, slides 112 to 119 (layers, CU and DU) and slide 120 (role of the remote head).",
+         "**Question 6** : Futurs Réseauxmobiles 5G_SecondPart.pdf, slide 97 (noms 4G vers 5G) et slide 104 (CU, DU, F1, Xn, NG) ; Futurs Réseauxmobiles 5G_ThirdPart.pdf, slides 112 à 119 (couches, CU et DU) et slide 120 (rôle de la tête distante)."],
+        ["**Question 7**: Futurs Réseauxmobiles 5G_ThirdPart.pdf, slides 114 to 117 (MAC, PHY, RLC, PDCP, SDAP, RRC); Futurs Réseauxmobiles 5G_FirstPart.pdf, slides 8 to 16 for the NAS and the LTE version of the same layers.",
+         "**Question 7** : Futurs Réseauxmobiles 5G_ThirdPart.pdf, slides 114 à 117 (MAC, PHY, RLC, PDCP, SDAP, RRC) ; Futurs Réseauxmobiles 5G_FirstPart.pdf, slides 8 à 16 pour le NAS et la version LTE des mêmes couches."]
+      ],
       sol: [
         H(["1) Why combine 3GPP and WiFi? (0.5 pt)", "1) Pourquoi combiner 3GPP et WiFi ? (0,5 pt)", "1) علاش ندمجو 3GPP مع WiFi؟ (0.5 نقطة)"]),
         P([
@@ -322,7 +423,7 @@
         ]),
         H(["3) 5G migration scenario and application domains (2.5 pts)", "3) Scénario de migration 5G et domaines d'application (2,5 pts)", "3) سيناريو الانتقال لـ 5G ومجالات التطبيق (2.5 نقطة)"]),
         P([
-          "Progressive two-step migration for a Smart Campus / Smart Hospital / Smart City (combining eMBB 4K video/AR, URLLC remote monitoring/autonomous shuttles, mMTC campus sensors):\n- Step 1 (Short term — NSA Option 3x / 7x): Keep LTE Macro eNB as the C-plane anchor while adding 5G NR gNB small cells (FR1 C-band 3.5 GHz / FR2 mmWave) + WiFi for immediate eMBB boost via Dual Connectivity (MSA).\n- Step 2 (Target — SA Option 2 with 5GC): Replace EPC by 5GC (NGC/SBA), upgrade macro + small cells to 5G NR gNB, and integrate WiFi natively into 5GC via the untrusted/trusted non-3GPP interworking function (N3IWF -> AMF/UPF). This unlocks end-to-end Network Slicing, CUPS Edge UPF and 1 ms URLLC.",
+          "Progressive two-step migration for a Smart Campus / Smart Hospital / Smart City (combining eMBB 4K video/AR, URLLC remote monitoring/autonomous shuttles, mMTC campus sensors):\n- Step 1 (Short term — NSA Option 3x / 7x): Keep LTE Macro eNB as the C-plane anchor while adding 5G NR gNB small cells (FR1 C-band 3.5 GHz / FR2 mmWave) + WiFi for immediate eMBB boost via Dual Connectivity (MSA).\n- Step 2 (Target — SA Option 2 with 5GC): Replace EPC by 5GC (NGC/SBA), upgrade macro + small cells to 5G NR gNB, and integrate WiFi natively into 5GC via the non-3GPP interworking function (N3IWF, linked to AMF by N2 and to UPF by N3). This unlocks end-to-end Network Slicing, CUPS Edge UPF and 1 ms URLLC.",
           "Migration en deux phases (ex. Smart Campus / Hôpital intelligent / Smart City combinant eMBB, URLLC et mMTC) :\n- Phase 1 (NSA Option 3x / 7x) : ancre LTE macro pour le contrôle + petites cellules 5G NR et WiFi pour un gain rapide eMBB par double connectivité.\n- Phase 2 (Cible SA Option 2 sur 5GC) : migration vers le coeur 5G (NGC/SBA) avec gNB NR et intégration native du WiFi au 5GC (via N3IWF vers AMF/UPF), débloquant slicing de bout en bout, CUPS, MEC et URLLC <= 1 ms.",
           "انتقال على مرحلتين (مثلا جامعة ذكية ولا سبيطار ذكي يجمع eMBB و URLLC و mMTC): المرحلة 1 (NSA Option 3x): المحافظة على 4G للتحكّم مع إضافة خلايا 5G NR و WiFi لرفع الصبّ بسرعة. المرحلة 2 (الهدف SA Option 2): التحوّل الكامل لقلب 5GC (SBA) مع ربط WiFi مباشرة بقلب 5G لفتح التقطيع و CUPS و URLLC."
         ]),
@@ -340,7 +441,7 @@
         ]),
         H(["6) C-RAN redrawing in 5G terminology + C/U protocol stacks with CU/DU split (3 pts)", "6) Architecture C-RAN en terminologie 5G + piles protocolaires C/U (CU/DU) (3 pts)", "6) إعادة رسم القلب بمصطلحات 5G + مكدّس البروتوكولات بتقسيم CU/DU (3 نقاط)"]),
         LI([
-          ["Figure 3 Core mapping to 5G terminology: LTE Macro BS -> Master gNB (MgNB, split into gNB-CU + gNB-DU + RRH); SeNB -> Secondary gNB (SgNB); Mobility/Controller Gateway -> N3IWF (Non-3GPP); MME -> AMF + SMF (control); S-GW + P-GW -> UPF (user plane, local/central); HSS + 3GPP AAA -> UDM + AUSF; PCRF + ANDSF -> PCF; S1-C -> N2 (NG-C); S1-U -> N3 (NG-U); S5/SGi -> N9/N6.", "Correspondance Figure 3 -> 5G : LTE Macro BS -> MgNB (CU/DU/RRH) ; SeNB -> SgNB ; Mobility GW WiFi -> N3IWF ; MME -> AMF + SMF ; S-GW/P-GW -> UPF ; HSS/AAA -> UDM/AUSF ; PCRF/ANDSF -> PCF ; S1-C -> N2 ; S1-U -> N3 ; S5/SGi -> N9/N6.", "تحويل الشكل 3 لـ 5G: المحطّات تولّي MgNB و SgNB (مقسمين CU/DU/RRH)، بوابة WiFi تولّي N3IWF، MME يولّي AMF+SMF، S/P-GW تولّي UPF، HSS يولّي UDM+AUSF، PCRF يولّي PCF، و S1-C/U يولّيو N2/N3."],
+          ["Figure 3 Core mapping to 5G terminology: LTE Macro BS -> Master gNB (MgNB, split into gNB-CU + gNB-DU + RRH); SeNB -> Secondary gNB (SgNB); Mobility/Controller Gateway -> N3IWF (Non-3GPP); MME -> AMF + SMF (control); S-GW + P-GW -> UPF (user plane, local/central); MME user authentication -> AUSF; HSS + 3GPP AAA -> UDM; PCRF + ANDSF -> PCF; S1-C -> N2 (NG-C); S1-U -> N3 (NG-U); S5/SGi -> N9/N6.", "Correspondance Figure 3 -> 5G : LTE Macro BS -> MgNB (CU/DU/RRH) ; SeNB -> SgNB ; Mobility GW WiFi -> N3IWF ; MME -> AMF + SMF ; S-GW/P-GW -> UPF ; authentification du MME -> AUSF ; HSS/AAA -> UDM ; PCRF/ANDSF -> PCF ; S1-C -> N2 ; S1-U -> N3 ; S5/SGi -> N9/N6.", "تحويل الشكل 3 لـ 5G: المحطّات تولّي MgNB و SgNB (مقسمين CU/DU/RRH)، بوابة WiFi تولّي N3IWF، MME يولّي AMF+SMF، S/P-GW تولّي UPF، HSS يولّي UDM+AUSF، PCRF يولّي PCF، و S1-C/U يولّيو N2/N3."],
           ["C-RAN Protocol Stack Configuration (Dual Connectivity + Rel-15 CU/DU Split):\n- Master gNB-CU (Centralised in Cloud/BBU Pool): Control Plane = NAS (relayed to AMF) -> RRC -> PDCP; User Plane = IP -> SDAP -> PDCP (splits/routes bearers toward MgNB-DU and SgNB-DU in Dual Connectivity!).\n- Master gNB-DU & Secondary gNB-DU (Distributed near sites): RLC -> MAC -> PHY (connected to gNB-CU via F1 interface).\n- RRH (at antenna masts): RF conversion, amplification, filtering, ADC/DAC (connected to DU via eCPRI Fronthaul).", "Configuration des piles C/U en C-RAN (Double Connectivité + découpage CU/DU Rel-15) :\n- gNB-CU (centralisé) : Plan contrôle = RRC / PDCP (transporte NAS vers AMF) ; Plan usager = SDAP / PDCP (point de séparation/routage des bearers vers MgNB-DU et SgNB-DU).\n- gNB-DU (Maître et Secondaire) : RLC / MAC / PHY (reliés au CU via F1).\n- RRH (sur pylône) : chaîne RF reliée au DU par Fronthaul eCPRI.", "تشكيل المكدّس في C-RAN بتقسيم CU/DU: وحدة gNB-CU المركزية فيها RRC (تحكّم) و SDAP (بيانات) و PDCP (اللي يوزّع الـ bearers في الاتصال المزدوج)؛ ووحدات gNB-DU فيها RLC و MAC و PHY (مربوطة بـ CU عبر F1)؛ والـ RRH فيها الراديو RF عبر eCPRI."]
         ]),
         H(["7) Role of every protocol layer in Q6 (1.5 pts)", "7) Rôle de chacune des couches de la question 6 (1,5 pt)", "7) دور كل طبقة من السؤال 6 (1.5 نقطة)"]),

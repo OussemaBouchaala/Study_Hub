@@ -34,7 +34,7 @@
 
   /* ---------- p01 story ---------- */
   pg("p01", ["Start with humans, never with shiny technology", "Commencer par l'humain, jamais par une technologie brillante", "ابدا بالإنسان قبل التكنولوجيا البرّاقة"], [
-    { t: "hero", src: "assets/img/gen/entrepreneuriat/m0_hero.webp", title: X(["Design Thinking and Innovation", "Design Thinking et Innovation", "التفكير التصميمي والابتكار"]), text: X(["Why great engineering fails when nobody listens to the user first.", "Pourquoi une excellente ingénierie échoue quand personne n'écoute l'utilisateur d'abord.", "علاش أحسن هندسة تنجّم تفشل كي ما نسمعوش المستعمل من الأوّل."]) },
+    { t: "hero", src: "assets/img/schem/entrepreneuriat/m0_hero.svg", title: X(["Design Thinking and Innovation", "Design Thinking et Innovation", "التفكير التصميمي والابتكار"]), text: X(["Why great engineering fails when nobody listens to the user first.", "Pourquoi une excellente ingénierie échoue quand personne n'écoute l'utilisateur d'abord.", "علاش أحسن هندسة تنجّم تفشل كي ما نسمعوش المستعمل من الأوّل."]) },
     { t: "comic", panels: [
       { who: "youssef", say: X(["Dr. Karim, my team spent two months coding a 5G AI farm app for RT5, and when we showed it to farmers in Siliana, nobody wanted to install it!", "Dr. Karim, mon équipe a passé deux mois à coder une appli agricole 5G et IA pour RT5, et à Siliana aucun agriculteur n'a voulu l'installer !", "دكتور كريم، فريقي قعد شهرين يبرمج في تطبيق فلاحي بالـ " + Bd("5G") + " والذكاء الاصطناعي، وكي ورّيناه للفلاحة في سليانة حتّى حد ما حبّ يهبطو!"]) },
       { who: "karim", say: X(["Classic engineer trap, Youssef! You started with a shiny technology instead of starting with humans.", "Piège classique d'ingénieur, Youssef ! Vous avez commencé par une technologie brillante au lieu de commencer par l'humain.", "فخّ كلاسيكي متاع مهندسين يا يوسف! بديتو بتكنولوجيا برّاقة عوض ما تبدأو بالإنسان."]) },
@@ -76,7 +76,7 @@
       [["4. Prototype", "4. Prototyper", "4. النمذجة"], ["Build cheap, fast tangible models", "Construire vite et à bas coût pour apprendre", "نبنيو نموذج سريع ورخيص باش نتعلّمو"], ["PoC, Quick & Dirty, Storyboard, Lego, Service Blueprint, MVP", "PoC, Quick & Dirty, Storyboard, Lego, Service Blueprint, MVP", "إثبات المفهوم " + Bd("PoC") + "، " + Bd("Storyboard") + "، " + Bd("MVP")]],
       [["5. Test", "5. Tester", "5. الاختبار"], ["Test with real users and iterate", "Tester avec de vrais utilisateurs et itérer", "نجرّبو مع مستعملين حقيقيين ونصلّحو"], ["User test scenarios, KPIs, v0 to v1 iterations", "Scénarios de test utilisateur, KPIs, itérations v0 vers v1", "اختبارات المستعمل والمؤشّرات والتطوير من " + Bd("v0") + " لـ " + Bd("v1")]]
     ], ["Summary of the 5 Design Thinking stages", "Synthèse des 5 étapes du Design Thinking", "ملخّص المراحل الخمسة للتفكير التصميمي"]),
-    C("example", ["Worked example: how Wasla looped back", "Exemple concret : la boucle d'itération de Wasla", "مثال واقعي: كيفاش مشروع وصلة دار في الحلقة"], ["In the RT5 project Wasla (mountain emergency alert network in Kasserine), testing prototype v0 revealed that users struggled to cancel a false alarm (only 2/6 succeeded) and were unsure whether the SOS arrived (3/6). Instead of stopping at Test, the team looped back to Prototype, added a 3-second long press and an instant 'REÇU' confirmation LED/beep, raising success to 6/6 in v1.", "Dans le projet RT5 Wasla (alerte d'urgence en montagne à Kasserine), le test du prototype v0 a montré que seuls 2/6 arrivaient à annuler une fausse alerte et 3/6 comprenaient que le SOS était reçu. L'équipe est revenue à l'étape Prototype pour ajouter un appui long de 3 s et un accusé « REÇU », faisant passer la réussite à 6/6 en v1.", "في مشروع " + Bd("Wasla") + " في القصرين، اختبار النسخة الأولى بيّن إلّي كان 2 من 6 برك عرفو يلغيو الإنذار الغالط. الفريق رجع لمرحلة النمذجة وزاد ضغطة طويلة 3 ثواني وضوء تأكيد الوصول، فطلعت نسبة النجاح لـ 6 من 6."]),
+    C("example", ["Worked example: how Wasla looped back", "Exemple concret : la boucle d'itération de Wasla", "مثال واقعي: كيفاش مشروع وصلة دار في الحلقة"], ["In the RT5 project Wasla (mountain emergency alert network in Kasserine), the simulated test of prototype v0 showed that users struggled to cancel a false alarm (only 2/6 succeeded) and were unsure whether the SOS arrived (3/6). Instead of stopping at Test, the team looped back to Prototype, added a 3-second long press and an instant 'REÇU' confirmation LED/beep, raising success to 5/6 for the cancellation and 6/6 for the confirmation in v1.", "Dans le projet RT5 Wasla (alerte d'urgence en montagne à Kasserine), le test simulé du prototype v0 a montré que seuls 2/6 arrivaient à annuler une fausse alerte et 3/6 comprenaient que le SOS était reçu. L'équipe est revenue à l'étape Prototype pour ajouter un appui long de 3 s et un accusé « REÇU », faisant passer la réussite à 5/6 pour l'annulation et à 6/6 pour l'accusé en v1.", "في مشروع " + Bd("Wasla") + " في القصرين، اختبار محاكى للنسخة الأولى بيّن إلّي كان 2 من 6 برك عرفو يلغيو الإنذار الغالط. الفريق رجع لمرحلة النمذجة وزاد ضغطة طويلة 3 ثواني وضوء تأكيد الوصول، فالإلغاء طلع لـ 5 من 6 وفهم التأكيد لـ 6 من 6."]),
     Q(["Quick check", "Vérification rapide", "تثبّت بسرعة"], [
       { q: ["According to David Kelley (IDEO), a Design Thinking project must start with:", "Selon David Kelley (IDEO), un projet de Design Thinking doit commencer par :", "حسب " + Bd("David Kelley") + "، مشروع التفكير التصميمي لازم يبدا بـ:"],
         o: [["The newest available technology", "La technologie la plus récente disponible", "أحدث تكنولوجيا موجودة"], ["Human users and their real needs", "Les utilisateurs humains et leurs besoins réels", "الإنسان وحاجاتو الحقيقية"], ["A 5-year financial spreadsheet", "Un plan financier figé sur 5 ans", "مخطّط مالي جامد على 5 سنين"]], a: 1,
@@ -114,7 +114,19 @@
     + '</g></svg>';
 
   pg("p03", ["From rigid plans to organic, sustainable and scalable innovation", "De la planification rigide à l'innovation organique, durable et scalable", "من التخطيط الجامد للابتكار العضوي المستدام والقابل للتوسّع"], [
-    { t: "figure", src: "assets/img/gen/entrepreneuriat/m0_organic.webp", caption: X(["Rigid planning freezes decisions years ahead; organic innovation cultivates feedback and adaptation.", "La planification rigide fige tout des années à l'avance ; l'innovation organique cultive l'adaptation.", "التخطيط الجامد يجمّد القرارات على سنين، والابتكار العضوي يتكيّف مع الميدان."]) },
+    {
+ "t": "svg",
+ "svg": {
+  "en": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 800 350\" role=\"img\" aria-label=\"Rigid and organic innovation\" font-family=\"Segoe UI, Arial, sans-serif\" direction=\"ltr\"><rect width=\"800\" height=\"350\" rx=\"14\" fill=\"#F7F9FC\"/><text x=\"20\" y=\"32\" font-size=\"20\" text-anchor=\"start\" fill=\"#D55E00\" font-weight=\"700\">Rigid</text><rect x=\"30\" y=\"50\" width=\"140\" height=\"54\" rx=\"10\" fill=\"#8A94A3\"/><text x=\"100\" y=\"83.3\" font-size=\"18\" text-anchor=\"middle\" fill=\"#fff\" font-weight=\"700\">Plan</text><line x1=\"172\" y1=\"77\" x2=\"192.2\" y2=\"77\" stroke=\"#1B2430\" stroke-width=\"3\" stroke-linecap=\"round\"/><polygon points=\"206,77 192.2,84.5 192.2,69.5\" fill=\"#1B2430\"/><rect x=\"210\" y=\"50\" width=\"140\" height=\"54\" rx=\"10\" fill=\"#8A94A3\"/><text x=\"280\" y=\"83.3\" font-size=\"18\" text-anchor=\"middle\" fill=\"#fff\" font-weight=\"700\">Build</text><line x1=\"352\" y1=\"77\" x2=\"372.2\" y2=\"77\" stroke=\"#1B2430\" stroke-width=\"3\" stroke-linecap=\"round\"/><polygon points=\"386,77 372.2,84.5 372.2,69.5\" fill=\"#1B2430\"/><rect x=\"390\" y=\"50\" width=\"140\" height=\"54\" rx=\"10\" fill=\"#8A94A3\"/><text x=\"460\" y=\"83.3\" font-size=\"18\" text-anchor=\"middle\" fill=\"#fff\" font-weight=\"700\">Deliver</text><line x1=\"532\" y1=\"77\" x2=\"552.2\" y2=\"77\" stroke=\"#1B2430\" stroke-width=\"3\" stroke-linecap=\"round\"/><polygon points=\"566,77 552.2,84.5 552.2,69.5\" fill=\"#1B2430\"/><rect x=\"570\" y=\"50\" width=\"200\" height=\"54\" rx=\"10\" fill=\"#FFFFFF\" stroke=\"#D55E00\" stroke-width=\"2.5\"/><text x=\"670\" y=\"83\" font-size=\"17\" text-anchor=\"middle\" fill=\"#1B2430\" font-weight=\"700\">User, at the end</text><line x1=\"20\" y1=\"135\" x2=\"780\" y2=\"135\" stroke=\"#C9D1DC\" stroke-width=\"2\" stroke-linecap=\"round\"/><text x=\"20\" y=\"166\" font-size=\"20\" text-anchor=\"start\" fill=\"#009E73\" font-weight=\"700\">Organic</text><rect x=\"60\" y=\"250\" width=\"120\" height=\"54\" rx=\"10\" fill=\"#009E73\"/><text x=\"120\" y=\"283.3\" font-size=\"18\" text-anchor=\"middle\" fill=\"#fff\" font-weight=\"700\">Version 1</text><line x1=\"182\" y1=\"272\" x2=\"292.3\" y2=\"259.5\" stroke=\"#1B2430\" stroke-width=\"3\" stroke-linecap=\"round\"/><polygon points=\"306,258 293.1,267 291.4,252.1\" fill=\"#1B2430\"/><path d=\"M80,306 C70,338 170,338 162,312\" fill=\"none\" stroke=\"#0072B2\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><polygon points=\"161,306 154,318 169,318\" fill=\"#0072B2\"/><rect x=\"310\" y=\"228\" width=\"120\" height=\"54\" rx=\"10\" fill=\"#009E73\"/><text x=\"370\" y=\"261.3\" font-size=\"18\" text-anchor=\"middle\" fill=\"#fff\" font-weight=\"700\">Version 2</text><line x1=\"432\" y1=\"250\" x2=\"542.3\" y2=\"237.5\" stroke=\"#1B2430\" stroke-width=\"3\" stroke-linecap=\"round\"/><polygon points=\"556,236 543.1,245 541.4,230.1\" fill=\"#1B2430\"/><path d=\"M330,284 C320,316 420,316 412,290\" fill=\"none\" stroke=\"#0072B2\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><polygon points=\"411,284 404,296 419,296\" fill=\"#0072B2\"/><rect x=\"560\" y=\"206\" width=\"120\" height=\"54\" rx=\"10\" fill=\"#009E73\"/><text x=\"620\" y=\"239.3\" font-size=\"18\" text-anchor=\"middle\" fill=\"#fff\" font-weight=\"700\">Version 3</text><path d=\"M580,262 C570,294 670,294 662,268\" fill=\"none\" stroke=\"#0072B2\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><polygon points=\"661,262 654,274 669,274\" fill=\"#0072B2\"/><text x=\"560\" y=\"322\" font-size=\"18\" text-anchor=\"middle\" fill=\"#0072B2\">Blue loop: the user's answer</text></svg>",
+  "fr": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 800 350\" role=\"img\" aria-label=\"Innovation rigide et organique\" font-family=\"Segoe UI, Arial, sans-serif\" direction=\"ltr\"><rect width=\"800\" height=\"350\" rx=\"14\" fill=\"#F7F9FC\"/><text x=\"20\" y=\"32\" font-size=\"20\" text-anchor=\"start\" fill=\"#D55E00\" font-weight=\"700\">Rigide</text><rect x=\"30\" y=\"50\" width=\"140\" height=\"54\" rx=\"10\" fill=\"#8A94A3\"/><text x=\"100\" y=\"83.3\" font-size=\"18\" text-anchor=\"middle\" fill=\"#fff\" font-weight=\"700\">Plan</text><line x1=\"172\" y1=\"77\" x2=\"192.2\" y2=\"77\" stroke=\"#1B2430\" stroke-width=\"3\" stroke-linecap=\"round\"/><polygon points=\"206,77 192.2,84.5 192.2,69.5\" fill=\"#1B2430\"/><rect x=\"210\" y=\"50\" width=\"140\" height=\"54\" rx=\"10\" fill=\"#8A94A3\"/><text x=\"280\" y=\"83.3\" font-size=\"18\" text-anchor=\"middle\" fill=\"#fff\" font-weight=\"700\">Construire</text><line x1=\"352\" y1=\"77\" x2=\"372.2\" y2=\"77\" stroke=\"#1B2430\" stroke-width=\"3\" stroke-linecap=\"round\"/><polygon points=\"386,77 372.2,84.5 372.2,69.5\" fill=\"#1B2430\"/><rect x=\"390\" y=\"50\" width=\"140\" height=\"54\" rx=\"10\" fill=\"#8A94A3\"/><text x=\"460\" y=\"83.3\" font-size=\"18\" text-anchor=\"middle\" fill=\"#fff\" font-weight=\"700\">Livrer</text><line x1=\"532\" y1=\"77\" x2=\"552.2\" y2=\"77\" stroke=\"#1B2430\" stroke-width=\"3\" stroke-linecap=\"round\"/><polygon points=\"566,77 552.2,84.5 552.2,69.5\" fill=\"#1B2430\"/><rect x=\"570\" y=\"50\" width=\"200\" height=\"54\" rx=\"10\" fill=\"#FFFFFF\" stroke=\"#D55E00\" stroke-width=\"2.5\"/><text x=\"670\" y=\"83\" font-size=\"17\" text-anchor=\"middle\" fill=\"#1B2430\" font-weight=\"700\">Utilisateur, à la fin</text><line x1=\"20\" y1=\"135\" x2=\"780\" y2=\"135\" stroke=\"#C9D1DC\" stroke-width=\"2\" stroke-linecap=\"round\"/><text x=\"20\" y=\"166\" font-size=\"20\" text-anchor=\"start\" fill=\"#009E73\" font-weight=\"700\">Organique</text><rect x=\"60\" y=\"250\" width=\"120\" height=\"54\" rx=\"10\" fill=\"#009E73\"/><text x=\"120\" y=\"283.3\" font-size=\"18\" text-anchor=\"middle\" fill=\"#fff\" font-weight=\"700\">Version 1</text><line x1=\"182\" y1=\"272\" x2=\"292.3\" y2=\"259.5\" stroke=\"#1B2430\" stroke-width=\"3\" stroke-linecap=\"round\"/><polygon points=\"306,258 293.1,267 291.4,252.1\" fill=\"#1B2430\"/><path d=\"M80,306 C70,338 170,338 162,312\" fill=\"none\" stroke=\"#0072B2\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><polygon points=\"161,306 154,318 169,318\" fill=\"#0072B2\"/><rect x=\"310\" y=\"228\" width=\"120\" height=\"54\" rx=\"10\" fill=\"#009E73\"/><text x=\"370\" y=\"261.3\" font-size=\"18\" text-anchor=\"middle\" fill=\"#fff\" font-weight=\"700\">Version 2</text><line x1=\"432\" y1=\"250\" x2=\"542.3\" y2=\"237.5\" stroke=\"#1B2430\" stroke-width=\"3\" stroke-linecap=\"round\"/><polygon points=\"556,236 543.1,245 541.4,230.1\" fill=\"#1B2430\"/><path d=\"M330,284 C320,316 420,316 412,290\" fill=\"none\" stroke=\"#0072B2\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><polygon points=\"411,284 404,296 419,296\" fill=\"#0072B2\"/><rect x=\"560\" y=\"206\" width=\"120\" height=\"54\" rx=\"10\" fill=\"#009E73\"/><text x=\"620\" y=\"239.3\" font-size=\"18\" text-anchor=\"middle\" fill=\"#fff\" font-weight=\"700\">Version 3</text><path d=\"M580,262 C570,294 670,294 662,268\" fill=\"none\" stroke=\"#0072B2\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><polygon points=\"661,262 654,274 669,274\" fill=\"#0072B2\"/><text x=\"560\" y=\"322\" font-size=\"18\" text-anchor=\"middle\" fill=\"#0072B2\">Boucle bleue : le retour de l'utilisateur</text></svg>",
+  "aeb": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 800 350\" role=\"img\" aria-label=\"ابتكار جامد وابتكار عضوي\" font-family=\"Segoe UI, Arial, sans-serif\" direction=\"ltr\"><rect width=\"800\" height=\"350\" rx=\"14\" fill=\"#F7F9FC\"/><text x=\"20\" y=\"32\" font-size=\"20\" text-anchor=\"end\" direction=\"rtl\" fill=\"#D55E00\" font-weight=\"700\">جامد</text><rect x=\"30\" y=\"50\" width=\"140\" height=\"54\" rx=\"10\" fill=\"#8A94A3\"/><text x=\"100\" y=\"83.3\" font-size=\"18\" text-anchor=\"middle\" direction=\"rtl\" fill=\"#fff\" font-weight=\"700\">تخطيط</text><line x1=\"172\" y1=\"77\" x2=\"192.2\" y2=\"77\" stroke=\"#1B2430\" stroke-width=\"3\" stroke-linecap=\"round\"/><polygon points=\"206,77 192.2,84.5 192.2,69.5\" fill=\"#1B2430\"/><rect x=\"210\" y=\"50\" width=\"140\" height=\"54\" rx=\"10\" fill=\"#8A94A3\"/><text x=\"280\" y=\"83.3\" font-size=\"18\" text-anchor=\"middle\" direction=\"rtl\" fill=\"#fff\" font-weight=\"700\">صنع</text><line x1=\"352\" y1=\"77\" x2=\"372.2\" y2=\"77\" stroke=\"#1B2430\" stroke-width=\"3\" stroke-linecap=\"round\"/><polygon points=\"386,77 372.2,84.5 372.2,69.5\" fill=\"#1B2430\"/><rect x=\"390\" y=\"50\" width=\"140\" height=\"54\" rx=\"10\" fill=\"#8A94A3\"/><text x=\"460\" y=\"83.3\" font-size=\"18\" text-anchor=\"middle\" direction=\"rtl\" fill=\"#fff\" font-weight=\"700\">تسليم</text><line x1=\"532\" y1=\"77\" x2=\"552.2\" y2=\"77\" stroke=\"#1B2430\" stroke-width=\"3\" stroke-linecap=\"round\"/><polygon points=\"566,77 552.2,84.5 552.2,69.5\" fill=\"#1B2430\"/><rect x=\"570\" y=\"50\" width=\"200\" height=\"54\" rx=\"10\" fill=\"#FFFFFF\" stroke=\"#D55E00\" stroke-width=\"2.5\"/><text x=\"670\" y=\"83\" font-size=\"17\" text-anchor=\"middle\" direction=\"rtl\" fill=\"#1B2430\" font-weight=\"700\">المستعمل، في الآخر</text><line x1=\"20\" y1=\"135\" x2=\"780\" y2=\"135\" stroke=\"#C9D1DC\" stroke-width=\"2\" stroke-linecap=\"round\"/><text x=\"20\" y=\"166\" font-size=\"20\" text-anchor=\"end\" direction=\"rtl\" fill=\"#009E73\" font-weight=\"700\">عضوي</text><rect x=\"60\" y=\"250\" width=\"120\" height=\"54\" rx=\"10\" fill=\"#009E73\"/><text x=\"120\" y=\"283.3\" font-size=\"18\" text-anchor=\"middle\" direction=\"rtl\" fill=\"#fff\" font-weight=\"700\">نسخة 1</text><line x1=\"182\" y1=\"272\" x2=\"292.3\" y2=\"259.5\" stroke=\"#1B2430\" stroke-width=\"3\" stroke-linecap=\"round\"/><polygon points=\"306,258 293.1,267 291.4,252.1\" fill=\"#1B2430\"/><path d=\"M80,306 C70,338 170,338 162,312\" fill=\"none\" stroke=\"#0072B2\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><polygon points=\"161,306 154,318 169,318\" fill=\"#0072B2\"/><rect x=\"310\" y=\"228\" width=\"120\" height=\"54\" rx=\"10\" fill=\"#009E73\"/><text x=\"370\" y=\"261.3\" font-size=\"18\" text-anchor=\"middle\" direction=\"rtl\" fill=\"#fff\" font-weight=\"700\">نسخة 2</text><line x1=\"432\" y1=\"250\" x2=\"542.3\" y2=\"237.5\" stroke=\"#1B2430\" stroke-width=\"3\" stroke-linecap=\"round\"/><polygon points=\"556,236 543.1,245 541.4,230.1\" fill=\"#1B2430\"/><path d=\"M330,284 C320,316 420,316 412,290\" fill=\"none\" stroke=\"#0072B2\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><polygon points=\"411,284 404,296 419,296\" fill=\"#0072B2\"/><rect x=\"560\" y=\"206\" width=\"120\" height=\"54\" rx=\"10\" fill=\"#009E73\"/><text x=\"620\" y=\"239.3\" font-size=\"18\" text-anchor=\"middle\" direction=\"rtl\" fill=\"#fff\" font-weight=\"700\">نسخة 3</text><path d=\"M580,262 C570,294 670,294 662,268\" fill=\"none\" stroke=\"#0072B2\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><polygon points=\"661,262 654,274 669,274\" fill=\"#0072B2\"/><text x=\"560\" y=\"322\" font-size=\"18\" text-anchor=\"middle\" direction=\"rtl\" fill=\"#0072B2\">الحلقة الزرقاء: جواب المستعمل</text></svg>"
+ },
+ "caption": {
+  "en": "Top: rigid planning, the user sees the product only at the end. Bottom: organic innovation, the user answers after each version and the direction is corrected.",
+  "fr": "En haut : planification rigide, l'utilisateur ne voit le produit qu'à la fin. En bas : innovation organique, l'utilisateur répond après chaque version et la direction est corrigée.",
+  "aeb": "الفوق: تخطيط جامد، المستعمل يشوف المنتوج كان في الآخر. اللوطة: ابتكار عضوي، المستعمل يجاوب بعد كل نسخة والاتجاه يتصلّح."
+ }
+},
     H(["1. Rigid planning vs organic emergence", "1. Planification rigide vs émergence organique", "1. التخطيط الجامد ضد البروز العضوي"]),
     P(["Slide 3 and Slide 6 contrast two ways of innovating. In rigid innovation (strict planning), everything is specified up front: a traditional car model locked for years or a waterfall IT project with a frozen specification and zero customer feedback until release. In organic innovation, organisations create open environments (fablabs, hackathons, makeathons, co-design workshops) that encourage spontaneous creativity, fast experiments and adaptation from real user feedback.", "Les slides 3 et 6 opposent deux approches. L'innovation rigide (planification stricte) fige tout à l'avance : modèle automobile figé sur plusieurs années ou projet informatique « waterfall » sans retour client avant la livraison. L'émergence organique crée un cadre ouvert (fablab, hackathon, makeathon) qui favorise la créativité, l'expérimentation rapide et l'adaptation.", "السلايد 3 و 6 يفرّقو بين طريقتين: الابتكار الجامد يجمّد كل شي من الأوّل كيف مشاريع " + Bd("waterfall") + " بلا رجوع للحريف، والابتكار العضوي يخلق فضاء حرّ كيف " + Bd("fablab") + " و " + Bd("hackathon") + " للتجربة السريعة والتعديل."]),
     SL("assets/img/cours/entrepreneuriat/dt/p003_1.webp", "DESIGN THINKING_INSAT2026 · Slide 3", ["Slide 3: Rigid innovation (traditional automotive, waterfall IT) vs organic innovation.", "Slide 3 : Innovation rigide (automobile traditionnelle, waterfall) vs innovation organique.", "السلايد 3: مقارنة بين الابتكار الجامد والابتكار العضوي."]),
@@ -180,10 +192,24 @@
 
   /* ---------- p05 exam 2025 part 1 ---------- */
   pg("p05", ["Past exam QCM (2025) — Design Thinking, SDGs and Scalability", "Examen QCM 2025 — Design Thinking, ODD et Scalabilité", "امتحان 2025 — التفكير التصميمي، أهداف التنمية المستدامة وقابلية التوسّع"], [
-    EXR({
+    {
+ "t": "callout",
+ "kind": "warning",
+ "title": {
+  "en": "No official correction",
+  "fr": "Pas de correction officielle",
+  "aeb": "ما فمّاش تصحيح رسمي"
+ },
+ "text": {
+  "en": "The 2025 paper (version V1, 35 questions) was found without an official correction. The yellow marks on the scan were added by an unknown person: they are <b>not</b> a correction. Our answers are justified one by one; they agree with these marks. The marking scale (points per question, negative marks) is not printed on the pages we have.",
+  "fr": "L'épreuve 2025 (version V1, 35 questions) a été trouvée sans correction officielle. Les marques jaunes sur le scan ont été ajoutées par une personne inconnue : ce n'est <b>pas</b> une correction. Nos réponses sont justifiées une par une ; elles concordent avec ces marques. Le barème (points par question, points négatifs) n'est pas imprimé sur les pages que nous avons.",
+  "aeb": "امتحان 2025 (35 سؤال) لقيناه من غير تصحيح رسمي. العلامات الصفراء في السكان زادها شخص ما نعرفوهش: <b>موش</b> تصحيح. أجوبتنا مفسّرة سؤال بسؤال وتتماشى مع العلامات. توزيع النقاط موش مكتوب في الصفحات إلّي عندنا."
+ }
+},
+      EXR({
       title: ["Exam 2025, Part 1: Questions 1, 3, 6, 19, 22, 23", "Examen 2025, Partie 1 : Questions 1, 3, 6, 19, 22, 23", "امتحان 2025، الجزء 1: الأسئلة 1، 3، 6، 19، 22، 23"],
       source: "Examen Création d'Entreprise 2025 (INSAT) · QCM Q1, Q3, Q6, Q19, Q22, Q23",
-      points: "6 / 35 QCM",
+      points: "6 / 35 questions",
       scan: "assets/img/exams/entrepreneuriat/ent2025_p2.webp",
       scanCaption: ["Original scan of Exam 2025 (page 2, showing Q1 to Q12). Note: yellow highlights on the scan are from a student copy, not an official key.", "Scan original de l'examen 2025 (page 2, Q1 à Q12). Les surlignages jaunes viennent d'une copie d'étudiant, pas d'un corrigé officiel.", "نسخة من امتحان 2025 (الصفحة 2). التلوين الأصفر متاع طالب موش إصلاح رسمي."],
       statement: [
@@ -194,15 +220,265 @@
       hint: ["Look for the options that combine growth/innovation with the triple bottom line (social, economic, environmental) rather than narrow short-term cost cutting.", "Cherche les réponses qui associent croissance/innovation et triple impact (social, économique, environnemental), jamais le seul profit à court terme.", "لوّج ديما على الإجابات اللي تجمع النموّ والابتكار مع الأثر الثلاثي (اجتماعي، اقتصادي، بيئي)."],
       official: false,
       sol: [
-        TB([["Question", "Question", "السؤال"], ["Answer", "Réponse", "الإجابة"], ["Why", "Justification", "التعليل"]], [
-          [["Q1", "Q1", "السؤال 1"], ["b", "b", "ب"], ["Sustainable scalability requires growing while keeping positive social and environmental impact at large scale (c and d ignore SDGs).", "La scalabilité durable exige de croître tout en maintenant un impact positif social et environnemental à grande échelle.", "التوسّع المستدام يطلب النموّ مع الحفاظ على الأثر الإيجابي الاجتماعي والبيئي على نطاق واسع."]],
-          [["Q3", "Q3", "السؤال 3"], ["a", "a", "أ"], ["Scalability is rapid expansion across many channels without losing performance (b is the opposite; d describes piloting/MVP).", "La scalabilité est le développement rapide sur de nombreux canaux sans perte de performance.", "قابلية التوسّع هي النموّ السريع عبر برشا قنوات بلا نقصان في الأداء."]],
-          [["Q6", "Q6", "السؤال 6"], ["b", "b", "ب"], ["SDGs orient Design Thinking toward innovative solutions with social, economic and environmental impact.", "Les ODD orientent le Design Thinking vers un triple impact social, économique et environnemental.", "أهداف " + Bd("ODD") + " توجّه التفكير التصميمي نحو الأثر الاجتماعي والاقتصادي والبيئي."]],
-          [["Q19", "Q19", "السؤال 19"], ["a (Oui)", "a (Oui)", "أ (نعم)"], ["Directly mirrors Q1: rapid expansion + lasting positive societal and environmental impact.", "Fait écho à Q1 : expansion rapide + impact positif durable.", "نفس فكرة السؤال 1: توسّع سريع مع أثر إيجابي."]],
-          [["Q22", "Q22", "السؤال 22"], ["a (Oui)", "a (Oui)", "أ (نعم)"], ["Design Thinking is iterative and tackles complex socio-economic-environmental problems.", "Le Design Thinking est itératif et traite des problèmes complexes sur les 3 volets.", "التفكير التصميمي تكراري ويحلّ مشاكل معقّدة بأبعادها الثلاثة."]],
-          [["Q23", "Q23", "السؤال 23"], ["a (Oui)", "a (Oui)", "أ (نعم)"], ["Social commitment must be embedded in the business model itself, otherwise it disappears under financial pressure.", "L'engagement social doit être intégré au modèle économique pour être durable et véritablement responsable.", "الالتزام الاجتماعي لازم يكون مدمج في النموذج الاقتصادي باش يبقى دائم وصادق."]]
-        ], ["Proposed correction for Exam 2025 Part 1", "Corrigé proposé de la Partie 1 de l'examen 2025", "الإصلاح المقترح للجزء 1 من امتحان 2025"])
-      ]
-    })
+ {
+  "t": "table",
+  "head": [
+   {
+    "en": "Question",
+    "fr": "Question"
+   },
+   {
+    "en": "Answer",
+    "fr": "Réponse"
+   },
+   {
+    "en": "Why",
+    "fr": "Justification"
+   },
+   {
+    "en": "Source",
+    "fr": "Source"
+   }
+  ],
+  "rows": [
+   [
+    {
+     "en": "Q1",
+     "fr": "Q1"
+    },
+    {
+     "en": "b",
+     "fr": "b"
+    },
+    {
+     "en": "Of the four options, only b keeps growth and positive impact together; a, c and d leave the impact out.",
+     "fr": "Des quatre options, seule b garde ensemble croissance et impact positif ; a, c et d laissent l'impact de côté."
+    },
+    {
+     "en": "<i>Grille Scoring</i>: \"Innovation, faisabilité et scalabilité\" (deploying on a larger scale) and the SDG criterion. The combination of the two is our reasoning.",
+     "fr": "<i>Grille Scoring</i> : « Innovation, faisabilité et scalabilité » (déployer à plus grande échelle) et critère ODD. Le lien entre les deux est notre raisonnement."
+    }
+   ],
+   [
+    {
+     "en": "Q3",
+     "fr": "Q3"
+    },
+    {
+     "en": "a",
+     "fr": "a"
+    },
+    {
+     "en": "To be scalable is to grow quickly without losing performance; b is a limit, c a cost study, d a pilot.",
+     "fr": "Être scalable, c'est grandir vite sans perdre en performance ; b est une limite, c une étude de coûts, d un pilote."
+    },
+    {
+     "en": "<i>DESIGN THINKING_INSAT2026, slide 27</i> only names the goal (scalable). <i>Internet source:</i> Shopify France, Le guide du business model scalable, https://www.shopify.com/fr/blog/business-model-scalable",
+     "fr": "<i>DESIGN THINKING_INSAT2026, slide 27</i> cite seulement l'objectif (scalable). <i>Source internet :</i> Shopify France, Le guide du business model scalable, https://www.shopify.com/fr/blog/business-model-scalable"
+    }
+   ],
+   [
+    {
+     "en": "Q6",
+     "fr": "Q6"
+    },
+    {
+     "en": "b",
+     "fr": "b"
+    },
+    {
+     "en": "The SDGs cover the three dimensions, economic, social and environmental: they orient the solutions.",
+     "fr": "Les ODD couvrent les trois dimensions, économique, sociale et environnementale : ils orientent les solutions."
+    },
+    {
+     "en": "<i>Grille Scoring</i> (justify environmental, social and economic impacts and their contribution to the SDGs). <i>Internet source:</i> United Nations, Transforming our world: the 2030 Agenda for Sustainable Development, https://sdgs.un.org/2030agenda",
+     "fr": "<i>Grille Scoring</i> (justifier les impacts environnementaux, sociaux et économiques et leur contribution aux ODD). <i>Source internet :</i> United Nations, Transforming our world: the 2030 Agenda for Sustainable Development, https://sdgs.un.org/2030agenda"
+    }
+   ],
+   [
+    {
+     "en": "Q19",
+     "fr": "Q19"
+    },
+    {
+     "en": "a (Oui)",
+     "fr": "a (Oui)"
+    },
+    {
+     "en": "Same idea as Q1 and Q3: rapid growth together with a positive impact.",
+     "fr": "Même idée que Q1 et Q3 : croissance rapide avec un impact positif."
+    },
+    {
+     "en": "Same sources as Q1. In general business language, scalability does not include the impact: this is the sense of the sustainable entrepreneurship of the exam.",
+     "fr": "Mêmes sources que Q1. Dans le langage courant des affaires, la scalabilité n'inclut pas l'impact : c'est le sens de l'entrepreneuriat durable de l'examen."
+    }
+   ],
+   [
+    {
+     "en": "Q22",
+     "fr": "Q22"
+    },
+    {
+     "en": "a (Oui)",
+     "fr": "a (Oui)"
+    },
+    {
+     "en": "Design Thinking is iterative and is used for complex, badly defined problems.",
+     "fr": "Le Design Thinking est itératif et sert aux problèmes complexes, mal définis."
+    },
+    {
+     "en": "<i>DESIGN THINKING_INSAT2026, slide 3</i> (development by iterations with continuous user feedback). <i>Internet source:</i> IxDF, What is Design Thinking?, https://ixdf.org/literature/topics/design-thinking",
+     "fr": "<i>DESIGN THINKING_INSAT2026, slide 3</i> (développement par itérations, avec feedback continu des utilisateurs). <i>Source internet :</i> IxDF, What is Design Thinking?, https://ixdf.org/literature/topics/design-thinking"
+    }
+   ],
+   [
+    {
+     "en": "Q23",
+     "fr": "Q23"
+    },
+    {
+     "en": "a (Oui)",
+     "fr": "a (Oui)"
+    },
+    {
+     "en": "If the commitment is outside the business model, it stops as soon as money is short.",
+     "fr": "Si l'engagement est hors du modèle économique, il s'arrête dès que l'argent manque."
+    },
+    {
+     "en": "No slide states this rule word for word. It is our reasoning, in line with <i>Grille Scoring</i> (economic viability and SDG impact judged on the same project).",
+     "fr": "Aucune diapositive n'énonce cette règle mot pour mot. C'est notre raisonnement, cohérent avec <i>Grille Scoring</i> (viabilité économique et impact ODD jugés sur le même projet)."
+    }
+   ]
+  ],
+  "caption": {
+   "en": "Proposed answers. No official correction was found.",
+   "fr": "Réponses proposées. Aucune correction officielle n'a été trouvée."
+  }
+ }
+]
+    }),
+      {
+ "t": "h2",
+ "text": {
+  "en": "Flashcards",
+  "fr": "Cartes de révision",
+  "aeb": "بطاقات المراجعة"
+ }
+},
+      {
+ "t": "flash",
+ "cards": [
+  {
+   "id": "entrepreneuriat-m0-f01",
+   "q": {
+    "en": "Where does Design Thinking start: from the technology or from people?",
+    "fr": "D'où part le Design Thinking : de la technologie ou de l'humain ?"
+   },
+   "a": {
+    "en": "From people, their needs and constraints. The technology comes after.",
+    "fr": "De l'humain, de ses besoins et de ses contraintes. La technologie vient après."
+   }
+  },
+  {
+   "id": "entrepreneuriat-m0-f02",
+   "q": {
+    "en": "Which two qualities does it combine (slide 2)?",
+    "fr": "Quelles deux qualités combine-t-il (slide 2) ?"
+   },
+   "a": {
+    "en": "Scientific rigour and creativity.",
+    "fr": "La rigueur scientifique et la créativité."
+   }
+  },
+  {
+   "id": "entrepreneuriat-m0-f03",
+   "q": {
+    "en": "Name the five stages, in order.",
+    "fr": "Citez les cinq étapes, dans l'ordre."
+   },
+   "a": {
+    "en": "Empathy, define, ideation, prototype, test.",
+    "fr": "Empathie, définir, idéation, prototyper, tester."
+   }
+  },
+  {
+   "id": "entrepreneuriat-m0-f04",
+   "q": {
+    "en": "Is the process linear?",
+    "fr": "Le processus est-il linéaire ?"
+   },
+   "a": {
+    "en": "No, it is iterative: a test can send you back to the prototype, the ideas or the definition.",
+    "fr": "Non, il est itératif : un test peut ramener au prototype, aux idées ou à la définition."
+   }
+  },
+  {
+   "id": "entrepreneuriat-m0-f05",
+   "q": {
+    "en": "Which tools belong to the \"define\" stage?",
+    "fr": "Quels outils appartiennent à l'étape « définir » ?"
+   },
+   "a": {
+    "en": "POV, HMW, benchmark, positioning map, USP.",
+    "fr": "POV, HMW, benchmark, carte de positionnement, USP."
+   }
+  },
+  {
+   "id": "entrepreneuriat-m0-f06",
+   "q": {
+    "en": "Rigid or organic innovation: what is the difference?",
+    "fr": "Innovation rigide ou organique : quelle différence ?"
+   },
+   "a": {
+    "en": "Rigid: everything is fixed in advance (waterfall). Organic: short iterations with continuous user feedback.",
+    "fr": "Rigide : tout est fixé à l'avance (waterfall). Organique : itérations courtes avec retour continu des utilisateurs."
+   }
+  },
+  {
+   "id": "entrepreneuriat-m0-f07",
+   "q": {
+    "en": "What does \"sustainable scalability\" mean in the 2025 exam?",
+    "fr": "Que veut dire « scalabilité durable » dans l'examen 2025 ?"
+   },
+   "a": {
+    "en": "To grow quickly while keeping a positive impact on the community and the environment.",
+    "fr": "Croître rapidement tout en gardant un impact positif sur la communauté et l'environnement."
+   }
+  },
+  {
+   "id": "entrepreneuriat-m0-f08",
+   "q": {
+    "en": "Where must the social commitment of a company be placed?",
+    "fr": "Où faut-il placer l'engagement social d'une entreprise ?"
+   },
+   "a": {
+    "en": "Inside the business model itself, not beside it.",
+    "fr": "Dans le modèle économique lui-même, pas à côté."
+   }
+  },
+  {
+   "id": "entrepreneuriat-m0-f09",
+   "q": {
+    "en": "What are the three dimensions of sustainable development?",
+    "fr": "Quelles sont les trois dimensions du développement durable ?"
+   },
+   "a": {
+    "en": "Economic, social and environmental.",
+    "fr": "Économique, sociale et environnementale."
+   }
+  },
+  {
+   "id": "entrepreneuriat-m0-f10",
+   "q": {
+    "en": "Exam trap: a solution grows very fast and pollutes more and more. Is it a sustainable scalable solution?",
+    "fr": "Piège d'examen : une solution grandit très vite et pollue de plus en plus. Est-elle scalable au sens durable ?"
+   },
+   "a": {
+    "en": "No. Growth alone is not enough, the positive impact must hold at large scale.",
+    "fr": "Non. La croissance seule ne suffit pas, l'impact positif doit tenir à grande échelle."
+   }
+  }
+ ]
+}
   ]);
 })();

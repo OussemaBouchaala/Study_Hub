@@ -29,12 +29,45 @@
     }) };
   };
   var OK = ["Correct.", "Correct.", "صحيح."];
-  var pg = function (id, sub, blocks) { SHContent.page("mobiles.m3." + id, { subtitle: X(sub), blocks: blocks }); };
-  var EXR = function (o) { return { t: "exercise", title: X(o.title), source: o.source, points: o.points, scan: o.scan, statement: X(o.statement), blocks: o.blocks, hint: X(o.hint), solution: { blocks: o.sol }, official: o.official }; };
+  var pg = function (id, sub, blocks, video) { var o = { subtitle: X(sub) }; if (video) o.video = video; o.blocks = blocks; SHContent.page("mobiles.m3." + id, o); };
+  /* ---------- narrated video: drawing kit (viewBox 0 0 800 450) ---------- */
+  var VK = (function () {
+    var K = { ink: "#1B2430", soft: "#8794A5", b: "#0072B2", o: "#B87800", g: "#00805F", v: "#C44F00", p: "#A3487C", lb: "#CFE3F1", lo: "#FBE6BE", lg: "#CDE9E0", lv: "#F5D9C8", lp: "#F0DAE6", w: "#FFFFFF" };
+    K.T = function (x, y, s, c, z, a) { return '<text x="' + x + '" y="' + y + '" font-family="Segoe UI, Arial, sans-serif" font-size="' + (z || 20) + '" font-weight="600" fill="' + (c || K.ink) + '" text-anchor="' + (a || "middle") + '">' + s + "</text>"; };
+    K.R = function (x, y, w, h, f, st, r, sw) { return '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="' + (r == null ? 8 : r) + '" fill="' + f + '"' + (st ? ' stroke="' + st + '" stroke-width="' + (sw || 2.5) + '"' : "") + "/>"; };
+    K.C = function (x, y, r, f, st, sw) { return '<circle cx="' + x + '" cy="' + y + '" r="' + r + '" fill="' + f + '"' + (st ? ' stroke="' + st + '" stroke-width="' + (sw || 2.5) + '"' : "") + "/>"; };
+    K.L = function (d, c, w, dash, cl) { return '<path d="' + d + '" fill="none" stroke="' + c + '" stroke-width="' + (w || 3) + '" stroke-linecap="round" stroke-linejoin="round"' + (dash ? ' stroke-dasharray="' + dash + '"' : "") + (cl ? ' class="' + cl + '"' : "") + "/>"; };
+    K.A = function (x1, y1, x2, y2, c, w, dash, cl) {
+      var a = Math.atan2(y2 - y1, x2 - x1), f = function (r, d) { return (x2 - r * Math.cos(a + d)).toFixed(1) + "," + (y2 - r * Math.sin(a + d)).toFixed(1); };
+      return K.L("M" + x1 + " " + y1 + "L" + f(10, 0).replace(",", " "), c, w, dash, cl) + '<polygon points="' + x2 + "," + y2 + " " + f(16, 0.42) + " " + f(16, -0.42) + '" fill="' + c + '"/>';
+    };
+    /* something that travels along a path for ever */
+    K.M = function (path, c, dur, r, begin) { return '<circle r="' + (r || 8) + '" fill="' + c + '" stroke="#FFFFFF" stroke-width="2"><animateMotion dur="' + (dur || 2.5) + 's" begin="' + (begin || 0) + 's" repeatCount="indefinite" path="' + path + '"/></circle>'; };
+    /* a new object: it appears softly and stays; still visible when frozen */
+    K.N = function (s, d) { return '<g opacity="1"><animate attributeName="opacity" from="0.25" to="1" dur="' + (d || 0.9) + 's" fill="freeze"/>' + s + "</g>"; };
+    K.G = function (s, o) { return '<g opacity="' + (o || 0.25) + '">' + s + "</g>"; };
+    /* highlight ring that breathes */
+    K.H = function (x, y, w, h, c) { return '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="12" fill="none" stroke="' + c + '" stroke-width="4"><animate attributeName="stroke-width" values="3;8;3" dur="1.6s" repeatCount="indefinite"/></rect>'; };
+    K.X = function (x, y, s, c) { return K.L("M" + (x - s) + " " + (y - s) + "L" + (x + s) + " " + (y + s) + "M" + (x + s) + " " + (y - s) + "L" + (x - s) + " " + (y + s), c, 6); };
+    K.V = function (x, y, s, c) { return K.L("M" + (x - s) + " " + y + "L" + (x - s * 0.25) + " " + (y + s * 0.75) + "L" + (x + s) + " " + (y - s * 0.75), c, 6); };
+    K.tower = function (x, y, h, c) { var w = h * 0.2; return K.L("M" + (x - w) + " " + y + "L" + x + " " + (y - h) + "L" + (x + w) + " " + y + "M" + (x - w * 0.65) + " " + (y - h * 0.35) + "H" + (x + w * 0.65), K.ink, 4) + K.R(x - 17, y - h - 22, 9, 34, c, null, 2) + K.R(x - 4.5, y - h - 26, 9, 34, c, null, 2) + K.R(x + 8, y - h - 22, 9, 34, c, null, 2); };
+    K.phone = function (x, y) { return K.R(x, y, 40, 72, K.ink, null, 8) + K.R(x + 5, y + 9, 30, 48, K.lb, null, 3) + K.C(x + 20, y + 64, 3, K.lb); };
+    /* title: [en, fr, aeb]; frames: [draw(lang index), [en, fr, aeb], ms]. A drawing without words is stored once. */
+    K.make = function (title, frames) {
+      return { title: { en: title[0], fr: title[1], aeb: title[2] }, frames: frames.map(function (f) {
+        var s = [0, 1, 2].map(function (i) { return '<svg viewBox="0 0 800 450" xmlns="http://www.w3.org/2000/svg"><rect width="800" height="450" rx="14" fill="#F7F9FC"/>' + f[0](i) + "</svg>"; });
+        return { svg: s[0] === s[1] && s[1] === s[2] ? s[0] : { en: s[0], fr: s[1], aeb: s[2] }, say: { en: f[1][0], fr: f[1][1], aeb: f[1][2] }, ms: f[2] };
+      }) };
+    };
+    return K;
+  })();
+  /* exam pages: per-question justification (English and French only) */
+  var JU = function (items) { return [{ t: "h2", text: { en: "Justification, question by question", fr: "Justification, question par question" } }, { t: "list", items: items.map(function (a) { return { en: a[0], fr: a[1] }; }) }]; };
+  var EXR = function (o) { return { t: "exercise", title: X(o.title), source: o.source, points: o.points, scan: o.scan, statement: X(o.statement), blocks: o.blocks, hint: X(o.hint), solution: { blocks: o.just ? o.sol.concat(JU(o.just)) : o.sol }, official: o.official }; };
 
   /* ---------- p01 story ---------- */
   pg("p01", ["How operators evolve from 4G EPC to 5G Core (NGC) and Service-Based Architecture", "Comment les opérateurs migrent de l'EPC 4G vers le coeur 5G (NGC) et la SBA", "كيفاش المشغّلين ينتقلو من قلب 4G لقلب 5G والبنية SBA"], [
-    { t: "hero", src: "assets/img/gen/mobiles/m3_hero.webp",
+    { t: "hero", src: "assets/img/schem/mobiles/m3_hero.svg",
       title: X(["5G System Architecture: SA/NSA and SBA", "Architecture système 5G : SA/NSA et SBA", "بنية نظام 5G: خيارات SA/NSA و SBA"]),
       text: X(["This module is the single highest-scoring part of Dr. Afif's exam: both Jan 2024 and Jan 2026 opened with TR 23.501 SBA vs Point-to-Point and 4G mapping!", "Ce module est le plus rentable à l'examen : janvier 2024 et janvier 2026 s'ouvrent tous deux sur TR 23.501 (SBA vs point à point) et la correspondance 4G !", "الموديل هذا أكثر جزء يطيح في الامتحان: امتحانات جانفي 2024 و 2026 الزوز بداو بنفس التمرين على TR 23.501 (SBA مقابل Point-to-Point) ومكافئات 4G!"]) },
     { t: "comic", panels: [
@@ -73,6 +106,43 @@
     + '<text x="305" y="90" font-size="10">C-plane (anchor)</text><text x="470" y="90" font-size="10">U-plane (3a/3x)</text>'
     + '</g></svg>';
 
+  /* video of p02 */
+  var VIDEO_p02 = (function () {
+    var K = VK;
+    var core = function (n, c, f) { return K.R(300, 40, 200, 70, f, c, 12, 4) + K.T(400, 85, n, c, 30); };
+    var epc = function () { return core("EPC (4G)", K.o, K.lo); }, ngc = function () { return core("NGC (5G)", K.b, K.lb); };
+    var enb = function () { return K.tower(220, 300, 100, "#E69F00") + K.T(220, 330, "eNB  4G", K.o, 20); }, gnb = function (x) { return K.tower(x || 580, 300, 100, "#56B4E9") + K.T(x || 580, 330, "gNB  5G", K.b, 20); };
+    var ue = K.phone(380, 345);
+    /* same convention as the slides: dashed = control, solid = user data */
+    var ctl = function (d) { return K.L(d, K.v, 4, "10 8", "flow"); }, usr = function (d, c) { return K.L(d, c || K.g, 7); };
+    var leg = K.L("M610 400H660", K.v, 4, "10 8") + K.T(672, 407, "C", K.v, 20, "start") + K.L("M700 400H740", K.g, 7) + K.T(752, 407, "U", K.g, 20, "start");
+    var C4 = "M375 365L235 215M225 170L330 114", U4 = "M385 340L250 215M250 172L350 116", U5 = "M415 340L560 215M560 172L440 116", UX = "M555 200H250";
+    var nsa = function () { return epc() + enb() + gnb() + ue + ctl(C4) + usr(U4) + usr("M418 345L558 215") + usr("M556 182L455 116") + leg; };
+    var sa = function () { return ngc() + gnb(400) + K.phone(560, 300) + ctl("M392 160V116") + usr("M412 160V116") + ctl("M556 325L425 205") + usr("M556 345L425 225") + leg; };
+    return K.make(["A 5G antenna with a 4G brain", "Une antenne 5G avec un cerveau 4G", "هوائي 5G بمخّ 4G"], [
+      [function () { return epc() + enb() + ue + ctl(C4) + usr(U4) + leg; },
+        ["An operator has 4G everywhere and wants to sell 5G this year. A complete 5G core takes years to build. How can it start now?", "Un opérateur a de la 4G partout et veut vendre de la 5G cette année. Construire un coeur 5G complet prend des années. Comment commencer tout de suite ?", "مشغّل عندو 4G في كل بلاصة ويحبّ يبيع 5G العام هاذا. بناء قلب 5G كامل ياخذ سنين. كيفاش يبدا توّا؟"], 11000],
+      [function () { return epc() + enb() + K.N(gnb()) + ue + ctl(C4) + usr(U4) + K.H(520, 160, 120, 185, K.b) + leg; },
+        ["It keeps the old core, the EPC, and simply adds 5G antennas beside the 4G ones. This is non-standalone 5G, option three.", "Il garde l'ancien coeur, l'EPC, et ajoute simplement des antennes 5G à côté des antennes 4G. C'est la 5G non autonome, l'option trois.", "يخلّي القلب القديم، الـ EPC، ويزيد برك هوائيات 5G بحذا متاع 4G. هاذي 5G غير مستقلّة، الخيار ثلاثة."], 10000],
+      [function () { return epc() + enb() + gnb() + ue + ctl(C4) + K.M("M375 365L235 215", K.v, 2, 9) + K.M("M225 170L330 114", K.v, 2, 9) + K.H(160, 160, 120, 185, K.v) + leg; },
+        ["Who gives the orders? Still 4G. The dashed line, the control plane, goes through the 4G antenna to the 4G core. The phone cannot live on 5G alone here.", "Qui donne les ordres ? Toujours la 4G. Le trait pointillé, le plan de contrôle, passe par l'antenne 4G vers le coeur 4G. Ici, le mobile ne peut pas vivre avec la 5G seule.", "شكون يعطي الأوامر؟ مازالت 4G. الخطّ المقطّع، متاع التحكّم، يتعدّى من هوائي 4G لقلب 4G. هنا التليفون ما ينجّمش يعيش بـ 5G وحدها."], 13000],
+      [function () { return nsa() + K.M("M385 340L250 215", K.g, 2.2, 9) + K.M("M418 345L558 215", K.g, 1.1, 9) + K.T(326, 268, "100", K.g, 24, "start") + K.T(480, 268, "900", K.g, 24, "end") + K.T(400, 175, "100 + 900 = 1000", K.g, 24); },
+        ["But the data, the solid lines, use both. Say one hundred megabits per second from 4G and nine hundred from 5G: together, one gigabit. That is excellent for eMBB.", "Mais les données, en trait plein, prennent les deux. Disons cent mégabits par seconde en 4G et neuf cents en 5G : ensemble, un gigabit. C'est excellent pour l'eMBB.", "أمّا البيانات، الخطّ الكامل، تستعمل الزوز. نقولو مية ميغابيت في الثانية من 4G وتسعة مية من 5G: مع بعضهم جيغابيت. هاذا باهي برشا للـ eMBB."], 13000],
+      [function () { return K.G(nsa(), 0.45) + epc() + K.H(292, 32, 216, 86, K.v) + K.N(K.X(400, 170, 16, K.v) + K.T(400, 225, "slicing", K.v, 24) + K.T(400, 256, "0.5 ms", K.v, 24)); },
+        ["And a robot that needs half a millisecond? The old core blocks it. No real end-to-end slicing, no 5G functions near the antenna. The brain is still 4G.", "Et un robot qui a besoin d'une demi-milliseconde ? L'ancien coeur le bloque. Pas de vrai slicing de bout en bout, pas de fonctions 5G près de l'antenne. Le cerveau reste 4G.", "وروبو يلزمو نصف ميليثانية؟ القلب القديم يبلوكيه. لا slicing بالحقّ من الطرف للطرف، لا وظائف 5G قريبة للهوائي. المخّ مازال 4G."], 13000],
+      [function () { return sa() + K.M("M556 345L425 225", K.g, 1.4, 9) + K.M("M412 160V116", K.g, 1.4, 9) + K.N(K.R(60, 200, 150, 60, K.lg, K.g) + K.T(135, 239, "SA : 2", K.g, 28)); },
+        ["Option two changes everything. The 5G antenna joins the 5G core directly, for control and for data. No 4G in the loop: this is standalone 5G.", "L'option deux change tout. L'antenne 5G rejoint directement le coeur 5G, pour le contrôle et pour les données. Plus de 4G dans la boucle : c'est la 5G autonome.", "الخيار اثنين يبدّل كل شي. هوائي 5G مربوط طول بقلب 5G، للتحكّم وللبيانات. ما عادش 4G في الوسط: هاذي 5G المستقلّة."], 12000],
+      [function () { return sa() + K.L("M382 172L330 172", K.g, 7) + K.R(250, 152, 80, 42, K.lg, K.g) + K.T(290, 180, "UPF", K.g, 22) + K.N(K.R(40, 230, 230, 100, K.lg, K.g) + K.T(155, 272, "URLLC", K.g, 28) + K.T(155, 312, "0.5 ms", K.g, 26)) + K.H(244, 146, 92, 54, K.g); },
+        ["Now a slice can be reserved for the robot, and the UPF, the function that carries data, can sit close to it. That is why URLLC points to option two.", "On peut maintenant réserver une tranche au robot, et placer l'UPF, la fonction qui transporte les données, tout près de lui. Voilà pourquoi l'URLLC mène à l'option deux.", "توّا ننجّمو نحجزو شريحة للروبو، ونحطّو الـ UPF، الوظيفة اللي تهزّ البيانات، قريبة منّو. على هذاكا الـ URLLC تهزّك للخيار اثنين."], 12000],
+      [function () { return K.R(50, 60, 330, 330, K.lg, K.g, 16) + K.T(215, 105, "SA", K.g, 32) + K.R(420, 60, 330, 330, K.lo, K.o, 16) + K.T(585, 105, "NSA", K.o, 32) + [[2, 135], [5, 295]].map(function (a) { return K.C(a[1], 190, 40, K.w, K.g, 4) + K.T(a[1], 204, a[0], K.g, 38); }).join("") + [[3, 485], [4, 585], [7, 685]].map(function (a) { return K.C(a[1], 190, 40, K.w, K.o, 4) + K.T(a[1], 204, a[0], K.o, 38); }).join("") + K.T(215, 300, "NGC", K.b, 26) + K.T(485, 300, "EPC", K.o, 26) + K.T(635, 300, "NGC", K.b, 26) + K.L("M135 240V262H295V240M215 262V276M485 240V276M585 240V262H685V240M635 262V276", K.soft, 3); },
+        ["Now the full list. Standalone: options two and five. Non-standalone: three, four and seven. Only option three keeps the 4G core; four and seven already use the 5G core.", "Voici la liste complète. Autonome : options deux et cinq. Non autonome : trois, quatre et sept. Seule la trois garde le coeur 4G ; la quatre et la sept utilisent déjà le coeur 5G.", "القائمة كاملة. مستقلّة: اثنين وخمسة. غير مستقلّة: ثلاثة وأربعة وسبعة. كان الثلاثة تخلّي قلب 4G، والأربعة والسبعة يستعملو قلب 5G من توّا."], 14000],
+      [function () { return nsa() + K.H(292, 32, 216, 86, K.o) + K.H(160, 160, 120, 185, K.v) + K.N(K.T(100, 90, "1", K.o, 40) + K.T(100, 260, "2", K.v, 40) + K.A(124, 76, 286, 76, K.o, 4) + K.A(124, 246, 154, 246, K.v, 4)); },
+        ["The trap: non-standalone does not mean slow or fake 5G. On an exam figure, ask two questions: which core is at the top, and through which antenna does the control go?", "Le piège : non autonome ne veut pas dire fausse 5G. Devant une figure d'examen, pose deux questions : quel coeur est en haut, et par quelle antenne passe le contrôle ?", "الفخّ: غير مستقلّة ما معناهاش 5G مزيّفة. قدّام صورة الامتحان اسأل زوز أسئلة: أينا قلب الفوق، ومن أينا هوائي يتعدّى التحكّم؟"], 12000],
+      [function () { return K.R(110, 50, 180, 60, K.lo, K.o, 12, 4) + K.T(200, 90, "EPC (4G)", K.o, 26) + K.R(510, 50, 180, 60, K.lb, K.b, 12, 4) + K.T(600, 90, "NGC (5G)", K.b, 26) + K.tower(120, 290, 90, "#E69F00") + K.tower(280, 290, 90, "#56B4E9") + K.tower(600, 290, 90, "#56B4E9") + ctl("M112 168L150 116") + usr("M130 168L172 116") + usr("M276 168L240 116") + ctl("M592 166V116") + usr("M608 166V116") + K.T(120, 320, "4G", K.o, 22) + K.T(280, 320, "5G", K.b, 22) + K.T(600, 320, "5G", K.b, 22) + K.A(360, 200, 450, 200, K.g, 7) + K.R(110, 350, 180, 54, K.lo, K.o) + K.T(200, 387, "3 : eMBB", K.o, 26) + K.R(500, 350, 200, 54, K.lg, K.g) + K.T(600, 387, "2 : URLLC", K.g, 26); },
+        ["So operators start with option three to give speed quickly, then move to option two for everything that must be fast to react and reliable.", "Les opérateurs commencent donc par l'option trois pour donner vite du débit, puis passent à l'option deux pour tout ce qui doit réagir vite et sans faute.", "إيّا المشغّلين يبداو بالخيار ثلاثة باش يعطيو السرعة فيسع، ومن بعد يتعدّاو للخيار اثنين لكل حاجة لازم تجاوب بسرعة وبلا غلط."], 11000]
+    ]);
+  })();
+  /* end video */
   pg("p02", ["The 12 ETSI/3GPP migration options: NSA (3, 4, 7) vs SA (2, 5), MSA and URLLC vs eMBB", "Les 12 options de migration 3GPP : NSA (3, 4, 7) vs SA (2, 5), MSA et URLLC vs eMBB", "خيارات الانتقال الـ 12 متاع 3GPP: NSA مقابل SA"], [
     H(["1. Intuition: building a new bridge while cars still drive on the old one", "1. Intuition : construire un pont neuf sans fermer l'ancien", "1. الفكرة: كيفاش تبدّل الشبكة بلا ما تقصّها"]),
     C("intuition", ["Why Option 3 came first, and why Option 2 is the final goal", "Pourquoi l'Option 3 est venue d'abord, et pourquoi l'Option 2 est la cible", "علاش Option 3 جات الأولى، وعلاش Option 2 هي الهدف النهائي"], [
@@ -106,7 +176,7 @@
         w: [OK, ["Option 3a still uses 4G EPC, not 5GC.", "L'option 3a utilise encore l'EPC 4G.", "خيار 3a يستعمل 4G EPC."], ["In 3a, NR carries user data directly to EPC.", "En 3a, NR envoie le plan usager directement à l'EPC.", "في 3a الـ NR يبعث البيانات مباشرة للـ EPC."]],
         e: ["Slide 84: 3a/4a/7a/8a let user-plane traffic go directly from NR to the core while control stays on the anchor.", "Slide 84 : trafic usager direct du NR vers le coeur, contrôle via l'ancre LTE.", "الـ slide 84: البيانات مباشرة والتحكّم عبر LTE."] }
     ])
-  ]);
+  ], VIDEO_p02);
 
   /* ---------- p03 lesson: 5GC / NGC & SBA ---------- */
   var svgSba = '<svg viewBox="0 0 600 245" xmlns="http://www.w3.org/2000/svg"><g font-size="11.5" fill="currentColor" font-family="system-ui,sans-serif">'
@@ -172,6 +242,50 @@
   ]);
 
   /* ---------- p04 lesson: Point-to-Point vs SBA, 5G flow & 4G mapping ---------- */
+  /* video of p04 */
+  var VIDEO_p04 = (function () {
+    var K = VK;
+    /* six functions: ring positions for the cable view */
+    var NM = ["AMF", "SMF", "PCF", "UDM", "AUSF", "AF"], POS = [[290, 330], [510, 330], [620, 210], [510, 90], [290, 90], [180, 210]];
+    var nf = function (x, y, n, c, f) { return K.R(x - 46, y - 24, 92, 48, f || K.w, c || K.b) + K.T(x, y + 8, n, c || K.b, 22); };
+    var mesh = function (c, w) { var s = ""; for (var i = 0; i < 6; i++) for (var j = i + 1; j < 6; j++) s += K.L("M" + POS[i] + "L" + POS[j], c, w); return s; };
+    var ring = function () { return NM.map(function (n, i) { return nf(POS[i][0], POS[i][1], n); }).join(""); };
+    var tag = function (x, y, s, c) { return K.R(x - 26, y - 16, 52, 30, "#F7F9FC", null, 4) + K.T(x, y + 6, s, c || K.v, 20); };
+    var named = function () { return K.L("M290 330L510 330M290 330L290 90M290 330L510 90M510 330L620 210M510 330L510 90M510 90L290 90M620 210L700 90", K.v, 4) + NM.map(function (n, i) { return n === "AF" ? nf(700, 90, n) : nf(POS[i][0], POS[i][1], n); }).join("") + tag(662, 150, "N5") + tag(400, 330, "N11") + tag(290, 215, "N12") + tag(400, 210, "N8") + tag(572, 272, "N7") + tag(510, 215, "N10") + tag(400, 90, "N13"); };
+    /* bus view */
+    var UP = [["NRF", 130], ["PCF", 265], ["UDM", 400], ["AF", 535]], LOW = [["AUSF", 200], ["AMF", 335], ["SMF", 500]];
+    var bus = function (noNrf) {
+      return K.R(70, 172, 600, 18, "#56B4E9", null, 9) + UP.map(function (n, i) { return noNrf && !i ? "" : K.L("M" + n[1] + " 124V172", K.b, 4) + nf(n[1], 100, n[0], n[0] === "NRF" ? K.p : K.b, n[0] === "NRF" ? K.lp : K.w); }).join("")
+        + LOW.map(function (n) { return K.L("M" + n[1] + " 190V226", K.o, 4) + nf(n[1], 250, n[0], K.o, K.lo); }).join("");
+    };
+    var user = function () {
+      return nf(120, 380, "UE", K.ink) + nf(300, 380, "RAN", K.ink) + nf(500, 380, "UPF", K.g, K.lg) + nf(700, 380, "DN", K.ink) + K.L("M166 380H254M346 380H454M546 380H654", K.g, 4) + K.L("M130 356L292 268M308 356L330 274M500 356V274", K.o, 3, "8 6")
+        + K.T(195, 318, "N1", K.o, 18, "end") + K.T(330, 322, "N2", K.o, 18, "start") + K.T(400, 368, "N3", K.g, 18) + K.T(512, 322, "N4", K.o, 18, "start") + K.T(600, 368, "N6", K.g, 18);
+    };
+    return K.make(["Private cables or one shared bus?", "Des câbles privés ou un bus commun ?", "كوابل خاصة وإلّا حافلة مشتركة؟"], [
+      [function () { return mesh(K.soft, 3) + ring() + K.T(400, 420, "6 × 5 / 2 = 15", K.v, 26); },
+        ["Imagine six colleagues, and a private phone cable between every pair. Six people already need fifteen cables. Who would accept to add a seventh?", "Imagine six collègues, et un câble de téléphone privé entre chaque paire. Six personnes demandent déjà quinze câbles. Qui voudrait en ajouter une septième ?", "تخيّل ستّة زملاء في الخدمة، وبين كل زوز كابل تليفون خاص. ستّة يلزمهم خمسطاش كابل. شكون يحبّ يزيد السابع؟"], 11000],
+      [function () { return named() + K.M("M290 330L510 330", K.v, 2, 9); },
+        ["The point-to-point view of the 5G core looks like that. Each pair that must talk has its own named interface: N11 between AMF and SMF, N12 between AMF and AUSF.", "La vue point à point du coeur 5G ressemble à cela. Chaque paire qui doit se parler a son interface, avec un nom : N11 entre AMF et SMF, N12 entre AMF et AUSF.", "النظرة نقطة بنقطة لقلب 5G تشبه لهذا. كل زوز لازم يحكيو مع بعضهم عندهم واجهة باسمها: N11 بين AMF و SMF، و N12 بين AMF و AUSF."], 13000],
+      [function () { return named() + nf(120, 210, "?", K.p, K.lp) + K.L("M150 184L242 112M150 236L242 308M112 184C110 20 420 10 498 64", K.p, 3, "7 7", "flow") + K.H(66, 178, 108, 64, K.p); },
+        ["Now add a new function. You must define new links with each partner, one by one. The drawing grows, and every change touches several boxes.", "Ajoutons une nouvelle fonction. Il faut définir de nouveaux liens avec chaque partenaire, un par un. Le dessin grossit, et chaque changement touche plusieurs boîtes.", "نزيدو وظيفة جديدة. لازم تعرّف روابط جدد مع كل شريك، واحد بواحد. الرسمة تكبر، وكل تبديل يمسّ برشا صناديق."], 11000],
+      [function () { return bus(true) + K.M("M335 226V181H500V226", K.v, 3, 9) + K.H(64, 162, 612, 38, K.b); },
+        ["The service-based view replaces the cables by one shared bus. Each control function plugs in once, offers its services, and any authorised function can call them.", "La vue orientée services remplace les câbles par un bus commun. Chaque fonction de contrôle se branche une seule fois, offre ses services, et toute fonction autorisée peut les appeler.", "النظرة بالخدمات تعوّض الكوابل بحافلة وحدة مشتركة. كل وظيفة تحكّم تتربط مرّة برك، تعرض خدماتها، وأي وظيفة عندها الحقّ تنجّم تطلبها."], 13000],
+      [function () { return bus() + K.H(76, 68, 108, 64, K.p) + K.M("M335 226V181H130V124", K.p, 2.6, 9); },
+        ["How do they find each other? With the NRF, the directory. Every function registers there. The AMF asks: who manages sessions?", "Comment se trouvent-elles ? Grâce au NRF, l'annuaire. Chaque fonction s'y inscrit. L'AMF lui demande : qui gère les sessions ?", "كيفاش يلقاو بعضهم؟ بالـ NRF، الدليل. كل وظيفة تتسجّل فيه. والـ AMF يسألو: شكون يتلهى بالجلسات؟"], 10000],
+      [function () { return bus() + K.L("M335 226V181H500V226", K.v, 5) + K.M("M335 226V181H500V226", K.v, 2, 10) + K.H(446, 218, 108, 64, K.v); },
+        ["The NRF gives the address of an SMF, and the AMF calls it directly on the bus. If tomorrow there are three SMFs, nobody redraws a cable.", "Le NRF donne l'adresse d'une SMF, et l'AMF l'appelle directement sur le bus. Si demain il y a trois SMF, personne ne redessine un câble.", "الـ NRF يعطي عنوان SMF، والـ AMF يطلبها طول على الحافلة. كان غدوة ولّاو ثلاثة SMF، حتى حدّ ما يعاود يرسم كابل."], 11000],
+      [function () { return bus() + user() + K.M("M120 380H700", K.g, 3, 9); },
+        ["One thing stays the same in both views: the bottom. N1 and N2 reach the AMF, N4 joins SMF and UPF, N3 and N6 carry the user data. The UPF is not on the bus.", "Une chose reste identique dans les deux vues : le bas. N1 et N2 arrivent à l'AMF, N4 relie SMF et UPF, N3 et N6 portent les données. L'UPF n'est pas sur le bus.", "حاجة ما تتبدّلش في الزوز: اللوطى. N1 و N2 يوصلو للـ AMF، و N4 يربط SMF بالـ UPF، و N3 و N6 يهزّو البيانات. الـ UPF ماهوش على الحافلة."], 14000],
+      [function () { return nf(170, 210, "MME", K.v, K.lv) + K.T(170, 60, "4G", K.v, 28) + K.T(590, 60, "5G", K.b, 28) + K.A(222, 200, 530, 120, K.b, 4) + K.A(222, 210, 530, 210, K.b, 4) + K.A(222, 220, 530, 300, K.b, 4) + nf(590, 120, "AMF", K.o, K.lo) + nf(590, 210, "AUSF", K.o, K.lo) + nf(590, 300, "SMF", K.o, K.lo) + nf(170, 390, "HSS", K.v, K.lv) + nf(590, 390, "UDM", K.b) + K.A(222, 390, 530, 390, K.b, 4); },
+        ["The exam also asks for the 4G names. In the course table, the MME splits into three: mobility goes to the AMF, authentication to the AUSF, sessions to the SMF. The HSS becomes the UDM.", "L'examen demande aussi les noms 4G. Dans le tableau du cours, le MME se partage en trois : la mobilité va à l'AMF, l'authentification à l'AUSF, les sessions à la SMF. Le HSS devient l'UDM.", "الامتحان يسأل زادة على أسامي 4G. في جدول الكور، الـ MME يتقسم على ثلاثة: التنقّل للـ AMF، التوثيق للـ AUSF، والجلسات للـ SMF. والـ HSS يولّي UDM."], 14000],
+      [function () { return K.L("M110 100H310V230H110V100", K.v, 4) + nf(110, 100, "AUSF") + nf(310, 100, "UDM") + nf(110, 230, "AMF") + nf(310, 230, "SMF") + tag(210, 100, "N13") + tag(210, 230, "N11") + tag(110, 165, "N12") + tag(310, 165, "N10") + K.R(430, 157, 320, 16, "#56B4E9", null, 8) + K.L("M500 124V157M680 124V157", K.b, 4) + K.L("M500 173V206M680 173V206", K.o, 4) + nf(500, 100, "NRF", K.p, K.lp) + nf(680, 100, "UDM") + nf(500, 230, "AMF", K.o, K.lo) + nf(680, 230, "SMF", K.o, K.lo) + K.R(60, 320, 300, 60, K.lv, K.v) + K.T(210, 359, "N10  N11  N12", K.v, 24) + K.R(430, 320, 320, 60, K.lb, K.b) + K.T(590, 359, "Namf  Nsmf  Nudm", K.b, 24); },
+        ["The trap is mixing up the two figures. Numbers between the control functions, like N11: point to point. Names on a common line, like Namf or Nsmf: service-based.", "Le piège, c'est de confondre les deux figures. Des numéros entre les fonctions de contrôle, comme N11 : point à point. Des noms sur une ligne commune, comme Namf ou Nsmf : orientée services.", "الفخّ إنّك تخلّط بين الزوز صور. أرقام بين وظائف التحكّم، كيف N11: نقطة بنقطة. أسامي على خطّ مشترك، كيف Namf وإلّا Nsmf: بالخدمات."], 13000],
+      [function () { return bus() + user() + K.L("M335 226V181H130V124", K.p, 4, "9 8", "flow"); },
+        ["Same functions, same roles, two ways to draw them. One draws who is wired to whom, the other draws who offers which service.", "Mêmes fonctions, mêmes rôles, deux façons de les dessiner. L'une montre qui est câblé à qui, l'autre montre qui offre quel service.", "نفس الوظائف ونفس الأدوار، أمّا زوز طرق للرسم. وحدة تورّي شكون مربوط بشكون، والأخرى تورّي شكون يعطي أينا خدمة."], 10000]
+    ]);
+  })();
+  /* end video */
   pg("p04", ["Comparing SBA vs Point-to-Point (TR 23.501), the 6-step 5G connection and 4G EPC equivalents", "Comparer SBA vs point à point (TR 23.501), la connexion 5G et la correspondance 4G EPC", "مقارنة SBA و Point-to-Point، مراحل اتصال 5G ومكافئات 4G EPC"], [
     H(["1. Two representations of 5G Core in 3GPP TR 23.501", "1. Deux représentations du coeur 5G dans TR 23.501", "1. زوز تمثيلات لقلب 5G في معيار TR 23.501"]),
     C("intuition", ["Bus of APIs vs spaghetti of dedicated wires", "Bus d'API contre toile de câbles dédiés", "حافلة APIs مقابل خيوط منفردة بين كل زوز صناديق"], [
@@ -194,7 +308,7 @@
       ["AMF", "MME (access & mobility part)", ["MME was split: mobility/access went to AMF, session control moved to SMF.", "Le MME a été scindé : mobilité -> AMF, sessions -> SMF.", "تقصّ الـ MME: التنقّل مشى لـ AMF والجلسات مشات لـ SMF."]],
       ["SMF", "MME (session part) + S-GW-C + P-GW-C", ["Combines all session/gateway control planes (CUPS!).", "Regroupe tout le contrôle de session et passerelles (CUPS).", "يجمع كل تحكّم الجلسات والبوابات (CUPS)."]],
       ["UPF", "S-GW-U + P-GW-U", ["Pure user-plane forwarding, decoupled so it can run at the Edge.", "Pur plan usager, découplé pour être placé en périphérie.", "نقل بيانات صافي ومفصول باش يتحطّ في الطرف."]],
-      ["AUSF", "HSS (AuC authentication part)", ["Dedicated authentication server NF.", "Serveur d'authentification dédié.", "وظيفة توثيق مستقلة."]],
+      ["AUSF", "MME (user authentication)", ["Dedicated authentication function. The keys stay in the subscriber database (HSS in 4G, UDM in 5G).", "Fonction d'authentification dédiée. Les clés restent dans la base des abonnés (HSS en 4G, UDM en 5G).", "وظيفة توثيق مستقلة، والمفاتيح تبقى في قاعدة المشتركين (HSS في 4G و UDM في 5G)."]],
       ["UDM", "HSS (subscriber database)", ["Unified for both fixed and mobile access.", "Unifié pour accès fixe et mobile.", "موحّد للثابت والمتنقّل."]],
       ["PCF", "PCRF", ["Adds network slicing and mobility policy control.", "Intègre slicing et gestion de mobilité.", "يزيد سياسات التقطيع والتنقّل."]],
       ["NRF, NSSF, NEF", ["None (new in 5G SBA)", "Aucun (nouveaux en 5G SBA)", "جدد في 5G SBA"], ["Enable service discovery, slicing and API exposure.", "Découverte de services, slicing et exposition API.", "يمكّنو اكتشاف الخدمات والتقطيع و API."]]
@@ -209,7 +323,7 @@
         w: [OK, ["N1 is UE <-> AMF.", "N1 relie UE et AMF.", "الـ N1 بين UE و AMF."], ["N6 is UPF <-> DN.", "N6 relie UPF et DN.", "الـ N6 بين UPF و DN."]],
         e: ["N1 (UE-AMF), N2 (RAN-AMF), N3 (RAN-UPF), N4 (SMF-UPF), N6 (UPF-DN) stay reference points in both views.", "N1, N2, N3, N4, N6 restent des points de référence dans les deux représentations.", "الواجهة N4 تربط SMF بـ UPF."] }
     ])
-  ]);
+  ], VIDEO_p04);
 
   /* ---------- p05 quiz (graded, 15 items) ---------- */
   pg("p05", ["Graded QCM covering SA/NSA migration, 5GC, SBA and 4G mapping", "QCM noté sur la migration SA/NSA, 5GC, SBA et correspondance 4G", "أسئلة اختيار منقّطة على SA/NSA و SBA ووظائف قلب 5G"], [
@@ -236,7 +350,7 @@
         e: ["Slide 94: AMF acts as the single entry point for UE connection.", "Slide 94 : l'AMF agit comme point d'entrée unique.", "الـ slide 94: الـ AMF هو نقطة الدخول الوحيدة."] },
       { q: ["Which 5G Core function is equivalent to 4G PCRF?", "Quelle fonction 5G équivaut au PCRF de la 4G ?", "شكون الوظيفة في 5G اللي تقابل PCRF متاع 4G؟"],
         o: [["PCF", "PCF", "وظيفة PCF"], ["UDM", "UDM", "وظيفة UDM"], ["AUSF", "AUSF", "وظيفة AUSF"]], a: 0,
-        w: [OK, ["UDM corresponds to HSS.", "UDM correspond au HSS.", "الـ UDM يقابل HSS."], ["AUSF corresponds to HSS/AuC.", "AUSF correspond à AuC.", "الـ AUSF للتوثيق."]],
+        w: [OK, ["UDM corresponds to HSS.", "UDM correspond au HSS.", "الـ UDM يقابل HSS."], ["AUSF takes over the user authentication done by the MME (slide 97).", "L'AUSF reprend l'authentification faite par le MME (slide 97).", "الـ AUSF ياخذ التوثيق اللي كان يعملو MME."]],
         e: ["Slide 90: PCF (Policy Control Function) is equivalent to PCRF in 4G.", "Slide 90 : PCF équivaut au PCRF en 4G.", "الـ slide 90: الـ PCF يقابل PCRF."] },
       { q: ["Which 5G Core function is equivalent to 4G HSS (and unifies fixed + mobile access)?", "Quelle fonction 5G est similaire au HSS 4G (unifiée fixe + mobile) ?", "شكون الوظيفة في 5G اللي تشبه لـ HSS في 4G؟"],
         o: [["UDM (Unified Data Management)", "UDM (Unified Data Management)", "وظيفة UDM"], ["SMF", "SMF", "وظيفة SMF"], ["NEF", "NEF", "وظيفة NEF"]], a: 0,
@@ -272,11 +386,27 @@
         e: ["N3 / NG-U carries user-plane packets between gNB and UPF.", "N3 / NG-U porte le plan usager entre gNB et UPF.", "الواجهة N3 هي خطّة البيانات بين المحطّة والـ UPF."] },
       { tf: false, q: ["In 5G NSA Option 3, the 5G gNB connects directly to the 5G Core (NGC).", "Dans l'option 5G NSA 3, le gNB 5G est relié directement au coeur 5G (NGC).", "في خيار 5G NSA Option 3، المحطّة gNB مربوطة مباشرة بقلب 5G NGC."],
         e: ["Option 3 uses the 4G EPC core; Option 2 (SA) and Options 4/7 (NSA) use the 5G Core (NGC).", "L'option 3 utilise l'EPC 4G ; c'est l'option 2 (SA) qui relie directement gNB au 5GC.", "خيار 3 يستعمل قلب 4G EPC موش 5GC."] }
-    ], true)
+    ], true),
+    { t: "h2", text: { en: "Flashcards", fr: "Cartes de révision", aeb: "بطاقات المراجعة" } },
+    { t: "flash", cards: [
+      { id: "m3-sansa", q: { en: "SA or NSA in one sentence?", fr: "SA ou NSA en une phrase ?" }, a: { en: "SA: the 5G antenna joins the 5G core alone. NSA: 4G and 5G radio work together.", fr: "SA : l'antenne 5G rejoint seule le coeur 5G. NSA : les radios 4G et 5G travaillent ensemble." } },
+      { id: "m3-fam", q: { en: "Which option numbers are SA and which are NSA?", fr: "Quels numéros d'options sont SA et lesquels sont NSA ?" }, a: { en: "SA: 2 and 5. NSA: 3, 4 and 7.", fr: "SA : 2 et 5. NSA : 3, 4 et 7." } },
+      { id: "m3-opt3", q: { en: "Which core and which anchor in option 3?", fr: "Quel coeur et quelle ancre dans l'option 3 ?" }, a: { en: "The 4G core (EPC), and the LTE eNB carries the control plane.", fr: "Le coeur 4G (EPC), et l'eNB LTE porte le plan de contrôle." } },
+      { id: "m3-opt2", q: { en: "Which option fits URLLC, and why?", fr: "Quelle option convient à l'URLLC, et pourquoi ?" }, a: { en: "Option 2: 5G radio and 5G core, so slicing and an edge UPF are possible.", fr: "L'option 2 : radio 5G et coeur 5G, donc slicing et UPF en périphérie sont possibles." } },
+      { id: "m3-amf", q: { en: "Role of the AMF?", fr: "Rôle de l'AMF ?" }, a: { en: "Single entry point of the phone: access and mobility.", fr: "Point d'entrée unique du mobile : accès et mobilité." } },
+      { id: "m3-smf", q: { en: "Role of the SMF?", fr: "Rôle de la SMF ?" }, a: { en: "It creates and manages sessions and drives the UPF by N4.", fr: "Elle crée et gère les sessions et pilote l'UPF par N4." } },
+      { id: "m3-upf", q: { en: "Which function carries user data?", fr: "Quelle fonction transporte les données de l'usager ?" }, a: { en: "The UPF, between the radio network (N3) and the data network (N6).", fr: "L'UPF, entre le réseau radio (N3) et le réseau de données (N6)." } },
+      { id: "m3-nrf", q: { en: "NRF, NSSF, NEF: one word each?", fr: "NRF, NSSF, NEF : un mot chacune ?" }, a: { en: "NRF: directory. NSSF: slice choice. NEF: opening to outside applications.", fr: "NRF : annuaire. NSSF : choix de la tranche. NEF : ouverture aux applications externes." } },
+      { id: "m3-bus", q: { en: "SBA or point-to-point?", fr: "SBA ou point à point ?" }, a: { en: "SBA: control functions share one service bus. Point-to-point: one fixed interface for each pair.", fr: "SBA : les fonctions de contrôle partagent un bus de services. Point à point : une interface fixe par paire." } },
+      { id: "m3-mme", q: { en: "Slide 97: the MME becomes what?", fr: "Slide 97 : que devient le MME ?" }, a: { en: "AMF (mobility), AUSF (authentication), SMF (sessions).", fr: "AMF (mobilité), AUSF (authentification), SMF (sessions)." } },
+      { id: "m3-map", q: { en: "Slide 97: PCRF and HSS become what?", fr: "Slide 97 : que deviennent PCRF et HSS ?" }, a: { en: "PCRF becomes PCF. HSS becomes UDM.", fr: "Le PCRF devient PCF. Le HSS devient UDM." } }
+    ] }
   ]);
 
   /* ---------- p06 exam: Jan 2024 & Jan 2026 Exercise 1 ---------- */
   pg("p06", ["Past exam (appeared verbatim in BOTH Jan 2024 and Jan 2026, 5 points): TR 23.501 SBA vs Point-to-Point", "Examen passé (tombé à l'identique en janvier 2024 ET janvier 2026, 5 pts) : TR 23.501 SBA vs point à point", "امتحان حقيقي طاح بنفس النصّ في جانفي 2024 وجانفي 2026 (5 نقاط)"], [
+    C("warning", ["Before you rely on these answers", "Avant de te fier à ces réponses", "قبل ما تعتمد على الأجوبة هاذي"],
+      ["No official correction exists for the 2024 or the 2026 exam: these answers are proposed and justified from the slides. Our copy of the 2026 exam has only 4 of its 8 pages; Exercise 1 is complete, Exercise 3 (5 points) is missing. Many books link AUSF to the HSS because the keys are stored there. The course table (slide 97) links AUSF to the authentication function of the MME: write the course version.", "Il n'existe pas de corrigé officiel pour l'examen de 2024 ni pour celui de 2026 : ces réponses sont proposées et justifiées par les slides. Notre copie de l'examen 2026 n'a que 4 pages sur 8 ; l'Exercice 1 est complet, l'Exercice 3 (5 points) manque. Beaucoup de livres relient l'AUSF au HSS car les clés y sont stockées. Le tableau du cours (slide 97) relie l'AUSF à la fonction d'authentification du MME : écris la version du cours.", "ما فمّاش إصلاح رسمي لا لامتحان 2024 لا لامتحان 2026: الأجوبة مقترحة ومبرّرة بالـ slides. نسختنا من امتحان 2026 فيها 4 صفحات من 8: التمرين 1 كامل، أمّا التمرين 3 (5 نقاط) ناقص. برشا كتب تربط AUSF بالـ HSS خاطر المفاتيح مخزّنة غادي، أمّا جدول الكور (slide 97) يربطو بوظيفة التوثيق متاع MME: اكتب نسخة الكور."]),
     EXR({
       title: ["Exam Jan 2024 & Jan 2026 · Exercise 1 (5 pts = 2 + 2 + 1)", "Examen Janvier 2024 & Janvier 2026 · Exercice 1 (5 pts = 2 + 2 + 1)", "امتحان جانفي 2024 و 2026 · التمرين 1 (5 نقاط)"],
       source: "Examen Futurs Réseaux Mobiles (Dr. Mériem Afif) · Janvier 2024 & Janvier 2026 · Exercice 1",
@@ -299,6 +429,14 @@
         "Look at the top control plane: Figure 1 has a horizontal service bus (Nnef, Nnrf, Npcf, Nudm, Naf, Nausf, Namf, Nsmf) -> SBA. Figure 2 has pairwise lines (N13, N12, N8, N10, N11, N7, N5, N15) -> Point-to-Point.",
         "Regardez le plan contrôle en haut : la Figure 1 a un bus horizontal de services (Namf, Nsmf, Nnrf...) -> SBA. La Figure 2 a des liens point à point (N7, N8, N10, N11, N12, N13, N15) -> Point à point.",
         "شوف خطّة التحكّم الفوق: الشكل 1 فيه حافلة خدمات أفقية -> SBA. والشكل 2 فيه روابط منفردة بين كل زوز وظائف -> Point-to-Point."
+      ],
+      just: [
+        ["**Question 1**: Futurs Réseauxmobiles 5G_SecondPart.pdf, slide 91 (point-to-point view), slide 92 (service-based view) and slide 93 (service oriented core). The interface numbers are read on the figures of the exam itself.",
+         "**Question 1** : Futurs Réseauxmobiles 5G_SecondPart.pdf, slide 91 (vue point à point), slide 92 (vue orientée services) et slide 93 (coeur orienté services). Les numéros d'interfaces se lisent sur les figures de l'examen."],
+        ["**Question 2**: Futurs Réseauxmobiles 5G_SecondPart.pdf, slides 88 to 90 (AMF, SMF, UPF, PCF, NRF, AUSF, UDM), slide 92 (NEF and NSSF on the figure) and slide 94 (the connection, step by step). The roles of NEF and AF are only drawn, not explained, in the slides: their sentences come from the names of the functions.",
+         "**Question 2** : Futurs Réseauxmobiles 5G_SecondPart.pdf, slides 88 à 90 (AMF, SMF, UPF, PCF, NRF, AUSF, UDM), slide 92 (NEF et NSSF sur la figure) et slide 94 (la connexion étape par étape). Les rôles de NEF et AF sont seulement dessinés, pas expliqués, dans les slides : leurs phrases viennent du nom des fonctions."],
+        ["**Question 3**: Futurs Réseauxmobiles 5G_SecondPart.pdf, slide 97, table NGC/EPC: MME mobility to AMF, MME authentication to AUSF, MME and PDN-GW session management to SMF, PDN-GW and SGW data forwarding to UPF, PCRF to PCF, HSS to UDM. Slide 90 confirms PCF and UDM. The last two lines (DN, and no 4G equivalent for NRF, NEF, NSSF) are deduced: these functions are absent from the table.",
+         "**Question 3** : Futurs Réseauxmobiles 5G_SecondPart.pdf, slide 97, tableau NGC/EPC : mobilité du MME vers AMF, authentification du MME vers AUSF, gestion de session du MME et du PDN-GW vers SMF, transfert de données du PDN-GW et du SGW vers UPF, PCRF vers PCF, HSS vers UDM. La slide 90 confirme PCF et UDM. Les deux dernières lignes (DN, et pas d'équivalent 4G pour NRF, NEF, NSSF) sont déduites : ces fonctions sont absentes du tableau."]
       ],
       sol: [
         H(["1) Identification and differences (2 pts)", "1) Identification et différences (2 pts)", "1) التحديد والفروقات (2 نقاط)"]),
@@ -325,7 +463,8 @@
           ["AMF", "MME (access & mobility part)"],
           ["SMF", "MME (session part) + S-GW-C + P-GW-C"],
           ["UPF", "S-GW-U + P-GW-U"],
-          ["AUSF + UDM", "HSS (including AuC)"],
+          ["AUSF", "MME (user authentication)"],
+          ["UDM", "HSS (user profile database)"],
           ["PCF", "PCRF"],
           ["DN", "PDN (external network)"],
           ["NRF, NEF (and NSSF)", ["No direct 4G equivalent (new in 5G SBA)", "Pas d'équivalent direct en 4G (nouveaux en 5G SBA)", "جدد في 5G SBA"]]
@@ -336,6 +475,8 @@
 
   /* ---------- p07 exam: Jan 2024 Exercise 3 ---------- */
   pg("p07", ["Past exam (Jan 2024, Exercise 3, 3 points): 3GPP SA vs NSA deployment options for URLLC and eMBB", "Examen passé (janvier 2024, Exercice 3, 3 pts) : options SA/NSA pour URLLC et eMBB", "امتحان جانفي 2024، التمرين 3 (3 نقاط): خيارات SA و NSA لـ URLLC و eMBB"], [
+    C("warning", ["Before you rely on these answers", "Avant de te fier à ces réponses", "قبل ما تعتمد على الأجوبة هاذي"],
+      ["No official correction exists: the answer is proposed, and any handwriting on the scan is a student's. Two points of the figure are doubtful. Some box labels cannot be read on our copy. Its legend gives solid lines to the control plane and dashes to the user plane, while the slides (76 to 82) do the opposite; only the convention of the slides fits options 3A and 3X, so we follow it. « 3 NSA and 2 SA » counts families: 3, 4, 7 and 2, 5.", "Il n'existe pas de corrigé officiel : la réponse est proposée, et l'écriture à la main sur le scan est celle d'un étudiant. Deux points de la figure sont douteux. Certaines étiquettes sont illisibles sur notre copie. Sa légende donne le trait plein au plan de contrôle et les pointillés au plan utilisateur, alors que les slides (76 à 82) font l'inverse ; seule la convention des slides colle aux options 3A et 3X, donc nous la suivons. « 3 options NSA et 2 SA » compte des familles : 3, 4, 7 et 2, 5.", "ما فمّاش إصلاح رسمي: الجواب مقترح، والكتيبة باليد على الـ scan متاع طالب. فمّا زوز حاجات مش واضحين في الصورة: شويّة كتيبة ما تتقراش، والمفتاح متاع الصورة يعطي الخطّ الكامل للتحكّم والمقطّع للبيانات، وقت اللي الـ slides (76 لـ 82) تعمل العكس. كان طريقة الـ slides تمشي مع 3A و 3X، على هذاكا تبعناها. و « 3 NSA و 2 SA » يحسبو العائلات: 3 و 4 و 7، و 2 و 5."]),
     EXR({
       title: ["Exam Jan 2024 · Exercise 3 (3 pts = 1.5 + 1.5)", "Examen Janvier 2024 · Exercice 3 (3 pts = 1,5 + 1,5)", "امتحان جانفي 2024 · التمرين 3 (3 نقاط)"],
       source: "Examen Futurs Réseaux Mobiles (Dr. Mériem Afif) · 05/01/2024 · Exercice 3",
@@ -351,6 +492,14 @@
         "SA = single radio access directly on 5GC (Options 2 and 5). NSA = dual connectivity combining LTE + NR (Options 3/3A/3X on EPC; 4/4A and 7/7A/7X on 5GC). For Q2, link URLLC to 5GC + NR control/user (no EPC bottleneck) and eMBB to dual-connectivity bandwidth aggregation.",
         "SA = un seul accès radio directement sur 5GC (Options 2 et 5). NSA = double connectivité LTE + NR (3/3A/3X sur EPC ; 4/4A et 7/7A/7X sur 5GC). Reliez URLLC au 5GC + NR direct, et eMBB à l'agrégation de débits LTE+NR.",
         "الـ SA هو راديو واحد مباشرة على 5GC (خيارات 2 و 5). والـ NSA هو اتصال مزدوج LTE+NR (خيارات 3 و 4 و 7). اربط URLLC بقلب 5GC وراديو NR مباشر، و eMBB بتجميع الصبّ."
+      ],
+      just: [
+        ["**Question 1**: Futurs Réseauxmobiles 5G_SecondPart.pdf, slides 77 to 82 (drawings of the options), slide 83 (definition of SA and NSA), slide 84 (options a: user plane goes directly from NR to the core), slides 85 and 86 (option 3 first, SA in June 2018, options 4 and 7 in December 2018).",
+         "**Question 1** : Futurs Réseauxmobiles 5G_SecondPart.pdf, slides 77 à 82 (dessins des options), slide 83 (définition de SA et NSA), slide 84 (options a : le plan usager passe directement du NR au coeur), slides 85 et 86 (option 3 d'abord, SA en juin 2018, options 4 et 7 en décembre 2018)."],
+        ["**Question 2, needs of the services**: Futurs Réseauxmobiles 5G_FirstPart.pdf, slides 42 to 48 and slide 57 (user plane latency: eMBB 4 ms, URLLC 0.5 ms, mMTC 10 s).",
+         "**Question 2, besoins des services** : Futurs Réseauxmobiles 5G_FirstPart.pdf, slides 42 à 48 et slide 57 (latence du plan usager : eMBB 4 ms, URLLC 0,5 ms, mMTC 10 s)."],
+        ["**Question 2, choice of the options**: Futurs Réseauxmobiles 5G_FirstPart.pdf, slide 54 (double connectivity adds the resources of LTE and NR) and slide 56 (SA phase); Futurs Réseauxmobiles 5G_SecondPart.pdf, slide 87. No slide says word for word « this option favours URLLC »: the choice is a reasoned answer from these slides, so give the reason and not only the number of the option.",
+         "**Question 2, choix des options** : Futurs Réseauxmobiles 5G_FirstPart.pdf, slide 54 (la double connectivité additionne les ressources LTE et NR) et slide 56 (phase SA) ; Futurs Réseauxmobiles 5G_SecondPart.pdf, slide 87. Aucune slide ne dit mot pour mot « telle option favorise l'URLLC » : le choix est un raisonnement à partir de ces slides, donc donne la raison et pas seulement le numéro de l'option."]
       ],
       sol: [
         H(["1) SA vs NSA options and differences (1.5 pts)", "1) Options SA vs NSA et différences (1,5 pt)", "1) خيارات SA و NSA والفروقات (1.5 نقطة)"]),

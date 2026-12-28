@@ -31,11 +31,13 @@
   };
   var OK = ["Correct.", "Correct.", "صحيح."];
   var pg = function (id, sub, blocks) { SHContent.page("mobiles.m1." + id, { subtitle: X(sub), blocks: blocks }); };
-  var EXR = function (o) { return { t: "exercise", title: X(o.title), source: o.source, points: o.points, scan: o.scan, statement: X(o.statement), blocks: o.blocks, hint: X(o.hint), solution: { blocks: o.sol }, official: o.official }; };
+  /* exam pages: per-question justification (English and French only) */
+  var JU = function (items) { return [{ t: "h2", text: { en: "Justification, question by question", fr: "Justification, question par question" } }, { t: "list", items: items.map(function (a) { return { en: a[0], fr: a[1] }; }) }]; };
+  var EXR = function (o) { return { t: "exercise", title: X(o.title), source: o.source, points: o.points, scan: o.scan, statement: X(o.statement), blocks: o.blocks, hint: X(o.hint), solution: { blocks: o.just ? o.sol.concat(JU(o.just)) : o.sol }, official: o.official }; };
 
   /* ---------- p01 story ---------- */
   pg("p01", ["Sharing a limited radio grid among dozens of users every millisecond", "Partager une grille radio limitée entre des dizaines d'usagers chaque milliseconde", "كيفاش نقسمو الموارد الراديو بين عشرات التليفونات كل ميلي-ثانية"], [
-    { t: "hero", src: "assets/img/gen/mobiles/m1_hero.webp",
+    { t: "hero", src: "assets/img/schem/mobiles/m1_hero.svg",
       title: X(["Radio Scheduling and ICIC", "Ordonnancement radio et ICIC", "تجدول الموارد الراديو و ICIC"]),
       text: X(["Every 1 ms, the eNodeB MAC scheduler decides who transmits, on which PRBs, with which MIMO beam, and how to avoid colliding with neighbouring cells.", "Toutes les 1 ms, l'ordonnanceur MAC de l'eNodeB décide qui émet, sur quels PRB, avec quel faisceau MIMO, et comment éviter les collisions intercellulaires.", "كل 1 ms، مجدول الـ MAC في المحطّة يقرّر شكون يبعث، على أينا PRB، بأينا شعاع MIMO، وكيفاش نتفاداو التداخل مع الخلايا المجاورة."]) },
     { t: "comic", panels: [
@@ -275,7 +277,22 @@
         o: [["Guaranteed-rate/latency services (voice/streaming) vs best-effort (FTP/HTTP), HARQ retransmissions and emergency calls", "Services garantis (voix/streaming) vs best effort (FTP/HTTP), retransmissions HARQ et appels d'urgence", "الخدمات المضمونة مقابل best effort، إعادة إرسال HARQ ومكالمات الطوارئ"], ["Only FTP traffic", "Uniquement le trafic FTP", "حركة FTP برك"], ["Only billing plan price", "Uniquement le prix du forfait", "سوم الاشتراك برك"]], a: 0,
         w: [OK, ["FTP is best-effort, lower priority than voice/emergency.", "FTP est best effort, moins prioritaire.", "الـ FTP أولويتو أقلّ."], ["QoS classes and HARQ are technical priorities.", "QoS et HARQ sont les priorités techniques.", "الأولويات تقنية."]],
         e: ["Slide 29 lists QoS classes, initial vs HARQ retransmissions, emergency services and inter-cell ICIC requests.", "Slide 29 : classes de service, HARQ, urgences et requêtes ICIC.", "الـ slide 29 تعدّدهم الكل."] }
-    ], true)
+    ], true),
+    { t: "h2", text: { en: "Flashcards", fr: "Cartes de révision", aeb: "بطاقات المراجعة" } },
+    { t: "flash", cards: [
+      { id: "m1-where", q: { en: "In which layer does the scheduler sit?", fr: "Dans quelle couche se trouve l'ordonnanceur ?" }, a: { en: "In the MAC layer of the eNodeB, but it uses measurements of the PHY layer.", fr: "Dans la couche MAC de l'eNodeB, mais il utilise des mesures de la couche PHY." } },
+      { id: "m1-tti", q: { en: "How often does the LTE scheduler decide?", fr: "À quel rythme l'ordonnanceur LTE décide-t-il ?" }, a: { en: "Every TTI, that is every 1 ms.", fr: "À chaque TTI, donc toutes les 1 ms." } },
+      { id: "m1-cqi", q: { en: "What does the CQI say?", fr: "Que dit le CQI ?" }, a: { en: "The quality of the radio channel measured by the phone. Higher is better.", fr: "La qualité du canal radio mesurée par le mobile. Plus il est haut, mieux c'est." } },
+      { id: "m1-dims", q: { en: "What are the three dimensions of scheduling?", fr: "Quelles sont les trois dimensions de l'ordonnancement ?" }, a: { en: "Time, frequency, space (MIMO).", fr: "Temps, fréquence, espace (MIMO)." } },
+      { id: "m1-rr", q: { en: "Round Robin: strong and weak point?", fr: "Round Robin : point fort et point faible ?" }, a: { en: "Fair in turns, but it ignores the channel, so total throughput is low.", fr: "Équitable en tours, mais il ignore le canal, donc le débit total est faible." } },
+      { id: "m1-max", q: { en: "Max-CQI: strong and weak point?", fr: "Max-CQI : point fort et point faible ?" }, a: { en: "Best total throughput, but users at the cell edge may never be served.", fr: "Meilleur débit total, mais les usagers en bordure peuvent ne jamais être servis." } },
+      { id: "m1-pf", q: { en: "Proportional Fair: which quantity is maximized?", fr: "Proportional Fair : quelle grandeur est maximisée ?" }, a: { en: "Possible rate now divided by average past rate.", fr: "Débit possible maintenant divisé par débit moyen passé." } },
+      { id: "m1-pfcalc", q: { en: "UE1: 40 now, mean 20. UE2: 10 now, mean 4. Who wins with PF?", fr: "UE1 : 40 maintenant, moyenne 20. UE2 : 10 maintenant, moyenne 4. Qui gagne avec PF ?" }, a: { en: "UE2, because 10/4 = 2.5 and 40/20 = 2.", fr: "UE2, car 10/4 = 2,5 et 40/20 = 2." } },
+      { id: "m1-std", q: { en: "Is the scheduling algorithm standardized by 3GPP?", fr: "L'algorithme d'ordonnancement est-il normalisé par le 3GPP ?" }, a: { en: "No. Each manufacturer chooses its own.", fr: "Non. Chaque constructeur choisit le sien." } },
+      { id: "m1-icic", q: { en: "What is interference between cells in OFDMA?", fr: "Qu'est-ce que l'interférence entre cellules en OFDMA ?" }, a: { en: "A collision: two neighbours use the same resource block at the same time.", fr: "Une collision : deux voisines utilisent le même bloc de ressources en même temps." } },
+      { id: "m1-scales", q: { en: "Static, semi-static, dynamic ICIC: which time scales?", fr: "ICIC statique, semi-statique, dynamique : quelles échelles de temps ?" }, a: { en: "About a day; tens to hundreds of ms; about one ms.", fr: "Environ la journée ; dizaines à centaines de ms ; environ la milliseconde." } },
+      { id: "m1-ffr", q: { en: "FFR or Soft Reuse?", fr: "FFR ou Soft Reuse ?" }, a: { en: "FFR forbids the protected band to the neighbours. Soft Reuse keeps all the band and changes the power.", fr: "FFR interdit la bande protégée aux voisines. Soft Reuse garde toute la bande et change la puissance." } }
+    ] }
   ]);
 
   /* ---------- p06 td reflection exercise ---------- */
@@ -294,6 +311,14 @@
         "Compute R / R_avg for each UE. For Q2, remember RNTP is exchanged over X2 in Downlink.",
         "Calculez R / R_moy pour chaque UE. Pour Q2, rappelez-vous de RNTP échangé en DL entre eNodeB.",
         "احسب R على R_avg لكل تليفون، وفي السؤال الثاني تفكّر مؤشّر RNTP بين المحطّات في النازل."
+      ],
+      just: [
+        ["**Question 1**: Futurs Réseauxmobiles 5G_FirstPart.pdf, slide 28 (Max-CQI takes the best instantaneous channel; Proportional Fair takes the best ratio between instantaneous rate and average rate). The numbers of the exercise are invented for training; the three divisions can be checked by hand: 60/30 = 2, 24/8 = 3, 15/6 = 2.5.",
+         "**Question 1** : Futurs Réseauxmobiles 5G_FirstPart.pdf, slide 28 (Max-CQI prend le meilleur canal instantané ; Proportional Fair prend le meilleur rapport entre débit instantané et débit moyen). Les nombres de l'exercice sont inventés pour l'entraînement ; les trois divisions se vérifient à la main : 60/30 = 2, 24/8 = 3, 15/6 = 2,5."],
+        ["**Question 2**: Futurs Réseauxmobiles 5G_FirstPart.pdf, slide 30 (RNTP exchanged on X2) and slides 32 to 37 (collisions of resource blocks, ICIC, Soft Reuse).",
+         "**Question 2** : Futurs Réseauxmobiles 5G_FirstPart.pdf, slide 30 (RNTP échangé sur X2) et slides 32 à 37 (collisions de blocs de ressources, ICIC, Soft Reuse)."],
+        ["This is a training exercise written for this site, not a past exam.",
+         "C'est un exercice d'entraînement écrit pour ce site, pas un ancien examen."]
       ],
       sol: [
         H(["Question 1: Max-CQI vs Proportional Fair", "Question 1 : Max-CQI vs Proportional Fair", "السؤال 1: حساب Max-CQI و Proportional Fair"]),

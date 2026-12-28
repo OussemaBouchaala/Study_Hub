@@ -209,7 +209,9 @@ pre.code .kw { color: #8f3fb8; } pre.code .st { color: #1d7a46; } pre.code .cm {
 .scene { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); overflow: hidden; }
 .scene .stage { position: relative; padding: .8rem; display: flex; justify-content: center; min-block-size: 160px; }
 .scene .stage svg { max-inline-size: 100%; block-size: auto; direction: ltr; }
-.scene .stage .frame { animation: fadeIn .45s ease; }
+.scene .stage .frame { inline-size: 100%; animation: fadeIn .45s ease; }
+.scene .stage .frame > svg { display: block; margin-inline: auto; }
+.scene .stage svg:not([width]) { inline-size: 100%; max-block-size: 72vh; }
 @keyframes fadeIn { from { opacity: 0; transform: scale(.98); } to { opacity: 1; transform: none; } }
 .scene .say { padding: .7rem 1rem; border-block-start: 1px solid var(--line); min-block-size: 3.2em; background: color-mix(in srgb, var(--accent) 5%, var(--surface)); }
 .scene .bar { display: flex; align-items: center; gap: .5rem; padding: .5rem .8rem; border-block-start: 1px solid var(--line); font-family: var(--font-ui); font-size: .8rem; flex-wrap: wrap; }

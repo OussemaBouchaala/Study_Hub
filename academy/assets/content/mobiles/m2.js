@@ -33,7 +33,7 @@
 
   /* ---------- p01 story ---------- */
   pg("p01", ["Why 5G is a disruptive innovation for industry, health and IoT, not just faster 4G", "Pourquoi la 5G est une innovation de rupture, pas juste une 4G plus rapide", "علاش 5G هي ثورة للصناعة والصحة و IoT موش مجرّد 4G أسرع"], [
-    { t: "hero", src: "assets/img/gen/mobiles/m2_hero.webp",
+    { t: "hero", src: "assets/img/schem/mobiles/m2_hero.svg",
       title: X(["5G NR Vision, Releases and Spectrum", "Vision 5G NR, Releases et spectre", "رؤية 5G NR والإصدارات والطيف"]),
       text: X(["From IMT-2020 KPIs to scalable OFDM numerology, LDPC/Polar codes, FR1/FR2 spectrum, 5G-Advanced (Rel-17/18) and the first steps toward 6G.", "Des KPI IMT-2020 à la numérologie OFDM évolutive, codes LDPC/polaires, spectre FR1/FR2, 5G-Advanced (Rel-17/18) et prémices de la 6G.", "من مؤشّرات IMT-2020 للترقيم الطيفي القابل للتغيير، ترميز LDPC و Polar، طيف FR1/FR2، و 5G-Advanced وبدايات 6G."]) },
     { t: "comic", panels: [
@@ -161,7 +161,7 @@
     + '</g></svg>';
 
   pg("p04", ["FR1 Sub-6 GHz, C-band UL decoupling, FR2 mmWave, Triple-Layer and 5G-Advanced / 6G", "FR1 Sub-6 GHz, découplage UL bande C, FR2 mmWave, Triple-Layer et 5G-Advanced / 6G", "حزم FR1 و FR2، فكّ ارتباط UL، الطبقات الثلاث و 5G-Advanced و 6G"], [
-    { t: "photo", src: "assets/img/gen/mobiles/m2_mmwave_street.webp", caption: X(["A 5G mmWave small cell on a street lamp: extreme bandwidth over short distances.", "Une petite cellule 5G mmWave sur un lampadaire : débit extrême sur courte portée.", "خلية صغيرة 5G mmWave على عمود إنارة: صبّ هائل على مسافة قصيرة."]) },
+    { t: "photo", src: "assets/img/photo/mobiles/m2_mmwave_pole.webp", credit: "Daderot, CC0, Wikimedia Commons (cropped)", caption: X(["Real 5G mmWave antennas (the grey boxes) on a utility pole in Arlington, USA. The cell is small, so the antennas go down to street level.", "De vraies antennes 5G mmWave (les boîtiers gris) sur un poteau à Arlington, États-Unis. La cellule est petite, donc les antennes descendent au niveau de la rue.", "هوائيات 5G mmWave حقيقية (الصناديق الرمادية) على عمود في Arlington في أمريكا. الخلية صغيرة، على هذاكا الهوائيات تهبط لمستوى الشارع."]) },
     H(["1. FR1 (Sub-6 GHz) vs FR2 (mmWave) and the C-band trick", "1. FR1 (Sub-6 GHz) vs FR2 (mmWave) et l'astuce bande C", "1. الفرق بين FR1 و FR2 وحيلة حزمة C"]),
     C("intuition", ["Low frequencies travel far; high frequencies carry huge data", "Les basses fréquences portent loin ; les hautes fréquences portent beaucoup", "الترددات الواطية توصل بعيد والعالية تهزّ برشا بيانات"], [
       "Physics forces a trade-off: a 700 MHz wave passes straight through thick concrete walls and covers kilometres, but the band is narrow. A 28 GHz mmWave offers 400 MHz of continuous spectrum for multi-gigabit speeds, but a single tree or wall attenuates it sharply. That is why 5G combines three layers at once (Triple-Layer concept, Slide 68).",
@@ -272,6 +272,20 @@
         e: ["Slide 53: Rel-19 & 20 lay the groundwork for 6G (RIS, THz, ISAC).", "Slide 53 : Rel-19 et 20 posent les bases de la 6G (RIS, THz, détection intégrée).", "الـ slide 53: RIS و THz والاستشعار المدمج."] },
       { tf: true, q: ["In 5G NR Massive MIMO, data, control AND broadcast channels are all beamformed (Slide 58).", "En Massive MIMO 5G NR, les canaux de données, de contrôle et de diffusion sont tous en faisceau (Slide 58).", "في 5G NR Massive MIMO، قنوات البيانات والتحكّم والبثّ الكل يخدمو بالأشعة (beamformed)."],
         e: ["Slide 58 explicitly notes that data, control and broadcast channels are all beamformed.", "Slide 58 : les canaux de données, de contrôle et de diffusion sont tous en faisceau.", "الـ slide 58 تذكرها صراحة."] }
-    ], true)
+    ], true),
+    { t: "h2", text: { en: "Flashcards", fr: "Cartes de révision", aeb: "بطاقات المراجعة" } },
+    { t: "flash", cards: [
+      { id: "m2-three", q: { en: "What are the three families of 5G use?", fr: "Quelles sont les trois familles d'usages 5G ?" }, a: { en: "eMBB (high rate), URLLC (very short and reliable), mMTC (very many objects).", fr: "eMBB (haut débit), URLLC (très court et fiable), mMTC (très nombreux objets)." } },
+      { id: "m2-lat", q: { en: "User plane latency targets for the three families?", fr: "Cibles de latence du plan usager pour les trois familles ?" }, a: { en: "URLLC 0.5 ms, eMBB 4 ms, mMTC 10 s.", fr: "URLLC 0,5 ms, eMBB 4 ms, mMTC 10 s." } },
+      { id: "m2-avail", q: { en: "Which availability does 5G aim for?", fr: "Quelle disponibilité vise la 5G ?" }, a: { en: "99.999 %.", fr: "99,999 %." } },
+      { id: "m2-num", q: { en: "Subcarrier spacing for $\\mu = 2$?", fr: "Espacement des sous-porteuses pour $\\mu = 2$ ?" }, a: { en: "$2^2 \\times 15 = 60$ kHz.", fr: "$2^2 \\times 15 = 60$ kHz." } },
+      { id: "m2-slot", q: { en: "What happens to the slot when the spacing doubles?", fr: "Que devient le slot quand l'espacement double ?" }, a: { en: "Its duration is divided by 2: 1 ms at 15 kHz, 0.5 ms at 30 kHz.", fr: "Sa durée est divisée par 2 : 1 ms à 15 kHz, 0,5 ms à 30 kHz." } },
+      { id: "m2-code", q: { en: "LDPC or polar codes?", fr: "LDPC ou codes polaires ?" }, a: { en: "LDPC for data, polar codes for control channels.", fr: "LDPC pour les données, codes polaires pour les canaux de contrôle." } },
+      { id: "m2-self", q: { en: "What is a self-contained slot?", fr: "Qu'est-ce qu'un slot autonome ?" }, a: { en: "Scheduling, data and acknowledgement in the same slot, so less waiting.", fr: "Ordonnancement, données et acquittement dans le même slot, donc moins d'attente." } },
+      { id: "m2-fr", q: { en: "FR1 or FR2?", fr: "FR1 ou FR2 ?" }, a: { en: "FR1: below 6 GHz, good coverage. FR2: millimetre waves, huge band but short range.", fr: "FR1 : sous 6 GHz, bonne couverture. FR2 : ondes millimétriques, bande énorme mais courte portée." } },
+      { id: "m2-cband", q: { en: "Which band is the base band of 5G?", fr: "Quelle est la bande de base de la 5G ?" }, a: { en: "The C-band, around 3.5 GHz.", fr: "La bande C, autour de 3,5 GHz." } },
+      { id: "m2-dec", q: { en: "Why is the uplink moved to 1.8 GHz?", fr: "Pourquoi déplacer la voie montante à 1,8 GHz ?" }, a: { en: "The phone is weak: a lower frequency reaches the antenna better than 3.5 GHz.", fr: "Le mobile émet peu : une fréquence plus basse atteint mieux l'antenne que 3,5 GHz." } },
+      { id: "m2-rel", q: { en: "Release 15 and Release 16?", fr: "Release 15 et Release 16 ?" }, a: { en: "Release 15: phase 1 of 5G. Release 16: phase 2, with full URLLC, C-V2X, unlicensed bands.", fr: "Release 15 : phase 1 de la 5G. Release 16 : phase 2, avec URLLC complet, C-V2X, bandes sans licence." } }
+    ] }
   ]);
 })();
