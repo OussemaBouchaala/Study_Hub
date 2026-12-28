@@ -40,7 +40,7 @@ def one(t):
         return "skip"
     aspect = t.get("aspect", "16:9")
     prompt = ("Use the image-generator subagent to generate exactly one image, aspect ratio " + aspect + ". Description: " + t["prompt"] +
-              " Strictly no text, letters, captions, logos or watermark inside the image. Do not run shell commands and do not edit "
+              " Any person shown must be an adult man. No women or girls anywhere in the image, including in the background. Strictly no text, letters, captions, logos or watermark inside the image. Do not run shell commands and do not edit "
               "any file. When the image exists on disk, reply with only its absolute file path.")
     cid, resp = agy(["-p", prompt])
     p = find_path(resp)
