@@ -97,10 +97,9 @@
   function markDone(key) { S.update("done", {}, function (d) { d[key] = Date.now(); return d; }); }
   function idxOf(s, key) { for (var i = 0; i < s.sequence.length; i++) if (s.sequence[i].key === key) return i; return -1; }
   function statusOf(s, p) {
+    /* every step is open, in any order; "current" is only the suggested next one */
     if (isDone(p.key)) return "done";
-    var i = idxOf(s, p.key);
-    if (i === 0 || isDone(s.sequence[i - 1].key)) return "current";
-    return "locked";
+    return currentPage(s).key === p.key ? "current" : "open";
   }
   function currentPage(s) {
     for (var i = 0; i < s.sequence.length; i++) if (!isDone(s.sequence[i].key)) return s.sequence[i];
@@ -200,7 +199,6 @@
         var st = statusOf(subject, p);
         var li = el("li");
         var a = el("a", { href: href(p.file) });
-        if (st === "locked") a.className = "locked";
         if (page && p.key === page.key) a.setAttribute("aria-current", "page");
         a.appendChild(badge(st));
         var sp = el("span"); sp.innerHTML = I.title(p.title); a.appendChild(sp);
@@ -751,15 +749,6 @@
     contentEl.appendChild(cr);
 
     var st = statusOf(subject, page);
-    if (st === "locked") {
-      var cur = currentPage(subject);
-      var ls = el("div", { "class": "lockscreen card" });
-      var big = el("div", { "class": "big" }); big.textContent = T("locked_title"); ls.appendChild(big);
-      ls.appendChild(el("p", null, T("locked_text")));
-      var go = el("a", { "class": "btn primary", href: href(cur.file) }); go.innerHTML = T("go_current") + ": " + I.title(cur.title); ls.appendChild(go);
-      contentEl.appendChild(ls);
-      return;
-    }
     var h1 = el("h1"); h1.innerHTML = I.title(data.title || page.title); I.renderMath(h1); contentEl.appendChild(h1);
     if (data.subtitle) contentEl.appendChild(el("p", { "class": "page-sub" }, I.tr(data.subtitle)));
     var meta = el("div", { "class": "meta-row" });
@@ -795,7 +784,6 @@
     if (pv) { var ap = el("a", { href: href(pv.file), "class": "prev" }); ap.innerHTML = '<span class="dir">' + I.esc(T("previous")) + "</span>" + I.title(pv.title); pg.appendChild(ap); } else pg.appendChild(el("span"));
     if (nx) {
       var an = el("a", { href: href(nx.file), "class": "next" }); an.innerHTML = '<span class="dir">' + I.esc(T("next")) + "</span>" + I.title(nx.title);
-      if (!isDone(page.key)) { an.setAttribute("aria-disabled", "true"); an.addEventListener("click", function (e) { e.preventDefault(); completeBtn && completeBtn.focus(); }); }
       pg.appendChild(an);
     }
     contentEl.appendChild(pg);
