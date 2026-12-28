@@ -111,8 +111,8 @@ for (const [w, src] of srcRefs) {
 // 3. offline purity
 for (const f of walk(ROOT).filter((f) => /\.(js|html|css)$/.test(f) && !f.includes("vendor") && !f.includes(path.sep + "scripts" + path.sep))) {
   const t = fs.readFileSync(f, "utf8");
-  /* game.js is the only online page: live messages between players */
-  if (!/game\.js$/.test(f) && /\bfetch\s*\(|XMLHttpRequest|type\s*=\s*["']module["']/.test(t)) P0.push(`network/module code: ${rel(f)}`);
+  /* online files: game.js (live messages between players) and stats.js (anonymous visit counter) */
+  if (!/(game|stats)\.js$/.test(f) && /\bfetch\s*\(|XMLHttpRequest|type\s*=\s*["']module["']/.test(t)) P0.push(`network/module code: ${rel(f)}`);
   if (/(src|href)\s*=\s*["']https?:\/\//i.test(t) || /url\(\s*["']?https?:/i.test(t) || /@import\s+url\(["']?https?:/i.test(t)) P0.push(`external URL: ${rel(f)}`);
 }
 // 6. CSS logical properties

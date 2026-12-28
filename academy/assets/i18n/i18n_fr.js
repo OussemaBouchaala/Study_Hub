@@ -24,5 +24,5 @@ window.SH_UI.fr = {
   home_title: "Study Hub Academy", home_sub: "Préparation aux examens RT5, de zéro jusqu'au jour J. Toutes les matières, dans l'ordre de vos examens.",
   exam_on: "Examen : {d}", days_left: "J-{n}", start: "Commencer", continue: "Continuer", pages_n: "{n} étapes",
   map_title: "Plan du programme", search: "Rechercher une étape", glossary_title: "Glossaire", cheatsheet_title: "Fiche résumé", credits_title: "Crédits des images et sources",
-  stat_done: "Étapes faites", stat_due: "Cartes à revoir", stat_subjects: "Matières", all_subjects: "Toutes les matières", backup_note: "La progression est enregistrée dans ce navigateur. Utilisez Exporter pour garder une sauvegarde.", image_pending: "image en préparation"
+  stat_done: "Étapes faites", stat_due: "Cartes à revoir", stat_subjects: "Matières", all_subjects: "Toutes les matières", backup_note: "La progression est enregistrée dans ce navigateur. Utilisez Exporter pour garder une sauvegarde. Les visites sont comptées de façon anonyme, sans nom ni e-mail.", image_pending: "image en préparation"
 };

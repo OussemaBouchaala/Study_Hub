@@ -24,5 +24,5 @@ window.SH_UI.aeb = {
   home_title: "Study Hub Academy", home_sub: "تحضير امتحانات RT5، من الصفر لين نهار الامتحان. المواد الكل، بترتيب الامتحانات متاعك.",
   exam_on: "الامتحان: {d}", days_left: "باقي {n} أيّام", start: "ابدا", continue: "كمّل", pages_n: "{n} خطوات",
   map_title: "خريطة البرنامج", search: "لوّج على خطوة", glossary_title: "القاموس", cheatsheet_title: "الملخّص", credits_title: "مصادر التصاور والمراجع",
-  stat_done: "خطوات كمّلتها", stat_due: "كارطات للمراجعة", stat_subjects: "المواد", all_subjects: "المواد الكل", backup_note: "التقدّم يتسجّل في البراوزر هذا. استعمل صدّر باش تخبّي نسخة.", image_pending: "التصويرة في الطريق"
+  stat_done: "خطوات كمّلتها", stat_due: "كارطات للمراجعة", stat_subjects: "المواد", all_subjects: "المواد الكل", backup_note: "التقدّم يتسجّل في البراوزر هذا. استعمل صدّر باش تخبّي نسخة. الزيارات تتحسب من غير إسم ولا إيميل.", image_pending: "التصويرة في الطريق"
 };

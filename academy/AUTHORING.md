@@ -109,6 +109,8 @@ Glossary hook: `<dfn data-g="erlang">Erlang</dfn>` (key must exist in your gloss
 - **Tunisian Darija (`aeb`)**: authentic Tunisian in Arabic script (not MSA, not Egyptian/Levantine/Moroccan).
   Use: باش، شنوّة، كيفاش، علاش، برشا، توّا، موش، قدّاش، متاع، هكّا، نجمو، وقتاش، وين، شويّة، خاطر، لازم، ردّ بالك، ثبّت.
   Keep technical terms in English (Latin letters) wrapped as `<bdi dir="ltr">(Term)</bdi>`.
+  Never leave a technical word translated alone: the original word used in the course and the exam always follows in parentheses,
+  e.g. `مبدأ القطيعة <bdi dir="ltr">(Principe de rupture)</bdi>`. Check with `scripts/darija_terms.mjs` and `scripts/darija_terms.py`.
   Every sentence and bullet starts with an Arabic word. First definition pattern:
   `التدفق <bdi dir="ltr">(Traffic)</bdi> : ...شرح بالتونسي...`. Western digits 0-9 only, Arabic punctuation (، ؛ ؟).
   Do not put a punctuation mark right after a closing `</bdi>` parenthesis when it can be avoided.

@@ -24,5 +24,5 @@ window.SH_UI.en = {
   home_title: "Study Hub Academy", home_sub: "RT5 exam preparation, from zero to exam-ready. Every subject, in the order of your exams.",
   exam_on: "Exam: {d}", days_left: "{n} days left", start: "Start", continue: "Continue", pages_n: "{n} steps",
   map_title: "Curriculum map", search: "Search steps", glossary_title: "Glossary", cheatsheet_title: "Cheat sheet", credits_title: "Image credits and sources",
-  stat_done: "Steps done", stat_due: "Cards due", stat_subjects: "Subjects", all_subjects: "All subjects", backup_note: "Progress is saved in this browser. Use Export to keep a backup.", image_pending: "image pending"
+  stat_done: "Steps done", stat_due: "Cards due", stat_subjects: "Subjects", all_subjects: "All subjects", backup_note: "Progress is saved in this browser. Use Export to keep a backup. Visits are counted anonymously, with no name or e-mail.", image_pending: "image pending"
 };
