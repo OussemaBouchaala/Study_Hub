@@ -1,0 +1,13 @@
+# TP 1 IoT 2023-24.pdf  (8 pages)  -> assets/img/cours/iot/tp1/pNNN_k.webp
+p001_1.webp | REPUBLIQUE TUNISIENNE Ministère de l'Enseignement Supérieur et de la Recherche Scientifique Université de Carthage Institut National des Sciences Appliquées et de Technologie RT5 - INSAT Ouni Sofiane 1 | P a g e Technologies et Protocols pour l’IoT TP1 : Communication MQTT et Raspberry Pi Raspberry 
+p002_1.webp | 
+p002_2.webp | 
+p002_3.webp | 
+p003_1.webp | Configure Your Raspberry Pi With VNC Without
+p004_1.webp | 
+p005_1.webp | 
+p006_1.webp | 
+p007_1.webp | 
+p007_2.webp | 
+p008_1.webp | 
+p008_2.webp | 

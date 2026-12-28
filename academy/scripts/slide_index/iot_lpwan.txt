@@ -1,0 +1,127 @@
+# Chapitre 4   Les réseaux LPWAN     SIGFOX, LORA, NB-IOT.pdf  (59 pages)  -> assets/img/cours/iot/lpwan/pNNN_k.webp
+p001_1.webp | Chapitre 4 Les réseaux LPWAN : SIGFOX, LORA, NB-IOT, … Dr. Sofiane Ouni 1 sofiane ouni
+p002_1.webp | Prévisions de Machina Research: • Le nombre total de connexions IoT passera de 6 milliards en 2015 à 27 milliards en 2025, un TCAC (taux de croissance annuel composé) de 16%. • 11% des connexions en 2025 utiliseront des connexions LPWAN, telles que Sigfox, LoRa ou NB-IoT. • D'ici 2025, l'IoT générer
+p002_2.webp | 
+p003_1.webp | 
+p003_2.webp | Les technologies LPWAN (Low Power Wide Area Networks) sont la réponse pour le déploiement et la maintenance de services nécessitant une grande couverture et assurant une longue durée de vie des batteries, ce qui représente une nouvelle opportunité de marché pour les fournisseurs de services d i ti
+p003_3.webp | 
+p003_4.webp | de communication. LPWAN n'autorise que les communications à faible débit de données inappropriées pour les services multimédia. Il s'agit de besoin à grande échelle qui nécessite un déploiement massif.
+p004_1.webp | LTE-M NB-IoT EC-GSM LORA SIGFOX sofiane ouni
+p004_2.webp | 4
+p005_1.webp | ces requises
+p005_2.webp | 
+p006_1.webp | communoté de LoRa Alliance, opère sur la bande sans licences ISM • SIGFOX – proprietary, développé par SigFox company, Opère sur la bande ISM •3GPP - open standards, traite de LTE et GSM (bandes avec licences): •EC-GSM-IoT – évolution de la technologie GSM pour les réseaux étendus faible consommatio
+p006_2.webp | 
+p007_1.webp | 
+p007_2.webp | 
+p008_1.webp | Les 3GPP standards sont structurées en version (Release): • la version (release) 8 et les normes suivantes incluent la prise en charge basée sur l'IoT. • version 8, nous avons LTE (Long-Term Evolution), qui est la 4 génération des standards de communication mobile. • version 8, il y a également LP-W
+p008_2.webp | 
+p009_1.webp | LTE-M , Cat M1 pour système eMTC • eMTC (enhancement Machine-Type Communication est le release 13 LTE ): communication IoT pour services étendus : • Data Rate 1Mps, range 11Km, confident EEAx, Battery Life>10 Years • LTE-M est le nom populaire de eMTC • LTE-M supporte la mobilité, ‘seamless’ handove
+p010_1.webp | LTE NB-IoT • NB-IoT (Narrow Band Internet of Things) est une nouvelle solution LTE, standarisée dans la version 13, pour prendre en charge les applications à très faible débit binaire (ultra-low bit rate). • NB-IoT vise à réduire les coûts des terminaux, optimisés pour des modules sans fil moins che
+p011_1.webp | EC-GSM-IoT • EC-GSM (Extended Coverage GSM) est une technologie GSM améliorée pour prendre en charge les besoins étendus de faible puissance, fonctionnant dans les bandes GSM. • EC-GSM a été standardisé par le 3GPP dans la version 13 afin de soutenir une longue durée de vie de la batterie, des commu
+p012_1.webp | SIGFOX • Le réseau SIGFOX fonctionne sur des sous fréquences des bandes ISM: 868 MHz en Europe / ETSI et 915 MHz aux États-Unis / FCC . • SIGFOX utilise une modulation à bande ultra-étroite (UNB : Ultra-Narrow Band). • SIGFOX : Battery Life > 10 Years, Range < 50 Km, Datan Rate < 0.1K bps • Le résea
+p013_1.webp | p p p brevetée développé par Cycleo (Grenoble, France) et puis par Semtech en 2012. LoRa utilise une approche CDMA à large bande. LoRaWAN est le protocole MAC pour un réseau de LoRa nœuds.
+p013_2.webp | 
+p014_1.webp | 14 sofiane ouni
+p015_1.webp | Perspectives 5G et IoT Les différents utilisations possibles de l’IoT nécessitent des caractéristiques de connectivité différentes et par conséquent, différentes approches sont adoptées : • Les premières réponses aux communications IoT massives sont déjà défini par les réseaux cellulaires (EC-GSM, L
+p015_2.webp | 
+p016_1.webp | Cellular V2X ("Vehicle to Everything") est le terme générique 3GPP. Pour ‘3GPP-based vehicular’ est une technologie composée de 4 types de connectivité:
+p016_2.webp | 
+p016_3.webp | V2P englobe la communication entre un véhicule et un appareil porté par une personne, par exemple un terminal transporté par un piéton, un cycliste, un conducteur ou un passager. Les transmissions V2I sont effectuées entre des entités d’infrastructure de transport, qui recueille des informations sur
+p016_4.webp | 
+p017_1.webp | 
+p018_1.webp | Sigfox 18 sofiane ouni
+p019_1.webp | Sigfox Sigfox est un opérateur IoT français créé en 2009, propriétaire de sa technologie. Il est donc le seul opérateur de son réseau et couvre déjà plus de 60 pays dans le monde. Il est spécialisé dans le M2M ou «Machine to Machine» via un réseau basse consommation. Les objets connectés qui utilise
+p019_2.webp | Sa couverture peut aller jusqu'à 10 km en ville et peut atteindre 30 à 50 km en dehors. Sa communication peut être bidirectionnelle, ce qui signifie que les objets associés envoient les données collectées vers le cloud et ils peuvent également recevoir les données de l'entreprise qui les gère (8 oct
+p019_3.webp | 19
+p020_1.webp | 
+p020_2.webp | 
+p021_1.webp | 
+p021_2.webp | 
+p021_3.webp | 
+p021_4.webp | 
+p021_5.webp | 
+p021_6.webp | sofiane ouni
+p022_1.webp | Caractéristiques de Sigfox • Sigfox est une variante du système cellulaire qui permet aux appareils distants de se connecter à un point d'accès avec bande ultra étroite (UNB: Ultra Narrow Band). • Sigfox fonctionne sur la bande de fréquences 868 MHz, avec un spectre divisé en 400 canaux de 100 Hz . 
+p023_1.webp | 
+p023_2.webp | 
+p023_3.webp | sofiane ouni
+p023_4.webp | 23
+p024_1.webp | 
+p024_2.webp | 
+p024_3.webp | 
+p024_4.webp | ALOHA/FDMA i l l
+p024_5.webp | 
+p024_6.webp | 
+p024_7.webp | 
+p024_8.webp | Its physical layer employs a proprietary frequency hopping and frame repetition pattern to avoid interference of signals.
+p024_9.webp | 
+p024_10.webp | 
+p024_11.webp | 
+p025_1.webp | Trame Sigfox 25 sofiane ouni
+p026_1.webp | 
+p027_1.webp | 
+p027_2.webp | The LoPy4 multipack bundle: includes 4-network (WiFi, BLE, LoRa and Sigfox) Micropython- programmable microcontroller
+p027_3.webp | 
+p027_4.webp | 
+p028_1.webp | • 1. Après la mise à jour du firmware , les Sigfox ID et Sigfox PAC sont assignés. 28 https://docs.pycom.io/gettingstarted/registration/sigfox/ 2. Creation de compte dans le Sigfox backend : https://backend.sigfox.com/activate sofiane ouni
+p029_1.webp | 
+p030_1.webp | Backend
+p030_2.webp | The Thinxtra XKit : Arduino Uno clone + Sigfox radio shield
+p030_3.webp | 
+p030_4.webp | 
+p030_5.webp | PAC ID(Porting Authorization Code) est necessaire lors de l’enregistrement.
+p030_6.webp | sofiane ouni
+p031_1.webp | 31 https://aws.amazon.com/blogs/iot/connect-your-devices-to-aws-iot-using-the-sigfox-network/ • CROSS_ACCOUNT • Sigfox to AWS CloudFormation https://www.instructables.com/id/SigFox-to-AWS/ https://trybotics.com/project/SigFox-to-AWS-694 sofiane ouni
+p032_1.webp | Lora, LoraWAN 32 sofiane ouni
+p033_1.webp | LoRaWAN • LoRaWAN est un protocole MAC, conçu pour utiliser la couche physique LoRa. • Il est conçu principalement pour les réseaux de capteurs, dans lesquels les capteurs échangent des paquets avec le serveur avec un faible débit de données et des intervalles de temps relativement longs (une transm
+p034_1.webp | LoRaWAN • LoRa Techologie de modulation sans fil pour des couvertures étendus de communications (Long Rang communication links) • Un seul Gateway (ou Base Station) peut couvrir une cité entière (centaines de kilomètres carrées: 10kmX10km) • Modulation radio CSS (Chirp Spread Spectrum) • Transmission
+p035_1.webp | 
+p036_1.webp | Chirp Spread Spectrum : L'évolution de la fréquence d'un signal est toujours strictement croissante (upchirp) ou décroissante (downchirp) et linéaire au cours du temps.
+p036_2.webp | 
+p037_1.webp | Architecture
+p037_2.webp | LoRaWAN
+p037_3.webp | 
+p037_4.webp | SPI :Serial Peripheral Interface HAL. Hardware abstraction layer
+p037_5.webp | https://www.coursera.org/lecture/iot-
+p037_6.webp | -wireless-cloud-computing sofiane ouni
+p037_7.webp | 
+p038_1.webp | GateWay: les périphériques intermédiaires qui transfèrent les paquets provenant des périphériques finaux (End Devices) vers un serveur réseau via une interface de liaison IP permettant un débit plus important, comme Ethernet ou 3G. Il peut y avoir plusieurs GateWay dans un déploiement LoRa, et le mê
+p039_1.webp | 
+p039_2.webp | 
+p039_3.webp | 
+p039_4.webp | 
+p039_5.webp | 
+p040_1.webp | Particularité de l’architecture de LoRaWAN • Contrairement aux réseaux cellulaires traditionnels, les terminaux ne sont pas associés à une passerelle (GateWay) particulière pour avoir accès au réseau. • Les passerelles (GateWays) servent simplement de relais de couche liaison et transmettent le paqu
+p041_1.webp | LoRa Physical frame • Le format de trame LoRa peut être implicite ou explicite lorsque le paquet explicite comprend un en-tête court contenant des informations sur les octets, le CRC et le taux de codage utilisés dans la trame. • Le Header contient la taille des données utiles (Playload), code rate 
+p042_1.webp | Format de trame physique cas upLink/DownLink • Les Trame Uplink utilisent le mode explicite dans la modulation LoRa avec PHysical HeaDeR (PHDR). • Les Trames DownLink sont envoyés du serveur réseau aux appareils (Device) via le GateWay (GW). Les Trames DownLink sont envoyés à un seul nœud final. 42 
+p043_1.webp | 
+p043_2.webp | 
+p044_1.webp | MAC Layer Frame: La trame traité dans la couche MAC se compose d'un en-tête MAC, de Playload MAC et d'un code d'intégrité de message (MIC). L'en-tête MAC définit la version du protocole et le type de message, si elle s'agit d'une trame de données ou de gestion, si elle est transmis en liaison montan
+p045_1.webp | LoRA identifier 45 sofiane ouni
+p046_1.webp | RaWAN
+p046_2.webp | 
+p047_1.webp | 
+p047_2.webp | 
+p048_1.webp | -developers.semtech.com/library/t w.researchgate.net/publication/315505 chnology_LoRa_and_NB-IoT/figures?lo=
+p048_2.webp | 
+p049_1.webp | Classe A, bidirectionnelle: les dispositifs terminaux de classe A peuvent planifier une transmission en liaison montante (uplink) en fonction de leurs propres besoins, avec une faible gigue (variation aléatoire avant la transmission). Cette classe d'appareils permet des communications bidirectionnel
+p050_1.webp | messages
+p050_2.webp | -Pending Messages
+p051_1.webp | Procédure d’activation pour joindre réseau LoRaWAN Lorsqu'un nouveau End Device (LoRa Device) est ajouté à un réseau LoRa, il doit passer par un processus d'activation. Grâce au processus d'activation, les deux clés de session sont partagées entre le Device et le serveur réseau. Actuellement, LoRa f
+p052_1.webp | Over-The-Air Activation (OTAA) : • DevEUI et AppEUI font respectivement référence au Global End Device et à l'application Identifier. Ils suivent le format d'adressage IEEE EUI-64. 52 http://www.techplayon.com/lora-device-activation-call-flow-join-procedure-using-otaa-and-abp/ Association sofiane ou
+p053_1.webp | Paramètres d’Activation LoRa devices 53 sofiane ouni
+p054_1.webp | 
+p054_2.webp | 
+p055_1.webp | Things Network forme pour LoRAWAN
+p055_2.webp | 
+p055_3.webp | The Things Network vise à permettre aux Devices de faible puissance d'utiliser des GateWay LoRaWan à longue portée pour se connecter à un réseau open source décentralisé afin d'échanger des données avec des applications. Il permet aussi d’interagir avec les plate-formes IoT cloud comme : AWS IoT, Io
+p055_4.webp | 
+p055_5.webp | 
+p056_1.webp | 
+p057_1.webp | Création d’application Dans Network) • Code python qui affiche l’adresse physique l‘ EUI WiFi et l’interface LoRa :
+p057_2.webp | TTN (The pour l’interface
+p057_3.webp | hings LoPy, WiPy
+p057_4.webp | 
+p058_1.webp | Code utilisant : Activation By Personalization (ABP) • Personnalisation de jointure au réseau • Mode : peut être Lora ou LoraWAN • dev_addr : est l’adresse logique • Nwk_swkey , appswkey : network key et applicaion key • Join : associationé activation en mode ABP 58 https://www.rs-online.com/designs
+p059_1.webp | 59 sofiane ouni

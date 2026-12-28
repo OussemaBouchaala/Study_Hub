@@ -1,0 +1,57 @@
+# Chapitre Edge IoT Kubernetes.pdf  (23 pages)  -> assets/img/cours/iot/edge23/pNNN_k.webp
+p001_1.webp | 
+p001_2.webp | 
+p002_1.webp | what is IoT and edge computing?
+p002_2.webp | 
+p003_1.webp | cloud native makes real time processing possible  Edge computing relies on ultra low level latencies in the millisecond range. Without a near zero latency, real-time data processing would not be possible.  For example, CenturyLink targets 5 milliseconds latency for their edge computing needs. Simi
+p004_1.webp | 
+p004_2.webp | 
+p004_3.webp | 
+p004_4.webp | 
+p004_5.webp | The WR302G-EC/WR312G-EC/WR322GR-EC edge computing platform is designed for embedded data acquisition applications.
+p005_1.webp | The second layer is responsible for data aggregation and transfer of data between cloud and edge nodes. Finally, the third layer or the last-mile edge layer acquires and processes data at the edge. Edge computing resources need to be managed in much the same way a data
+p005_2.webp | 
+p006_1.webp | kubernetes nodes at the edge  Cloud Native Computing Foundation (CNCF) : project KubeEdge to place a Kubernetes node at the edge.  Kubernetes control plane manages the edge nodes, including containers and resources from the cloud, enabling support for varied hardware resources at the edge.  Kuber
+p007_1.webp | 
+p007_2.webp | Un pod consiste en un ou plusieurs conteneurs Chaque pod dans Kubernetes possède une adresse IP unique (à l'intérieur du cluster), qui permet aux applications d'utiliser les ports de la machine sans risque de conflit “Job Controller” pour lancer des pods Un des types de contrôleur est appelé
+p008_1.webp | quels sont les challenges en iot edge ?  Les contraintes de calcul et de ressources : Les périphériques IoT ont un CPU et une mémoire limités ,  La gestion à distance et des ressources :  L'utilisation efficace, la surveillance à distance et le contrôle des ressources des appareils, notamment le 
+p009_1.webp | comment kubernetes profite aux appareils iot edge ?  Evolutivité : La capacité à évoluer est la principale préoccupation de nombreuses solutions IoT. La capacité de desservir davantage d'appareils et de traiter des téraoctets de données en temps réel nécessite une infrastructure capable d'évoluer d
+p010_1.webp | les alternatives plus légères de kubernetes Pour relever les défis de l'IoT en périphérie, il faut une version compacte et optimisée de Kubernetes:  MicroK8s : Comme les images Docker, MicroK8s utilise des conteneurs immuables pour une meilleure sécurité et des opérations plus simples dans Kubernet
+p011_1.webp | services gérés de cloud/edge pour la périphérie IoT (IoT devices) Outre les différentes variantes de Kubernetes, il existe de nombreuses solutions de cloud managé disponibles chez Amazon, Microsoft, Google et d'autres, qui peuvent répondre aux défis de l'IoT edge:  AWS IoT Greengrass : Cette soluti
+p012_1.webp | K3S is a lightweight kubernetes built for IoT and edge computing, provided by the company Rancher. The binary is deployed on servers with two different k3s roles (k3s-server or k3s-agent).  k3s-server: starts all kubernetes control plane processes (API, Scheduler and Controller) and worker proceses
+p012_2.webp | 
+p012_3.webp | 
+p013_1.webp | 
+p013_2.webp | flannel runs a daemon process called flanneld, it creates some route rules in kernel’s route table
+p014_1.webp | 
+p014_2.webp | In this configuration, each agent node is registered to the same server node. A K3s user can manipulate Kubernetes resources by calling the K3s API on the server node.
+p014_3.webp | 
+p014_4.webp | 
+p015_1.webp | Three or more server nodes that w serve the Kubernetes API and run other control plane services Three server nodes that will serve the Kubernetes API and run other control plane services A load balancer is needed for providing Hight availability to Kubernetes API. HAProxy is a network load balancer.
+p015_2.webp | 
+p015_3.webp | 
+p016_1.webp | kubeEdge
+p016_2.webp | 
+p016_3.webp | 
+p016_4.webp | data, and devices to collaborate between edges and the cloud. Devices, edges, and the cloud are now fully connected in edge computing. Based on the Kubernetes control plane, KubeEdge allows nodes to be deployed more remotely and thereby extends edge- cloud collaboration. KubeEdge was able to success
+p016_5.webp | 
+p017_1.webp | kubeEdge CloudCore  CloudHub – Works by establishing a websocket connection with EdgeHub on edge devices and passes changes from the cloud to the edge  EdgeController – Handles metadata for nodes and pods on the edge and allows data from cloud to be sent to specific edge nodes  DeviceController –
+p017_2.webp | 
+p017_3.webp | EdgeHub – Connects to cloud via websocket and is responsible for passing data from devices back to the cloud and cloud data to devices Edged – The agent that runs on edge nodes and what manages the actual containers and pods running on edge devices MetaManager –handles message processing between Edg
+p017_4.webp | ServiceBus – HTTP client that allows edge devices to interact with other services over HTTP DeviceTwin – Stores device status and syncs device status with cloud. DeviceTwin also provides the ability to query devices connected to KubeEdge
+p017_5.webp | 
+p017_6.webp | 
+p018_1.webp | kubeEdge performances
+p018_2.webp | 
+p019_1.webp | kubeEdge use cases
+p019_2.webp | 
+p019_3.webp | 
+p020_1.webp | 
+p020_2.webp | 20 Architecture Diagram of Kuiper Application Scenarios of Kuiper Real-time stream processing at the edge Rule engine to customize rules for alarm and message forwarding Data format and protocol conversion for edge and cloud data
+p021_1.webp | Worker  Do inference or training, based on existing ML framework.  Launch on demand, imagine they are docker containers.
+p021_2.webp | 
+p021_3.webp | Different workers for different features. Could run on edge or cloud.
+p021_4.webp | 
+p022_1.webp | bridge is the largest sea bridge in the world at 34 miles long. The bridge is monitored using KubeEdge via a series of towers along the length of the bridge. Each of these towers collectes 14 types of data, which includes CO2, light intensity, atmospheric pressure, noise, and temperature. KubeEdge i
+p022_2.webp | 
+p023_1.webp | REFERENCES  Weaveworks, Kubernetes at the Edge, https://www.weave.works/blog/kubernetes-at-the-edge-part-1, February 02, 2021  Mary Ann Richardson, Why Kubernetes Is Vital for Moving Cloud Native Technologies To the Edge, https://www.spiceworks.com/tech/devops/articles/why-kubernetes-is-vital-for-

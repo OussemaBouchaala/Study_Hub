@@ -1,0 +1,16 @@
+# TP Activité sur IoT kubernetes Edge computing v24.pdf  (12 pages)  -> assets/img/cours/iot/tpk8s/pNNN_k.webp
+p001_1.webp | 
+p002_1.webp | 2 un load balancer (Traefik Ingress), entre autres, sont pré-installés. Enfin, K3s est certifié CNCF (Cloud Native Computing Foundation). K3s comprend un seul processus qui peut jouer le rôle du serveur ou d’agent. Par défaut, la configuration du cluster est stockée dans une base de données (SQLite)
+p003_1.webp | 
+p003_2.webp | 
+p003_3.webp | 
+p004_1.webp | 2 1. Installation des deux machines virtuelles Raspberry 64bits : a. Une fois les deux machines installées, expliquer le rôle de cette commande : pi@raspberry:~ $ getconf LONG_BIT ………………………………………………………………………………………………………………………. ………………………………………………………………………………………………………………………. ……………………………………………………………………
+p005_1.webp | 2 ………………………………………………………………………………………………………………………. c. Donner le résultat attendu des commandes : sudo kubectl get node ………………………………………………………………………………………………………………………. ………………………………………………………………………………………………………………………. ………………………………………………………………………………………………………………………. ………………………………………………………………………………………………………………
+p006_1.webp | 
+p007_1.webp | 2 e. Quel est le rôle de la commande suivante : pi@raspberry:~ $ kubectl config view ………………………………………………………………………………………………………………………. ………………………………………………………………………………………………………………………. ………………………………………………………………………………………………………………………. ………………………………………………………………………………………………………………………. a. Quel est le rôle de la c
+p008_1.webp | 2 ………………………………………………………………………………………………………………………. b. Ecrire les commandes d’installation de Helm ………………………………………………………………………………………………………………………. ………………………………………………………………………………………………………………………. ………………………………………………………………………………………………………………………. ………………………………………………………………………………………………………………………. c. Que permet de
+p009_1.webp | 2 ………………………………………………………………………………………………………………………. ……………………………………………………………………………………………………………………… b. Quel est l’intérêt d’exécuter cette commande : sudo docker run hello-world ………………………………………………………………………………………………………………………. ………………………………………………………………………………………………………………………. ………………………………………………………………………………………
+p010_1.webp | 2 ………………………………………………………………………………………………………………………. ………………………………………………………………………………………………………………………. ……………………………………………………………………………………………………………………… 7. Déploiement du conteneur de l’application de type JS (appelée app- test) dans un pod kubernates. a. Ecrire la commande de déploiement ………………………………………………………
+p011_1.webp | 
+p011_2.webp | 
+p012_1.webp | 2 …………………………………………………………………………………………………………………………………………………………… ………………………………………………………………………………………………………………………. …………………………………………………………………………………………………………………………………………………………… ………………………………………………………………………………………………………………………. …………………………………………………………………………………………………………………………………………………………… ………………………………………………………………

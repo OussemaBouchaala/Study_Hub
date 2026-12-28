@@ -1,0 +1,123 @@
+# Les réseaux de capteurs sans fil  zigbee 6lowpan  2023.pdf  (77 pages)  -> assets/img/cours/iot/wsn/pNNN_k.webp
+p001_1.webp | IoT et Les réseaux de capteurs sans fil: Zigbee/IEEE 802.15.4, 6Lowpan Dr. Eng. Sofiane ouni
+p002_1.webp | WSN (WIRELESS SENSOR NETWORKS) APPLICATIONS 2
+p003_1.webp | 
+p003_2.webp | 
+p003_3.webp | 
+p003_4.webp | 
+p003_5.webp | 
+p004_1.webp | 
+p004_2.webp | 
+p004_3.webp | 
+p005_1.webp | 5
+p006_1.webp | 
+p006_2.webp | 
+p007_1.webp | 
+p008_1.webp | 8
+p009_1.webp | 
+p010_1.webp | • Intelligent Wireless Firefighter System (FIRE) An overview of the FIRE system presented at the 2006 WIRED NextFest exhibition. The system tracks the location and condition of firefighters using miniature wireless sensors. The project is co-developed by UC Berkeley and Moteiv. 10
+p011_1.webp | 11
+p012_1.webp | 
+p012_2.webp | 
+p012_3.webp | 
+p013_1.webp | Wireless sensor networks are a key technology for a new generation of environmental monitoring and management systems. A solar-powered wireless sensor network at the CSIRO ICT Centre in Brisbane has had its second birthday maintaining its position as the longest running ad-hoc
+p013_2.webp | temperature, soil moisture, water quality, humidity and solar energy levels. Charged by miniature solar panels, these sensor nodes can exchange data to deliver it back to a central database for analysis. CSIRO's Fleck wireless sensor network data is now advising Queensland's Burdekin sugar cane farm
+p014_1.webp | 
+p015_1.webp | 
+p016_1.webp | that athlete perfo
+p016_2.webp | mance can be improved. 16
+p017_1.webp | 
+p017_2.webp | 
+p018_1.webp | 
+p018_2.webp | 
+p018_3.webp | 
+p019_1.webp | 
+p019_2.webp | 
+p019_3.webp | 
+p020_1.webp | • http://www.bannerenginee US/wireless/surecross_web_
+p021_1.webp | 
+p022_1.webp | 
+p023_1.webp | 
+p023_2.webp | 
+p023_3.webp | 
+p024_1.webp | 
+p025_1.webp | 
+p025_2.webp | 
+p025_3.webp | 
+p025_4.webp | 
+p026_1.webp | WSN: WIRELESS SENSOR NETWORKS SPECIFICATION 26
+p027_1.webp | 
+p027_2.webp | 
+p027_3.webp | 
+p027_4.webp | 
+p028_1.webp | 
+p028_2.webp | 
+p029_1.webp | 29 Structuring WSN application types
+p030_1.webp | 
+p030_2.webp | 
+p031_1.webp | 31 Characteristic requirements for WSNs
+p032_1.webp | 
+p033_1.webp | 
+p034_1.webp | 34
+p035_1.webp | 
+p036_1.webp | Introduction aux réseaux Zigbee, IEEE 802.15.4 36
+p037_1.webp | pp ZigBee LOW DATA-RATE RADIO DEVICES HOME AUTOMATION CONSUMER ELECTRONICS TV VCR DVD/CD remote security HVAC lighting closures PC & PERIPHERALS TOYS & GAMES consoles portables educational PERSONAL HEALTH CARE INDUSTRIAL & COMMERCIAL monitors sensors automation control mouse keyboar joystick monitor
+p038_1.webp | 
+p039_1.webp | 
+p040_1.webp | 40
+p041_1.webp | Transmission & reception on the physical radio channel Channel access, PAN maintenance, reliable data transport Topology management, MAC management, routing, discovery protocol, security management Application interface designed using general profile End developer applications, designed using applic
+p041_2.webp | IEEE 802.15.4 PHY IEEE 802.15.4 MAC (CPS) ZigBee NWK MAC (SSCS) 802.2 LLC IP API UDP ZA1 ZA2 … ZAn IA1 IAn
+p042_1.webp | 42 Les objets applicatifs peuvent être : un interrupteur, une lampe, …
+p043_1.webp | 
+p044_1.webp | 44 IEEE 802.15.4 MAC Overview • Employs 64-bit IEEE & 16-bit short addresses • One PAN coordinator & multiple RFDs/FFDs • Optional superframe structure with beacons • CSMA-CA channel access • Simple frame structure • Reliable delivery of data • Association/disassociation • GTS mechanism • AES-128 se
+p045_1.webp | Comparatif zigbee, bluetooth et WiFi Protocole Zigbee Bluetooth Wi-Fi Bande de fréquence 2.4GHz 2.4GHz 2.4GHz IEEE 802.15.4 802.15.1 802.11a/b/g Besoins mémoire 4-32 K0 > 250 K0 > 1 M0 Autonomie avec pile Années Jours Heures Nombre de nœuds > 65 000 7 32 Vitesse de transfert 250 Kb/s 1 Mb/s 11-54-10
+p046_1.webp | 
+p047_1.webp | 47
+p048_1.webp | Data Frame format • One of two most basic and important structures in 15.4 • Provides up to 104 byte data payload capacity • Data sequence numbering to ensure that all packets are tracked • Robust frame structure improves reception in difficult conditions • Frame Check Sequence (FCS) ensures that pa
+p049_1.webp | coordinateur
+p049_2.webp | 
+p049_3.webp | 
+p050_1.webp | • « end-device » (RFD) : c’est un objet simple du réseau qui a sa propre fonctionnalité • un routeur (FFD) : c’est un objet un peu plus futé qu’un simple objet, puisqu’il est capable, en plus de gérer sa propre fonctionnalité, de transmettre un message reçu à un autre objet, si ce dernier est, par e
+p051_1.webp | 
+p052_1.webp | • Un réseau ZigBee peut être maillé (mesh network) et/ou en étoile. • Dans un réseau maillé, tous les composants peuvent parler directement entre eux (c’est ici le cas pour les routeurs, dont fait partie le coordinateur), pour peu qu’il n’y ait pas un éloignement trop grand ou des obstacles diminuan
+p053_1.webp | 
+p053_2.webp | 
+p054_1.webp | Terminologie en Anglais 54
+p055_1.webp | 
+p056_1.webp | Cluster Tr
+p056_2.webp | Topology Models PAN coordinator Mesh ree
+p057_1.webp | 
+p058_1.webp | 
+p059_1.webp | 59 Attente d’un backoff (période aléatoire) avant transmission pour réduire les chances de collision
+p060_1.webp | 
+p061_1.webp | Non-Beacon vs Beacon Modes • Non-Beacon Mode – A simple, traditional multiple access system used in simple peer and near-peer networks • Beacon Mode – A very powerful mechanism for controlling power consumption in extended networks like cluster tree or mesh 61
+p062_1.webp | 
+p063_1.webp | 
+p064_1.webp | 6LoWPAN : IPv6 LOW POWER WIRELESS PERSONAL AREA NETWORKS 64
+p065_1.webp | 
+p065_2.webp | 
+p065_3.webp | 
+p066_1.webp | RPL Protocol Specifications • RPL is designed for collection-based networks, where nodes periodically send measurements to a collection point (multipoint-to-Point traffic pattern). • RPL allows multiple applications to cohabit simultaneously in the same physical network thanks to the notion of insta
+p067_1.webp | 
+p068_1.webp | 
+p068_2.webp | 
+p069_1.webp | 
+p069_2.webp | 
+p069_3.webp | 
+p070_1.webp | 
+p070_2.webp | 
+p070_3.webp | 
+p070_4.webp | 
+p071_1.webp | 
+p072_1.webp | 
+p072_2.webp | 
+p072_3.webp | 
+p073_1.webp | ICMPv6 Messaging • When activated, RPL discards the IPv6 Neighbor Discovery process. • DODAG is then maintained through RPL ICMPv6 messages. • The root node is responsible for initiating DODAG construction process. • RPL uses 3 types of control messages to bring out routing constraints and metrics a
+p074_1.webp | • DODAG Information Object (DIO): initiated by the DODAG root to launch a new DAG. The DIO message carries relevant network information to inform neighbors about the launched RPL instance, its configuration parameters such as metrics, constraints and OF. DODAG Information Solicitation (DIS): as RPL 
+p075_1.webp | DODAG process • the DODAG process starts by generating and sending DIO control packet to other nodes. • Each node receiving a DIO message for the first time will compute its rank using information carried within the DIO message. • Otherwise, it will compare the rank in DIO to its current parent rank
+p076_1.webp | 
+p076_2.webp | 
+p076_3.webp | 
+p076_4.webp | 
+p077_1.webp | 
+p077_2.webp | 

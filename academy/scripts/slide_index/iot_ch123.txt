@@ -1,0 +1,411 @@
+# IoT  Chapitres 1 , 2 , 3.pdf  (234 pages)  -> assets/img/cours/iot/ch123/pNNN_k.webp
+p001_1.webp | Protocoles de mmunication IoT Dr. Sofiane Ouni H.D.R., Ph.D., MS., Ing.
+p001_2.webp | 
+p002_1.webp | 
+p003_1.webp | 
+p003_2.webp | 
+p004_1.webp | • These include healthcare, industrial automation (that is, Industry 4.0), energy management and smart grids, transportation, smart infrastructure (such as the smart home and the smart city), retail, and many other areas that will transform our lives and societies for the better. • These application
+p004_2.webp | 
+p005_1.webp | IoT applications 5
+p006_1.webp | 
+p006_2.webp | 
+p006_3.webp | 
+p006_4.webp | 
+p006_5.webp | 
+p006_6.webp | 
+p006_7.webp | 
+p007_1.webp | 
+p008_1.webp | 
+p009_1.webp | 
+p010_1.webp | 
+p010_2.webp | 
+p011_1.webp | 
+p011_2.webp | 
+p011_3.webp | 
+p011_4.webp | 
+p012_1.webp | 
+p012_2.webp | 
+p012_3.webp | 
+p012_4.webp | 
+p012_5.webp | 
+p012_6.webp | 
+p012_7.webp | 
+p013_1.webp | 
+p014_1.webp | 
+p014_2.webp | 
+p015_1.webp | Seemoto is a real-time temperature monitoring solution for the pharmaceutical supply chain. Seemoto use a set of wireless, robust sensors, which help qualify processes by sending measurement data to cloud services through gateway devices using internet or mobile phone networks.
+p016_1.webp | IoT architecture 16
+p017_1.webp | 
+p018_1.webp | a sample IoT topology that highlights how controllers are used in fog computing. Imagine smart traffic lights that contain sensors and actuators. The sensors detect and report traffic activity to the controller. The controller is able to process this data locally and determine optimal traffic patter
+p018_2.webp | 
+p019_1.webp | 19
+p020_1.webp | 
+p020_2.webp | 
+p021_1.webp | ( For these devices, there is application software ope
+p021_2.webp | )
+p021_3.webp | on a local gateway device which acts as an intermediary between the device and the cloud service. The gateway may also provide security and data or protocol translation. For devices, like fitness trackers, the gateway is often an application running on a smartphone.
+p021_4.webp | smart device data collection and transfer through a gateway to a local IP network. The data then flows to the fog or the cloud and is then available for users to export and analyze. The data is often analyzed in combination with data from other sources or other cloud services. 21
+p022_1.webp | IoT devices • IoT devices tend to be embedded devices with small amounts of memory and limited power availability. ESP8266, Intel Edison Intel Galileo BeagleBone
+p022_2.webp | Banana Pi
+p023_1.webp | Network Connections • Network communication requires the use of protocols to establish the rules of communications. Messages can only be successfully exchanged between devices using commonly agreed on protocols. • Commonly used data link protocols include Local wireless standards such as IEEE 802.11
+p024_1.webp | Constrained communication 24
+p025_1.webp | Wireless Technologies Low-Power Wide-Area Networks (LPWAN) is a wireless communications network designed to support long range communications for low bit rate devices such as sensors, actuators, and controllers LPWANs provide excellent coverage in urban, rural, and remote areas. The signal area exte
+p025_2.webp | 
+p025_3.webp | on the openness of the geography. The base stations have a battery life of 10 years and they support thousands of devices. Examples of LPWAN protocols are LoRaWAN, Sigfox, Weightless-N, RPMA, …
+p025_4.webp | 
+p026_1.webp | Application Connections • The IoT supports many types of connections: • machine to machine (M2M), • machine to gateway (M2G), and • machine to the cloud (M2C). • Devices must use the same application layer protocols to connect. • Application layer protocols, such as MQTT, REST and CoAP, have emerged
+p027_1.webp | CoAP (Constrained Application Protocol) is a protocol intended for resource- constrained IoT devices that enables IoT devices to communicate with the Internet. CoAP is based on HTTP and the REST model where resources are retrieved from a server using URIs/URLs, The clients use the well-known methods
+p027_2.webp | In MQTT, the publish-subscribe schema requires the presence of an intermediate node called a message broker. Every source of data must publish the data element on the broker node indicating to which “topic” the data belongs. The nodes interested in receiving data on a specific topic must subscribe t
+p028_1.webp | 
+p028_2.webp | 
+p029_1.webp | IoT Architecture Overview : Layers in IoT architecture • Hardware/Sensing Layer – This is the very first layer of the IoT architecture. Also, it consists of the hardware device which is connected to the Network layer. Wireless Sensor Networks (WSN) and radio-frequency identification (RFID) are consi
+p030_1.webp | This layer consists of RFID tags, sensors (which are essential part of an IoT system and are responsible for collecting raw data). These form the essential “things” of an IoT system. Sensors, RFID tags are wireless devices and form the Wireless Sensor Networks (WSN). This layer also has the network 
+p030_2.webp | 
+p030_3.webp | 
+p030_4.webp | 30
+p031_1.webp | Gateway and Network Layer • Gateways are responsible for routing the data coming from the Sensor, Connectivity and Network layer and pass it to the next layer which is the Management Service Layer. • Different IoT device works on different kinds of network protocols.
+p031_2.webp | 
+p032_1.webp | This layer is used for managing the IoT services. Management Service layer is responsible for Securing Analysis of IoT devices, Analysis of Information (Stream Analytics, Data Analytics), Device Management. Data management is required to extract the necessary information from the enormous amount of 
+p032_2.webp | 
+p033_1.webp | Protocols Used for IoT platform • MQTT – MQTT protocol uses a publish/subscribe architecture. The central communication point of this protocol is MQTT broker. • Every client includes a topic name while publishing data to the broker. • Topics are responsible for routing information for the broker. • 
+p034_1.webp | Chapitre 2 Application and messaging protocols: MQTT, CoAP, AMQP, DDS, … 34 https://data-flair.training/blogs/iot-protocols/
+p035_1.webp | 
+p035_2.webp | 
+p035_3.webp | 
+p036_1.webp | 
+p037_1.webp | 
+p038_1.webp | 38
+p039_1.webp | 
+p039_2.webp | 
+p040_1.webp | 40
+p041_1.webp | 
+p042_1.webp | 
+p043_1.webp | 
+p044_1.webp | 
+p044_2.webp | 
+p045_1.webp | 45
+p046_1.webp | MQTT : M.Q. Telemetry Transport 46
+p047_1.webp | • MQTT is a lightweight publish/subscribe messaging protocol designed for M2M (machine to machine) telemetry in low bandwidth environments. • It was designed by Andy Stanford-Clark (IBM) and Arlen Nipper in 1999 for connecting Oil Pipeline telemetry systems over satellite. • Although it started as a
+p048_1.webp | 
+p049_1.webp | 
+p049_2.webp | 
+p050_1.webp | 
+p050_2.webp | 
+p050_3.webp | 
+p050_4.webp | 
+p050_5.webp | 
+p050_6.webp | 
+p051_1.webp | MQTT distinction () from message queues • message is deleted from the queue, if subscriber client is not waiting for. • every subscriber that subscribes to the topic gets the message. • MQTT topics are extremely flexible and can create a message queue on the fly. 51
+p052_1.webp | 
+p052_2.webp | 
+p053_1.webp | 
+p053_2.webp | 
+p054_1.webp | • The client that wishes to connect to the MQTT server sends a CONNECT packet to the server specifying its identiﬁer, ﬂags, protocol level and other ﬁelds. • The server acknowledges the client with the speciﬁed identiﬁer through CONNACK packet with a return code denoting the status of connection • T
+p055_1.webp | 55
+p056_1.webp | 
+p056_2.webp | 
+p057_1.webp | If the client desires to be a publisher, it sends a PUBLISH packet to the server. This packet contains details about the QoS level of transmission, topic name, payload, etc. 57
+p058_1.webp | g g
+p058_2.webp | 
+p059_1.webp | 
+p060_1.webp | Last Will The Last Will lets a client send a final message on unexpected disconnection. Last Wills have a topic & QoS - it’s basically just a pre-set publication. • Say you have a piece of industrial equipment that is controlled by a large relay, the relay is connected over MQTT as a client to the f
+p061_1.webp | 
+p062_1.webp | 
+p063_1.webp | sudo is a program that allows users to run programs with the security privileges of another user, by default the superuse make the repository available to apt (cd …) Download and update apt information
+p063_2.webp | 
+p064_1.webp | make mosquitto debian packages 64 To use the new repository you should first import the repository package signing key: wget http://repo.mosquitto.org/debian/mosquitto-repo.gpg.key sudo apt-key add mosquitto-repo.gpg.key Then make the repository available to apt: cd /etc/apt/sources.list.d/ Then one
+p065_1.webp | Install MQTT Broker on a Raspberry Pi • install our MQTT broker Mosquitto : sudo apt install -y mosquitto mosquitto-clients sudo apt-get install mosquitto-clients • Test the client install : mosquitto_pub -h "192.168.10.10" -t "home/sensors/presence/iphone" -m "On" -h : mqtt host to connect to. -t :
+p066_1.webp | Configuring MQTT Over Websockets • in order to speak MQTT using JavaScript from within web browsers, the protocol was adapted to work over standard websockets. 66
+p067_1.webp | 67 https://www.digitalocean.com/community/tutorials/how-to-install-and-secure-the-mosquitto-mqtt-messaging-broker-on-ubuntu-18-04
+p068_1.webp | Configuring MQTT Passwords • Mosquitto includes a utility to generate a special password file called mosquitto_passwd. • This command will prompt you to enter a password for the specified username, and place the results in /etc/mosquitto/passwd. 68
+p069_1.webp | We’re adding two separate listener blocks to the config. The first, listener 1883 localhost, updates the default MQTT listener on port 1883. 1883 is the standard unencrypted MQTT port.
+p069_2.webp | 
+p070_1.webp | Plus sign (+): It is a single level wildcard that matches any name for a specific topic level. We can use this wildcard instead of specifying a name for any topic level in the topic filter.
+p070_2.webp | 
+p071_1.webp | Here is a very simple example that subscribes to the broker $SYS topic tree and prints out the resulting messages: 71 https://pypi.org/project/paho-mqtt/ https://www.eclipse.org/paho/
+p072_1.webp | p q 72 https://pypi.org/project/paho-mqtt/
+p073_1.webp | 73 connect(host, port=1883, keepalive=60, bind_address="") https://pypi.org/project/paho-mqtt/#connect-reconnect-disconnect https://www.ev3dev.org/docs/tutorials/sending-and-receiving-messages-with-mqtt/
+p074_1.webp | Mosquitto broker on Windows 74 https://subscription.packtpub.com/book/application_development/9781787287815/1/ch01lvl1sec13/installing-a-mosquitto-broker-on-windows
+p075_1.webp | 
+p076_1.webp | 
+p077_1.webp | 
+p078_1.webp | Eclipse Paho Java Client 78 https://www.eclipse.org/paho/clients/java/
+p079_1.webp | MQTT JavaScript for node.js 79 node Example.js
+p080_1.webp | Quality of Service levels • We can publish with a QoS level and subscribe with another QoS level. Hence, • there is a QoS level for the publish process between the publisher and the MQTT server , and • another QoS level for the publish process between the MQTT server and the subscriber. • The QoS le
+p081_1.webp | MQTT supports the following three possible QoS levels: • 0, At most once delivery: This is the simplest, lowest-overhead method of sending a message. The client simply publishes the message, and there is no acknowledgement by the broker. • 1, At least once delivery: This method guarantees that the m
+p082_1.webp | QoS 0: At most once • QoS 0: At most once (fire and forget): A simple request is sent without expecting the response, leaving the assurance of delivery to TCP. 82
+p083_1.webp | QoS 1: At least once • QoS 1: At least once: At QoS level 1, the message is followed by a similar ACK response. In case of missing ACK, the message will be sent again. 83
+p084_1.webp | QoS 2: Exactly once • QoS 2: Exactly once: At QoS level 2, a four-way handshake is to be established to ensure the message delivery only once. 84 PUBREC – Publish received PUBREL – Publish release PUBCOMP – Publish complete
+p085_1.webp | 
+p086_1.webp | Which QoS to use • QoS 0 is the lowest-cost in terms of volume of data transfer. This is suitable when you have a reliable connection between device and broker. You should consider whether your IoT application can tolerate the loss of a message now and again. • 1 is a good choice if you need to be s
+p087_1.webp | 
+p088_1.webp | 
+p089_1.webp | MQTT-SN: MQTT for Sensor Networks 89
+p090_1.webp | MQTT-SN: MQTT for Sensor Networks • MQTT-SN which was specified in around 2013, and designed to work over UDP, ZigBee and other transports. • Tenderization is started working on in 2019 by OASIS • Reducing the size of the message payload • Removing the need for a permanent connection by using UDP as
+p091_1.webp | The MQTT-SN specification • Connect message split into three messages two are optional and are used for the will message • Topic id’s used in place of topic names. • Short Topic names • Pre-defined topics. • Discovery process to let clients discover the Gateway • Will Topic and messages can be chang
+p092_1.webp | 92
+p093_1.webp | 
+p094_1.webp | • MQTT-SN Gateway • MQTT-SN forwarder.
+p094_2.webp | 94
+p095_1.webp | 
+p095_2.webp | 
+p096_1.webp | 
+p097_1.webp | Constrained Application Protocol (CoAP) 97
+p098_1.webp | CoAP makes use of the UDP protocol for lightweight implementation. It also uses restful architecture, which is just like the HTTP protocol. RFC 7252: This is main CoAP standard.
+p098_2.webp | 
+p099_1.webp | • HTTP/REST uses sessions but is stateless, you're expected to disconnect after data is transmitted. MQTT uses the idea of a ‘session’ or continuous connection • CoAP is not only stateless (per connection), it's sessionless: data is sent and requested at any time, somewhat like if you had MQTT but w
+p100_1.webp | Web Naming 100
+p101_1.webp | HTTP Request 101
+p102_1.webp | services
+p102_2.webp | SOAP (Simple Object Access Protocol) : • SOAP is platform, and transport independent protocol • works well in distributed enterprise environments
+p102_3.webp | 
+p102_4.webp | 
+p102_5.webp | 
+p103_1.webp | 
+p103_2.webp | 
+p104_1.webp | 
+p104_2.webp | 
+p105_1.webp | 
+p105_2.webp | 
+p106_1.webp | CoAP Features • Embedded web transfer protocol (coap://) • Asynchronous transaction model • UDP binding with reliability and multicast support • CoAP can be over SMS or TCP possible • GET, POST, PUT, DELETE methods • URI support • Small, simple 4 byte header • DTLS(Datagram Transport Layer Security)
+p107_1.webp | Message Header (4 bytes)
+p107_2.webp | 
+p108_1.webp | Message Types • Confirmable Message: Some messages require an acknowledgement. These messages are called "Confirmable". • Non-confirmable Message: Some other messages do not require an acknowledgement such as repeated readings from a sensor. • Acknowledgement Message : An Acknowledgement message ack
+p109_1.webp | 109 Piggybacked Response is included right in a CoAP Acknowledgement (ACK) message that is sent to acknowledge receipt of the Request for this Response
+p110_1.webp | 
+p110_2.webp | 
+p110_3.webp | 
+p111_1.webp | Separate Response • Separate Response : When a Confirmable message carrying a request is acknowledged with an Empty message (e.g., because the server doesn't have the answer right away), a Separate Response is sent in a separate message exchange 111
+p112_1.webp | Caching • CoAP includes a simple caching model • Cacheability determined by response code • An option number mask determines if it is a cache key • Freshness model • Max-Age option indicates cache lifetime • Validation model • Validity checked using the Etag Option • A proxy often supports caching •
+p113_1.webp | Proxying and caching
+p113_2.webp | 
+p114_1.webp | Observation 114 https://tools.ietf.org/id/draft-ietf-core-observe-01.html The observer is a CoAP client that is interested in the current state change of the resource at any given time. • The state of a resource on a CoAP server can change over time. We want to give CoAP clients the ability to obser
+p115_1.webp | Block transfer • applications will need to transfer larger payloads occasionally --for instance, for firmware updates. 115 https://datatracker.ietf.org/doc/rfc7959/
+p116_1.webp | 
+p117_1.webp | 117 https://www.youtube.com/watch?v=4bSr5x5gKvA
+p118_1.webp | 
+p118_2.webp | 
+p119_1.webp | Some CoAP implementations 119 http://coap.technology/impls.html
+p120_1.webp | 120 www.slideshare.net/carlosralli/curso-coap-v3slideshare
+p121_1.webp | DDS (Data Distribution Service) 121
+p122_1.webp | • the DDS protocol has been developed on the basis of the publish-subscribe methodology. • Designed by the Object Management Group (OMG), the DDS protocol for real-time M2M communication enables scalable, reliable, high-performance and interoperable data exchange between connected devices independen
+p123_1.webp | 123
+p124_1.webp | 
+p124_2.webp | 
+p124_3.webp | 
+p124_4.webp | 
+p124_5.webp | 
+p124_6.webp | 
+p124_7.webp | 
+p124_8.webp | 
+p125_1.webp | 
+p125_2.webp | 
+p125_3.webp | 
+p125_4.webp | 
+p125_5.webp | 
+p125_6.webp | 
+p125_7.webp | 
+p126_1.webp | 
+p126_2.webp | 
+p126_3.webp | 
+p127_1.webp | 
+p127_2.webp | 
+p127_3.webp | 
+p127_4.webp | 127
+p128_1.webp | 
+p128_2.webp | 
+p129_1.webp | 
+p130_1.webp | DDS overall • While not being a typical IoT solution, DDS still finds its application in some Industrial Internet of Things deployments, such as: air-traffic control, smart grid management, autonomous vehicles, transportation systems, robotics, power generation, and healthcare services. • Overall, D
+p131_1.webp | Other protocols • STOMP (Simple Text Oriented Messaging Protocol) [https://www.rfwireless-world.com/Terminology/STOMP- architecture.html] 131 https://www.rfwireless-world.com/Terminology/STOMP-architecture.html http://www.onem2m.org/getting-started/onem2m-overview/introduction/service-layer
+p132_1.webp | DM : Device Mangement Protocols 132 https://www.youtube.com/watch?v=WtRpFLx34BY
+p133_1.webp | 
+p134_1.webp | 134
+p135_1.webp | Chapitre 3: IoT Cloud platforms
+p136_1.webp | There are more than 300 IoT platforms in the market today and the number is continuing to grow. • As commercial platforms, we have : Watson (IBM), HANA (SAP), Jasper (Cisco) ,AWS IoT (Amazon), Azure IoT (Microsoft), HomeKit (Apple), Brillo (Google), IoTivity (Intel), AllJoyn (Qualcomm), … • For the 
+p137_1.webp | 
+p137_2.webp | Cloud
+p138_1.webp | 
+p139_1.webp | 
+p140_1.webp | http://blueapp.io/blog/how-iot-is-making-the-cloud-necessary/
+p141_1.webp | Cloud computing offers services in the following areas: • Software as a Service (SaaS) – Software, such as messaging, IoT data processing, payroll processing, gaming, and tax preparation is licensed on a subscription basis and hosted on cloud servers. • Mobile PaaS (mPaaS) – Providers supply develop
+p141_2.webp | 
+p141_3.webp | 
+p141_4.webp | 
+p141_5.webp | 141
+p142_1.webp | 
+p142_2.webp | 
+p142_3.webp | 
+p143_1.webp | 
+p143_2.webp | 
+p144_1.webp | 
+p145_1.webp | Data Collection and Ingestion This will be the first step in data handling from the IoT device. We have different option to collect data from the sensors. Using Apache NiFi • Using Apache MiNiFi on Raspberry – We can use Apache MiNiFi which is a sub-project of Apache NiFi on the Raspberry Pi. This a
+p146_1.webp | Data Processing • Xenonify provides you with a platform where you can use to build your own IoT analytics platform for the data collected from the sensor. • Apache Spark (cluster-computing framework) is being used by Xenonify at the data processing stage. • The speed of the data stream can also vary
+p147_1.webp | Google IoT Architecture • in Google, IoT analytics architecture Cloud Pub/Sub is used to listen to the data from MQTT broker. • After ingesting the data from the IoT device Cloud Pub/Sub further sends the data to the Cloud Dataflow for the data processing. • Cloud Dataflow is used to create the data
+p148_1.webp | AWS IoT Architecture • In AWS IoT architecture, Kinesis Stream is used for the data ingestion. For this, we need to define the Kinesis action which will collect data from MQTT and send it to Kinesis Analytics for further processing. After the stream-processing, the processed data is sent to Amazon R
+p149_1.webp | Microsoft Azure IoT Architecture • Microsoft Azure Events Hub connects to MQTT via Cloud Gateway and consumes the data published by Raspberry Pi on the MQTT broker. • Azure provides Stream Analytics to data processing. Above all, we can use the data stream from Events Hub and process the real-time d
+p150_1.webp | Azure IoT IoT Hub is the bridge between your devices and their solutions in the cloud, allowing them to store, analyze and act on that data in real time.
+p150_2.webp | 
+p151_1.webp | Azure IoT device SDK (1/2) 151 https://github.com/Azure-Samples/azure-iot-samples-python/blob/master/iot-hub/Quickstarts/simulated-device/SimulatedDevice.py https://docs.microsoft.com/en-us/azure/iot-hub/quickstart-send-telemetry-cli https://docs.microsoft.com/en-us/azure/iot-hub/quickstart-send-tel
+p152_1.webp | Azure IoT device SDK (2/2) 152
+p153_1.webp | 
+p153_2.webp | 
+p153_3.webp | 
+p153_4.webp | 
+p153_5.webp | 
+p153_6.webp | 153
+p154_1.webp | 
+p154_2.webp | The IBM Watson Internet of Things Platform (evolved the IoT foundation) is a fully managed, cloud-hosted service that makes it simple to derive value from Internet of Things (IoT) devices. When combined with the IBM Bluemix platform, Watson IoT Platform provides simple, but powerful application acce
+p154_3.webp | 
+p155_1.webp | Watson IoT Platform is a fully managed, cloud-hosted service that provides powerful application access to IoT devices and data to help to rapidly create analytics applications, visualization dashboards, and mobile IoT apps. The Watson IoT Platform can be used to perform powerful device management op
+p155_2.webp | 
+p155_3.webp | 
+p156_1.webp | Watson IoT Platform devices sdk 156 https://developer.ibm.com/tutorials/cl-mqtt-bluemix-iot-node-red-app/ https://github.com/ibm-watson-iot
+p157_1.webp | 
+p158_1.webp | AWS (Amazon Web Services) IoT Platform 158
+p159_1.webp | 
+p159_2.webp | 
+p159_3.webp | 
+p160_1.webp | 
+p160_2.webp | 
+p160_3.webp | 
+p161_1.webp | AWS IoT Core est une plate-forme qui vous : • permet de connecter des appareils (devices) aux services AWS et à d'autres appareils, de sécuriser les données et les interactions, de traiter et d'agir sur les données des appareils, • permet aux applications d'interagir avec les appareils (devices) mêm
+p161_2.webp | AWS IoT Core
+p162_1.webp | AWS IoT Core 1/2 • Thing Shadows : Le service Device/thing Shadow conserve une ‘ombre’ pour chaque appareil que vous connectez à AWS IoT. On peut utiliser l'ombre pour obtenir et définir l'état et les informations d'un appareil via MQTT ou HTTP, même si l'appareil soit déconnecté d’Internet (connexi
+p163_1.webp | Alexa Voice Service (AVS) Integration : Alexa Built-in est une catégorie d'appareils créés avec AVS qui ont un microphone et un haut-parleur. Vous pouvez parler directement à ces produits avec le mot de réveil «Alexa» et recevoir instantanément des réponses vocales et du contenu. AVS pour AWS IoT Co
+p164_1.webp | s://docs.aws.amazon.com/iot/latest/developerguide/iot-rules.html
+p165_1.webp | 
+p166_1.webp | 
+p166_2.webp | 
+p166_3.webp | 
+p167_1.webp | AWS IoT Policies 167
+p168_1.webp | 
+p169_1.webp | 
+p170_1.webp | Rule Engine de base Le moteur de règles (Rule engine) AWS IoT fournit un langage basé sur SQL pour sélectionner les données à partir du contenu des messages et envoyer les données à d'autres services, tels qu'Amazon S3, Amazon DynamoDB et AWS Lambda.
+p170_2.webp | 
+p171_1.webp | Rule Engine SELECT 171 the payload is a JSON object. Incoming payload published on topic 'a/b': {"color":"red", "temperature":50} SQL statement: SELECT * FROM 'a/b' Outgoing payload: {"color":"red", "temperature":50} SQL statement: SELECT color FROM 'a/b' Outgoing payload: {"color":"red"} SQL: SELEC
+p172_1.webp | Rule Engine : select /Action 172 https://www.youtube.com/watch?v=vpFg4zVe1l0 https://www.youtube.com/watch?v=ijyeE-pXFk0
+p173_1.webp | 
+p174_1.webp | Chiller (refroidisseur) radiator
+p174_2.webp | 
+p175_1.webp | • Amazon Simple Storage Service (Amazon S3) is an object storage service. • Amazon Kinesis is a managed, scalable, cloud-based service that allows real-time processing of streaming large amount of data per second. • mazon Simple Notification Service (Amazon SNS) is a fully managed messaging service 
+p176_1.webp | Lambda actions 176 • AWS Lambda est une plate-forme en tant que service (PaaS). Elle vous aide à exécuter votre code backend. (Serverless computing) https://docs.aws.amazon.com/iot/latest/developerguide/iot-lambda-rule.html
+p177_1.webp | Actions : sauvegarde,
+p177_2.webp | 
+p177_3.webp | 
+p177_4.webp | Dashboard, machine Learning
+p177_5.webp | 
+p177_6.webp | 
+p177_7.webp | 
+p177_8.webp | 
+p177_9.webp | 
+p178_1.webp | q services AWS , tels que AWS Lambda, dans des applications riches en fonctionnalités.
+p178_2.webp | 
+p178_3.webp | 
+p179_1.webp | 
+p180_1.webp | Device Shadow est une représentation virtuelle de l’appareil dans le cloud. Elle contient les états de l’appareil (Device state) ou les attributs et
+p181_1.webp | 
+p182_1.webp | 
+p183_1.webp | 
+p184_1.webp | 
+p184_2.webp | 184
+p185_1.webp | 
+p186_1.webp | 
+p186_2.webp | 
+p187_1.webp | 
+p188_1.webp | 
+p188_2.webp | 
+p188_3.webp | 
+p189_1.webp | Manipulation des objets avec Registry • Utilisation de la console AWS IoT console ou de ligne de commande AWS CLI : 189 La commande affiche la liste des objets pour l’exemple de smart Home qui sont : - MyLightBulb qui est une lampe ’smart’ avec les attributs model et wattage ayant les valeurs respec
+p190_1.webp | 
+p191_1.webp | Exemple de AWS IoT Device SDK for Python 191 Utilisation de : Paho MQTT Python client library. Installation à partir de pip : https://s3.amazonaws.com/aws-iot-device-sdk-python-docs/sphinx/html/index.html hostName=‘YOUR.ENDPOINT’, portNumber = 8883 pour TLSv1.2 Authentification mutuelle Configuratio
+p192_1.webp | 192 Publier un message ayant le contenu "myPayload" au topic "myTopic“ avec QoS0 S’inscrire (Subscribe) pour le topic "myTopic" avec QoS0 et definer la function customcallback lors de la réception de message de la file https://s3.amazonaws.com/aws-iot-device-sdk-python-docs/sphinx/html/index.html?hi
+p193_1.webp | 
+p193_2.webp | 
+p194_1.webp | 
+p194_2.webp | 
+p195_1.webp | 
+p195_2.webp | The URL of your client's REST API endpoint, followed by the HTTPS port, :8443, which is then followed by the keyword, /topics/ and the topic name, topic, in this case. Specify the quality of service as the query parameter, ?qos=1.
+p196_1.webp | 
+p196_2.webp | 
+p196_3.webp | 
+p196_4.webp | 
+p197_1.webp | 197
+p198_1.webp | 
+p199_1.webp | 199
+p200_1.webp | 
+p200_2.webp | 
+p201_1.webp | 
+p201_2.webp | 
+p202_1.webp | 202 Exemple d’Application AWS IoT (suite 2)
+p203_1.webp | Exemple d’Application AWS IoT (suite 3) 203
+p204_1.webp | Exemple d’Application AWS IoT (suite 4) 204
+p205_1.webp | Exemple d’Application AWS IoT (suite 5) 205
+p206_1.webp | Exemple d’Application AWS IoT (suite 6) 206
+p207_1.webp | Exemple d’Application AWS IoT (suite 7) 207
+p208_1.webp | Exemple d’Application AWS IoT (suite 8)
+p209_1.webp | 
+p210_1.webp | Amazon Cognito Identity enables you to create temporary, limited- priviledge AWS credentials for use in mobile and web applications. To use Amazon Cognito Identity,
+p210_2.webp | 
+p210_3.webp | 
+p211_1.webp | Exemple d’Application AWS IoT (suite 10)
+p212_1.webp | 212 Exemple d’Application AWS IoT (suite 11) Autres applications : https://www.hackster.io/sandipj/zero-to-hero-in-voice-controlled-iot-home-automation-a674f6
+p213_1.webp | 213
+p214_1.webp | 
+p214_2.webp | 
+p215_1.webp | 
+p216_1.webp | Open Source IoT platforms 216
+p217_1.webp | 
+p218_1.webp | 
+p219_1.webp | 
+p219_2.webp | 
+p219_3.webp | 
+p220_1.webp | Classical Application
+p220_2.webp | Application is organized in independent OSGi Bundles (component model)
+p220_3.webp | OSGi bundle lifecycle
+p221_1.webp | 
+p221_2.webp | 
+p221_3.webp | 
+p221_4.webp | 
+p221_5.webp | 
+p221_6.webp | 
+p222_1.webp | OneM2M : Standards for M2M and the Internet of Things
+p222_2.webp | 
+p222_3.webp | 
+p223_1.webp | 
+p223_2.webp | 
+p223_3.webp | 
+p223_4.webp | 
+p223_5.webp | 
+p223_6.webp | 
+p223_7.webp | 
+p223_8.webp | 
+p223_9.webp | 
+p223_10.webp | 
+p223_11.webp | 
+p223_12.webp | 
+p223_13.webp | 
+p223_14.webp | 
+p224_1.webp | 
+p225_1.webp | 
+p226_1.webp | 
+p226_2.webp | 
+p227_1.webp | (Application Dedicated Node)
+p227_2.webp | 
+p227_3.webp | 
+p228_1.webp | Rest/HTTP API: Get request
+p228_2.webp | 
+p228_3.webp | • CNT: Containers
+p228_4.webp | 
+p228_5.webp | 
+p229_1.webp | 
+p229_2.webp | 
+p229_3.webp | 
+p230_1.webp | 
+p230_2.webp | 
+p230_3.webp | 
+p231_1.webp | 231 oneM2M Standards Activities , © 2017 oneM2M , https://www.w3.org/2017/05/wot-f2f/slides/20170516-W3C-oneM2M.pdf
+p232_1.webp | 
+p232_2.webp | 
+p232_3.webp | 
+p233_1.webp | 
+p234_1.webp | Other Open source implementation of OneM2M • OpenMTC is a reference implementation of the oneM2M standard, for conducting applied research and developing innovative M2M and IoT applications. , https://www.openmtc.org/ • http://www.iotocean.org/about/ 234

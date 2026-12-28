@@ -1,0 +1,176 @@
+[
+ {
+  "kind": "image",
+  "out": "assets/img/gen/iot/hero.webp",
+  "aspect": "16:9",
+  "prompt": "Wide view of a smart olive farm in central Tunisia at golden hour, small solar-powered sensor poles with antennas among olive trees, a low stone wall, distant hills Photorealistic, natural light, high detail, 16:9 editorial photograph. No text, no letters, no logos, no watermark, faces not identifiable (people seen from behind, blurred or at a distance)."
+ },
+ {
+  "kind": "image",
+  "out": "assets/img/gen/iot/m0_hero.webp",
+  "aspect": "16:9",
+  "prompt": "A student desk at night with a Raspberry Pi board, a breadboard with jumper wires, a small temperature sensor and a laptop showing a dark terminal, warm desk lamp Photorealistic, natural light, high detail, 16:9 editorial photograph. No text, no letters, no logos, no watermark, faces not identifiable (people seen from behind, blurred or at a distance)."
+ },
+ {
+  "kind": "image",
+  "out": "assets/img/gen/iot/m0_photo_rpi.webp",
+  "aspect": "16:9",
+  "prompt": "Close-up macro photograph of a Raspberry Pi single-board computer with a breadboard, coloured jumper wires, a DHT temperature sensor and a small LED, on a wooden table Photorealistic, natural light, high detail, 16:9 editorial photograph. No text, no letters, no logos, no watermark, faces not identifiable (people seen from behind, blurred or at a distance)."
+ },
+ {
+  "kind": "image",
+  "out": "assets/img/gen/iot/m0_photo_datacentre.webp",
+  "aspect": "16:9",
+  "prompt": "Wide aisle of a modern data centre with tall server racks and cool blue lighting, perspective view, no people Photorealistic, natural light, high detail, 16:9 editorial photograph. No text, no letters, no logos, no watermark, faces not identifiable (people seen from behind, blurred or at a distance)."
+ },
+ {
+  "kind": "image",
+  "out": "assets/img/gen/iot/m0_photo_container.webp",
+  "aspect": "16:9",
+  "prompt": "Stacked colourful shipping containers in a Mediterranean port such as Rades, Tunisia, seen from above at sunrise, cranes in the background Photorealistic, natural light, high detail, 16:9 editorial photograph. No text, no letters, no logos, no watermark, faces not identifiable (people seen from behind, blurred or at a distance)."
+ },
+ {
+  "kind": "image",
+  "out": "assets/img/gen/iot/m1_hero.webp",
+  "aspect": "16:9",
+  "prompt": "A busy avenue in Tunis at dusk with smart street lamps carrying small sensor boxes and antennas, light trails of cars, modern and old buildings Photorealistic, natural light, high detail, 16:9 editorial photograph. No text, no letters, no logos, no watermark, faces not identifiable (people seen from behind, blurred or at a distance)."
+ },
+ {
+  "kind": "image",
+  "out": "assets/img/gen/iot/m1_photo_smartpole.webp",
+  "aspect": "16:9",
+  "prompt": "Close view of a smart street light pole fitted with a small weatherproof sensor box, a camera dome and a short antenna, blue evening sky Photorealistic, natural light, high detail, 16:9 editorial photograph. No text, no letters, no logos, no watermark, faces not identifiable (people seen from behind, blurred or at a distance)."
+ },
+ {
+  "kind": "image",
+  "out": "assets/img/gen/iot/m1_photo_sensors.webp",
+  "aspect": "16:9",
+  "prompt": "Assortment of small IoT sensor modules laid out on a dark workbench: temperature, humidity, motion, gas sensor boards and a coin battery, top view Photorealistic, natural light, high detail, 16:9 editorial photograph. No text, no letters, no logos, no watermark, faces not identifiable (people seen from behind, blurred or at a distance)."
+ },
+ {
+  "kind": "image",
+  "out": "assets/img/gen/iot/m2_hero.webp",
+  "aspect": "16:9",
+  "prompt": "A small quadcopter drone hovering above the white and blue houses of Sidi Bou Said with the sea behind, morning light Photorealistic, natural light, high detail, 16:9 editorial photograph. No text, no letters, no logos, no watermark, faces not identifiable (people seen from behind, blurred or at a distance)."
+ },
+ {
+  "kind": "image",
+  "out": "assets/img/gen/iot/m2_photo_drone.webp",
+  "aspect": "16:9",
+  "prompt": "A quadcopter drone resting on a launch pad next to a Raspberry Pi in a protective case and a laptop, on a rooftop terrace overlooking the sea Photorealistic, natural light, high detail, 16:9 editorial photograph. No text, no letters, no logos, no watermark, faces not identifiable (people seen from behind, blurred or at a distance)."
+ },
+ {
+  "kind": "image",
+  "out": "assets/img/gen/iot/m3_hero.webp",
+  "aspect": "16:9",
+  "prompt": "Inside a modern greenhouse in Tunisia with rows of tomato plants, small wireless soil sensors pushed into the soil and drip irrigation pipes Photorealistic, natural light, high detail, 16:9 editorial photograph. No text, no letters, no logos, no watermark, faces not identifiable (people seen from behind, blurred or at a distance)."
+ },
+ {
+  "kind": "image",
+  "out": "assets/img/gen/iot/m3_photo_greenhouse.webp",
+  "aspect": "16:9",
+  "prompt": "Close-up of a battery-powered wireless soil moisture sensor with a small antenna planted next to a young tomato plant, water droplets Photorealistic, natural light, high detail, 16:9 editorial photograph. No text, no letters, no logos, no watermark, faces not identifiable (people seen from behind, blurred or at a distance)."
+ },
+ {
+  "kind": "image",
+  "out": "assets/img/gen/iot/m4_hero.webp",
+  "aspect": "16:9",
+  "prompt": "An olive grove at sunrise with small wireless sensor nodes attached to tree trunks, a low mist over the ground Photorealistic, natural light, high detail, 16:9 editorial photograph. No text, no letters, no logos, no watermark, faces not identifiable (people seen from behind, blurred or at a distance)."
+ },
+ {
+  "kind": "image",
+  "out": "assets/img/gen/iot/m4_photo_zigbee.webp",
+  "aspect": "16:9",
+  "prompt": "Macro photograph of a tiny ZigBee radio module board with a chip antenna next to a coin cell battery on a green circuit board Photorealistic, natural light, high detail, 16:9 editorial photograph. No text, no letters, no logos, no watermark, faces not identifiable (people seen from behind, blurred or at a distance)."
+ },
+ {
+  "kind": "image",
+  "out": "assets/img/gen/iot/m5_hero.webp",
+  "aspect": "16:9",
+  "prompt": "A remote desert village landscape near Tataouine with a tall telecom mast carrying a long-range antenna, clear blue sky, ksar architecture in the distance Photorealistic, natural light, high detail, 16:9 editorial photograph. No text, no letters, no logos, no watermark, faces not identifiable (people seen from behind, blurred or at a distance)."
+ },
+ {
+  "kind": "image",
+  "out": "assets/img/gen/iot/m5_photo_watermeter.webp",
+  "aspect": "16:9",
+  "prompt": "A smart water meter with a small radio module installed in an outdoor meter box in a dry rural area, weathered concrete Photorealistic, natural light, high detail, 16:9 editorial photograph. No text, no letters, no logos, no watermark, faces not identifiable (people seen from behind, blurred or at a distance)."
+ },
+ {
+  "kind": "image",
+  "out": "assets/img/gen/iot/m5_photo_gateway.webp",
+  "aspect": "16:9",
+  "prompt": "An outdoor LoRaWAN gateway in a grey weatherproof enclosure with a long fibreglass antenna mounted on a rooftop pole Photorealistic, natural light, high detail, 16:9 editorial photograph. No text, no letters, no logos, no watermark, faces not identifiable (people seen from behind, blurred or at a distance)."
+ },
+ {
+  "kind": "image",
+  "out": "assets/img/gen/iot/m6_hero.webp",
+  "aspect": "16:9",
+  "prompt": "Refrigerated delivery trucks lined up at a logistics warehouse in Sfax at dawn, small temperature data loggers visible on the doors Photorealistic, natural light, high detail, 16:9 editorial photograph. No text, no letters, no logos, no watermark, faces not identifiable (people seen from behind, blurred or at a distance)."
+ },
+ {
+  "kind": "image",
+  "out": "assets/img/gen/iot/m6_photo_coldchain.webp",
+  "aspect": "16:9",
+  "prompt": "Inside a refrigerated truck with stacked boxes of fresh fish on ice and a small wireless temperature logger attached to the wall, frosty air Photorealistic, natural light, high detail, 16:9 editorial photograph. No text, no letters, no logos, no watermark, faces not identifiable (people seen from behind, blurred or at a distance)."
+ },
+ {
+  "kind": "image",
+  "out": "assets/img/gen/iot/m7_hero.webp",
+  "aspect": "16:9",
+  "prompt": "A motorway in Tunisia at night with light trails of cars passing a roadside cabinet and a mast with antennas and cameras Photorealistic, natural light, high detail, 16:9 editorial photograph. No text, no letters, no logos, no watermark, faces not identifiable (people seen from behind, blurred or at a distance)."
+ },
+ {
+  "kind": "image",
+  "out": "assets/img/gen/iot/m7_photo_edgegateway.webp",
+  "aspect": "16:9",
+  "prompt": "An industrial edge computing gateway box with Ethernet ports and antennas mounted on a DIN rail inside an electrical cabinet Photorealistic, natural light, high detail, 16:9 editorial photograph. No text, no letters, no logos, no watermark, faces not identifiable (people seen from behind, blurred or at a distance)."
+ },
+ {
+  "kind": "image",
+  "out": "assets/img/gen/iot/m7_photo_rsu.webp",
+  "aspect": "16:9",
+  "prompt": "Roadside unit with antennas and a small camera mounted on a pole beside a highway, cars blurred by motion Photorealistic, natural light, high detail, 16:9 editorial photograph. No text, no letters, no logos, no watermark, faces not identifiable (people seen from behind, blurred or at a distance)."
+ },
+ {
+  "kind": "image",
+  "out": "assets/img/gen/iot/m8_hero.webp",
+  "aspect": "16:9",
+  "prompt": "A factory production line in an industrial zone near Ben Arous with machines fitted with vibration and temperature sensors, workers seen from behind Photorealistic, natural light, high detail, 16:9 editorial photograph. No text, no letters, no logos, no watermark, faces not identifiable (people seen from behind, blurred or at a distance)."
+ },
+ {
+  "kind": "image",
+  "out": "assets/img/gen/iot/m8_photo_factory.webp",
+  "aspect": "16:9",
+  "prompt": "Close-up of an industrial motor with a small vibration sensor and cable attached, oily metal surfaces, shallow depth of field Photorealistic, natural light, high detail, 16:9 editorial photograph. No text, no letters, no logos, no watermark, faces not identifiable (people seen from behind, blurred or at a distance)."
+ },
+ {
+  "kind": "image",
+  "out": "assets/img/gen/iot/m9_hero.webp",
+  "aspect": "16:9",
+  "prompt": "Three Raspberry Pi boards stacked in a small cluster case with blinking LEDs and short network cables, connected to a small network switch Photorealistic, natural light, high detail, 16:9 editorial photograph. No text, no letters, no logos, no watermark, faces not identifiable (people seen from behind, blurred or at a distance)."
+ },
+ {
+  "kind": "image",
+  "out": "assets/img/gen/iot/m9_photo_cluster.webp",
+  "aspect": "16:9",
+  "prompt": "A compact cluster of several Raspberry Pi boards on brass standoffs with a fan, network cables and a power hub, on a desk Photorealistic, natural light, high detail, 16:9 editorial photograph. No text, no letters, no logos, no watermark, faces not identifiable (people seen from behind, blurred or at a distance)."
+ },
+ {
+  "kind": "image",
+  "out": "assets/img/gen/iot/m10_hero.webp",
+  "aspect": "16:9",
+  "prompt": "A connected car on a modern road at dusk exchanging data with a roadside antenna mast, subtle glow on the car, city lights in the distance Photorealistic, natural light, high detail, 16:9 editorial photograph. No text, no letters, no logos, no watermark, faces not identifiable (people seen from behind, blurred or at a distance)."
+ },
+ {
+  "kind": "image",
+  "out": "assets/img/gen/iot/m10_photo_ecg.webp",
+  "aspect": "16:9",
+  "prompt": "A wearable ECG sensor patch with electrodes on a table next to a smartphone and a small single-board computer, medical clean background Photorealistic, natural light, high detail, 16:9 editorial photograph. No text, no letters, no logos, no watermark, faces not identifiable (people seen from behind, blurred or at a distance)."
+ },
+ {
+  "kind": "image",
+  "out": "assets/img/gen/iot/m10_photo_hospital.webp",
+  "aspect": "16:9",
+  "prompt": "A hospital ward corridor with modern patient monitoring devices on stands, soft light, no identifiable people Photorealistic, natural light, high detail, 16:9 editorial photograph. No text, no letters, no logos, no watermark, faces not identifiable (people seen from behind, blurred or at a distance)."
+ }
+]

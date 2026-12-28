@@ -1,0 +1,13 @@
+# TP ECG  LSTM forcast Edge computing IOT.pdf  (12 pages)  -> assets/img/cours/iot/tpecg/pNNN_k.webp
+p001_1.webp | 1 Technologies et Protocoles pour l’IoT TP : capteurs ECG pour le rythme cardiaque et apprentissage pour la reconstruction du signale complet au niveau IoT Edge Toujours pour la même problématique de réduction des flux de données vers le Edge et vers le clouds. Problématique Les capteurs IoT (ex. EC
+p002_1.webp | 2 L’objectif de ce TP est de traiter et reconstruire correctement les signaux ECG représentant le rythme cardiaque, en tenant compte des contraintes liées à la transmission et à l’échantillonnage. Le signal initial est capté par des capteurs, puis échantillonné et transmis vers une plateforme Edge v
+p003_1.webp | 3 Partie 2 : Amélioration par apprentissage automatique • Utiliser un modèle LSTM (Long Short-Term Memory) pour prédire les valeurs manquantes et améliorer la reconstruction du signal. • Mettre en place une phase d’apprentissage supervisé pour que le modèle capture l’allure typique des courbes ECG e
+p004_1.webp | 
+p005_1.webp | 
+p006_1.webp | 
+p007_1.webp | 
+p008_1.webp | 8 return ( 0.1 * np.sin(2 * np.pi * t * 1) + -0.15 * np.exp(-((t - 0.25) ** 2) / 0.001) + 1.0 * np.exp(-((t - 0.3) ** 2) / 0.0005) + -0.2 * np.exp(-((t - 0.35) ** 2) / 0.001) + 0.3 * np.exp(-((t - 0.5) ** 2) / 0.01) ) # Génère plusieurs cycles normaux t = np.linspace(0, 1, 500) cycle_normal = ecg_cy
+p009_1.webp | 9 o Permet de garder des informations importantes malgré des séquences longues. Pourquoi deux mémoires ? • Les RNN classiques oublient vite les infos anciennes. • LSTM sépare hₜ (rapide, local) et cₜ (lent, global) pour gérer dépendances courtes et longues. import numpy as np import matplotlib.pyplo
+p010_1.webp | 10 -0.2 * np.exp(-((t - 0.35) ** 2) / 0.001) + 0.3 * np.exp(-((t - 0.5) ** 2) / 0.01) ) t = np.linspace(0, 1, 500) signal = np.tile(ecg_cycle(t), 10) # 10 cycles # 2. Préparation des séquences sequence_length = 50 X, y = [], [] for i in range(len(signal) - sequence_length): X.append(signal[i:i+seque
+p011_1.webp | 11 o 1 = nombre de features par pas (ici, une seule valeur par point, typique pour un signal ECG). Dense(1) • Couche entièrement connectée avec 1 neurone en sortie. • Sert à prédire une seule valeur (par exemple, le prochain point du signal). Fonctionnement • LSTM reçoit une séquence (ex. 50 points 
+p012_1.webp | 12 3. Construire et entraîner le modèle python from tensorflow.keras.models import Sequential from tensorflow.keras.layers import LSTM, Dense model = Sequential([ LSTM(64, input_shape=(sequence_length, 1), return_sequences=False), Dense(1) ]) model.compile(optimizer='adam', loss='mse') model.fit(X, 

@@ -1,0 +1,17 @@
+# TP edge computing data filtring  IoT 2023-24.pdf  (14 pages)  -> assets/img/cours/iot/tpfilt/pNNN_k.webp
+p001_1.webp | 
+p001_2.webp | 
+p002_1.webp | 
+p003_1.webp | REPUBLIQUE TUNISIENNE Ministère de l'Enseignement Supérieur et de la Recherche Scientifique Université de Carthage Institut National des Sciences Appliquées et de Technologie RT5 - INSAT Ouni Sofiane 3 | P a g e • The work [2] proposed a data filtering and fusion in-networking approach to reduce the
+p004_1.webp | REPUBLIQUE TUNISIENNE Ministère de l'Enseignement Supérieur et de la Recherche Scientifique Université de Carthage Institut National des Sciences Appliquées et de Technologie RT5 - INSAT Ouni Sofiane 4 | P a g e III. LAB on Data filtering and fusion for MQTT raspberry Edge computing Le but du LAB ou
+p005_1.webp | REPUBLIQUE TUNISIENNE Ministère de l'Enseignement Supérieur et de la Recherche Scientifique Université de Carthage Institut National des Sciences Appliquées et de Technologie RT5 - INSAT Ouni Sofiane 5 | P a g e 1.1. Il faut commencer à tester le code type de génération de données industrielles réal
+p006_1.webp | REPUBLIQUE TUNISIENNE Ministère de l'Enseignement Supérieur et de la Recherche Scientifique Université de Carthage Institut National des Sciences Appliquées et de Technologie RT5 - INSAT Ouni Sofiane 6 | P a g e 1.4. Nous voudrons maintenant que la publication ne soit pas uniformément périodique car
+p007_1.webp | REPUBLIQUE TUNISIENNE Ministère de l'Enseignement Supérieur et de la Recherche Scientifique Université de Carthage Institut National des Sciences Appliquées et de Technologie RT5 - INSAT Ouni Sofiane 7 | P a g e # l lambda number of messages per second (poissonian arrival model) def Generation_pub_m
+p008_1.webp | REPUBLIQUE TUNISIENNE Ministère de l'Enseignement Supérieur et de la Recherche Scientifique Université de Carthage Institut National des Sciences Appliquées et de Technologie RT5 - INSAT Ouni Sofiane 8 | P a g e 2.2. Utiliser Wireshark pour afficher le débit reçu par le cloud. Comparer ce débit avec
+p009_1.webp | 
+p010_1.webp | REPUBLIQUE TUNISIENNE Ministère de l'Enseignement Supérieur et de la Recherche Scientifique Université de Carthage Institut National des Sciences Appliquées et de Technologie RT5 - INSAT Ouni Sofiane 10 | P a g e Annexes A. Generate Normal Distributed Consecutive Values https://bitperfect.at/en/blog
+p011_1.webp | // _value is of type double to reduce necessity of casting to float private double _value; public Simulator(int seed, float mean, float standardDeviation) { _random = new Random(seed); _mean = mean; _standardDeviation = Math.Abs(standardDeviation); // we define a _stepSizeFactor that is used when ca
+p012_1.webp | { distance = _value - _mean; continueDirection = 1; changeDirection = 0; } else { distance = _mean - _value; continueDirection = 0; changeDirection = 1; } // the chance is calculated by taking half of the _standardDeviation // and subtracting the distance divided by 50. This is done because // chanc
+p012_2.webp | List<double> dataSet = new List<double>(); Simulator sim = new Simulator(seed: 12345, mean: 20, standardDeviation: 5); for(int i = 0; i < 100000; i++) { dataSet.Add(sim.CalculateNextValue); }
+p013_1.webp | 
+p014_1.webp | REPUBLIQUE TUNISIENNE Ministère de l'Enseignement Supérieur et de la Recherche Scientifique Université de Carthage Institut National des Sciences Appliquées et de Technologie RT5 - INSAT Ouni Sofiane 14 | P a g e Writing a Simulation Donald Knuth describes a way to generate such values in §3.4.1 (D)

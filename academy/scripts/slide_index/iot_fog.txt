@@ -1,0 +1,176 @@
+# Chapitre Fog Edge IoT Kubernetes V 2026.pdf  (73 pages)  -> assets/img/cours/iot/fog/pNNN_k.webp
+p001_1.webp | 
+p001_2.webp | 
+p002_1.webp | what is IoT and edge computing?
+p002_2.webp | 
+p003_1.webp | WHAT ARE THE USE CASES OF EDGE COMPUTING? Edge Computing is used in many fields to improve efficiency, reduce latency, and increase security. Here are some common use cases:  Global Internet of Things (IoT) applications : IoT devices, such as sensors and surveillance cameras, can process data local
+p004_1.webp | WHAT TECHNOLOGIES SUPPORT EDGE COMPUTING? Edge Computing relies on several key technologies to function effectively. Here are some of the main ones:  Internet of Things (IoT): IoT devices generate and collect data at the network edge, enabling local and real- time processing.  5G: 5G technology pr
+p005_1.webp | AI ENHANCE EDGE COMPUTING AI significantly enhances Edge Computing by bringing advanced data processing capabilities closer to the source of data generation. Here are some key ways AI enhances Edge Computing:  Reduced Latency and Real-Time Processing: AI at the edge allows for immediate data analys
+p006_1.webp | BENEFITS OF ML IN EDGE COMPUTING: • Reduced Latency: Processing data locally reduces the time it takes to get results, which is crucial for applications requiring real-time responses • Improved Privacy: Sensitive data can be processed locally, minimizing the need to transmit it over networks and red
+p007_1.webp | The total market for intelligent industrial edge computing (hardware, software, services) reached $11.6B in 2019 and is expected to increase to $30.8B by 2025.
+p008_1.webp | Edge makes real time processing possible  Edge computing relies on ultra low level latencies in the millisecond range. Without a near zero latency, real-time data processing would not be possible.  For example, CenturyLink targets 5 milliseconds latency for their edge computing needs. Similarly, w
+p009_1.webp | 
+p009_2.webp | ➔
+p009_3.webp | FOG
+p010_1.webp | 
+p011_1.webp | 
+p011_2.webp | 
+p011_3.webp | 
+p011_4.webp | 
+p011_5.webp | The WR302G-EC/WR312G-EC/WR322GR-EC edge computing platform is designed for embedded data acquisition applications.
+p012_1.webp | 
+p013_1.webp | Alignment with 3GPP based on fruitful collaboration of common member companies à enabling MEC in 5G MEC is a key enabler for many vertical market segments :  automotive, industrial automation, VR/AR, Video streaming, Gaming, e-health, Smart Cities, …
+p013_2.webp | 
+p014_1.webp | MEC EDGE NEEDS A holistic view needs to consider a three-dimensional perspective: 1. Functional Requirements  Latency sensitive applications (AR/VR, CDN : Content Delivery Network (is an infrastructure designed to accelerate the delivery of Internet content))  Compute intense workload (AR/VR)  I
+p015_1.webp | Multi-access Edge Computing enables the implementation of MEC applications as software-only entities that run on top of a virtualization infrastructure, which is located in or close to the network edge.  MEC system level management :
+p015_2.webp | 
+p015_3.webp | Multi-access edge orchestrator : selecting appropriate MEC host(s) for application instantiation based on constraints, such as latency, available resources, and available services; maintaining an overall view of the MEC system based on deployed MEC hosts, available resources, available MEC services,
+p015_4.webp | 
+p016_1.webp | 
+p017_1.webp | 
+p017_2.webp | 
+p018_1.webp | 
+p019_1.webp | The European Commission has set the goal for a safer, more fluid, and less polluting traffic to be reached by 2030.
+p019_2.webp | V2X scenario for Cooperative Perception:  numerous vehicles that have to detect in real-time the surrounding traffic scenario, exchange their sensed data, and share their intended maneuvers with other vehicles with minimum latency.  AI agents must cope with mutating radio network performance, shou
+p020_1.webp (duplicate, skipped) | 
+p021_1.webp | The second layer is responsible for data aggregation and transfer of data between cloud and edge nodes. Finally, the third layer or the last-mile edge layer acquires and processes data at the edge. Edge computing resources need to be managed in much the same way a data center is
+p021_2.webp | 
+p022_1.webp | kubernetes nodes at the edge  Cloud Native Computing Foundation (CNCF) : project KubeEdge to place a Kubernetes node at the edge.  Kubernetes control plane manages the edge nodes, including containers and resources from the cloud, enabling support for varied hardware resources at the edge.  Kuber
+p023_1.webp | • • • •
+p023_2.webp | Un pod consiste en un ou plusieurs conteneurs Chaque pod dans Kubernetes possède une adresse IP unique (à l'intérieur du cluster), qui permet aux applications d'utiliser les ports de la machine sans risque de conflit “Job Controller” pour lancer des pods Un des types de contrôleur est appelé "contrô
+p023_3.webp | 
+p024_1.webp | 
+p024_2.webp | 
+p024_3.webp | 
+p025_1.webp | • create_to_schedule: A Pod is scheduled when the scheduler updates the Pod object and assigns it to a worker. Following the assignment, the scheduler updates the Pod status and injects the scheduling
+p025_2.webp | • schedule_to_run The Pod becomes running when the Kubelet notices the assignment, launches the Pod on the worker and the processes within the Pod starts running. • run_to_watch The Pod is watchable at the moment the kube-apiserver returns the same Pod object in the
+p025_3.webp | 
+p026_1.webp | 
+p026_2.webp | 
+p026_3.webp | 
+p026_4.webp | 
+p027_1.webp | kubernetes provides :  Service discovery and load balancing : Kubernetes can expose a container using the DNS name or using their own IP address. If traffic to a container is high, Kubernetes is able to load balance and distribute the network traffic so that the deployment is stable.  Storage orch
+p028_1.webp | quels sont les challenges en iot edge ?  Les contraintes de calcul et de ressources : Les périphériques IoT ont un CPU et une mémoire limitée,  La gestion à distance et des ressources :  L'utilisation efficace, la surveillance à distance et le contrôle des ressources des appareils, notamment le p
+p029_1.webp | comment kubernetes profite aux appareils iot edge ?  Evolutivité : La capacité à évoluer est la principale préoccupation de nombreuses solutions IoT. La capacité de desservir davantage d'appareils et de traiter des téraoctets de données en temps réel nécessite une infrastructure capable d'évoluer d
+p030_1.webp | les alternatives plus légères de kubernetes Pour relever les défis de l'IoT en périphérie, il faut une version compacte et optimisée de Kubernetes:  MicroK8s : Comme les images Docker, MicroK8s utilise des conteneurs immuables pour une meilleure sécurité et des opérations plus simples dans Kubernet
+p031_1.webp | services gérés de cloud/edge pour la périphérie IoT (IoT devices) Outre les différentes variantes de Kubernetes, il existe de nombreuses solutions de cloud managé disponibles chez Amazon, Microsoft, Google et d'autres, qui peuvent répondre aux défis de l'IoT edge:  AWS IoT Greengrass : Cette soluti
+p032_1.webp | K3S (lightweight Kubernetes )
+p032_2.webp | 
+p032_3.webp | 
+p032_4.webp | The binary is deployed on servers with two different k3s roles (k3s-server or k3s-agent).  k3s-server: starts all kubernetes control plane processes (API, Scheduler and Controller) and worker processes (Kubelet and kube-proxy), so master node can be used also as worker node.  k3s-agent: consolidat
+p032_5.webp | 
+p032_6.webp | 
+p033_1.webp | K8S, K3S, MICROK8S, KUBEEDGE SOFIANE OUNI 33 https://helda.helsinki.fi/server/api/core/bitstreams/28b482e9-c369-454d-830f-dcee4bf4915a/content
+p034_1.webp | 
+p034_2.webp | in kernel’s route table
+p035_1.webp | 
+p035_2.webp | In this configuration, each agent node is registered to the same server node. A K3s user can manipulate Kubernetes resources by calling the K3s API on the server node.
+p035_3.webp | 
+p035_4.webp | 
+p036_1.webp | Three or more server nodes that w serve the Kubernetes API and run other control plane services Three server nodes that will serve the Kubernetes API and run other control plane services A load balancer is needed for providing Hight availability to Kubernetes API. HAProxy is a network load balancer.
+p036_2.webp | 
+p036_3.webp | 
+p037_1.webp | kubeEdge
+p037_2.webp | 
+p037_3.webp | 
+p037_4.webp | data, and devices to collaborate between edges and the cloud. Devices, edges, and the cloud are now fully connected in edge computing. Based on the Kubernetes control plane, KubeEdge allows nodes to be deployed more remotely and thereby extends edge- cloud collaboration. KubeEdge was able to success
+p037_5.webp | 
+p038_1.webp | kubeEdge CloudCore  CloudHub – Works by establishing a websocket connection with EdgeHub on edge devices and passes changes from the cloud to the edge  EdgeController – Handles metadata for nodes and pods on the edge and allows data from cloud to be sent to specific edge nodes  DeviceController –
+p038_2.webp | 
+p038_3.webp | EdgeHub – Connects to cloud via websocket and is responsible for passing data from devices back to the cloud and cloud data to devices Edged – The agent that runs on edge nodes and what manages the actual containers and pods running on edge devices MetaManager –handles message processing between Edg
+p038_4.webp | ServiceBus – HTTP client that allows edge devices to interact with other services over HTTP DeviceTwin – Stores device status and syncs device status with cloud. DeviceTwin also provides the ability to query devices connected to KubeEdge
+p038_5.webp | 
+p038_6.webp | 
+p039_1.webp | kubeEdge performances
+p039_2.webp | 
+p040_1.webp | kubeEdge use cases
+p040_2.webp | 
+p040_3.webp | 
+p041_1.webp | SOFIANE OUNI
+p041_2.webp | 41 Architecture Diagram of Kuiper Application Scenarios of Kuiper Real-time stream processing at the edge Rule engine to customize rules for alarm and message forwarding Data format and protocol conversion for edge and cloud data
+p042_1.webp | Do inference or training, based on existing ML framework. Launch on demand, imagine they are docker containers. Different workers for different features. Could run on edge or cloud.
+p042_2.webp | 
+p042_3.webp | Federated Learning
+p042_4.webp | 
+p043_1.webp | Hong Kong-Zhuai-Macau Sea Bridge Monitoring – the HZMB bridge is the largest sea bridge in the world at 34 miles long. The bridge is monitored using KubeEdge via a series of towers along the length of the bridge. Each of these towers collectes 14 types of data, which includes CO2, light intensity, a
+p043_2.webp | SOFIANE OUNI
+p044_1.webp | 
+p044_2.webp | 
+p045_1.webp | the edge and only send relevant information to the cloud, which reduces data transmission and storage costs. An example of data pre-processing and filtering is an intelligent edge computing device running an edge agent that pre-processes
+p046_1.webp | IoT device computing resources limited processing power
+p046_2.webp | 
+p046_3.webp | have more powerful processing capabilities designed to analyze data at the edge. These edge analytics applications enable new use cases that rely on low-latency and high
+p046_4.webp | 
+p047_1.webp (duplicate, skipped) | 
+p048_1.webp | 
+p048_2.webp | 48
+p049_1.webp | EDGE COMPUTING WITH REINFORCEMENT LEARNING (RL) Guozhi Liu, Fei Dai, Bi Huang et al. Dependency-Aware Task Offloading for Vehicular Edge Computing with End- Edge-Cloud Collaborative Computing, 02 August 2022, PREPRINT (Version 1) available at Research Square [https://doi.org/10.21203/rs.3.rs-1905904
+p049_2.webp | 
+p049_3.webp | Problem of constrained devices : devices may not be able to process all their tasks locally with a low latency due to their limited computational resources. Offload problem :  whether a mobile device should offload its task to an edge node or not.  which edge node should the device offload its tas
+p049_4.webp | 
+p050_1.webp |  Task offloading is a key feature of MEC/VEC technologies.  offloading computation tasks to edge servers : data transmission and remote task execution, Vehicular edge computing (VEC) which is the application of mobile edge computing (MEC)
+p050_2.webp | 
+p050_3.webp | A key technical challenge is to balance the overall costs of computation and communication when making offloading decisions.
+p050_4.webp | 
+p051_1.webp | PROBLEM FORMULATION  The optimization problem aims to minimize the average processing latency under the constraints of computing and communication resources of MEC servers. SOFIANE OUNI 51 • P denotes the task location (local or edge or cloud) • B denotes the maximum communication capability of MEC
+p052_1.webp | COMPUTATION MODEL Local computing (𝑡𝑘,𝑚 𝑙𝑜𝑐𝑎𝑙,𝑐𝑜𝑚𝑝𝑙𝑒𝑡𝑖𝑜𝑛) : when the task is assigned to be executed on the vehicle Edge computing : whole process can be broken down into two parts :  the execution delay of the task on the MEC server, and  the transmission delay Cloud computing SOFIANE OUNI 53 
+p053_1.webp | COMMUNICATION MODEL  Vehicles to MEC servers: the vehicle transmit data to MEC servers connected to RSUs through wireless networks  MEC servers to cloud server: use high-speed optical Fiber lines. 𝑡𝑜𝑓𝑓 𝑐𝑙𝑜𝑢𝑑= 1 2 ∙𝑡𝑒,𝑐half of the round-trip time to the cloud SOFIANE OUNI 54 𝜆𝑘,𝑒 : data transmissio
+p054_1.webp | 
+p054_2.webp | 
+p054_3.webp | 
+p054_4.webp | 
+p054_5.webp | 
+p054_6.webp | 
+p055_1.webp | Q-learning is a machine learning approach that enables a model to iteratively learn and improve over time by taking the correct action. Q-learning is a type of reinforcement learning (RL). With reinforcement learning, a machine learning model is trained based on Environment .
+p055_2.webp | -Learning
+p055_3.webp | g process by providing relevant challenges and scenarios that the agent will face in real-world applications.  Tailored environments to simulate dynamic conditions :  Robotics: Environments designed for robotic manipulation tasks  Game AI: Custom environments for training agents in specific games
+p056_1.webp | APPENDIX : LEARNING POLICY The policy is a mapping from states to probabilities of selecting each possible action. If the agent is following policy at time t, then π(a,s) is the probability that At = a if St =s. Select the algorithm to explore the environment while learning
+p056_2.webp | 
+p056_3.webp | best action with probability 1−ϵ∈[0,1] and a random action with probability ϵ Deep Q Learning : the environment is usually too vast, and the sequence of actions might not even have a definite end.
+p056_4.webp | 
+p057_1.webp | 
+p057_2.webp | 
+p057_3.webp | 
+p057_4.webp | 
+p058_1.webp | Q Q State Action SOFIANE OUNI 59 https://blog.spiceai.org/posts/2021/12/15/understanding-q-learning-how-a-reward-is-all-you-need/ Q-Table the Bellman equation
+p059_1.webp | minimization of the error loss function : gradient descent Neural Network adjust
+p059_2.webp |  We can accomplish minimization of the error loss function by usual gradient descent algorithms we use in deep learning. SOFIANE OUNI 60 https://builtin.com/artificial-intelligence/double-deep-q-learning Target- and Q-network with s being the current and s’ the next state
+p060_1.webp |  two estimators
+p060_2.webp | 
+p061_1.webp | 
+p061_2.webp | 
+p061_3.webp | 
+p061_4.webp | 
+p061_5.webp | 
+p062_1.webp | DQL MODEL Task Offloading for Vehicular Edge Computing with RL (7/9)
+p063_1.webp | EVALUATION  Dependency-aware random offloading(DA RO)  Dependency-aware task offloading scheme based on DQN (DA-TODQN) SOFIANE OUNI 64 Task Offloading for Vehicular Edge Computing with RL (8/9)
+p064_1.webp | 
+p064_2.webp | 
+p064_3.webp | 
+p064_4.webp | 
+p064_5.webp | 
+p064_6.webp | 
+p065_1.webp | OTHER EDGE COMPUTING – QUEUEING MODEL SOFIANE OUNI 66
+p066_1.webp | unique index of the task, new task arrival at t into the node m Discrete time : time slot
+p066_2.webp | 
+p066_3.webp | 
+p067_1.webp | EDGE/FOG COMPUTING MODEL (FOG MODEL)
+p067_2.webp | 
+p067_3.webp | The fog nodes ( FSj, j = 1..N ) are responsible for processing the client’s tasks or resending them to the cloud in case it has not enough computing power to process the data. the cloud level consists of 4 interconnected components:  the entry server (ES),
+p067_4.webp | 
+p067_5.webp | Database server (DS) and, the output server (OS).
+p067_6.webp | 
+p068_1.webp | In the cloud, the processing serves are modelled as an M/M/R queue,
+p068_2.webp | 
+p068_3.webp | 
+p068_4.webp | stochastic transition matrix Transition probabilities matrix
+p069_1.webp | OTHER QUEUING MODEL SOFIANE OUNI 70 Research on Task-Offloading Delay in the IoV Based on a Queuing Network J. Wei and X. Liang, "Research on Task-Offloading Delay in the IoV Based on a Queuing Network," in IEEE Access, vol. 12, pp. 31324-31333, 2024, doi: 10.1109/ACCESS.2024.3368793.
+p070_1.webp | RL Model: The Reinforcement Learning (RL) model is central to the intelligent decision-making process within the scheduler. It utilizes node metrics, such as those fetched from Prometheus, to suggest optimal nodes for scheduling new pods.
+p070_2.webp | 
+p070_3.webp | The model evaluates these metrics and provides a score for each node, indicating its suitability for handling additional tasks based on current network conditions and historical performance data
+p070_4.webp | 
+p070_5.webp | 
+p070_6.webp | https://webthesis.biblio.polito.it/secure/31868/1/tesi.pdf
+p071_1.webp | REFERENCES  Weaveworks, Kubernetes at the Edge, https://www.weave.works/blog/kubernetes-at-the-edge-part-1, February 02, 2021  Mary Ann Richardson, Why Kubernetes Is Vital for Moving Cloud Native Technologies To the Edge, https://www.spiceworks.com/tech/devops/articles/why-kubernetes-is-vital-for-
+p072_1.webp | APPENDIX SOFIANE OUNI 73 https://builtin.com/artificial-intelligence/ai-vs-machine-learning
+p073_1.webp | SOFIANE OUNI 74 https://github.com/fg91/Deep-Q-Learning/blob/master/DQN.ipynb
