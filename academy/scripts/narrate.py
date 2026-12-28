@@ -46,7 +46,8 @@ const fs=require('fs'),vm=require('vm'),out=[];
 for(const s of JSON.parse(process.argv[1])){const g={SHContent:{page:(k,o)=>{if(k.startsWith(s+'.')&&o.video)o.video.frames.forEach((f,j)=>out.push({s,key:`${k}.svf${j}`,kind:'video',parts:[f.say]}));if(k.startsWith(s+'.'))(o.blocks||[]).forEach((b,i)=>{
  if(b.t==='scene')b.frames.forEach((f,j)=>out.push({s,key:`${k}.s${i}f${j}`,kind:'scene',parts:[f.say]}));
  if(b.t==='comic')out.push({s,key:`${k}.c${i}`,kind:'comic',parts:b.panels.map(p=>p.say),who:b.panels.map(p=>p.who)});});}},SHGlossary:{},SHCheat:{}};g.window=g;vm.createContext(g);
- for(const f of fs.readdirSync(`assets/content/${s}`).filter(f=>/^m\d+.*\.js$/.test(f)))vm.runInContext(fs.readFileSync(`assets/content/${s}/${f}`,'utf8'),g);}
+ for(const f of fs.readdirSync(`assets/content/${s}`).filter(f=>/^m\d+.*\.js$/.test(f)))vm.runInContext(fs.readFileSync(`assets/content/${s}/${f}`,'utf8'),g);
+ const vf=`assets/content/${s}/videos.js`;if(fs.existsSync(vf)){vm.runInContext(fs.readFileSync(vf,'utf8'),g);for(const [k,o] of Object.entries(g.SHVideoAdd||{}))if(k.startsWith(s+'.'))o.frames.forEach((f,j)=>out.push({s,key:`${k}.svf${j}`,kind:'video',extra:1,parts:[f.say]}));}}
 console.log(JSON.stringify(out));"""
 NAMES = {"karim": {"en": "Dr. Karim", "fr": "Dr. Karim", "aeb": "الدكتور كريم"}, "youssef": {"en": "Youssef", "fr": "Youssef", "aeb": "يوسف"}}
 
@@ -67,9 +68,9 @@ def clips():
                     txt = [clean(p if isinstance(p, str) else p.get(l) or "") for p in it["parts"]]
                     if kind == "comic":
                         txt = [NAMES.get(w, {}).get(l, w) + ". " + x for w, x in zip(it["who"], txt)]
-                    out.append({"key": it["key"], "lang": l, "text": "\n".join(txt), "parts": txt, "out": f"assets/audio/{s}/{it['key']}_{l}.mp3"})
-    # Darija first: French and English can be read by the device voice meanwhile
-    return sorted(out, key=lambda c: ("aeb", "fr", "en").index(c["lang"]))
+                    out.append({"extra": it.get("extra", 0), "s": s, "key": it["key"], "lang": l, "text": "\n".join(txt), "parts": txt, "out": f"assets/audio/{s}/{it['key']}_{l}.mp3"})
+    # Videos first, French then English. Darija clips already on disk stay listed, no new ones are made (user, 2026-12-28)
+    return sorted(out, key=lambda c: (".svf" not in c["key"], c["extra"], ("fr", "en", "aeb").index(c["lang"])))
 
 
 def live(c):
@@ -111,14 +112,18 @@ def index(cs):
 if __name__ == "__main__":
     sys.stdout.reconfigure(encoding="utf-8")
     arg = lambda n, d: int(sys.argv[sys.argv.index(n) + 1]) if n in sys.argv else d
-    cs = clips(); todo = [c for c in cs if not os.path.exists(os.path.join(ROOT, c["out"]))]
+    new = sys.argv[sys.argv.index("--new") + 1].split(",") if "--new" in sys.argv else ORDER  # subjects whose new videos are final
+    cs = clips(); todo = [c for c in cs if c["lang"] != "aeb" and c["text"] and (not c["extra"] or c["s"] in new) and not os.path.exists(os.path.join(ROOT, c["out"]))]
     print(f"{len(cs)} clips, {len(cs) - len(todo)} made, {len(todo)} missing, {sum(len(c['text']) for c in todo)} characters to read", flush=True)
     if sys.argv[1:2] == ["run"]:
-        stop = threading.Event()
+        stop, done = threading.Event(), itertools.count(1)
 
         def job(c):
             if stop.is_set(): return
-            try: print(f"ok {c['out']} {make(c)}", flush=True)
+            try:
+                print(f"ok {c['out']} {make(c)}", flush=True)
+                if next(done) % 40 == 0:
+                    with lock: index(cs)      # the site can play the new clips during a long run
             except NoQuota: stop.set()
             except Exception as e: print(f"ERR {c['out']} {str(e)[:220]}", flush=True)
         with cf.ThreadPoolExecutor(arg("--workers", 3)) as ex: list(ex.map(job, todo[:arg("--max", 10 ** 6)]))

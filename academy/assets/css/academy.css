@@ -456,3 +456,9 @@ dfn[data-g] { font-style: normal; border-block-end: 2px dotted var(--accent); cu
 .vid-card img { inline-size: 100%; aspect-ratio: 16 / 9; object-fit: contain; background: #f7f9fc; border-block-end: 1px solid var(--line); }
 .vid-card b, .vid-card small { padding-inline: .9rem; }
 .vid-card small { color: var(--ink-2); }
+/* gentle movement inside the explanation videos */
+@keyframes vk-flow { to { stroke-dashoffset: -32; } }
+@keyframes vk-pop { from { opacity: 0; } }
+.vk-flow { animation: vk-flow .9s linear infinite; }
+.vk-pop { animation: vk-pop .7s ease-out; }
+@media (prefers-reduced-motion: reduce) { .vk-flow, .vk-pop { animation: none; } }

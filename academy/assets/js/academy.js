@@ -346,7 +346,9 @@
   var voice = { audio: null, reading: false, run: 0 };
   function recorded(part, pageKey) {
     var k = (pageKey || PAGE_KEY) + "." + part, l = (window.SHAudio || {})[k];
-    return l && l.split(" ").indexOf(I.lang) >= 0 ? "assets/audio/" + k.split(".")[0] + "/" + k + "_" + I.lang + ".mp3" : null;
+    l = l ? l.split(" ") : [];
+    var g = l.indexOf(I.lang) >= 0 ? I.lang : (I.lang === "aeb" && part.indexOf("svf") === 0 && l.indexOf("fr") >= 0 ? "fr" : null); /* newer videos have no Darija: French voice */
+    return g ? "assets/audio/" + k.split(".")[0] + "/" + k + "_" + g + ".mp3" : null;
   }
   function stopVoice() {
     if (voice.audio) { voice.audio.pause(); voice.audio = null; }
@@ -534,7 +536,7 @@
       function draw() {
         var f = frames[st.i] || {};
         stage.innerHTML = ""; var fr = el("div", { "class": "frame" }); fr.innerHTML = I.tr(f.svg || ""); stage.appendChild(fr);
-        I.html(say, I.tr(f.say || ""));
+        if (b.video) say.setAttribute("dir", "auto"); I.html(say, I.tr(f.say || ""));
         dots.innerHTML = ""; frames.forEach(function (_, k) { var d = el("i"); if (k <= st.i) d.className = "on"; dots.appendChild(d); });
         cnt.textContent = (st.i + 1) + " / " + frames.length;
         play.textContent = st.playing ? T("pause") : T("play");
@@ -548,8 +550,7 @@
         var a = (f.audio && f.audio[I.lang]) || (b.page ? recorded("svf" + st.i, b.page) : recorded(key + "f" + st.i));
         var go = function () { if (!st.playing) return; if (st.i < frames.length - 1) { st.i++; draw(); step(); } else { st.playing = false; draw(); } };
         if (a) { stopVoice(); audio = new Audio(ROOT + a); voice.audio = audio; audio.playbackRate = parseFloat(S.get("rate", 1)); audio.onended = go; audio.onerror = function () { timer = setTimeout(go, f.ms || 4200); }; audio.play().catch(function () { timer = setTimeout(go, f.ms || 4200); }); }
-        else if (deviceVoice()) { stopVoice(); speakList([plain(I.tr(f.say || ""))], go); }
-        else timer = setTimeout(go, f.ms || 4200);
+        else timer = setTimeout(go, Math.max(f.ms || 4200, plain(I.tr(f.say || "")).length * 62)); /* no clip yet: time to read, never the robotic device voice */
       }
       prev.onclick = function () { st.playing = false; stopAudio(); if (st.i > 0) st.i--; draw(); };
       next.onclick = function () { st.playing = false; stopAudio(); if (st.i < frames.length - 1) st.i++; draw(); };
@@ -767,7 +768,8 @@
     meta.appendChild(badge(st));
     contentEl.appendChild(meta);
     addReadButton(meta);
-    if (data.video) contentEl.appendChild(renderBlock({ t: "scene", video: true, title: data.video.title, frames: data.video.frames }, "v"));
+    var vid = data.video || (window.SHVideoAdd || {})[PAGE_KEY];
+    if (vid) contentEl.appendChild(renderBlock({ t: "scene", video: true, title: vid.title, frames: vid.frames }, "v"));
     (data.blocks || []).forEach(function (b, i) { contentEl.appendChild(renderBlock(b, i)); });
 
     var cz = el("div", { "class": "complete-zone" + (isDone(page.key) ? " done" : "") });
