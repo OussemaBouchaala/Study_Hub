@@ -1,0 +1,3 @@
+# Distribution normale.pdf  (2 pages)  -> assets/img/cours/apprentissage/norm/pNNN_k.webp
+p001_1.webp | Distribution normale La distribution normale (également connue sous le nom de distribution gaussienne) est l'une des distributions de probabilité les plus importantes en statistiques et en probabilités. Elle est caractérisée par une courbe en forme de cloche symétrique, avec une moyenne (espérance a
+p002_1.webp | 

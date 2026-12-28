@@ -1,0 +1,80 @@
+[
+  {
+    "kind": "image",
+    "out": "assets/img/gen/apprentissage/hero.webp",
+    "aspect": "16:9",
+    "prompt": "Clean editorial high-resolution illustration of a glowing neural network transforming a photograph of Tunis Medina into layered feature maps and compact binary bitstreams, warm emerald green and slate tones, studio lighting, photorealistic, no text, no logos, no watermark, no identifiable faces"
+  },
+  {
+    "kind": "image",
+    "out": "assets/img/gen/apprentissage/m0_hero.webp",
+    "aspect": "16:9",
+    "prompt": "Photorealistic split-screen visual comparison on a sleek studio monitor showing a crisp Mediterranean harbor scene on the left and exaggerated 8x8 blocky compression artifacts on the right, warm desk lighting in an engineering lab, no text, no logos, no watermark, no identifiable faces"
+  },
+  {
+    "kind": "image",
+    "out": "assets/img/gen/apprentissage/m0_jpeg_blocks.webp",
+    "aspect": "16:9",
+    "prompt": "Clean editorial illustration of a photograph broken into floating 8x8 pixel tiles transitioning into glowing frequency wave patterns, emerald and teal accents on dark slate background, high quality, no text, no logos, no watermark"
+  },
+  {
+    "kind": "image",
+    "out": "assets/img/gen/apprentissage/m1_hero.webp",
+    "aspect": "16:9",
+    "prompt": "Photorealistic modern university AI research lab in Tunisia with dual monitors showing glowing loss curves and neural network weight graphs, a notebook and coffee cup on the wooden desk, warm evening window light, no readable text, no logos, no watermark, no identifiable faces"
+  },
+  {
+    "kind": "image",
+    "out": "assets/img/gen/apprentissage/m1_loss_landscape.webp",
+    "aspect": "16:9",
+    "prompt": "Clean 3D editorial visualization of a smooth colorful mathematical valley representing a neural network loss landscape with a glowing sphere rolling down toward the minimum along a curved trajectory, emerald and amber palette, high quality, no text, no logos, no watermark"
+  },
+  {
+    "kind": "image",
+    "out": "assets/img/gen/apprentissage/m2_hero.webp",
+    "aspect": "16:9",
+    "prompt": "Clean editorial illustration of a camera lens projecting an image of a Tunisian tiled archway through translucent glass filter layers that highlight edges, corners, and full architectural shapes sequentially, emerald green and sky blue light, no text, no logos, no watermark"
+  },
+  {
+    "kind": "image",
+    "out": "assets/img/gen/apprentissage/m2_conv_filters.webp",
+    "aspect": "16:9",
+    "prompt": "Editorial 3D diagram of a translucent 3x3 glass sliding kernel scanning over a colorful mosaic pixel grid and casting a bright glowing feature map onto a layer behind it, crisp studio lighting, no text, no logos, no watermark"
+  },
+  {
+    "kind": "image",
+    "out": "assets/img/gen/apprentissage/m3_hero.webp",
+    "aspect": "16:9",
+    "prompt": "Clean editorial 3D illustration of an hourglass-shaped glass optical funnel compressing a detailed colorful photograph into a tiny glowing cluster of light beads at the narrow center and reconstructing the photograph on the far side, emerald and gold glow, no text, no logos, no watermark"
+  },
+  {
+    "kind": "image",
+    "out": "assets/img/gen/apprentissage/m3_latent_space.webp",
+    "aspect": "16:9",
+    "prompt": "Clean editorial visualization of a smooth 2D cloud of luminous probability distributions smoothly morphing shapes across a continuous latent manifold, soft green and blue gradients on dark background, no text, no logos, no watermark"
+  },
+  {
+    "kind": "image",
+    "out": "assets/img/gen/apprentissage/m4_hero.webp",
+    "aspect": "16:9",
+    "prompt": "Clean editorial illustration of a classic oil painting splitting into shimmering semantic highlight regions and brushstroke texture correlation webs, alongside a stereoscopic 3D depth map in smooth grayscale tones, high quality, no text, no logos, no watermark"
+  },
+  {
+    "kind": "image",
+    "out": "assets/img/gen/apprentissage/m4_depth_map.webp",
+    "aspect": "16:9",
+    "prompt": "Photorealistic side-by-side display of a bright street scene with a parked car and trees on the left and its crisp piecewise-planar grayscale depth map with sharp object boundaries on the right, studio monitor view, no text, no logos, no watermark, no identifiable faces"
+  },
+  {
+    "kind": "image",
+    "out": "assets/img/gen/apprentissage/m5_hero.webp",
+    "aspect": "16:9",
+    "prompt": "Photorealistic engineering workstation displaying a medical scan segmentation mask, a satellite view of a blue river reservoir in North Africa, and a tiny edge AI microcontroller board on the desk, warm natural lighting, no readable text, no logos, no watermark, no identifiable faces"
+  },
+  {
+    "kind": "image",
+    "out": "assets/img/gen/apprentissage/m5_satellite_water.webp",
+    "aspect": "16:9",
+    "prompt": "Photorealistic high-altitude satellite view of a turquoise dam reservoir surrounded by arid North African hills with subtle glowing contour overlays highlighting water boundaries, crisp optical clarity, no text, no logos, no watermark"
+  }
+]

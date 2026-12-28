@@ -636,7 +636,7 @@
     bindGloss(contentEl);
     observeReveal(contentEl);
     checkComplete();
-    document.title = I.tr(data.title || page.title) + " | " + I.tr(subject.title);
+    document.title = (I.tr(data.title || page.title) + " | " + I.tr(subject.title)).replace(/<[^>]*>/g, "");
   }
 
   function rebuildChrome() {

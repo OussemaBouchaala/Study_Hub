@@ -1,0 +1,2 @@
+# Mental map.pdf  (1 pages)  -> assets/img/cours/apprentissage/map/pNNN_k.webp
+p001_1.webp | SIVP 2022 Contribution (proposed method) Experiments Deep learning based compression methods Conventional compression standards Compression network Semantic network R/D performances ethods ethods JPEG2000 BPG JPEG VGG-16 Semantic maps SI-SSIM metric Convolutional AutoEncoder (CAE) Conditioning/decon

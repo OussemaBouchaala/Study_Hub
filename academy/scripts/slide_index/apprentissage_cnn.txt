@@ -1,0 +1,84 @@
+# CNN.pdf  (45 pages)  -> assets/img/cours/apprentissage/cnn/pNNN_k.webp
+p001_1.webp | issage avancées timédia quées et de Technologie (INSAT) Filière Réseaux informatiques et munication n Apprentissage (IVA)
+p002_1.webp | tional Neural Networks principle re s. Sigmoid rparameters ns and use cases d CNNs onal Autoencoders 2 Dorsaf SEBAI
+p003_1.webp | Dorsaf SEBAI el location, curves, corner e sets the CNN (ConvN on you can obtain => Spec le, illumination, … 1)
+p004_1.webp | 
+p004_2.webp | y examining
+p005_1.webp | h each of them being respon be more explicit as it goes furt bjects : image, e features, and combines those fea es/certain parts of the objects, ous parts to form the object itself. Dorsaf S ciple (3)
+p005_2.webp | 
+p006_1.webp | 
+p006_2.webp | 
+p006_3.webp | 
+p006_4.webp | Dorsaf SEBAI (4) CNN learns to form highe abstract components, like th windows and the building shape, by combining simple features.
+p007_1.webp | Layer 1 : primitive/generic features Layer 2 : more specific patterns (nose, eyes, …) Layer 3 : more face- like patterns/Task- specific features
+p008_1.webp | a convolution ope d to the output o rves instead of li e outputs of a clus er. nect every neuron Poolin
+p009_1.webp | rns or features from a
+p009_2.webp | 
+p010_1.webp | Architecture (3)
+p010_2.webp | multiplication" of the image matrix
+p011_1.webp | 11 Architecture (4)
+p011_2.webp (duplicate, skipped) | multiplication" of the image matrix
+p012_1.webp | 
+p012_2.webp | 
+p012_3.webp | Dorsaf SEBAI
+p013_1.webp | Dorsaf SEBAI e (6)
+p014_1.webp | Dorsaf SEBAI (7)
+p015_1.webp | the proper kernels with E (8)
+p015_2.webp | D g pdated with that the digit he random
+p016_1.webp | y
+p016_2.webp | 
+p017_1.webp | 
+p017_2.webp | Dors aye
+p018_1.webp | e (11)
+p018_2.webp | Do output tion to of the ber of del.
+p018_3.webp | 
+p019_1.webp | (12)
+p019_2.webp | Dors ReLu
+p020_1.webp | 
+p020_2.webp | Dorsaf SEBAI p connected to all the no (through a weight matr ReLu activation can be
+p020_3.webp | e (13)
+p020_4.webp | Fu   w
+p020_5.webp | 
+p021_1.webp | (14) The last fully-connected la contains as many neurons as
+p021_2.webp | Dorsaf SEBAI p g
+p022_1.webp | raction Ns learn a robust s. Classi (15)
+p022_2.webp | Dorsaf SEBAI 14×14×8 vector
+p023_1.webp | 23 N Architecture (16)
+p023_2.webp | A typical CN
+p024_1.webp (duplicate, skipped) | 24 N Architecture (17)
+p024_2.webp | A typical CN NN : x-Pool layers
+p025_1.webp | e (18)
+p025_2.webp | Dorsaf SEBAI
+p026_1.webp | Do 9)
+p027_1.webp | ersion of a classifier raw output va ax function. ies - 0 2 R id (1)
+p027_2.webp | Dorsaf SEBAI Probabilities are interrelated. Sum = 1. Softmax jointly looks at the raw Only one right label = Mutually   
+p028_1.webp | moid (2)
+p028_2.webp | Dors
+p029_1.webp | i-label classif ti-class classi Nodule 0 2 3 0 0 Heart failure 1 Iris virg 1
+p030_1.webp | Dor s : ] = 0.321 0×log2 (0.25)]=0.7 Prob(cat) 1 0.6 (dog) Pr 0 0.2
+p030_2.webp | py loss or Softm g2 (0.2) + 1 × log (0.15) + 1×log2 (0 Prob(do ) 0 on (q) 0. bution (p) distribution (q) g
+p031_1.webp | Dorsaf SEBAI 31 ropy loss, Sigmoid loss or Log loss : treated as an individual binary label. nary classification problems. classification problem between N′=2 classes for every class in N. ver the different binary problems to monitor the global loss. vs. Sigmoid (5)
+p032_1.webp | D oss : g2 (0.85)] = 2 2 (0.4)] = 1 g2 (0.55)] = 1 g2 (0.96)] = 0 g2 (0.97)] = 0 Abscess 1 0.45 Sum = 5 )
+p033_1.webp | ameters
+p033_2.webp | 
+p033_3.webp | 
+p034_1.webp | rameters (2)
+p034_2.webp | 
+p034_3.webp | Dorsaf s = 2 (  !" + 1
+p035_1.webp | 
+p035_2.webp | meters
+p035_3.webp | 
+p036_1.webp | Dorsaf SEBAI 36 perparameters (4) of sizeW1×H1×D1 (stands forWidth, Height, Depth) arameters : K o padding P of sizeW2×H2×D2 where: +1 1 (i.e. width and height are computed equally) ces F⋅F⋅D1 weights per filter, for a total of (F⋅F⋅D1)⋅K weights. tings : K= power of 2 (e.g. 32, 64, 128), F=3, S=1 a
+p037_1.webp | Dorsaf SEBAI 37 perparameters (5) of sizeW1×H1×D1 arameters : of sizeW2×H2×D2 where: variations of the max pooling layer in practice: t common) verlapping pooling)
+p038_1.webp | Dorsaf SEBAI 38 perparameters (6) ng : by 2 many times. d to be square shaped if they weren't already. all filters (e.g. 3x3 or at most 5x5) and a stride of S=1, the input volume with zeros in such way that the conv layer does not alter the of the input. es the original size of the input. Ex. : F=3,
+p039_1.webp | Dorsaf SEBAI 39 perparameters (7) ng : 3 and S=2 on to see receptive field sizes for max pooling that are larger than 3. in favor of architecture that only consists of repeated CONV layers : To reduce resentation, it is suggested to use larger stride in CONV layer once in a while. future architectur
+p040_1.webp | AI
+p040_2.webp | n (
+p040_3.webp | Dorsaf SEB
+p040_4.webp | essing
+p041_1.webp | Dorsaf SEBA
+p042_1.webp | Dorsaf SEBAI ne or more layers of a on a different task as ectors. w model on these features. Source
+p043_1.webp | Freez weigh Whil Sou
+p043_2.webp | Dorsaf S suit t
+p044_1.webp | 44 Dorsaf SEBAI ed CNNs (3) om/swlh/x-learning-glossary-19203cf9080e (06/09/2020)
+p045_1.webp | D AutoEncoders (C

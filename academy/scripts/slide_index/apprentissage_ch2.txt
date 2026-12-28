@@ -1,0 +1,59 @@
+# Chap2.pdf  (35 pages)  -> assets/img/cours/apprentissage/ch2/pNNN_k.webp
+p001_1.webp | issage avancées timédia quées et de Technologie (INSAT) atiques et Télécommunication sion Apprentissage
+p002_1.webp | n à base de l’apprentissage profond : lle génération de méthodes de compression https://go.nature.com/3QJ6nJe Dorsaf SEBAI 2 Data Science
+p003_1.webp | e profond (1) AI vs
+p003_2.webp | Dorsaf SEBA
+p004_1.webp | 4 Dorsaf SEBAI sage profond (2) AI vs. ML vs. DL
+p005_1.webp | Dorsaf SEB
+p006_1.webp | 6 matique d’images. de gestes. d’images. ages par le contenu. vocale. de l’écriture manuscrite. matique du langage naturel. Dorsaf SEBAI sage profond (4) Applications
+p007_1.webp | (ANN) : weights and bia profond (5
+p007_2.webp | 
+p008_1.webp | Dorsaf p ( ) Réseaux
+p009_1.webp | D ∅   + 
+p010_1.webp | D re la fonction de perte/de coû hme d’apprentissage (optimize ∅   + 
+p011_1.webp | ∅   + 
+p012_1.webp | 12 Dorsaf SEBAI sage profond (10) Réseaux de neurones ce = observation = input vector = feature vector = une ligne rentissage. hyper paramètre de l’algorithme d’apprentissage qui définit le rvations à injecter au NN avant de mettre à jour les modèle d’apprentissage (valeurs usuelles : 32, 64 et 128)
+p013_1.webp | ux de n
+p013_2.webp | 
+p013_3.webp (duplicate, skipped) | saf SEBAI
+p013_4.webp | (11) Résea
+p013_5.webp (duplicate, skipped) | 
+p013_6.webp | Do
+p013_7.webp | fond (
+p013_8.webp (duplicate, skipped) | 
+p013_9.webp | 
+p013_10.webp | 
+p014_1.webp | 14 Dorsaf SEBAI sage profond (12) Réseaux de neurones tissage = 200 samples atches/Epoch = ? batches (durant tout le processus d’apprentissage/tous les
+p015_1.webp | 15 Dorsaf SEBAI sage profond (13) Réseaux de neurones tissage = 200 samples atches/Epoch = 40 batches (durant tout le processus d’apprentissage/tous les 00
+p016_1.webp | 16 Dorsaf SEBAI sage profond (14) Réseaux de neurones tascience.com/frequently-asked-questions-on-learning-rate- 1/04/2020)
+p017_1.webp | 17 Dorsaf SEBAI sage profond (15) Réseaux de neurones om/analytics-vidhya/comprehensive-synthesis-of-the-main-activation- d-cons-dab105fe4b3b (02/04/2020)
+p018_1.webp | 18 Dorsaf SEBAI sage profond (16) En pratique tascience.com/deep-learning-in-practice-mental-map-cheat-sheet- 22/04/2020)
+p019_1.webp | 19 Dorsaf SEBAI sage profond (17) Modèles et types Réseaux de neurones rvisé Supervisé Autoencodeur CNN RNTN RNN DBN
+p020_1.webp | 20 ning NN : works on unlabeled data. dataset by detecting key features. the images in your dataset and extracts some useful features ch a way that it can distinguish images using those features. nstructed representation (output) as close/similar as possible to the ut) while going through a code lay
+p021_1.webp | 21 tes the compressed version (code layer) of the image from the original one. ces the decompressed image (as accurately as it can) from the compressed most valuable features identified in the data. The decoder is a reflection of ork. Dorsaf SEBAI ders (2) Architecture
+p022_1.webp | s (3)
+p022_2.webp | Dors Learned features
+p022_3.webp | 
+p023_1.webp | 23 values is good enough as the feature set, the AE can generate the ages. Dorsaf SEBAI ders (4) Working Principle
+p024_1.webp | gation in their learning nformation lost in the ss, so that we have an
+p025_1.webp | Dorsaf HL1(392) HL2(196) HL3(392) Y(784 Hidden layers w1 w2 w3 w4 Encoded image b1 b2 b3 b4
+p026_1.webp | 26 ward and back propagations while minimizing the loss function) : rain + b1 1 + b2 2 + b3 HL3 + b4 = w2 w1 XTest + B1 t = w4 w3 HL2 + B2 Dorsaf SEBAI ders (7) Working Principle
+p027_1.webp | traction : ortant features of a ower dimensions
+p027_2.webp | p y tion, …
+p028_1.webp | n and data compression. ( )
+p028_2.webp | 
+p028_3.webp | 
+p029_1.webp | ion and data compression rs (10)
+p029_2.webp | AE PCA
+p029_3.webp | Dorsa
+p030_1.webp | 30 toencoder. der. der. utoencoder. ncoder. uence autoencoder. encoder variationnel (VAE). man Machine (RBMs). Dorsaf SEBAI ders (11) Types
+p031_1.webp | D AutoEncoder (C
+p032_1.webp | 
+p032_2.webp | Dorsaf SEBAI
+p033_1.webp | Dorsaf SEBAI e 2 distributions de pr
+p034_1.webp | 
+p034_2.webp | 
+p035_1.webp | Dorsaf SEBAI
+p035_2.webp | 
+p035_3.webp | 
+p035_4.webp | 

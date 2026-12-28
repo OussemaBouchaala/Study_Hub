@@ -1,0 +1,23 @@
+# Chap3.pdf  (14 pages)  -> assets/img/cours/apprentissage/ch3/pNNN_k.webp
+p001_1.webp | Techniques d’apprentissage avancées pour les données multimédia 1 Dorsaf SEBAI Institut National des Sciences Appliquées et de Technologie (INSAT) 5ème année Cycle Ingénieur – Option Image, Vision et Apprentissage
+p002_1.webp | Chapitre 3 : Compression 3D 1. Représentations de la vidéo 3D 2. Cartes de profondeur 3. Système de transmission de la vidéo 3D 4. Synthèse de vue 5. 3D-HEVC Dorsaf SEBAI 2
+p003_1.webp | 
+p003_2.webp | Caméra virtuelle
+p004_1.webp | 
+p005_1.webp | Moins de zones d’occultation
+p006_1.webp | Images en 256 niveaux de gris de même dimension que les images de texture. Chaque pixel de la carte de profondeur indique la distance à la caméra du pixel de texture correspondant.
+p006_2.webp | v : niveau de gris z : profondeur znear : profondeur du pixel le plus proche zfar : profondeur du pixel le plus éloigné
+p007_1.webp | L’intensité des pixels coplanaires Les discontinuités de profondeur
+p007_2.webp | 
+p008_1.webp | 
+p009_1.webp | 
+p009_2.webp | Affichage 6 Les cartes de profondeur ne sont pas elles-mêmes affichées
+p009_3.webp | Estimation
+p009_4.webp | Algorithme DIBR Synthèse de vue 5
+p010_1.webp | Synthèse de vue Dorsaf SEBAI 10
+p011_1.webp | 
+p011_2.webp | 
+p012_1.webp | 
+p013_1.webp | 1 : Explicit wedgelet partitio Mode 2 :
+p013_2.webp | 3 : Inter-component-predicted wedgelet partitioning 4 : Inter-component-predicted contour partitioning edicted wedgelet partitioning
+p014_1.webp | 

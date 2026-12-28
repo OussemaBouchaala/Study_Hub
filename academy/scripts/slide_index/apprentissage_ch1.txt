@@ -1,0 +1,81 @@
+# Chap1.pdf  (38 pages)  -> assets/img/cours/apprentissage/ch1/pNNN_k.webp
+p001_1.webp | le génération ompression de l Informatique (ENSI) tère de recherche Science
+p002_1.webp | 1 : sion : Concepts de base perte transformation et transformation : Etapes mes internationales n images n vidéos évaluation n pour Computer Vision Dorsaf SEBAI 2
+p003_1.webp | on (1) issance exponentielle de l’utilisation des images. la taille des images à la sauvegarde ou lors de la transmission. pas perdre les informations contenues dans l’image. ompromis entre taux de bits-qualité (Rate-Distortion, R-D). Dorsaf SEBAI 3
+p004_1.webp | de redondance : spatiale (intra), temporelle (inter), entre vues (inter-vues), inter-composantes (texture + profondeur). 4 Dorsaf SEBAI on (2)
+p005_1.webp | 
+p005_2.webp | Bl )
+p005_3.webp | Bleu)
+p005_4.webp | genta Jaune
+p005_5.webp | Dorsaf S
+p005_6.webp | veaux de gr )
+p005_7.webp | RVB (RougeV
+p005_8.webp | CMJN (Cyan
+p005_9.webp | 
+p005_10.webp | 
+p006_1.webp | mage de 400 x 500 pixels non compressée : gris : 400 x 500 x 1 = 20.000 octets = 20 Ko. x 500 x 3 = 60.000 octets = 60 Ko. 0 x 500 x 4 = 80.000 octets = 80 Ko. 6 Dorsaf SEBAI on (4)
+p007_1.webp | sans perte (1) ossless) : ruction exacte des données d'origine. après décompression sont identiques aux données originelles. ropique (Huffman, Shannon-Fano, codage arithmétique (CABAC), …), répétition (Run-Length Encoding (RLE), …), Dorsaf SEBAI 7
+p008_1.webp | oding (RLE) une nouvelle séquence : (nombre d’occurrences consécutives , de compression pour les images possédant de nombreux ogènes. 8 Dorsaf SEBAI sans perte (2)
+p009_1.webp | code modulation (DPCM) redondances entre des pixels voisins et ne coder que la eux (décorréler les pixels). ence entre la valeur du pixel courant et sa valeur prédite à s voisins : 5 27 … … 9 Dorsaf SEBAI sans perte (3)
+p010_1.webp | Dor
+p011_1.webp | sans transformation rmation : Réduire la redondance entre les pixels en opérant dans le domaine spatial. rmation : mage dans un domaine transformé. r l’image avec un petit nombre de coefficients de compression. Dorsaf SEBAI 11
+p012_1.webp | 
+p012_2.webp | 
+p012_3.webp | Dorsaf SEBAI Quantifica inverse
+p012_4.webp | 
+p012_5.webp | ormation ormation verse mpression ompression
+p012_6.webp | T f
+p012_7.webp | Co Déc
+p012_8.webp | Transf inv
+p012_9.webp | 
+p013_1.webp | Normes internationales Dorsaf SEBAI 13 re Experts Group. hoc d’experts chargé du développement de normes es destinées à une large gamme d’applications : on/décompression, et codage de la vidéo et/ou de l’audio.
+p014_1.webp | ssion images (1) dondance Intra-frame. e compression sans perte : JPEG (1993), JPEG 2000 (2000), FLIF (2015), … e compression avec perte : JPEG (1992), JPEG 2000 (2000), … Dorsaf SEBAI 14
+p015_1.webp | u ".jfif". 2D (Discrete Cosin ges : JPEG
+p015_2.webp | Très fortement co 300*22 6 2s à déb
+p015_3.webp | Dorsaf SE
+p016_1.webp | en bloc de 8 x 8 pixe ique DCT transform quentiel. que bloc. bloc g J
+p016_2.webp | ts quantifiés te un codage
+p016_3.webp | 
+p017_1.webp | Dors ges : JPE
+p018_1.webp | T : e fonction qui prend des valeurs discrètes dans l'ensemble e fonction qui prend ses valeurs dans l'intervalle continu [- ectuée sur chaque matrice 8x8 de valeurs de pixels et donne 8 de coefficients de fréquence. 18 Dorsaf SEBAI ssion images : JPEG (4)
+p019_1.webp | nitiale de taille (n×n) en (i,j) (espace), la transformation fait ne matrice en (u,v) (fréquences). 19 Dorsaf SEBAI ssion images : JPEG (5)
+p020_1.webp | a matrice DCT (quantum), fixé ice 8x8) de aleur DCT(i,j) / l’entier le plus Pas de quantificat n images : JPEG (6)
+p020_2.webp | ation comprend es selon les Dorsaf SEBAI
+p021_1.webp | CT quantifiée s dans l’ordre im re appelée séqu monodimension s dont l’ordre er de longues s facilite les é mages :
+p021_2.webp | 
+p022_1.webp | 
+p022_2.webp | rrondies à l entier le plus e (0,0) représente la DC écarts par rapport à cet Dorsaf SEBAI
+p023_1.webp | ages : JPEG (9)
+p023_2.webp | Dorsaf SEBAI
+p023_3.webp | 
+p024_1.webp | sion important, tout en obtenant une fidélité acceptable. ression le rend utilisable n'importe quand. e induit à cause du découpage en blocs (surtout à fort taux de 24 Dorsaf SEBAI ssion images : JPEG (10)
+p025_1.webp | pf, .jpm, .jpg2, .j2c, .
+p025_2.webp | 
+p025_3.webp | 
+p026_1.webp | 
+p026_2.webp | 
+p026_3.webp | Dorsaf SEBAI
+p026_4.webp | 
+p026_5.webp | 
+p027_1.webp | eur scalaire uniforme à zone morte. e permet de se débarrasser des coefficients ondelettes non-nuls de zéro en les quantifiant à zéro (très peu d’information rcoût important de codage). que : Un codeur arithmétique adaptatif. 27 Dorsaf SEBAI ssion images : JPEG 2000 (3)
+p028_1.webp | s à celles de JPEG. : JPEG 20
+p028_2.webp | résolution : scalabil
+p028_3.webp | Dorsaf SEBAI
+p028_4.webp | 
+p029_1.webp | ssion vidéos (1) Dorsaf SEBAI 29
+p030_1.webp | orrélation entre les p r) : corrélation entre : simulé à de multiples : % du taux de compres codage évolutif (SHVC : ois supérieur que H.2 en HDR et aux vidéos
+p030_2.webp | 
+p031_1.webp | Dorsaf SEBAI
+p032_1.webp | 32 Dorsaf SEBAI ssion vidéos (4) : HEVC
+p033_1.webp | Dorsaf SEBAI
+p033_2.webp | on vidéos
+p033_3.webp | 
+p033_4.webp | 
+p033_5.webp | 
+p034_1.webp | déos (6)
+p034_2.webp | 
+p035_1.webp | EBAI
+p035_2.webp | Dorsaf SE
+p036_1.webp | 36 Dorsaf SEBAI es d’évaluation (1) ssion : nt compression / nbre de bits après compression. élevé, plus léger sera le fichier mais plus l’image sera dégradée. istorsion : s. ement mathématiques : MSE, PSNR (dB), … complète du SVH :VDP, NQM, Pdiff, … érées par le SVH : PSNR-HVS,WSNR, SSIM, MS-SSIM, 
+p037_1.webp | Dorsaf SEBAI ( )
+p038_1.webp | Dorsaf SEBAI ( )

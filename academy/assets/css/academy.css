@@ -185,7 +185,7 @@ figure { margin: 0; }
 :root[data-theme="dark"] .fig.slide .tag { color: #f6efb0; background: #3b3410; }
 .fig-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1rem; }
 .svgwrap { padding: 1rem; display: flex; justify-content: center; overflow-x: auto; }
-.svgwrap svg { max-inline-size: 100%; block-size: auto; }
+.svgwrap svg { max-inline-size: 100%; block-size: auto; direction: ltr; }
 .svgwrap svg text { font-family: var(--font-ui); }
 :root[data-theme="dark"] .svgwrap svg { filter: none; }
 
@@ -208,7 +208,7 @@ pre.code .kw { color: #8f3fb8; } pre.code .st { color: #1d7a46; } pre.code .cm {
 /* step animations (scene player) */
 .scene { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); overflow: hidden; }
 .scene .stage { position: relative; padding: .8rem; display: flex; justify-content: center; min-block-size: 160px; }
-.scene .stage svg { max-inline-size: 100%; block-size: auto; }
+.scene .stage svg { max-inline-size: 100%; block-size: auto; direction: ltr; }
 .scene .stage .frame { animation: fadeIn .45s ease; }
 @keyframes fadeIn { from { opacity: 0; transform: scale(.98); } to { opacity: 1; transform: none; } }
 .scene .say { padding: .7rem 1rem; border-block-start: 1px solid var(--line); min-block-size: 3.2em; background: color-mix(in srgb, var(--accent) 5%, var(--surface)); }

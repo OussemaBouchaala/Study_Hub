@@ -1,0 +1,2 @@
+# KL divergence.pdf  (1 pages)  -> assets/img/cours/apprentissage/kl/pNNN_k.webp
+p001_1.webp | KL divergence La divergence de Kullback-Leibler (KL) est une mesure de la différence entre deux distributions de probabilité. Elle est souvent utilisée en statistiques, en apprentissage automatique et en théorie de l'information pour quantifier à quel point une distribution diffère d'une autre. Si v
