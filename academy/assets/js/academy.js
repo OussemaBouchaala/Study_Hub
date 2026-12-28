@@ -15,12 +15,40 @@
 
   /* ---------- preferences ---------- */
   var root = document.documentElement;
+  /* light theme colour: "auto" goes round the six colours, 10 seconds each. It follows the clock, so it carries on from page to page. */
+  var TINTS = ["green", "teal", "sky", "purple", "pink", "orange"], TINT_MS = 10000;
+  function applyTint() {
+    var t = S.get("tint", "auto");
+    root.setAttribute("data-tint", t === "auto" ? TINTS[Math.floor(Date.now() / TINT_MS) % TINTS.length] : t);
+  }
+  setTimeout(function () { root.classList.add("tint-fade"); }, 300);
+  (function tick() { setTimeout(function () { if (!document.hidden) applyTint(); tick(); }, TINT_MS - Date.now() % TINT_MS + 20); })();
+  document.addEventListener("visibilitychange", function () { if (!document.hidden) applyTint(); });
+  /* the colour choice: one "changing colours" button and one round button per colour (top bar and home page) */
+  function tintPicker() {
+    var g = el("div", { "class": "tints", role: "group", "aria-label": T("tint_choose") });
+    ["auto"].concat(TINTS).forEach(function (t) {
+      var b = el("button", { "class": "tint tint-" + t, type: "button", "data-t": t, title: T("tint_" + t), "aria-label": T("tint_" + t) });
+      if (t === "auto") b.textContent = T("tint_auto");
+      b.addEventListener("click", function () { S.set("tint", t); applyTint(); markTint(); });
+      g.appendChild(b);
+    });
+    markTint(g); return g;
+  }
+  function markTint(scope) {
+    var cur = S.get("tint", "auto");
+    (scope || document).querySelectorAll(".tint").forEach(function (b) { b.setAttribute("aria-pressed", b.getAttribute("data-t") === cur ? "true" : "false"); });
+  }
+  function logo(size) {
+    return '<svg class="logo" viewBox="0 0 512 512" width="' + size + '" height="' + size + '" aria-hidden="true"><defs><linearGradient id="lg' + size + '" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color:var(--deco)"/><stop offset="1" style="stop-color:var(--b2)"/></linearGradient></defs><rect width="512" height="512" rx="112" fill="url(#lg' + size + ')"/><path fill="#fff" d="M247 424C205 394 146 386 88 396V270C146 260 205 268 247 298Z"/><path style="fill:var(--soft)" d="M265 424C307 394 366 386 424 396V270C366 260 307 268 265 298Z"/><path style="fill:var(--soft)" d="M172 172V222C196 252 316 252 340 222V172L256 208Z"/><path fill="#fff" d="M256 76L424 146L256 216L88 146Z"/><path fill="none" stroke="#fff" stroke-width="12" stroke-linecap="round" d="M412 152V214"/><circle cx="412" cy="226" r="15" fill="#fff"/></svg>';
+  }
   function applyPrefs() {
+    applyTint();
     root.setAttribute("data-theme", S.get("theme", "light"));
     root.setAttribute("data-font", S.get("font", "baloo"));
     root.setAttribute("data-bold", S.get("bold", 0) ? "1" : "0");
     root.style.setProperty("--fs", S.get("fs", 17) + "px");
-    if (S.get("theme", "light") === "light") root.style.setProperty("--accent", "#287a17"); /* one green, as in the light theme */
+    if (S.get("theme", "light") === "light") root.style.removeProperty("--accent"); /* the light theme has one colour, set in the CSS */
     else if (subject && subject.accent) root.style.setProperty("--accent", subject.accent); else root.style.removeProperty("--accent");
     fitBar();
   }
@@ -93,7 +121,7 @@
     var menu = el("button", { "class": "btn menu-btn", type: "button", "aria-label": T("menu") }); menu.textContent = T("menu");
     menu.addEventListener("click", function () { var sb = document.querySelector(".sidebar"); if (sb) sb.classList.toggle("open"); });
     tb.appendChild(menu);
-    var brand = el("a", { "class": "brand", href: href("index.html") }); brand.innerHTML = '<img src="' + ROOT + 'assets/img/logo.svg" alt="" width="36" height="36">Study Hub <span>Academy</span>';
+    var brand = el("a", { "class": "brand", href: href("index.html") }); brand.innerHTML = logo(36) + 'Study Hub <span>Academy</span>';
     tb.appendChild(brand);
     tb.appendChild(el("div", { "class": "spacer" }));
 
@@ -121,6 +149,14 @@
     prefs.appendChild(file);
     btn(T("import"), T("import"), function () { file.click(); });
     tb.appendChild(prefs);
+    var tw = el("div", { "class": "tint-menu" });
+    var tbn = el("button", { "class": "btn tint-btn", type: "button", "aria-expanded": "false", "aria-label": T("tint_choose") }); tbn.innerHTML = '<i class="tint-dot"></i><span>' + I.esc(T("tint")) + "</span>";
+    var pop = el("div", { "class": "tint-pop" }); pop.appendChild(el("b", null, I.esc(T("tint_choose")))); pop.appendChild(tintPicker());
+    function openTint(v) { tw.classList.toggle("open", v); tbn.setAttribute("aria-expanded", v ? "true" : "false"); }
+    tbn.addEventListener("click", function () { openTint(!tw.classList.contains("open")); });
+    tb.addEventListener("keydown", function (e) { if (e.key === "Escape" && tw.classList.contains("open")) { openTint(false); tbn.focus(); } });
+    document.addEventListener("click", function (e) { if (!tw.contains(e.target)) openTint(false); });
+    tw.appendChild(tbn); tw.appendChild(pop); tb.appendChild(tw);
     var pt = el("button", { "class": "btn prefs-toggle", type: "button", "aria-controls": "prefs", "aria-expanded": "false" }); pt.textContent = T("settings");
     pt.addEventListener("click", function () { prefs.classList.toggle("open"); pt.setAttribute("aria-expanded", prefs.classList.contains("open") ? "true" : "false"); });
     tb.appendChild(pt);
@@ -138,7 +174,7 @@
         li.appendChild(a); ol.appendChild(li);
       });
       sb.appendChild(ol);
-      [["index.html", "nav_home"], ["glossary.html", "nav_glossary"], ["cheatsheet.html", "nav_cheatsheet"], ["resources.html", "nav_resources"], ["credits.html", "nav_credits"]].forEach(function (x) {
+      [["index.html", "nav_home"], ["glossary.html", "nav_glossary"], ["cheatsheet.html", "nav_cheatsheet"], ["resources.html", "nav_resources"], ["videos.html", "nav_videos"], ["credits.html", "nav_credits"]].forEach(function (x) {
         var a = el("a", { href: href(x[0]), "class": "btn ghost", style: "margin:.2rem" }); a.textContent = T(x[1]); sb.appendChild(a);
       });
       return sb;
@@ -148,7 +184,8 @@
     var small = el("small"); small.textContent = T("progress_pct", { n: pct(subject) }); head.appendChild(small);
     var bar = el("div", { "class": "mini-bar" }); var bi = el("i"); bi.style.inlineSize = pct(subject) + "%"; bar.appendChild(bi); head.appendChild(bar);
     var links = el("div", { style: "display:flex;flex-wrap:wrap;gap:.3rem;margin-block-start:.6rem" });
-    [["curriculum.html?s=" + subject.id, "nav_map"], ["glossary.html?s=" + subject.id, "nav_glossary"], ["cheatsheet.html?s=" + subject.id, "nav_cheatsheet"], ["resources.html?s=" + subject.id, "nav_resources"]].forEach(function (x) {
+    [["curriculum.html?s=" + subject.id, "nav_map"], ["glossary.html?s=" + subject.id, "nav_glossary"], ["cheatsheet.html?s=" + subject.id, "nav_cheatsheet"], ["resources.html?s=" + subject.id, "nav_resources"], ["videos.html?s=" + subject.id, "nav_videos"]].forEach(function (x) {
+      if (x[1] === "nav_videos" && ["normes", "ethical", "cyberops"].indexOf(subject.id) >= 0) return; /* no videos for the security subjects */
       var a = el("a", { href: href(x[0]), "class": "btn ghost" }); a.textContent = T(x[1]); links.appendChild(a);
     });
     head.appendChild(links);
@@ -307,9 +344,9 @@
      1. recorded narration: assets/data/audio.js lists the files made by scripts/narrate.py (key = page.block, value = languages)
      2. "Read aloud": the voice installed on the device reads the lesson text (offline, no file needed) */
   var voice = { audio: null, reading: false, run: 0 };
-  function recorded(part) {
-    var k = PAGE_KEY + "." + part, l = (window.SHAudio || {})[k];
-    return l && l.split(" ").indexOf(I.lang) >= 0 ? "assets/audio/" + subjectId + "/" + k + "_" + I.lang + ".mp3" : null;
+  function recorded(part, pageKey) {
+    var k = (pageKey || PAGE_KEY) + "." + part, l = (window.SHAudio || {})[k];
+    return l && l.split(" ").indexOf(I.lang) >= 0 ? "assets/audio/" + k.split(".")[0] + "/" + k + "_" + I.lang + ".mp3" : null;
   }
   function stopVoice() {
     if (voice.audio) { voice.audio.pause(); voice.audio = null; }
@@ -508,7 +545,7 @@
         stopAudio();
         if (!st.playing) return;
         var f = frames[st.i] || {};
-        var a = (f.audio && f.audio[I.lang]) || recorded(key + "f" + st.i);
+        var a = (f.audio && f.audio[I.lang]) || (b.page ? recorded("svf" + st.i, b.page) : recorded(key + "f" + st.i));
         var go = function () { if (!st.playing) return; if (st.i < frames.length - 1) { st.i++; draw(); step(); } else { st.playing = false; draw(); } };
         if (a) { stopVoice(); audio = new Audio(ROOT + a); voice.audio = audio; audio.playbackRate = parseFloat(S.get("rate", 1)); audio.onended = go; audio.onerror = function () { timer = setTimeout(go, f.ms || 4200); }; audio.play().catch(function () { timer = setTimeout(go, f.ms || 4200); }); }
         else if (deviceVoice()) { stopVoice(); speakList([plain(I.tr(f.say || ""))], go); }
@@ -794,7 +831,7 @@
         Object.keys(state.simNodes).forEach(function (k) { var w = state.simNodes[k]; if (w._title) w._title.innerHTML = I.title(w._b.title); });
       }
     });
-    window.SHAcademy = { renderBlock: renderBlock, el: el, href: href, lightbox: lightbox, observeReveal: observeReveal, bindGloss: bindGloss, statusOf: statusOf, subject: subject, root: ROOT, hub: HUB };
+    window.SHAcademy = { renderBlock: renderBlock, el: el, href: href, lightbox: lightbox, observeReveal: observeReveal, bindGloss: bindGloss, statusOf: statusOf, subject: subject, root: ROOT, hub: HUB, logo: logo, tintPicker: tintPicker, stopVoice: stopVoice };
     window.dispatchEvent(new CustomEvent("academyready"));
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot); else boot();

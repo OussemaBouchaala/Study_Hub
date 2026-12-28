@@ -14,8 +14,10 @@
 
   function renderIndex(host, A) {
     var el = A.el;
-    var h1 = el("h1"); h1.textContent = T("home_title"); var hb = el("div", { "class": "home-brand" }); hb.appendChild(el("img", { src: A.root + "assets/img/logo.svg", alt: "", width: "84", height: "84" })); hb.appendChild(h1); host.appendChild(hb);
+    var h1 = el("h1"); h1.textContent = T("home_title"); var hb = el("div", { "class": "home-brand" }); hb.insertAdjacentHTML("beforeend", A.logo(84)); hb.appendChild(h1); host.appendChild(hb);
     host.appendChild(el("p", { "class": "page-sub" }, T("home_sub")));
+    var tr = el("div", { "class": "tint-row" }); tr.appendChild(el("b", null, I.esc(T("tint_choose")))); tr.appendChild(A.tintPicker()); host.appendChild(tr);
+    var vl = el("a", { "class": "btn primary home-videos", href: A.href("videos.html") }); vl.textContent = T("videos_home"); host.appendChild(vl);
     var doneN = Object.keys(S.get("done", {})).length;
     var stats = el("div", { "class": "stats" });
     [[doneN, "stat_done"], [SRS.count(null), "stat_due"], [C.subjects.length, "stat_subjects"]].forEach(function (s) {
@@ -122,6 +124,46 @@
     host.appendChild(A.renderBlock(t, "cr"));
   }
 
+  /* Every explanation video in one place, open without unlocking the lessons. */
+  function renderVideos(host, A) {
+    var el = A.el, all = window.SHVideos || [], q = new URLSearchParams(location.search), want = q.get("s"), node = null;
+    var h1 = el("h1"); h1.textContent = T("nav_videos"); host.appendChild(h1);
+    host.appendChild(el("p", { "class": "page-sub" }, I.esc(T("videos_sub"))));
+    var chips = el("div", { "class": "vid-chips" }); host.appendChild(chips);
+    var stage = el("div", { "class": "vid-stage" }); host.appendChild(stage);
+    var grid = el("div", { "class": "grid-cards" }); host.appendChild(grid);
+    function show(i, start) {
+      var v = all[i], p = C.page(v.key); A.stopVoice(); stage.innerHTML = "";
+      node = A.renderBlock({ t: "scene", video: true, title: v.title, frames: v.frames, page: v.key }, "vid" + i); node.classList.remove("reveal"); node.querySelectorAll(".reveal").forEach(function (n) { n.classList.remove("reveal"); }); stage.appendChild(node);
+      if (p) { var a = el("a", { href: A.href(p.file) }); a.innerHTML = I.esc(T("videos_lesson")) + ": " + I.title(p.title); stage.appendChild(el("p", { "class": "page-sub" })).appendChild(a); }
+      grid.querySelectorAll(".vid-card").forEach(function (c) { c.setAttribute("aria-current", c.getAttribute("data-i") === String(i) ? "true" : "false"); });
+      if (start) { stage.scrollIntoView({ block: "start" }); node.querySelector(".btn.primary").click(); }
+    }
+    function thumb(v) {
+      var s = I.tr(v.frames[Math.floor(v.frames.length / 2)].svg || ""); if (s.indexOf("xmlns=") < 0) s = s.replace("<svg", '<svg xmlns="http://www.w3.org/2000/svg"');
+      return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(s);
+    }
+    function list(sid) {
+      chips.querySelectorAll("button").forEach(function (b) { b.setAttribute("aria-pressed", b.getAttribute("data-s") === (sid || "") ? "true" : "false"); });
+      grid.innerHTML = "";
+      all.forEach(function (v, i) {
+        var s = C.get(v.key.split(".")[0]); if (!s || (sid && s.id !== sid)) return;
+        var c = el("button", { "class": "vid-card", type: "button", "data-i": String(i) });
+        c.appendChild(el("img", { src: thumb(v), alt: "", loading: "lazy" }));
+        var b = el("b"); b.innerHTML = I.title(v.title); c.appendChild(b);
+        var sm = el("small"); sm.innerHTML = I.title(s.title); c.appendChild(sm);
+        c.addEventListener("click", function () { show(i, true); }); grid.appendChild(c);
+      });
+    }
+    var ids = []; all.forEach(function (v) { var s = v.key.split(".")[0]; if (ids.indexOf(s) < 0) ids.push(s); });
+    [""].concat(ids).forEach(function (id) {
+      var b = el("button", { "class": "btn", type: "button", "data-s": id }); b.innerHTML = id ? I.title(C.get(id).title) : I.esc(T("videos_all") + " (" + all.length + ")");
+      b.addEventListener("click", function () { list(id); }); chips.appendChild(b);
+    });
+    if (ids.indexOf(want) < 0) want = "";
+    list(want); var first = grid.querySelector(".vid-card"); if (first) show(Number(first.getAttribute("data-i")), false);
+  }
+
   /* Source documents of a subject: files, exams and web pages the lessons were written from, with the pages that use each one. */
   var RES = {
     title: { en: "Sources and course files", fr: "Sources et fichiers du cours", aeb: "المصادر وملفّات الدروس" },
@@ -200,7 +242,7 @@
     var A = window.SHAcademy; var host = document.getElementById("hub"); if (!host) return;
     var kind = A.hub;
     host.innerHTML = "";
-    ({ index: renderIndex, map: renderMap, glossary: renderGlossary, cheat: renderCheat, credits: renderCredits, resources: renderResources }[kind] || renderIndex)(host, A);
+    ({ index: renderIndex, map: renderMap, glossary: renderGlossary, cheat: renderCheat, credits: renderCredits, resources: renderResources, videos: renderVideos }[kind] || renderIndex)(host, A);
     A.bindGloss(host); A.observeReveal(host);
   }
   window.addEventListener("academyready", run);

@@ -8,7 +8,7 @@ window.SH_UI.fr = {
   zoom: "Image agrandie", close: "Fermer", review_title: "Révision du jour", review_empty: "Rien à réviser aujourd'hui. Revenez demain.",
   review_done: "Révision terminée pour aujourd'hui.", review_count: "Carte {i} sur {n}", show_answer: "Voir la réponse",
   grade_again: "À revoir", grade_hard: "Difficile", grade_good: "Bien", grade_easy: "Facile",
-  from_course: "EXTRAIT DE VOTRE COURS", callout_info: "À savoir", callout_intuition: "Intuition", callout_definition: "Définition", callout_warning: "Attention",
+  from_course: "EXTRAIT DE VOTRE COURS", tint: "Couleur", nav_videos: "Vidéos", videos_sub: "Des explications courtes des notions difficiles, environ une minute et demie chacune. Choisissez une vidéo, puis appuyez sur Lecture.", videos_all: "Toutes", videos_lesson: "Aller à la leçon", videos_home: "Voir les vidéos d'explication", tint_choose: "Choisissez votre couleur", tint_auto: "Couleurs qui changent", tint_green: "Vert", tint_teal: "Turquoise", tint_sky: "Bleu ciel", tint_purple: "Violet", tint_pink: "Rose", tint_orange: "Orange", callout_info: "À savoir", callout_intuition: "Intuition", callout_definition: "Définition", callout_warning: "Attention",
   callout_exam: "Spécial examen", callout_tip: "Astuce", callout_example: "Exemple résolu", callout_prof: "Ce qu'a dit l'enseignante",
   scene_required: "Regardez jusqu'à la fin pour continuer", prev_step: "Étape précédente", next_step: "Étape suivante", play: "Lecture", pause: "Pause",
   hint: "Indice", solution: "Correction", official_solution: "Correction officielle", own_solution: "Correction proposée (rédigée pour cette académie, non officielle)",
