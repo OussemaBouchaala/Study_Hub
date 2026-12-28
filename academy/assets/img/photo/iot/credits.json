@@ -1,0 +1,68 @@
+[
+  {
+    "file": "pi_gpio_leds.webp",
+    "author": "Mitch Barrie",
+    "url": "https://commons.wikimedia.org/wiki/File:First_LED_circuit_(48433844026).jpg",
+    "license": "CC BY-SA 2.0"
+  },
+  {
+    "file": "container_crane.webp",
+    "author": "Bernard Spragg",
+    "url": "https://commons.wikimedia.org/wiki/File:Container_Crane_Lyttelton._(12807777564).jpg",
+    "license": "CC0"
+  },
+  {
+    "file": "pi4_board.webp",
+    "author": "Laserlicht",
+    "url": "https://commons.wikimedia.org/wiki/File:Raspberry_Pi_4_Model_B_-_Top.jpg",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "file": "pir_sensor.webp",
+    "author": "Sjilla",
+    "url": "https://commons.wikimedia.org/wiki/File:PIR_motion_sensor_for_Arduino_oblique_view.jpg",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "file": "pi_family.webp",
+    "author": "SimonWaldherr",
+    "url": "https://commons.wikimedia.org/wiki/File:Raspberry_Pi_1%2C_Pi_5%2C_Pi_400%2C_Pico_and_Zero_2.jpg",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "file": "drone.webp",
+    "author": "Josh Sorenson",
+    "url": "https://commons.wikimedia.org/wiki/File:Quadcopter_camera_drone_in_flight.jpg",
+    "license": "CC0"
+  },
+  {
+    "file": "zigbee_module.webp",
+    "author": "AutolycusQ",
+    "url": "https://commons.wikimedia.org/wiki/File:ETRX357_ZigBee_module_with_size_ref.JPG",
+    "license": "CC BY-SA 3.0"
+  },
+  {
+    "file": "lorawan_gateway.webp",
+    "author": "Fabian Horst",
+    "url": "https://commons.wikimedia.org/wiki/File:2020-09-04_-_Kerlink_LoRaWAN_Gateway_SH-Netz_AG_Gro%C3%9F-Nordsee.jpg",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "file": "din_rail_gateway.webp",
+    "author": "Pichiciago",
+    "url": "https://commons.wikimedia.org/wiki/File:Smart-meter-gateway.jpg",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "file": "pi_on_switch.webp",
+    "author": "RAIL P (RAIL.PHOTOGRAPHY)",
+    "url": "https://commons.wikimedia.org/wiki/File:Raspberry_Pi_4_on_a_network_switch.jpg",
+    "license": "CC0"
+  },
+  {
+    "file": "ecg_electrode.webp",
+    "author": "Jud McCranie",
+    "url": "https://commons.wikimedia.org/wiki/File:EKG_sensor.jpg",
+    "license": "CC BY-SA 4.0"
+  }
+]

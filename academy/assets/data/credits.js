@@ -30,6 +30,7 @@ window.SHCredits.push(
   { file: "assets/img/gen/planif/m8_msc_racks.webp", author: "Generated with Google Gemini (Antigravity) for Study Hub Academy", url: "", license: "Generated image" },
   { file: "assets/img/gen/planif/m9_drivetest.webp", author: "Generated with Google Gemini (Antigravity) for Study Hub Academy", url: "", license: "Generated image" },
   { file: "assets/img/gen/planif/m9_hero.webp", author: "Generated with Google Gemini (Antigravity) for Study Hub Academy", url: "", license: "Generated image" },
+  { file: "assets/img/schem/arch/*.svg", author: "Drawn for Study Hub Academy", url: "", license: "Original schematic" },
   { file: "assets/img/schem/conduite/*.svg", author: "Drawn for Study Hub Academy", url: "", license: "Original schematic" },
   { file: "assets/img/schem/devops/*.svg", author: "Drawn for Study Hub Academy", url: "", license: "Original schematic" },
   { file: "assets/img/schem/eco/*.svg", author: "Drawn for Study Hub Academy", url: "", license: "Original schematic" },
