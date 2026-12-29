@@ -55,6 +55,7 @@ for (const s of C.subjects) {
 ${CORE_SCRIPTS(r).join("\n")}
 ${subjectAssets(s, r, m.id).join("\n")}
 <script src="${r}assets/js/academy.js"></script>
+<script src="${r}assets/js/notes.js"></script>
 <script src="${r}assets/js/stats.js"></script>
 </body>
 </html>
@@ -79,6 +80,7 @@ ${CORE_SCRIPTS("").join("\n")}
 ${all.join("\n")}${kind === "resources" ? '\n<script src="assets/data/resources.js"></script>\n<script src="assets/files/files.js"></script>' : ""}${kind === "videos" ? '\n<script src="assets/data/videos.js"></script>' : ""}${kind === "game" ? '\n<script src="assets/data/game/index.js"></script>\n<script src="assets/vendor/qrcode/qrcode.js"></script>\n<script src="assets/js/game.js"></script>' : ""}
 <script src="assets/js/academy.js"></script>
 <script src="assets/js/hub.js"></script>
+<script src="assets/js/notes.js"></script>
 <script src="assets/js/stats.js"></script>
 </body>
 </html>

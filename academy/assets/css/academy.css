@@ -503,3 +503,24 @@ dfn[data-g] { font-style: normal; border-block-end: 2px dotted var(--accent); cu
 .ad-table { overflow-x: auto; } .ad-table table { inline-size: 100%; margin: 0; } .ad-table td:not(:first-child), .ad-table th:not(:first-child) { text-align: center; } .ad-table .z { opacity: .45; }
 .ad-days { display: flex; align-items: flex-end; gap: 4px; margin-block: .6rem; } .ad-days div { flex: 1 1 0; min-inline-size: 0; text-align: center; font-size: .72rem; } .ad-days i { display: block; background: var(--accent); border-radius: 4px 4px 0 0; min-block-size: 2px; } .ad-note { font-size: .85rem; color: var(--ink-2); }
 @media (max-width: 560px) { .ad-nums { grid-template-columns: 1fr 1fr; } .ad-card { padding: 1rem .8rem; } .ad-days div:nth-child(odd) span { visibility: hidden; } .ad-table th, .ad-table td { padding: .4rem .35rem; font-size: .85rem; } }
+
+/* personal notes: pen, highlighter, remarks */
+main { position: relative; }
+.ink { position: absolute; inset: 0; z-index: 5; overflow: hidden; pointer-events: none; }
+.ink.on { pointer-events: auto; touch-action: none; cursor: crosshair; user-select: none; } .ink.on[data-t="n"] { cursor: text; } .ink.on[data-t="e"] { cursor: cell; }
+.ink > svg { position: absolute; inset: 0; inline-size: 100%; block-size: 100%; pointer-events: none; }
+.ink path { fill: none; stroke-linecap: round; stroke-linejoin: round; } .ink .ink-h { opacity: .36; }
+.ink-note { position: absolute; inline-size: max-content; padding: .3em .6em; border-radius: 4px 10px 10px 10px; background: #fffbe6; color: #16181d; border: 1px solid var(--c); border-inline-start-width: 4px; font: 600 15px/1.35 var(--font-ui); white-space: pre-wrap; overflow-wrap: anywhere; box-shadow: 0 3px 10px rgba(0, 0, 0, .18); }
+textarea.ink-note { resize: none; overflow: hidden; outline: 2px solid var(--c); z-index: 1; } textarea.ink-note::placeholder { color: #5d6068; }
+.pen-open { position: fixed; inset-block-end: 1rem; inset-inline-end: 1rem; z-index: 45; display: inline-flex; align-items: center; gap: .5rem; min-block-size: 46px; padding: .5rem 1rem; border: 0; border-radius: 999px; background: var(--accent); color: var(--accent-ink); font: 700 .9rem var(--font-ui); box-shadow: 0 6px 18px rgba(0, 0, 0, .28); cursor: pointer; }
+.pen-open.up { z-index: 110; inset-block-end: 3.6rem; }
+.pen-bar { position: fixed; inset-block-end: .8rem; inset-inline: 0; margin-inline: auto; inline-size: fit-content; max-inline-size: calc(100vw - 1rem); z-index: 110; display: flex; flex-wrap: wrap; justify-content: center; gap: .3rem .9rem; padding: .5rem .8rem; background: var(--surface); color: var(--ink); border: 1px solid var(--line); border-radius: 20px; box-shadow: 0 10px 30px rgba(0, 0, 0, .3); }
+.pen-bar[hidden], .pen-open[hidden], .pen-msg[hidden] { display: none; }
+.pen-g { display: flex; align-items: center; gap: .15rem; } .pen-msg { flex: 1 0 100%; inline-size: 0; margin: 0; text-align: center; font: 600 .82rem/1.4 var(--font-ui); color: var(--ink-2); }
+.pen-b { display: grid; place-items: center; inline-size: 40px; block-size: 40px; padding: 0; border: 0; border-radius: 12px; background: none; color: inherit; cursor: pointer; } .pen-b:hover { background: var(--surface-2); } .pen-b:disabled { opacity: .35; cursor: default; }
+.pen-b[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); }
+.pen-c { inline-size: 34px; } .pen-c i { inline-size: 24px; block-size: 24px; border-radius: 50%; background: var(--c); border: 1px solid rgba(255, 255, 255, .7); } .pen-c[aria-pressed="true"] { background: none; } .pen-c[aria-pressed="true"] i { outline: 3px solid var(--c); outline-offset: 2px; }
+:root[data-theme="dark"] .pen-c i { outline-color: #fff !important; }
+.pen-dot { inline-size: var(--d); block-size: var(--d); border-radius: 50%; background: currentColor; }
+@media (max-width: 560px) { .pen-open span { display: none; } .pen-open { inline-size: 50px; block-size: 50px; padding: 0; justify-content: center; } .pen-bar { gap: .1rem .5rem; padding: .4rem .5rem; } .pen-b { inline-size: 38px; } .pen-c { inline-size: 34px; } }
+@media print { .pen-bar, .pen-open { display: none; } }

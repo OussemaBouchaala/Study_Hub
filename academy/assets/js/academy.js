@@ -217,7 +217,7 @@
       var img = el("img", { alt: "" }); var c = el("div", { "class": "lb-cap" });
       var x = el("button", { "class": "btn close", type: "button" }); x.textContent = T("close");
       lb.appendChild(img); lb.appendChild(c); lb.appendChild(x);
-      function shut() { lb.classList.remove("open"); if (lb._ret) lb._ret.focus(); }
+      function shut() { lb.classList.remove("open"); window.dispatchEvent(new CustomEvent("lightbox", { detail: null })); if (lb._ret) lb._ret.focus(); }
       x.addEventListener("click", shut);
       lb.addEventListener("click", function (e) { if (e.target === lb) shut(); });
       document.addEventListener("keydown", function (e) { if (e.key === "Escape" && lb.classList.contains("open")) shut(); });
@@ -228,6 +228,7 @@
     I.html(lb.querySelector(".lb-cap"), cap || "");
     lb.classList.add("open");
     lb.querySelector(".close").focus();
+    window.dispatchEvent(new CustomEvent("lightbox", { detail: lb })); /* the notes are also shown on the enlarged picture */
   }
   window.SHLightbox = lightbox;
 
