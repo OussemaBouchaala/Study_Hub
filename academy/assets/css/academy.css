@@ -460,7 +460,10 @@ dfn[data-g] { font-style: normal; border-block-end: 2px dotted var(--accent); cu
 .vk-pop { animation: vk-pop .7s ease-out; }
 @media (prefers-reduced-motion: reduce) { .vk-flow, .vk-pop { animation: none; } }
 /* game: Course à l'examen */
-.home-actions { display: flex; flex-wrap: wrap; gap: .8rem; }
+.home-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .8rem; }
+:root .btn.home-game { display: inline-flex; align-items: center; gap: .8rem; min-block-size: 64px; padding: .5rem 1.6rem .5rem 1rem; border: 0; border-radius: 20px; background: linear-gradient(100deg, #c2410c, #be185d 55%, #7e22ce) !important; color: #fff !important; font-size: 1.25rem; font-weight: 700; box-shadow: 0 8px 22px rgba(190, 24, 93, .4) !important; transition: transform .15s; } :root .btn.home-game:hover { transform: translateY(-2px) scale(1.03); }
+.home-game svg { flex: none; animation: g-pad 3.5s ease-in-out infinite; } @keyframes g-pad { 0%, 76%, 100% { transform: none; } 80%, 88% { transform: rotate(-13deg) scale(1.1); } 84%, 92% { transform: rotate(13deg) scale(1.1); } }
+@media (prefers-reduced-motion: reduce) { .home-game svg { animation: none; } :root .btn.home-game { transition: none; } }
 .g-head { display: flex; flex-wrap: wrap; align-items: center; gap: .8rem; } .g-head h1 { margin-inline-end: auto; }
 .g-badge { font-size: 1.1rem; letter-spacing: .15em; }
 .g-two { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 1.2rem; align-items: start; }
