@@ -3,3 +3,4 @@ scripts/gemini_done.json
 scripts/_logs/
 scripts/__pycache__/
 assets/files/
+scripts/qcm/__pycache__/

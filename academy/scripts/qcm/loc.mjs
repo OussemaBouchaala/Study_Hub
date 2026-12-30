@@ -1,0 +1,25 @@
+// Author tool: finishes generated questions before the build: figure labels in the right language (labels.txt) and small text corrections.
+import fs from "node:fs"; import path from "node:path"; import { fileURLToPath } from "node:url";
+const D = path.dirname(fileURLToPath(import.meta.url)), M = new Map(fs.readFileSync(path.join(D, "labels.txt"), "utf8").split(/\r?\n/).filter((l) => l && !l.startsWith("#")).map((l) => { const [k, fr, en] = l.split("|"); if (!en) throw new Error("labels.txt: " + l); return [k, fr === en ? fr : { fr, en }]; }));
+const CODE = [["OBJET : Lancement du nouvel outil", "SUBJECT: Launch of the new network supervision tool\nROLL-OUT DATE: 12 May\nINSTRUCTION: Please install the client software from the intranet.\nTRAINING: A 15-page user guide is attached as a PDF.\nSUPPORT: Contact the help desk in case of a bug."], ["[Audit Rapport System]", "[System audit report]\nLicences bought: 10\nInstances deployed: 50\n\n[Log policy]\nRetention: 5 years\nStorage: Plain text file, no protection against alteration"], ["# Conf journalisation serveur critique", null]];   // code or messages written in French: English text by first words
+const KEEP = new Set(["t", "id", "a", "b", "shape"]);
+// numbers: comma in French, point in English (section numbers such as 8.13 have no unit and stay as they are)
+const num = (v) => { if (/^[<>≤≥~+−-]?\s*\d[\d ]*,\d+(\s*[%a-zA-Zµ€/²]+)?$/.test(v)) return { fr: v, en: v.replace(",", ".").replace(/ %/, "%") }; if (/^[<>≤≥~+−-]?\s*\d+\.\d+\s*[%a-zA-Zµ€/²]+$/.test(v)) return { fr: v.replace(".", ","), en: v }; return v; };
+const text = (v) => { const m = M.get(v); if (m) return m; const c = CODE.find((x) => v.startsWith(x[0])); if (c) return { fr: v, en: c[1] || v.replace("Conf journalisation serveur critique", "Logging of a critical server").replace("Envoi vers serveur SIEM central : DESACTIVE", "Forwarding to the central SIEM: DISABLED").replace("Alerte effacement journal : DESACTIVE", "Alert on log deletion: DISABLED") }; return num(v.replace(/<= /g, "≤ ").replace(/>= /g, "≥ ")); };
+export function labels(v, k) { if (typeof v === "string") return KEEP.has(k) ? v : text(v); if (Array.isArray(v)) return v.map((x) => labels(x, k)); if (v && typeof v === "object") return "fr" in v || "en" in v ? v : Object.fromEntries(Object.entries(v).map(([q, x]) => [q, labels(x, q)])); return v; }
+const FIX = [
+  [/\b((?:diagram|sequence|chart|log|graph|table|figure|code|schema|snippet|curve|grid|file|extract|excerpt|matrix|flow|function)s?) (?:shown |presented )?(?:above|below)(?![ ]\d)/g, "$1"], [/\b(above|below) (diagram|sequence|chart|log|graph|table|figure|code)\b/g, "$2"],
+  [/est franchi au bout de 5 mois/g, "est franchi au cours du 5<sup>e</sup> mois"], [/is crossed after 5 months/g, "is crossed during the 5th month"],
+  [/\s*\((?:[a-z]+\.m\d+\.)?p\d\d\)/g, ""], [/\b(?:la page|la table de|table in|table de) [a-z]+\.m\d+\.p\d\d/g, (m) => /table in/.test(m) ? "course table" : /table/.test(m) ? "le tableau du cours" : "le cours"], [/\bin [a-z]+\.m\d+\.p\d\d/g, "in the course"], [/\b(Selon|According to) [a-z]+\.m\d+\.p\d\d/g, (m, a) => a === "Selon" ? "Selon le cours" : "According to the course"], [/\s*\(module 0 page 5\)/g, ""],
+  [/\bTR 23\.501/g, "TS 23.501"], [/double connectivité \(MSA\)/g, "double connectivité"], [/a Multi-Station Access \(MSA\) dual-connectivity/g, "a dual-connectivity"], [/est strictly INCORRECTE/g, "est INCORRECTE"], [/infrastucture/g, "infrastructure"], [/quelles vulnérabilités d'architecture viole /g, "quelles vulnérabilités d'architecture violent "], [/la définition|la definition/g, "la définition"], [/profilés culturels/g, "profils culturels"], [/valides des décisions/g, "exécutants des décisions"], [/\. Sélectionne les DEUX/g, ". Sélectionnez les DEUX"], [/la carte des acteurs ci-présent/g, "la carte des acteurs"], [/partiel-maintenance/g, "partielle de maintenance"], [/non-immixion/g, "non-immixtion"], [/CPU à 95 %/g, "CPU à 98 %"], [/CPU at 95\s?%/g, "CPU at 98%"], [/enseigné\(e\)s/g, "enseignés"], [/(\d) \* (?=\d)/g, "$1 × "], [/€ \* (?=\d)/g, "€ × "], [/coeur/g, "cœur"], [/([0-9])\*([0-9])/g, "$1×$2"],
+];
+const FR = [[/\b(les?|la|La|Les) Pair (\d)/g, "$1 paire $2"], [/\bPair (\d)/g, "Paire $1"]];
+export function fix(x, l) { const f = (s) => { for (const [a, b] of l === "fr" ? FIX.concat(FR) : FIX) s = s.replace(a, b); return s; }; return { ...x, q: f(x.q), o: x.o.map(f), e: f(x.e) }; }
+// single figures corrected by hand (found again by their content, so a new generation keeps the correction)
+export function patch(v) {
+  const s = JSON.stringify(v);
+  if (s.includes("Arrêt de l'accompagnement (Mois 9)")) return { ...v, vl: v.hl, hl: undefined };
+  if (s.includes('"id":"d4"') && s.includes("4. Solutions et choix")) return { ...v, edges: [...v.edges, { a: "d1", b: "d2" }, { a: "d2", b: "d3" }, { a: "d3", b: "d4" }] };
+  if (s.includes("Config") && s.includes("T_slot (ms)") && v.t === "table") return { ...v, rows: v.rows.map((r) => r.map((c) => ({ "1.0": { fr: "1,0", en: "1.0" }, 0.5: { fr: "0,5", en: "0.5" } })[c] || c)) };
+  return v;
+}

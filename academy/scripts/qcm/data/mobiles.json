@@ -1,0 +1,3957 @@
+[
+{
+"k": "m0.p02",
+"t": 120,
+"m": 1,
+"v": {
+"t": "flow",
+"nodes": [
+{
+"id": "enb",
+"c": 0,
+"r": 0,
+"text": "eNodeB"
+},
+{
+"id": "mme",
+"c": 1,
+"r": 0,
+"text": "MME"
+},
+{
+"id": "sgw",
+"c": 1,
+"r": 1,
+"text": "S-GW"
+},
+{
+"id": "pgw",
+"c": 2,
+"r": 1,
+"text": "P-GW"
+},
+{
+"id": "hss",
+"c": 2,
+"r": 0,
+"text": "HSS"
+}
+],
+"edges": [
+{
+"a": "enb",
+"b": "mme",
+"text": "S1-MME"
+},
+{
+"a": "enb",
+"b": "sgw",
+"text": "S1-U"
+},
+{
+"a": "mme",
+"b": "hss",
+"text": "S6a"
+},
+{
+"a": "mme",
+"b": "sgw",
+"text": "S5"
+},
+{
+"a": "sgw",
+"b": "pgw",
+"text": "S11"
+}
+]
+},
+"fr": {
+"q": "Examinez le schéma d'architecture EPC. Une erreur d'étiquetage d'interface s'est glissée entre les entités du cœur de réseau. Quelle est la correction exacte à apporter ?",
+"o": [
+"L'interface entre le MME et la S-GW est S11, tandis que l'interface entre la S-GW et la P-GW est S5.",
+"L'interface entre le eNodeB et le MME doit être S1-U, et celle entre le eNodeB et la S-GW doit être S1-MME.",
+"L'interface entre le MME et le HSS doit être SGi au lieu de S6a.",
+"L'interface entre la S-GW et la P-GW doit être X2 au lieu de S11."
+],
+"e": "Dans l'EPC 4G LTE, l'interface du plan de contrôle reliant le MME à la S-GW est l'interface S11. L'interface du plan usager reliant la S-GW à la P-GW est S5. Dans le schéma, ces deux étiquettes ont été inversées. S1-MME et S1-U sont correctement placées (signalisation et trafic radio-cœur respectivement), et S6a relie bien le MME au HSS."
+},
+"en": {
+"q": "Examine the EPC architecture diagram below. An interface labeling error has been introduced between core network entities. What is the exact correction required?",
+"o": [
+"The interface between MME and S-GW is S11, while the interface between S-GW and P-GW is S5.",
+"The interface between eNodeB and MME should be S1-U, and between eNodeB and S-GW should be S1-MME.",
+"The interface between MME and HSS should be SGi instead of S6a.",
+"The interface between S-GW and P-GW should be X2 instead of S11."
+],
+"e": "In 4G LTE EPC, the control plane interface connecting MME to S-GW is S11. The user plane interface connecting S-GW to P-GW is S5. In the diagram, these two labels were swapped. S1-MME and S1-U are correctly placed (control and user transport respectively), and S6a correctly connects MME to HSS."
+}
+},
+{
+"k": "m0.p03",
+"t": 150,
+"m": 1,
+"v": {
+"t": "seq",
+"actors": [
+"UE",
+"eNB",
+"MME",
+"P-GW"
+],
+"msgs": [
+{
+"a": 0,
+"b": 1,
+"text": "1. RRC Conn Request"
+},
+{
+"a": 1,
+"b": 0,
+"text": "2. RRC Conn Setup"
+},
+{
+"a": 0,
+"b": 1,
+"text": "3. RRC Conn Complete"
+},
+{
+"a": 0,
+"b": 2,
+"text": "4. Attach Request (NAS-EMM)"
+},
+{
+"a": 2,
+"b": 0,
+"text": "5. Auth Request / Resp"
+},
+{
+"a": 0,
+"b": 2,
+"text": "6. ?"
+},
+{
+"a": 3,
+"b": 2,
+"text": "7. IP & QoS Allocation"
+},
+{
+"a": 2,
+"b": 0,
+"text": "8. Activate Bearer Context"
+}
+]
+},
+"fr": {
+"q": "La séquence retrace les étapes d'établissement d'un service de données 4G LTE. Quel message protocolaire manque à l'étape 6 (marquée d'un '?') ?",
+"o": [
+"PDN Connectivity Request (signalisation 4G-CM / ESM)",
+"RRC Reconfiguration Request (signalisation 4G-RRC)",
+"Handover Request (signalisation X2-AP)",
+"SGi Session Request (signalisation IP externe)"
+],
+"e": "Selon la séquence d'établissement du service data 4G, après la connexion radio RRC (étape 1), l'enregistrement Attach (étape 2) et l'authentification (étape 3), l'UE demande l'établissement du contexte de connectivité via le message NAS-ESM <b>PDN Connectivity Request</b>. Cela permet à la P-GW d'allouer l'adresse IP et la QoS avant l'activation du bearer context."
+},
+"en": {
+"q": "The sequence above outlines the setup steps for a 4G LTE data service. Which protocol message is missing at step 6 (marked with a '?')?",
+"o": [
+"PDN Connectivity Request (4G-CM / ESM signaling)",
+"RRC Reconfiguration Request (4G-RRC signaling)",
+"Handover Request (X2-AP signaling)",
+"SGi Session Request (external IP signaling)"
+],
+"e": "According to the 4G data service establishment sequence, following the RRC radio connection (step 1), Attach registration (step 2), and authentication (step 3), the UE requests session connectivity context setup via the NAS-ESM <b>PDN Connectivity Request</b> message. This enables the P-GW to allocate IP address and QoS before bearer context activation."
+}
+},
+{
+"k": "m0.p04",
+"t": 180,
+"m": 1,
+"v": {
+"t": "table",
+"side": 1,
+"head": [
+"UE",
+"Release 3GPP",
+"Porteuses 20 MHz disponibles",
+"MIMO DL max",
+"Bande passante max exploitée"
+],
+"rows": [
+[
+"UE Alpha",
+"Release 8",
+"3 porteuses",
+"2x2",
+"?"
+],
+[
+"UE Beta",
+"Release 10",
+"3 porteuses",
+"4x4",
+"?"
+],
+[
+"UE Gamma",
+"Release 10",
+"6 porteuses",
+"8x8",
+"?"
+]
+]
+},
+"fr": {
+"q": "Un opérateur déploie un réseau compatible LTE-Advanced. En appliquant les règles de rétrocompatibilité et les limites d'agrégation de porteuses (Carrier Aggregation) définies en Release 8 et Release 10, quelles sont les bandes passantes maximales exploitables par les trois terminaux UE Alpha, UE Beta et UE Gamma ?",
+"o": [
+"UE Alpha : 20,0 MHz ; UE Beta : 60,0 MHz ; UE Gamma : 100,0 MHz",
+"UE Alpha : 60,0 MHz ; UE Beta : 60,0 MHz ; UE Gamma : 120,0 MHz",
+"UE Alpha : 20,0 MHz ; UE Beta : 60,0 MHz ; UE Gamma : 120,0 MHz",
+"UE Alpha : 20,0 MHz ; UE Beta : 20,0 MHz ; UE Gamma : 100,0 MHz"
+],
+"e": "LTE Rel-8 ne supporte pas l'agrégation de porteuses et reste limité à 1 seule porteuse de 20,0 MHz (UE Alpha = 20,0 MHz). LTE-Advanced Rel-10 permet d'agréger jusqu'à 5 porteuses composantes de 20,0 MHz chacune. Pour UE Beta, 3 porteuses de 20,0 MHz sont disponibles, soit 3 x 20,0 = 60,0 MHz. Pour UE Gamma, bien que 6 porteuses soient présentées, la norme Rel-10 limite l'agrégation à 5 porteuses maximum, soit 5 x 20,0 = 100,0 MHz."
+},
+"en": {
+"q": "An operator deploys a network compatible with LTE-Advanced. Applying backward compatibility rules and Carrier Aggregation limits defined in Release 8 and Release 10, what are the maximum usable bandwidths for terminals UE Alpha, UE Beta, and UE Gamma?",
+"o": [
+"UE Alpha: 20.0 MHz; UE Beta: 60.0 MHz; UE Gamma: 100.0 MHz",
+"UE Alpha: 60.0 MHz; UE Beta: 60.0 MHz; UE Gamma: 120.0 MHz",
+"UE Alpha: 20.0 MHz; UE Beta: 60.0 MHz; UE Gamma: 120.0 MHz",
+"UE Alpha: 20.0 MHz; UE Beta: 20.0 MHz; UE Gamma: 100.0 MHz"
+],
+"e": "LTE Rel-8 does not support carrier aggregation and is capped at a single 20.0 MHz carrier (UE Alpha = 20.0 MHz). LTE-Advanced Rel-10 allows aggregating up to 5 component carriers of 20.0 MHz each. For UE Beta, 3 available 20.0 MHz carriers yield 3 x 20.0 = 60.0 MHz. For UE Gamma, although 6 carriers are presented, Rel-10 caps carrier aggregation at 5 component carriers max, yielding 5 x 20.0 = 100.0 MHz."
+}
+},
+{
+"k": "m0.p02",
+"t": 150,
+"m": 1,
+"v": {
+"t": "bars",
+"xl": "Équipements EPC",
+"yl": "Charge de traitement relative (%)",
+"x": [
+"MME",
+"S-GW",
+"P-GW",
+"HSS"
+],
+"series": [
+{
+"name": "Session Data active (Streaming)",
+"v": [
+0,
+85,
+90,
+0
+]
+},
+{
+"name": "Vague de demandes d'attachement",
+"v": [
+95,
+15,
+10,
+90
+]
+}
+]
+},
+"fr": {
+"q": "Le graphique mesure la charge de quatre équipements EPC dans deux scénarios d'utilisation. Quelle propriété fondamentale du cœur 4G LTE ce graphique confirme-t-il ?",
+"o": [
+"La séparation nette des plans contrôle et usager : une surcharge de signalisation sur le MME et la HSS n'affecte pas la livraison du trafic IP usager via S-GW et P-GW.",
+"Le MME est l'équipement central traversé par l'intégralité des paquets IP utilisateur lors d'une session de streaming vidéo.",
+"La P-GW n'intervient que lors des procédures d'attachement initial et ne participe pas au routage des paquets IP usager vers Internet.",
+"La S-GW prend en charge les requêtes d'authentification des abonnés en interrogeant directement la base de données HSS."
+],
+"e": "Le cours précise que la 4G sépare le plan de contrôle (MME, HSS) du plan usager (S-GW, P-GW). En session de streaming active, les paquets IP parcourent UE -> eNodeB -> S-GW -> P-GW -> Internet sans traverser le MME. Une surcharge de signalisation d'attachement sur le MME n'a donc aucun impact sur la vidéo en cours."
+},
+"en": {
+"q": "The chart above measures the workload level of four EPC entities across two usage scenarios. Which fundamental property of the 4G LTE core does this graph confirm?",
+"o": [
+"Clear separation of control and user planes: signaling overload on MME and HSS does not affect user IP traffic delivery via S-GW and P-GW.",
+"The MME is the central node traversed by all user IP packets during a video streaming session.",
+"The P-GW is involved only during initial attachment procedures and does not participate in routing user IP packets to the Internet.",
+"The S-GW handles subscriber authentication requests by directly querying the HSS database."
+],
+"e": "The course states that 4G separates the control plane (MME, HSS) from the user plane (S-GW, P-GW). During an active streaming session, IP packets travel via UE -> eNodeB -> S-GW -> P-GW -> Internet without traversing the MME. A signaling overload on MME does not affect ongoing video traffic."
+}
+},
+{
+"k": "m0.p03",
+"t": 150,
+"m": 1,
+"v": {
+"t": "code",
+"text": "[LOG 10:15:01] UE_STATE: ECM-CONNECTED\n[LOG 10:15:01] RRC_CONN: ESTABLISHED (Uu interface active)\n[LOG 10:15:01] S1_CONN: ESTABLISHED (S1-MME active)\n[LOG 10:15:02] EVENT: Radio Link Failure (RLF detected)\n[LOG 10:15:02] STATUS: RRC_CONN -> RELEASED\n[LOG 10:15:02] DIAGNOSTIC: Evaluate ECM connection status..."
+},
+"fr": {
+"q": "En analysant le journal de diagnostic et la définition du cours pour la connexion ECM (EPS Connection Management), quel est l'état de la connexion ECM après la rupture de la liaison RRC ?",
+"o": [
+"La connexion ECM est la composition d'une connexion RRC et d'une connexion S1 ; la rupture du lien RRC entraîne l'interruption de la connexion ECM.",
+"La connexion ECM repose uniquement sur l'interface S1-MME ; la perte du lien radio RRC n'altère pas l'état ECM-CONNECTED.",
+"La connexion ECM dépend exclusivement de l'interface SGi entre P-GW et Internet ; la perte radio bascule l'ECM en mode transparent.",
+"La connexion ECM est constituée du lien inter-eNodeB X2 ; elle bascule automatiquement sur la HSS."
+],
+"e": "Selon la Slide 12, la connexion ECM (EPS Connection Management) est constituée de deux composantes indissociables : une connexion RRC sur la partie radio (UE <-> eNodeB) ET une connexion S1 sur l'interface S1-MME (eNodeB <-> MME). La perte du lien radio (RRC dropped) casse la chaîne protocolaire ECM."
+},
+"en": {
+"q": "Analyzing the diagnostic log above and the course definition for ECM (EPS Connection Management), what is the state of the ECM connection following the RRC link failure?",
+"o": [
+"The ECM connection is composed of an RRC connection and an S1 connection; the RRC link drop results in ECM connection interruption.",
+"The ECM connection relies solely on the S1-MME interface; loss of the RRC radio link does not affect the ECM-CONNECTED state.",
+"The ECM connection depends exclusively on the SGi interface between P-GW and Internet; radio loss switches ECM to transparent mode.",
+"The ECM connection consists of the inter-eNodeB X2 link; it automatically fails over to the HSS."
+],
+"e": "According to Slide 12, the ECM connection (EPS Connection Management) comprises two required parts: an RRC connection over the radio interface (UE <-> eNodeB) AND an S1 connection over S1-MME (eNodeB <-> MME). Dropping the RRC radio link breaks the ECM connection chain."
+}
+},
+{
+"k": "m0.p04",
+"t": 120,
+"m": 2,
+"fr": {
+"q": "Quelles sont les DEUX innovations clés introduites par la Release 10 3GPP (LTE-Advanced) pour répondre aux critères IMT-Advanced de l'UIT-R ?",
+"o": [
+"L'agrégation de porteuses (Carrier Aggregation) combinant jusqu'à 5 porteuses composantes pour atteindre une bande passante totale de 100,0 MHz.",
+"L'introduction des nœuds relais (Relays) et de la coordination d'interférence intercellulaire améliorée (eICIC) pour les réseaux hétérogènes.",
+"L'introduction initiale du cœur de réseau tout-IP (EPC) avec la séparation des plans contrôle et usager (Release 8).",
+"Le remplacement de la couche PDCP par un routage direct en commutation de circuits pour la voix."
+],
+"e": "Slide 20 : LTE-Advanced (Release 10) introduit l'agrégation de porteuses (jusqu'à 5 porteuses), l'extension MIMO DL jusqu'à 8x8, le SU-MIMO UL, les nœuds relais et l'eICIC. Le cœur EPC tout-IP et la séparation C/U ont été introduits en Release 8 (LTE initial)."
+},
+"en": {
+"q": "Which TWO key innovations were introduced by 3GPP Release 10 (LTE-Advanced) to satisfy ITU-R IMT-Advanced requirements?",
+"o": [
+"Carrier Aggregation combining up to 5 component carriers to achieve a total bandwidth of 100.0 MHz.",
+"Introduction of Relay nodes and enhanced Inter-Cell Interference Coordination (eICIC) for heterogeneous networks.",
+"Initial introduction of the all-IP Core Network (EPC) with control and user plane separation (Release 8).",
+"Replacement of the PDCP layer with direct circuit-switched routing for voice."
+],
+"e": "Slide 20: LTE-Advanced (Release 10) introduces Carrier Aggregation (up to 5 carriers), DL MIMO extension up to 8x8, UL SU-MIMO, Relay nodes, and eICIC. The all-IP EPC core and C/U plane separation were introduced in Release 8 (initial LTE)."
+}
+},
+{
+"k": "m0.p02",
+"t": 150,
+"m": 1,
+"fr": {
+"q": "Un utilisateur 4G visionne une vidéo en direct sur Internet tout en se déplaçant entre deux eNodeB reliés par l'interface X2. Quel est le rôle respectif des entités S-GW, P-GW et MME pendant le transit des paquets et le handover ?",
+"o": [
+"La S-GW sert de point d'ancrage local pour les paquets IP usager, la P-GW alloue l'adresse IP et relie le réseau à Internet (SGi), tandis que le MME gère la signalisation sans être traversé par les paquets vidéo.",
+"Le MME sert d'ancrage local pour le trafic IP et modifie l'adresse IP de l'UE à chaque handover inter-eNodeB.",
+"La P-GW intercepte les messages RRC sur Uu et orchestre les handovers X2, tandis que la S-GW met à jour les clés d'authentification dans la HSS.",
+"Le MME achemine directement le flux de données IP depuis le eNodeB vers la P-GW sur l'interface S6a, la S-GW ne gérant que la facturation."
+],
+"e": "La P-GW alloue l'adresse IP et connecte au réseau externe (SGi). La S-GW est la passerelle de desserte et l'ancrage de mobilité locale pour les paquets usager (S1-U) lors des handovers. Le MME intervient exclusivement dans le plan contrôle (S1-MME, S6a, S11) et n'est jamais sur le chemin des paquets de données usager."
+},
+"en": {
+"q": "A 4G user streams live video from the Internet while moving between two eNodeBs connected via X2. What are the respective roles of S-GW, P-GW, and MME during packet routing and handover?",
+"o": [
+"The S-GW acts as the local mobility anchor for user IP packets, the P-GW allocates the IP address and connects to the Internet (SGi), while the MME manages signaling without traversing video packets.",
+"The MME acts as the local IP traffic anchor and updates the UE IP address during every inter-eNodeB handover.",
+"The P-GW intercepts RRC messages over Uu and orchestrates X2 handovers, while the S-GW updates authentication keys in the HSS.",
+"The MME routes user IP data directly from the eNodeB to the P-GW over S6a, while the S-GW solely manages billing."
+],
+"e": "P-GW allocates the IP address and connects to external IP networks (SGi). S-GW is the serving gateway and local mobility anchor for user packets (S1-U) during handovers. MME operates strictly within the control plane (S1-MME, S6a, S11) and is never on the user data packet path."
+}
+},
+{
+"k": "m0.p02",
+"t": 180,
+"m": 1,
+"v": {
+"t": "bars",
+"xl": "Entites EPC",
+"yl": "Charge CPU (%)",
+"x": [
+"eNodeB",
+"MME",
+"S-GW",
+"P-GW"
+],
+"v": [
+45,
+98,
+30,
+25
+]
+},
+"fr": {
+"q": "Un opérateur enregistre un pic massif de signalisation de contrôle (requêtes d'attachement et de paging) lors d'un événement rassemblant des milliers d'abonnés. La charge processeur du MME atteint 98 %, comme le montre le graphique. En vous basant sur l'architecture 4G LTE et le rôle respectif des entités du cœur EPC, quel est l'impact de cette saturation sur les flux de données vidéo (plan usager) des utilisateurs déjà connectés ?",
+"o": [
+"Les flux vidéo établis continuent d'être acheminés normalement sans interruption, car le MME n'est pas situé sur le chemin de données des paquets IP du plan usager (UE -> eNodeB -> S-GW -> P-GW -> Internet).",
+"Les flux vidéo sont immédiatement interrompus car le MME doit inspecter et relayer chaque paquet IP usager entre l'interface S1-U et l'interface S5.",
+"Le débit de la vidéo chute à zéro car l'eNodeB doit obtenir une autorisation RRC du MME pour chaque paquet IP transmis dans le plan usager.",
+"La session de données usager est automatiquement basculée vers le domaine à commutation de circuits (CS) via le MSC du MME."
+],
+"e": "En 4G LTE, la séparation stricte entre plan de contrôle (MME) et plan usager (S-GW, P-GW) garantit que les paquets IP s'écoulent directement via eNodeB, S-GW et P-GW. Le MME n'intervient que lors de la signalisation d'attachement et d'établissement de bearer. Une saturation du MME bloque les nouvelles connexions mais n'affecte pas les sessions IP existantes. Les options citant le relais de paquets IP par le MME, la validation par paquet ou le domaine CS (supprimé en 4G) sont donc incorrectes."
+},
+"en": {
+"q": "An operator records a massive control signaling surge (Attach and Paging requests) during a major public event. As shown in the graph above, the CPU load of the MME reaches 98%. Based on the 4G LTE architecture and the respective roles of EPC entities, what is the impact of this saturation on the video streaming sessions (user plane) of already connected UEs?",
+"o": [
+"The established video streams continue to flow normally without interruption, because the MME is not on the user plane data path for IP packets (UE -> eNodeB -> S-GW -> P-GW -> Internet).",
+"The video streams are immediately interrupted because the MME must inspect and relay every user IP packet between the S1-U and S5 interfaces.",
+"The video throughput drops to zero because the eNodeB must request RRC authorization from the MME for every IP packet transmitted in the user plane.",
+"The user data session is automatically handed over to the Circuit-Switched (CS) domain via the MME's MSC."
+],
+"e": "In 4G LTE, the strict separation between the control plane (MME) and user plane (S-GW, P-GW) ensures that IP packets travel directly via eNodeB, S-GW, and P-GW. The MME only participates in setup signaling (Attach, bearer establishment). A saturated MME prevents new attachments but does not degrade active IP traffic. Options assuming MME packet relaying, per-packet validation, or fallback to a non-existent 4G CS domain are incorrect."
+}
+},
+{
+"k": "m0.p06",
+"t": 150,
+"m": 1,
+"v": {
+"t": "flow",
+"nodes": [
+{
+"id": "ue",
+"c": 0,
+"r": 0,
+"text": "UE"
+},
+{
+"id": "enb",
+"c": 1,
+"r": 0,
+"text": "eNodeB"
+},
+{
+"id": "a",
+"c": 2,
+"r": 0,
+"text": "Node A",
+"hl": 1
+},
+{
+"id": "b",
+"c": 2,
+"r": 1,
+"text": "Node B"
+},
+{
+"id": "c",
+"c": 3,
+"r": 1,
+"text": "Node C"
+}
+],
+"edges": [
+{
+"a": "ue",
+"b": "enb",
+"text": "LTE-Uu"
+},
+{
+"a": "enb",
+"b": "a",
+"text": "S1-MME"
+},
+{
+"a": "enb",
+"b": "b",
+"text": "S1-U"
+},
+{
+"a": "b",
+"b": "c",
+"text": "S5/S8"
+}
+]
+},
+"fr": {
+"q": "En vous référant au schéma de l'architecture EPC 4G, identifiez la nature des nœuds A, B et C, ainsi que le chemin emprunté par les paquets IP d'un flux vidéo streaming.",
+"o": [
+"Node A = MME, Node B = S-GW, Node C = P-GW ; le flux vidéo passe par UE -&gt; eNodeB -&gt; Node B -&gt; Node C.",
+"Node A = S-GW, Node B = MME, Node C = P-GW ; le flux vidéo passe par UE -&gt; eNodeB -&gt; Node A -&gt; Node C.",
+"Node A = MME, Node B = P-GW, Node C = S-GW ; le flux vidéo passe par UE -&gt; eNodeB -&gt; Node A -&gt; Node B -&gt; Node C.",
+"Node A = HSS, Node B = S-GW, Node C = P-GW ; le flux vidéo passe par UE -&gt; eNodeB -&gt; Node A -&gt; Node B."
+],
+"e": "L'interface S1-MME relie l'eNodeB au MME (plan de contrôle, Node A). L'interface S1-U relie l'eNodeB au S-GW (plan usager, Node B), qui se connecte via S5/S8 au P-GW (Node C). Les paquets de données usager (vidéo) ne traversent jamais le MME."
+},
+"en": {
+"q": "Referring to the 4G EPC architecture diagram, identify nodes A, B, and C, as well as the path taken by IP packets of a streaming video.",
+"o": [
+"Node A = MME, Node B = S-GW, Node C = P-GW; the video stream passes through UE -&gt; eNodeB -&gt; Node B -&gt; Node C.",
+"Node A = S-GW, Node B = MME, Node C = P-GW; the video stream passes through UE -&gt; eNodeB -&gt; Node A -&gt; Node C.",
+"Node A = MME, Node B = P-GW, Node C = S-GW; the video stream passes through UE -&gt; eNodeB -&gt; Node A -&gt; Node B -&gt; Node C.",
+"Node A = HSS, Node B = S-GW, Node C = P-GW; the video stream passes through UE -&gt; eNodeB -&gt; Node A -&gt; Node B."
+],
+"e": "The S1-MME interface connects the eNodeB to the MME (control plane, Node A). The S1-U interface connects the eNodeB to the S-GW (user plane, Node B), which connects via S5/S8 to the P-GW (Node C). User data packets (video) never cross the MME."
+}
+},
+{
+"k": "m0.p05",
+"t": 150,
+"m": 1,
+"v": {
+"t": "table",
+"side": 1,
+"head": [
+"Component Carrier",
+"Bandwidth",
+"MIMO DL",
+"Status"
+],
+"rows": [
+[
+"CC1",
+"20 MHz",
+"8x8",
+"Active"
+],
+[
+"CC2",
+"20 MHz",
+"4x4",
+"Active"
+],
+[
+"CC3",
+"20 MHz",
+"2x2",
+"Active"
+],
+[
+"CC4",
+"10 MHz",
+"2x2",
+"Inactive"
+],
+[
+"CC5",
+"15 MHz",
+"2x2",
+"Active"
+]
+]
+},
+"fr": {
+"q": "Un opérateur déploie l'agrégation de porteuses en LTE-Advanced (Release 10) selon le tableau. Quelle est la bande passante totale configurée pour les porteuses actives, et quelle est la bande passante maximale théoriquement atteignable en Release 10 ?",
+"o": [
+"75 MHz pour les porteuses actives, avec un maximum théorique de 100 MHz (5 porteuses de 20 MHz).",
+"85 MHz pour les porteuses actives, avec un maximum théorique de 100 MHz (5 porteuses de 20 MHz).",
+"75 MHz pour les porteuses actives, avec un maximum théorique de 160 MHz (8 porteuses de 20 MHz).",
+"60 MHz pour les porteuses actives, avec un maximum théorique de 80 MHz (4 porteuses de 20 MHz)."
+],
+"e": "Les porteuses actives sont CC1 (20 MHz), CC2 (20 MHz), CC3 (20 MHz) et CC5 (15 MHz), soit une somme de 20 + 20 + 20 + 15 = 75 MHz (CC4 est inactive). En LTE-Advanced Release 10, la limite d'agrégation de porteuses est fixée à 5 porteuses de 20 MHz au maximum, soit 100 MHz au total."
+},
+"en": {
+"q": "An operator deploys Carrier Aggregation in LTE-Advanced (Release 10) according to the table above. What is the total active configured bandwidth, and what is the maximum theoretical bandwidth allowed in Release 10?",
+"o": [
+"75 MHz for active carriers, with a maximum theoretical limit of 100 MHz (5 carriers of 20 MHz).",
+"85 MHz for active carriers, with a maximum theoretical limit of 100 MHz (5 carriers of 20 MHz).",
+"75 MHz for active carriers, with a maximum theoretical limit of 160 MHz (8 carriers of 20 MHz).",
+"60 MHz for active carriers, with a maximum theoretical limit of 80 MHz (4 carriers of 20 MHz)."
+],
+"e": "Active carriers are CC1 (20 MHz), CC2 (20 MHz), CC3 (20 MHz), and CC5 (15 MHz), giving a sum of 20 + 20 + 20 + 15 = 75 MHz (CC4 is inactive). In LTE-Advanced Release 10, the carrier aggregation limit is capped at a maximum of 5 component carriers of 20 MHz, totaling 100 MHz."
+}
+},
+{
+"k": "m0.p05",
+"t": 180,
+"m": 1,
+"v": {
+"t": "seq",
+"actors": [
+"UE",
+"eNodeB",
+"MME",
+"HSS"
+],
+"msgs": [
+{
+"a": 0,
+"b": 1,
+"text": "1. RRC Connection Setup"
+},
+{
+"a": 0,
+"b": 2,
+"text": "2. Attach Request (NAS)"
+},
+{
+"a": 2,
+"b": 3,
+"text": "3. ?"
+},
+{
+"a": 2,
+"b": 0,
+"text": "4. Activate Default Bearer"
+}
+]
+},
+"fr": {
+"q": "Examinez la séquence simplifiée d'établissement de service 4G. Quelle est l'étape manquante 3 et quels sous-protocoles NAS gèrent respectivement l'étape 2 et l'étape 4 ?",
+"o": [
+"Étape 3 : Authentification auprès du HSS ; Étape 2 gérée par EMM, Étape 4 gérée par ESM.",
+"Étape 3 : Allocation de l'adresse IP par le S-GW ; Étape 2 gérée par ESM, Étape 4 gérée par EMM.",
+"Étape 3 : Négociation des clés RLC ; Étape 2 gérée par RRC, Étape 4 gérée par PDCP.",
+"Étape 3 : Authentification auprès du HSS ; Étape 2 gérée par ESM, Étape 4 gérée par EMM."
+],
+"e": "La séquence standard d'accès 4G comprend : (1) Connexion RRC, (2) Attach Request, (3) Authentification avec le HSS, (4) Activation du contexte de bearer. La mobilité et l'attachement (étape 2) relèvent d'EMM (EPS Mobility Management), tandis que la gestion des bearers de session (étape 4) relève d'ESM (EPS Session Management)."
+},
+"en": {
+"q": "Examine the simplified 4G service setup sequence. What is the missing step 3, and which NAS sub-protocols handle step 2 and step 4 respectively?",
+"o": [
+"Step 3: Authentication with HSS; Step 2 handled by EMM, Step 4 handled by ESM.",
+"Step 3: IP address allocation by S-GW; Step 2 handled by ESM, Step 4 handled by EMM.",
+"Step 3: RLC key negotiation; Step 2 handled by RRC, Step 4 handled by PDCP.",
+"Step 3: Authentication with HSS; Step 2 handled by ESM, Step 4 handled by EMM."
+],
+"e": "The standard 4G access sequence is: (1) RRC connection, (2) Attach Request, (3) Authentication with HSS, (4) Bearer context activation. Mobility/Attach (step 2) is handled by EMM (EPS Mobility Management), whereas session/bearer management (step 4) is handled by ESM (EPS Session Management)."
+}
+},
+{
+"k": "m0.p05",
+"t": 150,
+"m": 1,
+"v": {
+"t": "table",
+"side": 1,
+"head": [
+"Architecture Node / Link",
+"3G UMTS",
+"4G LTE / LTE-A"
+],
+"rows": [
+[
+"Radio Node",
+"NodeB + RNC",
+"eNodeB"
+],
+[
+"Inter-node Interface",
+"Iur (between RNCs)",
+"X2 (between eNodeBs)"
+],
+[
+"Control Interface to Core",
+"Iu-CS / Iu-PS",
+"S1-MME"
+],
+[
+"User Interface to Core",
+"Iu-u",
+"S1-U"
+]
+]
+},
+"fr": {
+"q": "Un opérateur met à jour une station de base vers le LTE-Advanced (Release 10) avec eICIC. Un terminal Release 8 se connecte à cette cellule. Comment est assurée la compatibilité et quelle interface gère la coordination d'interférence inter-cellulaire entre eNodeBs ?",
+"o": [
+"Le terminal Rel-8 voit une porteuse classique de 20 MHz et fonctionne normalement ; l'interface X2 assure la coordination eICIC entre eNodeBs.",
+"Le terminal Rel-8 est rejeté car le LTE-Advanced n'est pas rétrocompatible ; la coordination se fait via l'interface S1-MME.",
+"Le terminal Rel-8 nécessite la mise à jour de sa couche NAS ; la coordination eICIC est gérée directement par le MME sur S1-U.",
+"Le terminal Rel-8 bascule obligatoirement en 3G via l'Iur ; l'interface X2 est réservée au transport usager."
+],
+"e": "Le LTE-Advanced (Rel-10) est pleinement rétrocompatible avec la Release 8 : un UE Rel-8 perçoit la cellule comme une porteuse LTE standard de 20 MHz. La coordination d'interférence inter-cellulaire améliorée (eICIC) s'effectue directement entre eNodeBs voisins via l'interface X2."
+},
+"en": {
+"q": "An operator updates a base station to LTE-Advanced (Release 10) with eICIC. A Release 8 terminal connects to this cell. How is compatibility maintained, and which interface handles inter-cell interference coordination between eNodeBs?",
+"o": [
+"The Rel-8 terminal sees a standard 20 MHz carrier and operates normally; the X2 interface handles eICIC coordination between eNodeBs.",
+"The Rel-8 terminal is rejected because LTE-Advanced is not backward compatible; coordination is done via the S1-MME interface.",
+"The Rel-8 terminal requires a NAS layer software update; eICIC coordination is managed directly by MME over S1-U.",
+"The Rel-8 terminal is forced to fallback to 3G via Iur; the X2 interface is reserved for user traffic only."
+],
+"e": "LTE-Advanced (Rel-10) is fully backward compatible with Release 8: a Rel-8 UE perceives the cell as a standard 20 MHz LTE carrier. Enhanced Inter-Cell Interference Coordination (eICIC) is performed directly between neighboring eNodeBs over the X2 interface."
+}
+},
+{
+"k": "m0.p05",
+"t": 120,
+"m": 1,
+"v": {
+"t": "bars",
+"xl": "3GPP Release and Link",
+"yl": "Max MIMO Spatial Layers",
+"x": [
+"Rel-8 DL",
+"Rel-8 UL",
+"Rel-10 DL",
+"Rel-10 UL"
+],
+"v": [
+2,
+1,
+8,
+2
+]
+},
+"fr": {
+"q": "Sur la base du graphique comparant les capacités MIMO entre LTE Rel-8 et LTE-Advanced Rel-10, quel est le facteur de multiplication du nombre maximal de couches spatiales en voie descendante (DL), et quelle technologie introduit le MIMO en voie montante (UL) en Rel-10 ?",
+"o": [
+"Facteur 4 en DL (de 2x2 à 8x8) ; l'UL MIMO est introduit par la technologie SU-MIMO.",
+"Facteur 2 en DL (de 2x2 à 4x4) ; l'UL MIMO est introduit par l'agrégation de porteuses.",
+"Facteur 8 en DL (de 1x1 à 8x8) ; l'UL MIMO est introduit par le protocole eICIC.",
+"Facteur 4 en DL (de 2x2 à 8x8) ; l'UL MIMO est géré exclusivement par le MME."
+],
+"e": "En voie descendante (DL), le LTE Rel-8 de base supporte 2 couches (MIMO 2x2) tandis que LTE-Advanced Rel-10 étend la capacité à 8 couches (MIMO 8x8), soit un facteur 4 (8 / 2 = 4). En voie montante (UL), le Rel-10 introduit le SU-MIMO (Single-User MIMO) permettant d'avoir jusqu'à 2 couches spatiales."
+},
+"en": {
+"q": "Based on the chart comparing MIMO spatial layer capabilities between LTE Rel-8 and LTE-Advanced Rel-10, what is the multiplication factor for downlink (DL) spatial layers, and which feature introduces uplink (UL) MIMO in Rel-10?",
+"o": [
+"Factor of 4 in DL (from 2x2 to 8x8); UL MIMO is introduced by SU-MIMO.",
+"Factor of 2 in DL (from 2x2 to 4x4); UL MIMO is introduced by Carrier Aggregation.",
+"Factor of 8 in DL (from 1x1 to 8x8); UL MIMO is introduced by eICIC.",
+"Factor of 4 in DL (from 2x2 to 8x8); UL MIMO is managed exclusively by the MME."
+],
+"e": "In downlink (DL), baseline LTE Rel-8 supports 2 layers (2x2 MIMO) whereas LTE-Advanced Rel-10 extends capacity to 8 layers (8x8 MIMO), representing a factor of 4 increase (8 / 2 = 4). In uplink (UL), Rel-10 introduces SU-MIMO (Single-User MIMO) supporting up to 2 spatial layers."
+}
+},
+{
+"k": "m0.p05",
+"t": 90,
+"m": 1,
+"v": {
+"t": "table",
+"side": 1,
+"head": [
+"Node",
+"Plane",
+"Main Role"
+],
+"rows": [
+[
+"MME",
+"Control",
+"Mobility & Session signaling"
+],
+[
+"S-GW",
+"User",
+"Local mobility anchor"
+],
+[
+"P-GW",
+"User",
+"?"
+],
+[
+"HSS",
+"Control",
+"Subscriber profiles & auth keys"
+]
+]
+},
+"fr": {
+"q": "Considérez le tableau récapitulatif des entités du cœur de réseau EPC 4G. Quel est le rôle principal manquant de la P-GW (Packet Data Network Gateway) ?",
+"o": [
+"Attribution de l'adresse IP au mobile et routage des paquets vers les réseaux IP externes (PDN).",
+"Ordonnancement dynamique des ressources radio au niveau de la cellule.",
+"Stockage permanent des clés d'authentification SIM de l'abonné.",
+"Ancrage local de mobilité exclusivement lors des handovers inter-eNodeB."
+],
+"e": "La P-GW (Packet Data Network Gateway) est l'entité de bordure du plan usager EPC qui attribue l'adresse IP au terminal mobile et assure le routage des paquets vers Internet / PDN externes. L'ordonnancement radio est géré par l'eNodeB, le stockage des clés SIM par le HSS, et l'ancrage local par la S-GW."
+},
+"en": {
+"q": "Consider the summary table of 4G EPC core network entities. What is the missing primary function of the P-GW (Packet Data Network Gateway)?",
+"o": [
+"IP address allocation to the mobile device and packet routing to external packet data networks (PDN).",
+"Dynamic scheduling of radio resources at the cell level.",
+"Permanent storage of subscriber SIM authentication keys.",
+"Local mobility anchor strictly during inter-eNodeB handovers."
+],
+"e": "The P-GW (Packet Data Network Gateway) is the EPC user plane edge entity that allocates the IP address to the mobile terminal and routes user packets to external IP networks / PDN. Radio scheduling is done by the eNodeB, SIM keys are stored in the HSS, and local anchoring is provided by the S-GW."
+}
+},
+{
+"k": "m0.p05",
+"t": 120,
+"m": 1,
+"v": {
+"t": "seq",
+"actors": [
+"UE",
+"eNodeB",
+"MME"
+],
+"msgs": [
+{
+"a": 0,
+"b": 1,
+"text": "1. RRC Connection Request"
+},
+{
+"a": 1,
+"b": 0,
+"text": "2. RRC Connection Setup"
+},
+{
+"a": 0,
+"b": 1,
+"text": "3. NAS Attach Request (in RRC Setup Complete)"
+},
+{
+"a": 1,
+"b": 2,
+"text": "4. S1-AP Initial UE Message (NAS Attach Request)"
+}
+]
+},
+"fr": {
+"q": "Lors de la séquence d'accès initial représentée, comment le message NAS Attach Request est-il traité par l'eNodeB lors des étapes 3 et 4, et quel sous-protocole NAS du MME le prend en charge ?",
+"o": [
+"L'eNodeB transporte le message NAS de manière transparente sans l'ouvrir ni l'interpréter ; le message est traité par EMM au niveau du MME.",
+"L'eNodeB déchiffre et interprète le message NAS avant de le réémettre ; le message est traité par ESM au niveau du MME.",
+"L'eNodeB convertit le message NAS en paquet IP utilisateur ; le message est traité par PDCP au niveau du MME.",
+"L'eNodeB rejette le message NAS jusqu'à l'obtention de l'adresse IP ; le message est traité par le HSS."
+],
+"e": "Le message NAS (Non-Access Stratum) circule de bout en bout entre le mobile (UE) et le MME. L'eNodeB le transporte de manière totalement transparente dans le conteneur RRC puis S1-AP, sans en analyser le contenu. Au niveau du MME, l'attachement est géré par le sous-protocole EMM (EPS Mobility Management)."
+},
+"en": {
+"q": "During the initial access sequence, how is the NAS Attach Request message processed by the eNodeB in steps 3 and 4, and which NAS sub-protocol handles it at the MME?",
+"o": [
+"The eNodeB encapsulates and carries the NAS message transparently without opening or interpreting it; the message is processed by EMM at the MME.",
+"The eNodeB decrypts and interprets the NAS message before forwarding it; the message is processed by ESM at the MME.",
+"The eNodeB converts the NAS message into a user IP packet; the message is processed by PDCP at the MME.",
+"The eNodeB rejects the NAS message until an IP address is granted; the message is processed by the HSS."
+],
+"e": "The NAS (Non-Access Stratum) message flows end-to-end between the mobile (UE) and the MME. The eNodeB transports it transparently inside the RRC and S1-AP containers without inspecting its content. At the MME, mobility/attach signaling is handled by EMM (EPS Mobility Management)."
+}
+},
+{
+"k": "m1.p03",
+"t": 180,
+"m": 1,
+"v": {
+"t": "table",
+"side": 1,
+"head": [
+"UE",
+"Ri(t) (Mbit/s)",
+{
+"fr": "R_moyi(t) (Mbit/s)",
+"en": "R_avgi(t) (Mbit/s)"
+}
+],
+"rows": [
+[
+"UE 1",
+"36",
+"18"
+],
+[
+"UE 2",
+"24",
+"8"
+],
+[
+"UE 3",
+"12",
+"3"
+],
+[
+"UE 4",
+"8",
+{
+"fr": "2,5",
+"en": "2.5"
+}
+]
+]
+},
+"fr": {
+"q": "Considérez le tableau recensant les débits instantanés R<sub>i</sub>(t) et les débits moyens passés pour quatre UE en compétition sur un PRB. Selon la règle Proportional Fair (PF), quel UE est sélectionné par l'ordonnanceur et quelle est sa valeur de métrique PF ?",
+"o": [
+"UE 3 avec une métrique Proportional Fair de 4,0",
+"UE 1 avec une métrique Proportional Fair de 36 Mbit/s",
+"UE 2 avec une métrique Proportional Fair de 3,0",
+"UE 4 avec une métrique Proportional Fair de 3,2"
+],
+"e": "L'algorithme Proportional Fair calcule le ratio R<sub>i</sub>(t) / R_moy<sub>i</sub>(t). Pour UE 1: 36/18 = 2,0 ; UE 2: 24/8 = 3,0 ; UE 3: 12/3 = 4,0 ; UE 4: 8/2,5 = 3,2. La métrique maximale (4,0) sélectionne UE 3. Max-CQI choisirait à tort UE 1 sur la seule base du débit instantané maximal (36 Mbit/s)."
+},
+"en": {
+"q": "Consider the table above listing the instantaneous achievable rates R<sub>i</sub>(t) and past average throughputs for four UEs competing for a PRB. According to the Proportional Fair (PF) rule, which UE is scheduled and what is its PF metric value?",
+"o": [
+"UE 3 with a Proportional Fair metric of 4.0",
+"UE 1 with a Proportional Fair metric of 36 Mbit/s",
+"UE 2 with a Proportional Fair metric of 3.0",
+"UE 4 with a Proportional Fair metric of 3.2"
+],
+"e": "The Proportional Fair algorithm computes the ratio R<sub>i</sub>(t) / R_avg<sub>i</sub>(t). For UE 1: 36/18 = 2.0; UE 2: 24/8 = 3.0; UE 3: 12/3 = 4.0; UE 4: 8/2.5 = 3.2. The highest metric (4.0) selects UE 3. Max-CQI would incorrectly select UE 1 based solely on absolute rate (36 Mbit/s)."
+}
+},
+{
+"k": "m1.p03",
+"t": 150,
+"m": 2,
+"v": {
+"t": "flow",
+"nodes": [
+{
+"id": "ue",
+"c": 0,
+"r": 0,
+"text": "UE"
+},
+{
+"id": "mac",
+"c": 1,
+"r": 0,
+"text": "eNodeB MAC"
+},
+{
+"id": "enb2",
+"c": 2,
+"r": 0,
+"text": {
+"fr": "eNodeB voisin",
+"en": "Neighbor eNodeB"
+}
+}
+],
+"edges": [
+{
+"a": "ue",
+"b": "mac",
+"text": "DL/UL Reports"
+},
+{
+"a": "enb2",
+"b": "mac",
+"text": "X2 Interface"
+}
+]
+},
+"fr": {
+"q": "Considérez le schéma des flux d'information alimentant l'ordonnanceur MAC d'un eNodeB. Quelles sont les DEUX propositions exactes concernant l'origine et la direction des rapports radio ?",
+"o": [
+"Les rapports CQI, PMI et RI sont transmis par l'UE pour l'ordonnancement en voie descendante (DL).",
+"L'indicateur RNTP est reçu d'eNodeB voisins via l'interface X2 pour la gestion de l'ICIC en voie descendante (DL).",
+"Les rapports PHR et BSR sont émis par les eNodeB voisins pour signaler la surcharge de la voie montante (UL).",
+"Les indicateurs OI et HII sont émis par l'UE pour estimer la réserve de puissance en voie montante (UL)."
+],
+"e": "En voie descendante (DL), l'UE remonte le CQI, PMI et RI, tandis que les eNodeB voisins envoient l'indicateur RNTP via X2. En voie montante (UL), l'UE envoie le PHR et le BSR, alors que les indicateurs d'interférence OI et HII proviennent des eNodeB voisins."
+},
+"en": {
+"q": "Consider the diagram showing information flows feeding the eNodeB MAC scheduler. Which TWO statements are correct regarding the origin and direction of radio reports?",
+"o": [
+"CQI, PMI, and RI reports are sent by the UE for downlink (DL) scheduling.",
+"The RNTP indicator is received from neighbor eNodeBs over the X2 interface for downlink (DL) ICIC.",
+"PHR and BSR reports are sent by neighbor eNodeBs to signal uplink (UL) overload.",
+"OI and HII indicators are sent by the UE to estimate uplink (UL) power headroom."
+],
+"e": "For downlink (DL), the UE reports CQI, PMI, and RI, while neighbor eNodeBs transmit RNTP over X2. For uplink (UL), the UE sends PHR and BSR, whereas interference indicators OI and HII come from neighbor eNodeBs."
+}
+},
+{
+"k": "m1.p02",
+"t": 180,
+"m": 1,
+"v": {
+"t": "table",
+"side": 1,
+"head": [
+"UE",
+"SB1 CQI",
+"SB2 CQI",
+"SB3 CQI"
+],
+"rows": [
+[
+"UE A",
+"12",
+"5",
+"4"
+],
+[
+"UE B",
+"3",
+"14",
+"6"
+],
+[
+"UE C",
+"4",
+"7",
+"15"
+]
+]
+},
+"fr": {
+"q": "Le tableau présente les valeurs de CQI par sous-bande mesurées pour trois UE sur trois sous-bandes (SB1, SB2, SB3). Si l'ordonnanceur applique un ordonnancement sélectif en fréquence Max-CQI attribuant chaque sous-bande de manière exclusive, quelle est la répartition optimale et la somme totale de CQI obtenue ?",
+"o": [
+"SB1 attribuée à UE A, SB2 à UE B, SB3 à UE C, pour une somme de CQI de 41",
+"SB1 attribuée à UE C, SB2 à UE C, SB3 à UE C, pour une somme de CQI de 26",
+"SB1 attribuée à UE A, SB2 à UE A, SB3 à UE A, pour une somme de CQI de 21",
+"SB1 attribuée à UE B, SB2 à UE B, SB3 à UE C, pour une somme de CQI de 32"
+],
+"e": "Pour chaque sous-bande, Max-CQI sélectionne l'UE avec le meilleur CQI : SB1 va à UE A (12 > 3 et 4), SB2 va à UE B (14 > 5 et 7), SB3 va à UE C (15 > 4 et 6). La somme totale des CQI est 12 + 14 + 15 = 41. Une allocation non sélective basée sur la meilleure moyenne large bande choisirait UE C sur toutes les sous-bandes (somme = 26)."
+},
+"en": {
+"q": "The table shows the sub-band CQI values measured for three UEs across three sub-bands (SB1, SB2, SB3). If the scheduler applies frequency-selective Max-CQI scheduling by assigning each sub-band exclusively, what is the optimal allocation and the resulting total sum of CQI?",
+"o": [
+"SB1 assigned to UE A, SB2 to UE B, SB3 to UE C, yielding a total CQI sum of 41",
+"SB1 assigned to UE C, SB2 to UE C, SB3 to UE C, yielding a total CQI sum of 26",
+"SB1 assigned to UE A, SB2 to UE A, SB3 to UE A, yielding a total CQI sum of 21",
+"SB1 assigned to UE B, SB2 to UE B, SB3 to UE C, yielding a total CQI sum of 32"
+],
+"e": "For each sub-band, Max-CQI picks the UE with the highest CQI: SB1 goes to UE A (12 > 3 and 4), SB2 goes to UE B (14 > 5 and 7), SB3 goes to UE C (15 > 4 and 6). Total CQI sum is 12 + 14 + 15 = 41. Non-selective scheduling based on wideband average would assign all sub-bands to UE C (yielding 26)."
+}
+},
+{
+"k": "m1.p02",
+"t": 150,
+"m": 1,
+"v": {
+"t": "seq",
+"actors": [
+"UE PHY",
+"eNodeB MAC",
+"Neighbor eNodeB"
+],
+"msgs": [
+{
+"a": 0,
+"b": 1,
+"text": "1. CQI / PHR / BSR"
+},
+{
+"a": 1,
+"b": 0,
+"text": "2. PRB Grants"
+},
+{
+"a": 2,
+"b": 1,
+"text": "3. ICIC (RNTP / OI / HII)"
+}
+]
+},
+"fr": {
+"q": "Sur le diagramme de séquence présentant les échanges de contrôle radio, quelles sont les échelles temporelles exactes d'exécution de la boucle d'ordonnancement MAC d'une part, et des échanges ICIC semi-statiques d'autre part ?",
+"o": [
+"Ordonnancement MAC à chaque TTI (1 ms) ; ICIC semi-statique de l'ordre de la dizaine à la centaine de millisecondes",
+"Ordonnancement MAC toutes les 10 ms (trame LTE) ; ICIC semi-statique à chaque TTI (1 ms)",
+"Ordonnancement MAC à chaque TTI (1 ms) ; ICIC semi-statique fixe à l'échelle de la journée",
+"Ordonnancement MAC toutes les 20 ms ; ICIC semi-statique de l'ordre de la seconde"
+],
+"e": "L'ordonnanceur MAC prend ses décisions d'allocation de PRB à chaque sous-trame (TTI = 1 ms en LTE) pour suivre le fast fading. Les échanges ICIC semi-statiques entre eNodeB (RNTP, OI, HII) s'adaptent au trafic moyen avec une latence de 10 à 100 ms."
+},
+"en": {
+"q": "On the sequence diagram above showing radio control exchanges, what are the exact time scales for executing the MAC scheduling loop on the one hand, and semi-static ICIC exchanges on the other hand?",
+"o": [
+"MAC scheduling at every TTI (1 ms); semi-static ICIC in the range of tens to hundreds of milliseconds",
+"MAC scheduling every 10 ms (LTE frame); semi-static ICIC at every TTI (1 ms)",
+"MAC scheduling at every TTI (1 ms); semi-static ICIC fixed on a daily basis",
+"MAC scheduling every 20 ms; semi-static ICIC in the range of seconds"
+],
+"e": "The MAC scheduler makes PRB allocation decisions at every subframe (TTI = 1 ms in LTE) to track fast fading. Semi-static ICIC exchanges between eNodeBs (RNTP, OI, HII) adapt to average traffic with a latency of 10 to 100 ms."
+}
+},
+{
+"k": "m1.p04",
+"t": 180,
+"m": 1,
+"v": {
+"t": "table",
+"side": 1,
+"head": [
+{
+"fr": "Mode ICIC",
+"en": "ICIC Mode"
+},
+{
+"fr": "Latence d'echange",
+"en": "Exchange Latency"
+},
+{
+"fr": "Phenomene suivi",
+"en": "Tracked Phenomenon"
+}
+],
+"rows": [
+[
+"Statique",
+{
+"fr": "Fixe / de l'ordre de la journee",
+"en": "Fixed / order of a day"
+},
+{
+"fr": "Charge moyenne uniquement",
+"en": "Average load only"
+}
+],
+[
+"Semi-statique",
+"?",
+{
+"fr": "Trafic (pas le fast fading)",
+"en": "Traffic (not fast fading)"
+}
+],
+[
+"Dynamique",
+"?",
+{
+"fr": "Variations rapides du canal radio",
+"en": "Fast radio channel variations"
+}
+]
+]
+},
+"fr": {
+"q": "Examinez le tableau comparatif des architectures de coordination ICIC. Quelles sont les latences d'échange exactes correspondant respectivement aux modes ICIC Semi-statique et Dynamique ?",
+"o": [
+"Semi-statique : dizaine à centaine de ms ; Dynamique : de l'ordre de la millisecondes",
+"Semi-statique : de l'ordre de la millisecondes ; Dynamique : dizaine à centaine de ms",
+"Semi-statique : de l'ordre de 10 secondes ; Dynamique : de l'ordre de 1 seconde",
+"Semi-statique : fixe ou de l'ordre de la journée ; Dynamique : de l'ordre de 10 secondes"
+],
+"e": "Selon la classification du cours (Slide 35), l'ICIC semi-statique s'échange avec une latence de la dizaine à la centaine de millisecondes (adapté au trafic mais pas au fast fading), tandis que l'ICIC dynamique s'exécute à l'échelle de la millisecondes pour suivre les variations rapides du canal."
+},
+"en": {
+"q": "Examine the comparative table of ICIC coordination architectures. What are the exact exchange latencies corresponding to the Semi-static and Dynamic ICIC modes, respectively?",
+"o": [
+"Semi-static: tens to hundreds of ms; Dynamic: order of a millisecond",
+"Semi-static: order of a millisecond; Dynamic: tens to hundreds of ms",
+"Semi-static: order of 10 seconds; Dynamic: order of 1 second",
+"Semi-static: fixed or order of a day; Dynamic: order of 10 seconds"
+],
+"e": "According to the course classification (Slide 35), semi-static ICIC operates with an exchange latency of tens to hundreds of milliseconds (adapting to traffic but not fast fading), whereas dynamic ICIC operates at the millisecond scale to track fast channel variations."
+}
+},
+{
+"k": "m1.p02",
+"t": 180,
+"m": 1,
+"v": {
+"t": "slots",
+"head": [
+"PRB 0",
+"PRB 1",
+"PRB 2",
+"PRB 3"
+],
+"rows": [
+{
+"name": "TTI 0 (1 ms)",
+"cells": [
+"UE 1 (C15)",
+"UE 2 (C12)",
+"UE 1 (C14)",
+"UE 3 (C13)"
+]
+},
+{
+"name": "TTI 1 (1 ms)",
+"cells": [
+"UE 1 (C14)",
+"UE 3 (C13)",
+"UE 2 (C11)",
+"UE 3 (C15)"
+]
+}
+]
+},
+"fr": {
+"q": "Examinez la grille d'allocation des ressources temps-fréquence sur deux TTI consécutifs de 1 ms. Quelle propriété fondamentale de l'ordonnanceur MAC LTE est illustrée par cette distribution dynamique des PRB aux différents UE ?",
+"o": [
+"Ordonnancement sélectif en temps et en fréquence, exploitant la diversité multi-utilisateurs sur les PRB (sous-bandes) et les TTI (1 ms)",
+"Multiplexage temporel pur (TDM), où un seul UE occupe tous les PRB pendant toute la trame de 10 ms",
+"Réutilisation statique de fréquences K=7, où les PRB sont attribués de façon permanente sans tenir compte des CQI",
+"Traitement spatial MIMO sans rétroaction de canal ni adaptation de cadence"
+],
+"e": "L'ordonnanceur exploite la sélectivité fréquentielle en allouant à chaque TTI des PRB distincts aux UE ayant les meilleurs CQI sur ces sous-bandes (sélectivité fréquentielle), et adapte cette allocation d'un TTI à l'autre (1 ms) selon les variations rapides du canal (sélectivité temporelle)."
+},
+"en": {
+"q": "Examine the time-frequency resource allocation grid across two consecutive 1 ms TTIs. What fundamental property of the LTE MAC scheduler is illustrated by this dynamic PRB distribution among different UEs?",
+"o": [
+"Time- and frequency-selective scheduling, exploiting multi-user diversity across both PRBs (sub-bands) and TTIs (1 ms)",
+"Pure time-division multiplexing (TDM), where a single UE occupies all PRBs during an entire 10 ms frame",
+"Static frequency reuse K=7, where PRBs are permanently assigned without regard to CQI feedback",
+"MIMO spatial processing without channel feedback or rate adaptation"
+],
+"e": "The scheduler exploits frequency selectivity by allocating distinct PRBs within each TTI to the UEs reporting the highest sub-band CQIs, and updates these allocations across consecutive 1 ms TTIs to track fast fading (time selectivity)."
+}
+},
+{
+"k": "m1.p01",
+"t": 120,
+"m": 1,
+"fr": {
+"q": "Dans les réseaux LTE à réutilisation unité (K=1), pourquoi la technique ICIC (Inter-Cell Interference Coordination) est-elle indispensable et quel est le rôle direct de l'ordonnanceur MAC dans son fonctionnement ?",
+"o": [
+"K=1 fait utiliser les mêmes fréquences aux cellules voisines, provoquant des collisions en bordure ; l'ordonnanceur alloue les PRB protégés aux UE de bordure",
+"K=1 divise le spectre en 7 canaux disjoints ; l'ordonnanceur fusionne ces canaux dans le cœur de réseau (SGW)",
+"K=1 exige que toutes les antennes émettent à puissance maximale continue ; l'ordonnanceur est remplacé par un contrôleur RRC centralisé",
+"K=1 impose des codes d'étalement CDMA ; l'ordonnanceur attribue des codes orthogonaux uniquement aux UE du centre de cellule"
+],
+"e": "Avec K=1, toutes les cellules partagent le même spectre, ce qui crée une forte interférence pour les usagers en bordure de cellule. L'ICIC permet de restreindre ou d'adapter la puissance sur certaines sous-bandes entre eNodeB voisins, et il incombe directement à l'ordonnanceur MAC d'attribuer ces PRB protégés aux UE de bordure."
+},
+"en": {
+"q": "In unity frequency reuse (K=1) LTE networks, why is ICIC (Inter-Cell Interference Coordination) essential, and what is the direct role of the MAC scheduler in its operation?",
+"o": [
+"K=1 causes neighboring cells to use identical frequencies, generating collisions at the edge; the MAC scheduler allocates protected PRBs to cell-edge UEs",
+"K=1 splits the spectrum into 7 non-overlapping channels; the scheduler merges these channels in the core network (SGW)",
+"K=1 requires all antennas to transmit at continuous maximum power; the scheduler is replaced by a centralized RRC controller",
+"K=1 relies on CDMA spreading codes; the scheduler assigns orthogonal codes only to cell-center UEs"
+],
+"e": "With K=1, all cells share the same spectrum, leading to severe inter-cell interference for edge users. ICIC coordinates restricted or power-boosted sub-bands between neighboring eNodeBs, and the MAC scheduler is directly responsible for assigning these protected PRBs to cell-edge UEs."
+}
+},
+{
+"k": "m2.p03",
+"t": 180,
+"m": 1,
+"fr": {
+"q": "Une station de base 5G NR est configurée avec une numérologie μ = 1 (espacement des sous-porteuses Δf = 30 kHz). Quelle est la durée d'un slot dans cette configuration, combien de slots contient une trame radio de 10 ms, et comment cela se compare-t-il à la 4G LTE (μ = 0) ?",
+"o": [
+"Durée de slot de 0,5 ms, contenant 20 slots par trame de 10 ms (deux fois plus de slots que la 4G LTE qui contient 10 slots de 1 ms).",
+"Durée de slot de 0,25 ms, contenant 40 slots par trame de 10 ms (quatre fois plus de slots que la 4G LTE).",
+"Durée de slot de 1 ms, contenant 10 slots par trame de 10 ms (identique à la 4G LTE).",
+"Durée de slot de 0,125 ms, contenant 80 slots par trame de 10 ms (huit fois plus de slots que la 4G LTE)."
+],
+"e": "La formule de numérologie donne T<sub>slot</sub> = 1 / 2<sup>μ</sup> ms. Pour μ = 1, T<sub>slot</sub> = 1 / 2 = 0,5 ms. Une trame de 10 ms contient donc 10 / 0,5 = 20 slots. En 4G LTE (μ = 0), le slot dure 1 ms, ce qui donne 10 slots par trame."
+},
+"en": {
+"q": "A 5G NR base station operates with numerology μ = 1 (subcarrier spacing Δf = 30 kHz). What is the duration of one slot in this configuration, how many slots are contained in a 10 ms radio frame, and how does this compare to 4G LTE (μ = 0)?",
+"o": [
+"Slot duration of 0.5 ms, containing 20 slots per 10 ms frame (twice as many slots as 4G LTE which contains 10 slots of 1 ms).",
+"Slot duration of 0.25 ms, containing 40 slots per 10 ms frame (four times as many slots as 4G LTE).",
+"Slot duration of 1 ms, containing 10 slots per 10 ms frame (identical to 4G LTE).",
+"Slot duration of 0.125 ms, containing 80 slots per 10 ms frame (eight times as many slots as 4G LTE)."
+],
+"e": "The numerology formula gives T<sub>slot</sub> = 1 / 2<sup>μ</sup> ms. For μ = 1, T<sub>slot</sub> = 1 / 2 = 0.5 ms. A 10 ms radio frame therefore contains 10 / 0.5 = 20 slots. In 4G LTE (μ = 0), a slot lasts 1 ms, yielding 10 slots per frame."
+}
+},
+{
+"k": "m2.p02",
+"t": 150,
+"m": 1,
+"v": {
+"t": "table",
+"side": 1,
+"head": [
+"Indicateur KPI",
+"Base 4G LTE",
+"Cible 5G IMT-2020"
+],
+"rows": [
+[
+"Débit crête",
+"1 Gbit/s",
+"Jusqu'à 10 Gbit/s"
+],
+[
+"Débit moyen garanti",
+"Best effort",
+"50 Mbit/s partout"
+],
+[
+"Latence URLLC (UP)",
+"~50 ms",
+"0,5 ms"
+],
+[
+"Densité d'appareils",
+"1x",
+"100x appareils / surface"
+],
+[
+"Réduction d'énergie réseau",
+"Référence (0 %)",
+"? %"
+]
+],
+"hl": [
+[
+4,
+2
+]
+]
+},
+"fr": {
+"q": "Le tableau récapitule les indicateurs clés (KPI) de la norme IMT-2020 comparés à la 4G LTE. Quelle est la valeur manquante pour la réduction de la consommation d'énergie du réseau en 5G, et quelle est l'autonomie de batterie visée pour les capteurs mMTC ?",
+"o": [
+"-90 % d'énergie réseau et 10 ans de durée de vie de batterie.",
+"-50 % d'énergie réseau et 5 ans de durée de vie de batterie.",
+"-30 % d'énergie réseau et 15 ans de durée de vie de batterie.",
+"-90 % d'énergie réseau et 1 an de durée de vie de batterie."
+],
+"e": "La Slide 45 et le tableau comparatif du cours spécifient explicitement une réduction de 90 % de l'énergie consommée par le réseau (-90 %) ainsi qu'une autonomie de batterie de 10 ans pour les équipements IoT du pilier mMTC."
+},
+"en": {
+"q": "The table summarizes key IMT-2020 target metrics compared to 4G LTE. What is the missing target percentage for network energy reduction in 5G, and what is the target battery life for mMTC IoT sensors?",
+"o": [
+"-90% network energy reduction and 10 years battery life.",
+"-50% network energy reduction and 5 years battery life.",
+"-30% network energy reduction and 15 years battery life.",
+"-90% network energy reduction and 1 year battery life."
+],
+"e": "Slide 45 and the course comparative table explicitly state a 90% reduction in network energy consumption (-90%) along with a 10-year battery life target for mMTC IoT devices."
+}
+},
+{
+"k": "m2.p03",
+"t": 150,
+"m": 1,
+"v": {
+"t": "table",
+"side": 1,
+"head": [
+"Config",
+"μ",
+"Δf (kHz)",
+"T_slot (ms)"
+],
+"rows": [
+[
+"A",
+"0",
+"15",
+"1.0"
+],
+[
+"B",
+"1",
+"30",
+"0.5"
+],
+[
+"C",
+"3",
+"120",
+"?"
+]
+]
+},
+"fr": {
+"q": "Un ingénieur analyse les performances des numérologies 5G NR présentées dans le tableau. Pour la Configuration C (μ = 3), quelle est la durée d'un slot T<sub>slot</sub>, et combien de slots autonomes complets de cette configuration s'insèrent respectivement dans la cible de latence plan usager URLLC (0,5 ms) et eMBB (4 ms) ?",
+"o": [
+"T<sub>slot</sub> = 0,125 ms ; 4 slots pour l'URLLC (0,5 ms) et 32 slots pour l'eMBB (4 ms)",
+"T<sub>slot</sub> = 0,25 ms ; 2 slots pour l'URLLC (0,5 ms) et 16 slots pour l'eMBB (4 ms)",
+"T<sub>slot</sub> = 0,125 ms ; 8 slots pour l'URLLC (0,5 ms) et 64 slots pour l'eMBB (4 ms)",
+"T<sub>slot</sub> = 0,0625 ms ; 8 slots pour l'URLLC (0,5 ms) et 64 slots pour l'eMBB (4 ms)"
+],
+"e": "Selon la loi T<sub>slot</sub> = 1 / 2<sup>μ</sup> ms, pour μ = 3, T<sub>slot</sub> = 1 / 8 = 0,125 ms. Dans la latence plan usager URLLC (0,5 ms), il rentre 0,5 / 0,125 = 4 slots. Dans la latence plan usager eMBB (4 ms), il rentre 4 / 0,125 = 32 slots. L'option avec 0,25 ms confond μ = 3 avec μ = 2."
+},
+"en": {
+"q": "An engineer analyzes the performance of the 5G NR numerologies shown in the table. For Configuration C (μ = 3), what is the slot duration T<sub>slot</sub>, and how many complete self-contained slots of this configuration fit within the URLLC user-plane latency target (0.5 ms) and eMBB target (4 ms) respectively?",
+"o": [
+"T<sub>slot</sub> = 0.125 ms; 4 slots for URLLC (0.5 ms) and 32 slots for eMBB (4 ms)",
+"T<sub>slot</sub> = 0.25 ms; 2 slots for URLLC (0.5 ms) and 16 slots for eMBB (4 ms)",
+"T<sub>slot</sub> = 0.125 ms; 8 slots for URLLC (0.5 ms) and 64 slots for eMBB (4 ms)",
+"T<sub>slot</sub> = 0.0625 ms; 8 slots for URLLC (0.5 ms) and 64 slots for eMBB (4 ms)"
+],
+"e": "According to T<sub>slot</sub> = 1 / 2<sup>μ</sup> ms, for μ = 3, T<sub>slot</sub> = 1 / 8 = 0.125 ms. Within the URLLC user plane latency (0.5 ms), 0.5 / 0.125 = 4 slots fit. Within the eMBB user plane latency (4 ms), 4 / 0.125 = 32 slots fit. The option with 0.25 ms mistakes μ = 3 for μ = 2."
+}
+},
+{
+"k": "m2.p03",
+"t": 180,
+"m": 2,
+"v": {
+"t": "code",
+"text": "[gNB_Cell_Config_Rel17]\nBand_Frequency = FR2 (up to 71 GHz)\nUL_Waveform = OFDMA (or SC-FDMA optional)\nData_Coding = Polar_Code\nControl_Coding = LDPC_Code\nTarget_IoT = 5G_RedCap"
+},
+"fr": {
+"q": "Un ingénieur examine le fichier de configuration d'une cellule gNB représenté pour un déploiement 5G-Advanced (Release 17). Quelles sont les DEUX affirmations exactes concernant les choix techniques et erreurs de cette configuration selon les spécifications 3GPP ?",
+"o": [
+"Le codage canal est inversé : les données doivent utiliser des codes LDPC et le contrôle des codes polaires.",
+"La plage de fréquences FR2 jusqu'à 71 GHz et la cible IoT RedCap sont conformes aux évolutions de la Release 17.",
+"La forme d'onde en liaison montante (UL) est incorrecte car la 5G NR interdit l'utilisation d'OFDMA en UL.",
+"Le codage canal est correct car les codes polaires sont réservés aux hauts débits des canaux de données."
+],
+"e": "En 5G NR, les codes LDPC sont réservés aux données et les codes polaires au contrôle : le fichier répertorie donc un codage inversé. La Release 17 étend le spectre FR2 jusqu'à 71 GHz et introduit 5G RedCap pour l'IoT de milieu de gamme. De plus, OFDMA est bien autorisé en UL (avec SC-FDMA optionnel)."
+},
+"en": {
+"q": "An engineer reviews the gNB cell configuration file shown opposite for a 5G-Advanced (Release 17) deployment. Which TWO assertions are correct regarding the technical choices and errors in this configuration according to 3GPP specifications?",
+"o": [
+"Channel coding is inverted: data must use LDPC codes and control must use Polar codes.",
+"The FR2 frequency range up to 71 GHz and the RedCap IoT target comply with Release 17 evolutions.",
+"The uplink (UL) waveform is incorrect because 5G NR strictly prohibits the use of OFDMA in the UL.",
+"Channel coding is correct because Polar codes are reserved for high data rates on data channels."
+],
+"e": "In 5G NR, LDPC codes are used for data and Polar codes for control: the configuration file is thus inverted. Release 17 extends FR2 spectrum up to 71 GHz and introduces 5G RedCap for mid-range IoT. Furthermore, OFDMA is supported in UL (with SC-FDMA optional)."
+}
+},
+{
+"k": "m2.p03",
+"t": 180,
+"m": 1,
+"v": {
+"t": "lines",
+"x0": 0,
+"x1": 4,
+"y0": 0,
+"y1": 1.2,
+"series": [
+{
+"name": "T_slot (ms)",
+"pts": [
+[
+0,
+1.0
+],
+[
+1,
+0.5
+],
+[
+2,
+0.25
+],
+[
+3,
+0.125
+],
+[
+4,
+0.0625
+]
+]
+}
+],
+"hl": [
+{
+"v": 0.25,
+"name": "Seuil T_slot <= 0.25 ms"
+}
+],
+"xl": "Numerologie mu",
+"yl": "T_slot (ms)"
+},
+"fr": {
+"q": "Un opérateur dimensionne une cellule 5G NR et impose une contrainte de durée de slot T<sub>slot</sub> ≤ 0,25 ms, représentée par la ligne de seuil sur le graphique. Quelles numérologies μ respectent cette condition, et quel est l'espacement entre sous-porteuses Δf pour la valeur minimale de μ conforme ?",
+"o": [
+"μ ∈ {2, 3, 4} avec Δf = 60 kHz pour μ = 2",
+"μ ∈ {1, 2, 3, 4} avec Δf = 30 kHz pour μ = 1",
+"μ ∈ {3, 4} avec Δf = 120 kHz pour μ = 3",
+"μ ∈ {2, 3, 4} avec Δf = 30 kHz pour μ = 2"
+],
+"e": "D'après la formule T<sub>slot</sub> = 1 / 2<sup>μ</sup> ms, pour μ = 2, T<sub>slot</sub> = 0,25 ms ; pour μ = 3, 0,125 ms ; pour μ = 4, 0,0625 ms. Ces trois valeurs vérifient T<sub>slot</sub> ≤ 0,25 ms. La valeur minimale conforme est μ = 2, d'où Δf = 2<sup>2</sup> × 15 kHz = 60 kHz. Pour μ = 1, T<sub>slot</sub> = 0,5 ms, ce qui dépasse le seuil de 0,25 ms."
+},
+"en": {
+"q": "An operator dimensions a 5G NR cell and enforces a slot duration constraint T<sub>slot</sub> ≤ 0.25 ms, shown by the threshold line on the graph. Which numerologies μ satisfy this condition, and what is the subcarrier spacing Δf for the minimum compliant μ value?",
+"o": [
+"μ ∈ {2, 3, 4} with Δf = 60 kHz for μ = 2",
+"μ ∈ {1, 2, 3, 4} with Δf = 30 kHz for μ = 1",
+"μ ∈ {3, 4} with Δf = 120 kHz for μ = 3",
+"μ ∈ {2, 3, 4} with Δf = 30 kHz for μ = 2"
+],
+"e": "According to T<sub>slot</sub> = 1 / 2<sup>μ</sup> ms, for μ = 2, T<sub>slot</sub> = 0.25 ms; for μ = 3, 0.125 ms; for μ = 4, 0.0625 ms. These three values satisfy T<sub>slot</sub> ≤ 0.25 ms. The minimum compliant value is μ = 2, yielding Δf = 2<sup>2</sup> × 15 kHz = 60 kHz. For μ = 1, T<sub>slot</sub> = 0.5 ms, which exceeds the 0.25 ms threshold."
+}
+},
+{
+"k": "m2.p06",
+"t": 150,
+"m": 1,
+"v": {
+"t": "table",
+"side": 1,
+"head": [
+"Numerology (mu)",
+"SCS (kHz)",
+"Slot Duration"
+],
+"rows": [
+[
+"0",
+"15",
+"1 ms"
+],
+[
+"1",
+"30",
+"0.5 ms"
+],
+[
+"2",
+"60",
+"0.25 ms"
+],
+[
+"3",
+"?",
+"?"
+]
+],
+"hl": [
+[
+3,
+1
+],
+[
+3,
+2
+]
+]
+},
+"fr": {
+"q": "En vous appuyant sur le tableau de numérologie 5G NR et la formule d'espacement des sous-porteuses, quelles sont les valeurs exactes de l'espacement (SCS) et de la durée de slot pour <b>μ = 3</b> ?",
+"o": [
+"120 kHz et 0,125 ms (125 μs)",
+"240 kHz et 0,0625 ms (62,5 μs)",
+"120 kHz et 0,5 ms (500 μs)",
+"60 kHz et 0,125 ms (125 μs)"
+],
+"e": "Selon la formule d'espacement des sous-porteuses 2<sup>μ</sup> × 15 kHz, pour μ = 3 on a 2<sup>3</sup> × 15 = 8 × 15 = 120 kHz. La durée du slot est divisée par 2 à chaque incrément de μ (1 ms / 2<sup>μ</sup>), ce qui donne 1 ms / 8 = 0,125 ms (125 μs). La valeur 240 kHz correspondrait à μ = 4, tandis que 60 kHz correspond à μ = 2."
+},
+"en": {
+"q": "Based on the 5G NR numerology table and the subcarrier spacing formula, what are the exact subcarrier spacing (SCS) and slot duration values for <b>μ = 3</b>?",
+"o": [
+"120 kHz and 0.125 ms (125 μs)",
+"240 kHz and 0.0625 ms (62.5 μs)",
+"120 kHz and 0.5 ms (500 μs)",
+"60 kHz and 0.125 ms (125 μs)"
+],
+"e": "According to the SCS formula 2<sup>μ</sup> × 15 kHz, for μ = 3 we get 2<sup>3</sup> × 15 = 8 × 15 = 120 kHz. Slot duration is halved with each increment of μ (1 ms / 2<sup>μ</sup>), resulting in 1 ms / 8 = 0.125 ms (125 μs). The 240 kHz option corresponds to μ = 4, while 60 kHz corresponds to μ = 2."
+}
+},
+{
+"k": "m2.p06",
+"t": 120,
+"m": 1,
+"v": {
+"t": "flow",
+"nodes": [
+{
+"id": "ue",
+"c": 0,
+"r": 0,
+"text": "UE (Low Ptx)"
+},
+{
+"id": "gnb",
+"c": 2,
+"r": 0,
+"text": "gNB (C-band)"
+}
+],
+"edges": [
+{
+"a": "gnb",
+"b": "ue",
+"text": "DL: 3.5 GHz"
+},
+{
+"a": "ue",
+"b": "gnb",
+"text": "UL: ? (Bottleneck)",
+"dash": 1
+}
+]
+},
+"fr": {
+"q": "Le schéma illustre la limitation de portée sur la voie montante (UL) due à la puissance d'émission réduite de l'UE en bande C (3,5 GHz). Selon le cours, quelle solution de découplage DL/UL est choisie pour résoudre ce problème ?",
+"o": [
+"Déplacer la voie montante (UL) vers la bande 1,8 GHz",
+"Basculer la voie montante (UL) vers les ondes millimétriques à 28 GHz",
+"Augmenter la fréquence de la voie montante (UL) à 60 GHz sans licence",
+"Utiliser le mode FDD half-duplex sur la bande C uniquement"
+],
+"e": "Pour éviter les interférences et surmonter la faible puissance d'émission des mobiles en bande C (3,5 GHz), le cours indique qu'on opte pour le découplage DL/UL en choisissant la bande 1,8 GHz pour l'UL. Les fréquences plus élevées (28 GHz ou 60 GHz) dégraderaient encore plus la portée de la voie montante."
+},
+"en": {
+"q": "The diagram above illustrates the uplink (UL) range bottleneck caused by limited UE transmit power in the C-band (3.5 GHz). According to the course, which DL/UL decoupling frequency is selected to solve this issue?",
+"o": [
+"Shift the uplink (UL) to the 1.8 GHz band",
+"Switch the uplink (UL) to millimeter waves at 28 GHz",
+"Increase the uplink (UL) frequency to unlicensed 60 GHz",
+"Use half-duplex FDD on the C-band exclusively"
+],
+"e": "To avoid DL/UL interference and mitigate low UE output power in the C-band (3.5 GHz), the course specifies DL/UL decoupling with the 1.8 GHz band selected for UL. Higher frequencies like 28 GHz or 60 GHz would severely degrade UL coverage even further."
+}
+},
+{
+"k": "m2.p06",
+"t": 150,
+"m": 2,
+"fr": {
+"q": "Quelles fonctionnalités et extensions appartiennent spécifiquement à la Phase 2 de la 5G (Release 16 3GPP) ?",
+"o": [
+"L'intégration du C-V2X, de l'IAB (Integrated Access and Backhaul) et de l'URLLC complet",
+"L'utilisation du spectre sans licence en dessous de 7 GHz et l'introduction de NOMA",
+"L'adoption initiale des codes LDPC pour les canaux de contrôle PDCCH",
+"Le déploiement des Surfaces Intelligentes Réfléchissantes (RIS) et des fréquences Térahertz"
+],
+"e": "La Release 16 (Phase 2) apporte URLLC complet, C-V2X, NTN, IAB, le spectre sans licence < 7 GHz et NOMA. L'option sur LDPC est fausse car LDPC est utilisé pour les données (PDSCH) et non pour le contrôle (qui utilise des codes polaires). RIS et Térahertz sont des technologies prévues pour la 6G (Releases 19 et 20)."
+},
+"en": {
+"q": "Which features and extensions specifically belong to 5G Phase 2 (3GPP Release 16)?",
+"o": [
+"Integration of C-V2X, IAB (Integrated Access and Backhaul), and full URLLC",
+"Operation in unlicensed spectrum below 7 GHz and introduction of NOMA",
+"Initial adoption of LDPC codes for PDCCH control channels",
+"Deployment of Reconfigurable Intelligent Surfaces (RIS) and Terahertz frequencies"
+],
+"e": "Release 16 (Phase 2) introduces full URLLC, C-V2X, NTN, IAB, unlicensed spectrum < 7 GHz, and NOMA. The LDPC option is wrong because LDPC is applied to data (PDSCH), while control channels use Polar codes. RIS and THz are 6G foundation technologies (Releases 19 & 20)."
+}
+},
+{
+"k": "m2.p06",
+"t": 150,
+"m": 1,
+"v": {
+"t": "table",
+"side": 1,
+"head": [
+"Channel Type",
+"Function",
+"Coding Scheme"
+],
+"rows": [
+[
+"PDSCH",
+"User Data Transport",
+"?"
+],
+[
+"PDCCH",
+"Control Signaling",
+"?"
+]
+],
+"hl": [
+[
+0,
+2
+],
+[
+1,
+2
+]
+]
+},
+"fr": {
+"q": "En observant le tableau d'attribution des codages du canal physique en 5G NR, quelles techniques de codage complètent correctement ce tableau et pour quelle raison le codage des données a-t-il été modifié par rapport à la 4G LTE ?",
+"o": [
+"PDSCH : LDPC ; PDCCH : Codes polaires. LDPC est plus efficace informatiquement à très hauts débits.",
+"PDSCH : Codes polaires ; PDCCH : LDPC. Les codes polaires passent mieux à l'échelle multi-Gbit/s.",
+"PDSCH : Turbo-codes ; PDCCH : LDPC. Les turbo-codes consomment moins d'énergie à haut débit.",
+"PDSCH : LDPC ; PDCCH : Turbo-codes. Les turbo-codes sont optimisés pour les très courts messages de contrôle."
+],
+"e": "La 5G NR utilise le codage LDPC pour le canal de données (PDSCH) car il est plus efficace sur le plan informatique aux très hauts débits (multi-Gbit/s) par rapport aux turbo-codes LTE. Les canaux de contrôle (PDCCH) utilisent quant à eux les codes polaires."
+},
+"en": {
+"q": "Observing the physical channel coding assignment table in 5G NR, which coding schemes correctly complete the table, and why was the data channel coding updated relative to 4G LTE?",
+"o": [
+"PDSCH: LDPC; PDCCH: Polar codes. LDPC is more computationally efficient at very high throughputs.",
+"PDSCH: Polar codes; PDCCH: LDPC. Polar codes scale better for multi-Gbit/s data speeds.",
+"PDSCH: Turbo-codes; PDCCH: LDPC. Turbo-codes consume less processing power at high throughputs.",
+"PDSCH: LDPC; PDCCH: Turbo-codes. Turbo-codes are optimized for short control messages."
+],
+"e": "5G NR adopts LDPC coding for data channels (PDSCH) because it is computationally more efficient at very high data rates (multi-Gbit/s) compared to LTE turbo-codes. Control channels (PDCCH) utilize Polar codes."
+}
+},
+{
+"k": "m2.p06",
+"t": 120,
+"m": 1,
+"v": {
+"t": "bars",
+"x": [
+"Profile A",
+"Profile B"
+],
+"v": [
+0.5,
+4.0
+],
+"yl": "User Plane Latency (ms)",
+"xl": "Service Profiles"
+},
+"fr": {
+"q": "Le graphique montre les cibles de latence du plan usager pour deux profils de service 5G. Identifiez la correspondance exacte des profils A et B avec les familles d'usage 5G.",
+"o": [
+"Profil A = URLLC (0,5 ms) ; Profil B = eMBB (4 ms)",
+"Profil A = eMBB (0,5 ms) ; Profil B = mMTC (4 ms)",
+"Profil A = URLLC (0,5 ms) ; Profil B = mMTC (4 ms)",
+"Profil A = eMBB (0,5 ms) ; Profil B = URLLC (4 ms)"
+],
+"e": "Les cibles de latence du plan usager définies dans le cours sont de 0,5 ms pour la famille URLLC (Profil A) et de 4 ms pour la famille eMBB (Profil B). La famille mMTC cible quant à elle une latence de 10 s."
+},
+"en": {
+"q": "The chart shows the user plane latency targets for two 5G service profiles. Identify the exact mapping of Profiles A and B to 5G usage families.",
+"o": [
+"Profile A = URLLC (0.5 ms); Profile B = eMBB (4 ms)",
+"Profile A = eMBB (0.5 ms); Profile B = mMTC (4 ms)",
+"Profile A = URLLC (0.5 ms); Profile B = mMTC (4 ms)",
+"Profile A = eMBB (0.5 ms); Profile B = URLLC (4 ms)"
+],
+"e": "User plane latency targets specified in the course text are 0.5 ms for URLLC (Profile A) and 4 ms for eMBB (Profile B). The mMTC usage family targets a latency of 10 s."
+}
+},
+{
+"k": "m2.p06",
+"t": 90,
+"m": 1,
+"fr": {
+"q": "En Massive MIMO 5G NR, comment le conformage de faisceau (beamforming) est-il appliqué sur les différents types de canaux radio de la cellule ?",
+"o": [
+"Les canaux de données, de contrôle et de diffusion sont tous en faisceau",
+"Seuls les canaux de données utilisateur sont en faisceau, le contrôle et la diffusion restent omnidirectionnels",
+"Seuls les canaux de diffusion sont en faisceau pour maximiser la couverture globale",
+"Les canaux de données et de contrôle sont en faisceau, mais la diffusion est strictement interdite de beamforming"
+],
+"e": "Le cours indique explicitement (Slide 58) qu'en Massive MIMO 5G NR, 'les canaux de données, de contrôle et de diffusion sont tous en faisceau'. Il est donc faux d'isoler uniquement les données utilisateur ou de restreindre les canaux de contrôle/diffusion."
+},
+"en": {
+"q": "In 5G NR Massive MIMO, how is beamforming applied across the different radio channel types within the cell?",
+"o": [
+"Data, control, and broadcast channels are ALL beamformed",
+"Only user data channels are beamformed, while control and broadcast stay omnidirectional",
+"Only broadcast channels are beamformed to maximize overall cell reach",
+"Data and control channels are beamformed, but broadcast channels are strictly excluded"
+],
+"e": "The course explicitly states (Slide 58) that in 5G NR Massive MIMO, 'data, control, and broadcast channels are ALL beamformed'. It is incorrect to restrict beamforming solely to user data or exclude broadcast/control channels."
+}
+},
+{
+"k": "m2.p06",
+"t": 180,
+"m": 1,
+"v": {
+"t": "lines",
+"x0": 0,
+"x1": 30,
+"y0": 0,
+"y1": 100,
+"series": [
+{
+"name": "Coverage Depth",
+"pts": [
+[
+0.8,
+95
+],
+[
+3.5,
+50
+],
+[
+28,
+10
+]
+]
+}
+],
+"xl": "Frequency Band (GHz)",
+"yl": "Coverage & Penetration (%)"
+},
+"fr": {
+"q": "En analysant le concept Triple-Layer représenté par la courbe portée/fréquence, quelle tranche spectrale assure la couverture étendue / intérieure profonde et quels sont les objectifs d'efficacité énergétique et d'autonomie IoT associés ?",
+"o": [
+"Bandes basses (< 1 GHz) ; Cibles : 90 % de réduction d'énergie réseau et jusqu'à 10 ans de batterie IoT",
+"Bande C (~3,5 GHz) ; Cibles : 50 % de réduction d'énergie réseau et 5 ans de batterie IoT",
+"Bandes mmWave (> 24 GHz) ; Cibles : 90 % de réduction d'énergie réseau et 1 an de batterie IoT",
+"Bandes basses (< 1 GHz) ; Cibles : 10 % de réduction d'énergie réseau et 2 ans de batterie IoT"
+],
+"e": "Selon le concept Triple-Layer (Slides 45, 67-68), les bandes basses (< 1 GHz) sont dédiées à la couverture étendue et intérieure profonde (rural, IoT/mMTC). Les cibles associées en 5G sont de 90 % de réduction d'énergie réseau et jusqu'à 10 ans d'autonomie de batterie pour les objets IoT."
+},
+"en": {
+"q": "Analyzing the Triple-Layer concept shown in the reach/frequency curve, which spectrum band provides extended coverage / deep indoor reach, and what are the associated network energy and IoT battery targets?",
+"o": [
+"Low bands (< 1 GHz); Targets: 90% network energy reduction and up to 10 years IoT battery life",
+"C-band (~3.5 GHz); Targets: 50% network energy reduction and 5 years IoT battery life",
+"mmWave bands (> 24 GHz); Targets: 90% network energy reduction and 1 year IoT battery life",
+"Low bands (< 1 GHz); Targets: 10% network energy reduction and 2 years IoT battery life"
+],
+"e": "Under the Triple-Layer concept (Slides 45, 67-68), low bands (< 1 GHz) serve extended and deep indoor coverage (rural, IoT/mMTC). The 5G performance targets are a 90% reduction in network energy usage and up to 10 years of battery life for IoT devices."
+}
+},
+{
+"k": "m3.p02",
+"t": 180,
+"m": 1,
+"v": {
+"t": "table",
+"side": 1,
+"head": [
+"Option",
+"Coeur / Core",
+"Maître (C) / Master (C)",
+"Secondaire (U) / Secondary (U)"
+],
+"rows": [
+[
+"Option 2",
+"5GC",
+"gNB",
+"Aucun / None"
+],
+[
+"Option 3x",
+"EPC",
+"eNB",
+"?"
+],
+[
+"Option 4",
+"?",
+"gNB",
+"ng-eNB"
+],
+[
+"Option 7",
+"5GC",
+"?",
+"gNB"
+]
+]
+},
+"fr": {
+"q": "En vous appuyant sur la classification 3GPP des options de déploiement SA et NSA représentée dans le tableau, déterminez les valeurs des trois cases masquées par <code>?</code> (respectivement pour l'Option 3x, l'Option 4 et l'Option 7).",
+"o": [
+"Option 3x (Secondaire U) = gNB ; Option 4 (Coeur) = 5GC ; Option 7 (Maître C) = ng-eNB",
+"Option 3x (Secondaire U) = ng-eNB ; Option 4 (Coeur) = EPC ; Option 7 (Maître C) = eNB",
+"Option 3x (Secondaire U) = gNB ; Option 4 (Coeur) = EPC ; Option 7 (Maître C) = ng-eNB",
+"Option 3x (Secondaire U) = eNB ; Option 4 (Coeur) = 5GC ; Option 7 (Maître C) = gNB"
+],
+"e": "Selon TR 23.501, l'Option 3x repose sur l'EPC 4G avec l'eNB comme ancre de contrôle et le gNB comme nœud secondaire acheminant le trafic usager direct. L'Option 4 est une option NSA s'appuyant sur le 5GC avec le gNB comme maître. L'Option 7 utilise le 5GC avec un nœud 4G évolué (ng-eNB) comme ancre de contrôle."
+},
+"en": {
+"q": "Based on the 3GPP classification of SA and NSA deployment options shown in the table, determine the values of the three hidden cells <code>?</code> (for Option 3x, Option 4, and Option 7 respectively).",
+"o": [
+"Option 3x (Secondary U) = gNB; Option 4 (Core) = 5GC; Option 7 (Master C) = ng-eNB",
+"Option 3x (Secondary U) = ng-eNB; Option 4 (Core) = EPC; Option 7 (Master C) = eNB",
+"Option 3x (Secondary U) = gNB; Option 4 (Core) = EPC; Option 7 (Master C) = ng-eNB",
+"Option 3x (Secondary U) = eNB; Option 4 (Core) = 5GC; Option 7 (Master C) = gNB"
+],
+"e": "According to TR 23.501, Option 3x relies on the 4G EPC with eNB as the control anchor and gNB as the secondary node carrying direct user traffic. Option 4 is an NSA option relying on 5GC with gNB as the master node. Option 7 uses the 5GC with an evolved 4G node (ng-eNB) as the control anchor."
+}
+},
+{
+"k": "m3.p04",
+"t": 150,
+"m": 1,
+"v": {
+"t": "seq",
+"actors": [
+"UE",
+"gNB",
+"AMF",
+"SMF",
+"UPF"
+],
+"msgs": [
+{
+"a": 0,
+"b": 2,
+"text": "1. N1 Registration"
+},
+{
+"a": 2,
+"b": 3,
+"text": "2. Select SMF"
+},
+{
+"a": 3,
+"b": 4,
+"text": "3. Interface ?"
+},
+{
+"a": 1,
+"b": 4,
+"text": "4. Interface ?"
+},
+{
+"a": 4,
+"b": 4,
+"text": "5. Interface ? to DN"
+}
+]
+},
+"fr": {
+"q": "Le diagramme de séquence illustre la procédure d'établissement de session PDU entre l'UE et le réseau de données (DN). Quelles interfaces normalisées 3GPP remplacent respectivement les points d'interrogation des messages 3, 4 et 5 ?",
+"o": [
+"Message 3 = N4, Message 4 = N3, Message 5 = N6",
+"Message 3 = N2, Message 4 = N4, Message 5 = N3",
+"Message 3 = N4, Message 4 = N6, Message 5 = N3",
+"Message 3 = N1, Message 4 = N3, Message 5 = N4"
+],
+"e": "La SMF configure et contrôle l'UPF via l'interface N4 (étape 3). Le plan usager entre le RAN (gNB) et l'UPF s'établit sur l'interface N3 (NG-U, étape 4). Enfin, l'UPF est raccordé au réseau de données externe (DN) via l'interface N6 (étape 5)."
+},
+"en": {
+"q": "The sequence diagram illustrates the PDU session establishment procedure between the UE and the Data Network (DN). Which standard 3GPP interfaces correctly replace the question marks for messages 3, 4, and 5 respectively?",
+"o": [
+"Message 3 = N4, Message 4 = N3, Message 5 = N6",
+"Message 3 = N2, Message 4 = N4, Message 5 = N3",
+"Message 3 = N4, Message 4 = N6, Message 5 = N3",
+"Message 3 = N1, Message 4 = N3, Message 5 = N4"
+],
+"e": "The SMF configures and controls the UPF over the N4 interface (step 3). User plane traffic between (R)AN (gNB) and UPF flows over the N3 interface (NG-U, step 4). Finally, the UPF connects to the external Data Network (DN) via the N6 interface (step 5)."
+}
+},
+{
+"k": "m3.p03",
+"t": 150,
+"m": 1,
+"v": {
+"t": "flow",
+"nodes": [
+{
+"id": "gnb",
+"c": 0,
+"r": 0,
+"text": "gNB"
+},
+{
+"id": "amf",
+"c": 1,
+"r": 0,
+"text": "AMF"
+},
+{
+"id": "nrf",
+"c": 2,
+"r": 0,
+"text": "NRF"
+},
+{
+"id": "smf",
+"c": 1,
+"r": 1,
+"text": "SMF"
+},
+{
+"id": "upf",
+"c": 2,
+"r": 1,
+"text": "UPF"
+}
+],
+"edges": [
+{
+"a": "gnb",
+"b": "amf",
+"text": "N2"
+},
+{
+"a": "amf",
+"b": "nrf",
+"text": "?1"
+},
+{
+"a": "smf",
+"b": "upf",
+"text": "N4"
+},
+{
+"a": "gnb",
+"b": "upf",
+"text": "N3"
+}
+]
+},
+"fr": {
+"q": "Dans le schéma d'architecture SBA, quelle interface/service d'API est représenté par <code>?1</code> entre l'AMF et la NRF, et quel est son rôle principal ?",
+"o": [
+"Namf / Nnrf (SBI), permettant à l'AMF de s'enregistrer et de découvrir les autres fonctions réseau du cœur 5G via API.",
+"N2, permettant à l'AMF de transférer les messages de signalisation RRC directement à la NRF.",
+"N4, permettant à l'AMF de programmer la NRF pour le routage des paquets IP vers le réseau de données.",
+"N1, permettant d'authentifier les clés de chiffrement transmises par le terminal de l'abonné."
+],
+"e": "En architecture SBA 5G, les fonctions du plan de contrôle communiquent via le bus de services (SBI) en utilisant des API (Namf, Nnrf...). La NRF est la nouvelle fonction dédiée à l'enregistrement et à la découverte dynamique des fonctions réseau (NF). N2 relie le gNB à l'AMF, N4 relie la SMF à l'UPF, et N1 relie l'UE à l'AMF."
+},
+"en": {
+"q": "In the SBA architecture diagram above, which interface/API service is represented by <code>?1</code> between the AMF and the NRF, and what is its primary role?",
+"o": [
+"Namf / Nnrf (SBI), allowing the AMF to register itself and discover other 5G core network functions via APIs.",
+"N2, allowing the AMF to forward RRC signaling messages directly to the NRF.",
+"N4, allowing the AMF to program the NRF for routing IP packets to the data network.",
+"N1, allowing authentication of encryption keys sent by the user terminal."
+],
+"e": "In the 5G SBA architecture, control plane functions communicate over the Service-Based Interface (SBI) using APIs (Namf, Nnrf...). The NRF is the new NF responsible for registration and dynamic discovery of network functions. N2 connects gNB to AMF, N4 connects SMF to UPF, and N1 connects UE to AMF."
+}
+},
+{
+"k": "m3.p01",
+"t": 120,
+"m": 1,
+"fr": {
+"q": "Un opérateur souhaite déployer un service industriel URLLC nécessitant un tranchement réseau (Network Slicing) dynamique de bout en bout et l'intégration de serveurs applicatifs en périphérie (MEC). L'équipe technique hésite entre l'Option NSA 3x et l'Option SA 2. Quelle décision devez-vous recommander et pour quelle raison technique ?",
+"o": [
+"Recommander l'Option SA 2, car seul le raccordement direct du gNB au cœur 5GC (NGC) débloque le vrai Network Slicing et l'URLLC sans le goulot d'étranglement de l'EPC 4G.",
+"Recommander l'Option NSA 3x, car l'agrégation LTE+NR permet de réduire la latence du plan de contrôle sous la milliseconde grâce à l'EPC.",
+"Recommander l'Option NSA 3x, car l'EPC intègre nativement la fonction NSSF pour la sélection des tranches réseau.",
+"Recommander l'Option SA 2, car l'Option SA 2 conserve le MME 4G pour traiter la signalisation URLLC avec une latence plus faible que l'AMF."
+],
+"e": "L'option NSA 3x réutilise le cœur EPC 4G et l'eNB comme ancre de contrôle, ce qui interdit le vrai Network Slicing, l'URLLC complet et le placement dynamique d'UPF en périphérie. Seule l'Option SA 2 (gNB raccordé directement au 5GC) permet de débloquer l'ensemble des capacités URLLC et Slicing 5G."
+},
+"en": {
+"q": "An operator wants to deploy an industrial URLLC service requiring dynamic end-to-end Network Slicing and Mobile Edge Computing (MEC). The engineering team is deciding between NSA Option 3x and SA Option 2. Which decision should you recommend and for what technical reason?",
+"o": [
+"Recommend SA Option 2, because connecting the gNB directly to the 5GC (NGC) core unlocks true Network Slicing and URLLC without the 4G EPC bottleneck.",
+"Recommend NSA Option 3x, because LTE+NR aggregation reduces control plane latency under 1 millisecond thanks to the EPC.",
+"Recommend NSA Option 3x, because the EPC natively integrates the NSSF function for slice selection.",
+"Recommend SA Option 2, because SA Option 2 keeps the 4G MME to process URLLC signaling with lower latency than the AMF."
+],
+"e": "NSA Option 3x reuses the 4G EPC core and eNB control anchor, which prevents true Network Slicing, full URLLC, and dynamic edge UPF deployment. Only SA Option 2 (gNB connected directly to 5GC) unlocks all 5G URLLC and Slicing capabilities."
+}
+},
+{
+"k": "m3.p02",
+"t": 150,
+"m": 1,
+"v": {
+"t": "code",
+"text": "[NODE_ATTACH] Control Master: eNB_101 (LTE)\n[NODE_ATTACH] Control Interface: S1-MME to EPC\n[NODE_ATTACH] Secondary Node: gNB_201 (5G NR)\n[DATA_PLANE] NR User Data: Direct S1-U link to EPC S-GW\n[CONFIG] Option Mode: ?"
+},
+"fr": {
+"q": "Examinez l'extrait de journal de configuration d'un site radio. À quelle option de migration 3GPP cette configuration correspond-elle précisement ?",
+"o": [
+"NSA Option 3a",
+"SA Option 2",
+"NSA Option 4a",
+"NSA Option 7x"
+],
+"e": "Dans l'Option 3a (NSA assistée LTE), l'ancre de contrôle reste l'eNB raccordé à l'EPC 4G (S1-MME), mais le trafic usager du nœud secondaire 5G NR (gNB) est envoyé directement à l'EPC via une interface S1-U dédiée, sans repasser par l'eNB."
+},
+"en": {
+"q": "Examine the base station configuration log snippet above. Which 3GPP architecture migration option does this configuration precisely represent?",
+"o": [
+"NSA Option 3a",
+"SA Option 2",
+"NSA Option 4a",
+"NSA Option 7x"
+],
+"e": "In Option 3a (LTE-assisted NSA), the control anchor remains the eNB connected to the 4G EPC (S1-MME), but the user plane traffic from the secondary 5G NR node (gNB) is sent directly to the EPC over a dedicated S1-U link without passing through the eNB."
+}
+},
+{
+"k": "m3.p03",
+"t": 180,
+"m": 1,
+"v": {
+"t": "table",
+"side": 1,
+"head": [
+"Entité",
+"Rôle principal attribué dans l'architecture",
+"Nouveauté 5G ?"
+],
+"rows": [
+[
+"NF_A",
+"Sélection de la ou des tranches de réseau adaptées à l'UE",
+"Oui (SBA)"
+],
+[
+"NF_B",
+"Exposition sécurisée des capacités réseau à des applications tierces",
+"Oui (SBA)"
+],
+[
+"NF_C",
+"Enregistrement centralisé et découverte dynamique des NF par API",
+"Oui (SBA)"
+]
+]
+},
+"fr": {
+"q": "Identifiez les trois fonctions réseau de l'architecture 5G SBA désignées par NF_A, NF_B et NF_C dans le tableau.",
+"o": [
+"NF_A = NSSF ; NF_B = NEF ; NF_C = NRF",
+"NF_A = NRF ; NF_B = PCF ; NF_C = NSSF",
+"NF_A = NEF ; NF_B = NSSF ; NF_C = AUSF",
+"NF_A = NSSF ; NF_B = AF ; NF_C = UDM"
+],
+"e": "Selon TR 23.501, la fonction NSSF (Network Slice Selection Function) sélectionne les tranches de réseau (NF_A). La fonction NEF (Network Exposure Function) expose les capacités du réseau aux applications tierces (NF_B). La NRF (NF Repository Function) gère l'enregistrement et la découverte des fonctions réseau via API (NF_C)."
+},
+"en": {
+"q": "Identify the three 5G SBA network functions designated as NF_A, NF_B, and NF_C in the table above.",
+"o": [
+"NF_A = NSSF; NF_B = NEF; NF_C = NRF",
+"NF_A = NRF; NF_B = PCF; NF_C = NSSF",
+"NF_A = NEF; NF_B = NSSF; NF_C = AUSF",
+"NF_A = NSSF; NF_B = AF; NF_C = UDM"
+],
+"e": "According to TR 23.501, the NSSF (Network Slice Selection Function) selects network slices for the UE (NF_A). The NEF (Network Exposure Function) securely exposes network capabilities to external third-party applications (NF_B). The NRF (NF Repository Function) handles NF registration and dynamic discovery via APIs (NF_C)."
+}
+},
+{
+"k": "m3.p04",
+"t": 120,
+"m": 1,
+"fr": {
+"q": "Dans la norme 3GPP TR 23.501, le cœur 5G peut être représenté soit sous forme d'architecture basée sur les services (SBA), soit sous forme de points de référence point à point. Quelle interface conserve la MÊME désignation et le même rôle de point de référence dans les DEUX représentations ?",
+"o": [
+"N4",
+"Namf",
+"N11",
+"Nnrf"
+],
+"e": "Dans les deux représentations de TR 23.501 (SBA et point à point), les interfaces de raccordement du plan usager et de contrôle de la passerelle (N1, N2, N3, N4, N6) restent définies comme des points de référence. En particulier, N4 relie toujours directement la SMF à l'UPF. Namf et Nnrf n'existent qu'en représentation SBA."
+},
+"en": {
+"q": "In 3GPP TR 23.501, the 5G Core can be represented either as a Service-Based Architecture (SBA) or via point-to-point reference points. Which interface retains the EXACT SAME point-to-point reference point designation in BOTH representations?",
+"o": [
+"N4",
+"Namf",
+"N11",
+"Nnrf"
+],
+"e": "In both TR 23.501 representations (SBA and point-to-point), key reference points (N1, N2, N3, N4, N6) remain identical. In particular, N4 always directly connects SMF to UPF. Namf and Nnrf exist only in the SBA representation."
+}
+},
+{
+"k": "m3.p06",
+"t": 150,
+"m": 1,
+"v": {
+"t": "table",
+"side": 1,
+"head": [
+"Fonction 4G (EPC)",
+"Fonction 5G équivalente (SBA)",
+"Rôle principal"
+],
+"rows": [
+[
+"MME (Gestion Mobilité)",
+"AMF",
+"Point d'entrée unique signalisation & mobilité"
+],
+[
+"MME (Authentification)",
+"? (Ligne 1)",
+"Serveur d'authentification UE"
+],
+[
+"HSS",
+"? (Ligne 2)",
+"Gestion unifiée des données d'abonné"
+],
+[
+"PCRF",
+"PCF",
+"Contrôle des politiques et QoS"
+]
+],
+"hl": [
+[
+1,
+1
+],
+[
+2,
+1
+]
+]
+},
+"fr": {
+"q": "Observez le tableau de correspondance entre l'architecture 4G EPC et le cœur 5G SBA. Quelles fonctions 5G remplacent respectivement les entités des Lignes 1 et 2 ?",
+"o": [
+"Ligne 1 : AUSF ; Ligne 2 : UDM",
+"Ligne 1 : UDM ; Ligne 2 : AUSF",
+"Ligne 1 : SMF ; Ligne 2 : NEF",
+"Ligne 1 : NRF ; Ligne 2 : PCF"
+],
+"e": "D'après la table d'équivalence du cours (slide 97), la fonction d'authentification utilisateur historiquement gérée par le MME en 4G est dévolue à l'AUSF (Authentication Server Function) en 5G. La base de données d'abonné HSS est remplacée par l'UDM (Unified Data Management)."
+},
+"en": {
+"q": "Observe the correspondence table between 4G EPC architecture and 5G SBA Core. Which 5G functions replace the entities in Rows 1 and 2 respectively?",
+"o": [
+"Row 1: AUSF; Row 2: UDM",
+"Row 1: UDM; Row 2: AUSF",
+"Row 1: SMF; Row 2: NEF",
+"Row 1: NRF; Row 2: PCF"
+],
+"e": "According to the course equivalence table (slide 97), the user authentication function handled by MME in 4G is assigned to AUSF (Authentication Server Function) in 5G. The HSS subscriber database is replaced by UDM (Unified Data Management)."
+}
+},
+{
+"k": "m3.p06",
+"t": 180,
+"m": 1,
+"v": {
+"t": "seq",
+"actors": [
+"UE",
+"AMF",
+"SMF",
+"UPF"
+],
+"msgs": [
+{
+"a": 0,
+"b": 1,
+"text": "1. N1: PDU Session Req"
+},
+{
+"a": 1,
+"b": 2,
+"text": "2. N11: Create Context"
+},
+{
+"a": 2,
+"b": 3,
+"text": "3. N3: Session Establish"
+},
+{
+"a": 1,
+"b": 0,
+"text": "4. N1: PDU Session Accept"
+}
+]
+},
+"fr": {
+"q": "Dans la séquence d'établissement de session PDU représentée, une désignation d'interface du cœur 5G est incorrecte. Quelle est cette erreur ?",
+"o": [
+"L'interface entre la SMF et l'UPF (message 3) doit être N4 et non N3.",
+"L'interface entre l'UE et l'AMF (message 1) doit être N2 et non N1.",
+"L'interface entre l'AMF et la SMF (message 2) doit être N8 et non N11.",
+"L'interface entre l'AMF et l'UE (message 4) doit être N3 et non N1."
+],
+"e": "L'interface reliant la SMF (Session Management Function) à l'UPF (User Plane Function) pour la gestion et l'établissement des sessions de données est N4. L'interface N3 est réservée au transport du plan utilisateur entre le (R)AN et l'UPF."
+},
+"en": {
+"q": "In the PDU session establishment sequence shown, one 5G core interface designation is incorrect. What is the error?",
+"o": [
+"The interface between SMF and UPF (message 3) must be N4, not N3.",
+"The interface between UE and AMF (message 1) must be N2, not N1.",
+"The interface between AMF and SMF (message 2) must be N8, not N11.",
+"The interface between AMF and UE (message 4) must be N3, not N1."
+],
+"e": "The interface connecting the SMF (Session Management Function) to the UPF (User Plane Function) for data session management and setup is N4. The N3 interface is reserved for user plane transport between (R)AN and UPF."
+}
+},
+{
+"k": "m3.p05",
+"t": 120,
+"m": 2,
+"fr": {
+"q": "Parmi les options d'architecture suivantes définies par le 3GPP, lesquelles appartiennent strictement à la famille Standalone (SA) ? (Sélectionnez les 2 bonnes réponses)",
+"o": [
+"Option 2",
+"Option 5",
+"Option 3x",
+"Option 7a"
+],
+"e": "La famille 5G Standalone (SA) rassemble uniquement l'Option 2 (gNB 5G NR relié directement au 5GC) et l'Option 5 (eLTE relié directement au 5GC). Les options des séries 3 et 7 font partie des architectures Non-Standalone (NSA)."
+},
+"en": {
+"q": "Among the following architecture options defined by 3GPP, which ones strictly belong to the Standalone (SA) family? (Select 2 correct options)",
+"o": [
+"Option 2",
+"Option 5",
+"Option 3x",
+"Option 7a"
+],
+"e": "The 5G Standalone (SA) family strictly comprises Option 2 (5G NR gNB connected directly to 5GC) and Option 5 (eLTE connected directly to 5GC). Options from family 3 and family 7 are Non-Standalone (NSA) architectures."
+}
+},
+{
+"k": "m3.p06",
+"t": 150,
+"m": 1,
+"v": {
+"t": "seq",
+"actors": [
+"UE",
+"AMF",
+"AUSF",
+"UDM"
+],
+"msgs": [
+{
+"a": 0,
+"b": 1,
+"text": "1. Registration Req"
+},
+{
+"a": 1,
+"b": 2,
+"text": "2. Nausf_UEAuth_Authenticate Req"
+},
+{
+"a": 2,
+"b": 3,
+"text": "3. Nudm_UEAuth_Get Req"
+},
+{
+"a": 3,
+"b": 2,
+"text": "4. Auth Vector Response"
+},
+{
+"a": 2,
+"b": 1,
+"text": "5. Auth Result"
+}
+]
+},
+"fr": {
+"q": "Examinez la procédure d'authentification 5G SBA. Dans l'architecture 4G EPC, quelle fonction unique regroupait la gestion de l'accès (AMF) et le rôle de serveur d'authentification (AUSF) ?",
+"o": [
+"Le MME (Mobility Management Entity)",
+"Le HSS (Home Subscriber Server)",
+"Le PCRF (Policy and Charging Rules Function)",
+"Le S-GW (Serving Gateway)"
+],
+"e": "Selon le tableau du cours (slide 97), le MME 4G est scindé en 5G : l'AMF reprend le contrôle d'accès et la mobilité, tandis que la fonction d'authentification de l'utilisateur assurée par le MME est transférée à l'AUSF."
+},
+"en": {
+"q": "Examine the 5G SBA authentication sequence shown. In the 4G EPC architecture, which single entity combined access management (AMF) and authentication server execution (AUSF)?",
+"o": [
+"MME (Mobility Management Entity)",
+"HSS (Home Subscriber Server)",
+"PCRF (Policy and Charging Rules Function)",
+"S-GW (Serving Gateway)"
+],
+"e": "According to the course table (slide 97), the 4G MME is split in 5G: AMF inherits access control and mobility, while user authentication functionality previously embedded in the MME is transferred to the AUSF."
+}
+},
+{
+"k": "m3.p06",
+"t": 180,
+"m": 1,
+"v": {
+"t": "flow",
+"nodes": [
+{
+"id": "amf",
+"c": 0,
+"r": 0,
+"text": "AMF"
+},
+{
+"id": "smf",
+"c": 1,
+"r": 0,
+"text": "SMF"
+},
+{
+"id": "pcf",
+"c": 2,
+"r": 0,
+"text": "PCF"
+},
+{
+"id": "udm",
+"c": 1,
+"r": 1,
+"text": "UDM"
+}
+],
+"edges": [
+{
+"a": "amf",
+"b": "smf",
+"text": "N11"
+},
+{
+"a": "smf",
+"b": "pcf",
+"text": "?"
+},
+{
+"a": "smf",
+"b": "udm",
+"text": "N10"
+},
+{
+"a": "amf",
+"b": "udm",
+"text": "N8"
+}
+]
+},
+"fr": {
+"q": "Dans la représentation point à point du cœur 5G (3GPP TR 23.501 Fig. 4.2.3-2), quelle interface (marquée d'un « ? ») relie directement la SMF à la PCF ?",
+"o": [
+"N7",
+"N5",
+"N12",
+"N15"
+],
+"e": "Dans la vue point à point du cœur 5G, l'interface dédiée reliant la SMF et la PCF est l'interface N7 (équivalente à Gx en 4G). L'interface N5 relie la PCF à l'AF, N12 relie l'AMF à l'AUSF, et N15 relie l'AMF à la PCF."
+},
+"en": {
+"q": "In the 5G core point-to-point representation (3GPP TR 23.501 Fig. 4.2.3-2), which interface (marked with '?') directly connects the SMF to the PCF?",
+"o": [
+"N7",
+"N5",
+"N12",
+"N15"
+],
+"e": "In the 5G core point-to-point view, the dedicated interface connecting SMF to PCF is N7 (equivalent to Gx in 4G). N5 connects PCF to AF, N12 connects AMF to AUSF, and N15 connects AMF to PCF."
+}
+},
+{
+"k": "m3.p05",
+"t": 120,
+"m": 1,
+"fr": {
+"q": "Quelle est la différence fondamentale de responsabilité entre les fonctions NEF et NSSF au sein du cœur 5G SBA ?",
+"o": [
+"La NEF expose de façon sécurisée les capacités du réseau via des API vers des applications tierces, tandis que la NSSF sélectionne les tranches de réseau (Network Slices) pour l'UE.",
+"La NEF gère l'allocation des tranches de réseau, tandis que la NSSF assure l'enregistrement des NF dans le répertoire NRF.",
+"La NEF remplace le PCRF pour le contrôle de QoS, tandis que la NSSF remplace le HSS pour l'enregistrement d'abonné.",
+"La NEF achemine le trafic du plan utilisateur N3/N6, tandis que la NSSF contrôle les sessions PDU via N4."
+],
+"e": "Selon les slides 89 et 92, la NEF (Network Exposure Function) est dédiée à l'exposition des API du réseau aux serveurs d'application externes, alors que la NSSF (Network Slice Selection Function) s'occupe exclusivement de la sélection des instances de tranches réseau pour le mobile."
+},
+"en": {
+"q": "What is the fundamental difference in responsibility between NEF and NSSF functions within the 5G SBA core?",
+"o": [
+"NEF securely exposes network capabilities via APIs to third-party applications, while NSSF selects Network Slices for the UE.",
+"NEF manages Network Slice allocation, while NSSF registers NFs into the NRF repository.",
+"NEF replaces PCRF for QoS control, while NSSF replaces HSS for subscriber registration.",
+"NEF routes N3/N6 user plane traffic, while NSSF controls PDU sessions via N4."
+],
+"e": "According to slides 89 and 92, the NEF (Network Exposure Function) is dedicated to exposing network APIs to external application servers, whereas the NSSF (Network Slice Selection Function) exclusively handles selecting Network Slice instances for the mobile device."
+}
+},
+{
+"k": "m3.p05",
+"t": 120,
+"m": 1,
+"v": {
+"t": "flow",
+"nodes": [
+{
+"id": "core",
+"c": 1,
+"r": 0,
+"text": "?"
+},
+{
+"id": "lte",
+"c": 0,
+"r": 1,
+"text": "eNodeB (LTE)"
+},
+{
+"id": "nr",
+"c": 2,
+"r": 1,
+"text": "gNB (5G NR)"
+},
+{
+"id": "ue",
+"c": 1,
+"r": 2,
+"text": "UE"
+}
+],
+"edges": [
+{
+"a": "ue",
+"b": "lte",
+"text": "Control & Data"
+},
+{
+"a": "ue",
+"b": "nr",
+"text": "Data (NR)"
+},
+{
+"a": "lte",
+"b": "nr",
+"text": "X2"
+},
+{
+"a": "lte",
+"b": "core",
+"text": "S1-MME / S1-U"
+}
+]
+},
+"fr": {
+"q": "Observez le schéma d'architecture décrivant un déploiement en double connectivité (MSA). Quel est le cœur de réseau figurant sous la marque « ? » et à quelle option d'architecture 3GPP correspond cette topologie ?",
+"o": [
+"Cœur 4G (EPC) ; Option 3 (NSA)",
+"Cœur 5G (5GC) ; Option 2 (SA)",
+"Cœur 5G (5GC) ; Option 7 (NSA)",
+"Cœur 4G (EPC) ; Option 5 (SA)"
+],
+"e": "L'option 3 utilise le cœur 4G EPC avec une ancre LTE (eNodeB) qui assure la signalisation de contrôle (S1-MME) et le plan usager principal (S1-U), puis décharge du trafic sur le gNB 5G NR via l'interface X2. Les options 2 et 5 sont des architectures Standalone (SA) sur 5GC, et l'option 7 s'ancre sur le cœur 5GC."
+},
+"en": {
+"q": "Observe the architecture diagram describing a Multi-Station Access (MSA) dual-connectivity deployment. What is the core network marked with '?' and which 3GPP architecture option does this topology correspond to?",
+"o": [
+"4G Core (EPC); Option 3 (NSA)",
+"5G Core (5GC); Option 2 (SA)",
+"5G Core (5GC); Option 7 (NSA)",
+"4G Core (EPC); Option 5 (SA)"
+],
+"e": "Option 3 uses the 4G EPC core network anchored on the LTE eNodeB for control signaling (S1-MME) and main user plane (S1-U), offloading traffic to the 5G NR gNB via the X2 interface. Options 2 and 5 are Standalone (SA) architectures on 5GC, while Option 7 connects to the 5GC core."
+}
+},
+{
+"k": "m4.p03",
+"t": 150,
+"m": 1,
+"v": {
+"t": "bars",
+"x": [
+"Sans MEC (Central)",
+"Avec MEC (Edge)"
+],
+"v": [
+4000,
+10
+],
+"yl": "Débit Backhaul (Mbps)",
+"xl": {
+"fr": "Architecture de diffusion",
+"en": "Streaming architecture"
+}
+},
+"fr": {
+"q": "Dans une cellule 5G, 400 abonnés visionnent simultanément le même flux vidéo 4K à 10 Mbps. En analysant le graphique du débit backhaul avec et sans Edge Computing (MEC), quel est l'économie exacte de bande passante réalisée sur le réseau de collecte (backhaul) ?",
+"o": [
+"3990 Mbps (soit une réduction de 99,75 %)",
+"3600 Mbps (soit une réduction de 90,00 %)",
+"400 Mbps (soit une réduction de 10,00 %)",
+"0 Mbps (aucun gain car chaque utilisateur conserve son propre flux radio unicast)"
+],
+"e": "Sans MEC, le réseau central doit acheminer 400 flux individuels de 10 Mbps sur le backhaul, soit 4000 Mbps (4 Gbps). Avec le MEC à l'antenne, le contenu est récupéré une seule fois sur le réseau central (10 Mbps) puis distribué localement. L'économie sur le backhaul est donc de 4000 - 10 = 3990 Mbps (99,75 %)."
+},
+"en": {
+"q": "In a 5G cell, 400 subscribers simultaneously watch the same 4K video stream at 10 Mbps. By analyzing the backhaul bandwidth graph with and without Edge Computing (MEC), what is the exact bandwidth savings on the backhaul network?",
+"o": [
+"3990 Mbps (a reduction of 99.75%)",
+"3600 Mbps (a reduction of 90.00%)",
+"400 Mbps (a reduction of 10.00%)",
+"0 Mbps (no gain because each user retains their own unicast radio stream)"
+],
+"e": "Without MEC, the core network must transport 400 individual 10 Mbps streams over the backhaul, totaling 4000 Mbps (4 Gbps). With MEC at the tower, content is fetched only once over the backhaul (10 Mbps) and distributed locally. Backhaul savings are 4000 - 10 = 3990 Mbps (99.75%)."
+}
+},
+{
+"k": "m4.p02",
+"t": 150,
+"m": 1,
+"v": {
+"t": "flow",
+"nodes": [
+{
+"id": "ue",
+"c": 0,
+"r": 0,
+"text": "UE"
+},
+{
+"id": "amf",
+"c": 1,
+"r": 0,
+"text": "AMF"
+},
+{
+"id": "nssf",
+"c": 1,
+"r": 1,
+"text": "NSSF"
+},
+{
+"id": "smf",
+"c": 2,
+"r": 0,
+"text": "SMF"
+},
+{
+"id": "upf",
+"c": 3,
+"r": 0,
+"text": "UPF Central"
+}
+],
+"edges": [
+{
+"a": "ue",
+"b": "amf",
+"text": "N1"
+},
+{
+"a": "amf",
+"b": "nssf",
+"text": "N22"
+},
+{
+"a": "amf",
+"b": "smf",
+"text": "N11"
+},
+{
+"a": "smf",
+"b": "upf",
+"text": "N4"
+}
+]
+},
+"fr": {
+"q": "On souhaite configurer une tranche URLLC pour un véhicule autonome nécessitant une latence globale ultra-faible. En examinant l'architecture 5G fournie, quelle est l'erreur majeure de déploiement qui empêchera d'atteindre l'objectif de latence ?",
+"o": [
+"L'UPF est placé au niveau central au lieu d'être déployé en périphérie (MEC) avec un SMF local.",
+"La fonction NSSF est présente dans le plan de contrôle alors qu'elle devrait être dans le plan usager.",
+"L'interface N4 relie le SMF à l'UPF au lieu d'être connectée directement à l'AMF.",
+"L'AMF est partagé et devrait être supprimé pour les tranches à faible latence."
+],
+"e": "Pour respecter les contraintes URLLC à très faible latence, le CUPS permet de déporter l'UPF en périphérie (MEC) près de l'antenne. Conserver un UPF central rajoute de la latence de transport sur le backhaul. NSSF est bien une fonction de contrôle, et l'interface N4 est la bonne interface CUPS entre SMF et UPF."
+},
+"en": {
+"q": "You want to configure a URLLC slice for an autonomous vehicle requiring ultra-low latency. Inspecting the provided 5G architecture diagram, what is the major deployment error that will prevent reaching the latency target?",
+"o": [
+"The UPF is placed at the central level instead of being deployed at the edge (MEC) with a local SMF.",
+"The NSSF function is present in the control plane when it should be in the user plane.",
+"The N4 interface connects the SMF to the UPF instead of connecting directly to the AMF.",
+"The AMF is shared and should be removed for low latency slices."
+],
+"e": "To respect ultra-low latency URLLC requirements, CUPS allows placing the UPF at the edge (MEC) near the tower. Keeping a central UPF adds transport latency over the backhaul. NSSF is correctly in the control plane, and the N4 interface is the correct CUPS interface between SMF and UPF."
+}
+},
+{
+"k": "m4.p02",
+"t": 180,
+"m": 2,
+"v": {
+"t": "table",
+"side": 1,
+"head": [
+"Tranche",
+"Usage",
+"SLA Latence",
+"Débit DL",
+"UPF"
+],
+"rows": [
+[
+"Tranche A",
+"Transport intelligent",
+"< 5 ms",
+"1 Mbps",
+"Edge (MEC)"
+],
+[
+"Tranche B",
+"Divertissement passagers",
+"< 50 ms",
+"100 Mbps",
+"Central"
+]
+],
+"hl": [
+[
+1,
+1
+],
+[
+2,
+1
+]
+]
+},
+"fr": {
+"q": "Dans le cadre de l'expérimentation Orange/Ericsson sur piste automobile (Slide 107), deux tranches fonctionnant simultanément sont résumées dans le tableau. Quelles sont les DEUX affirmations exactes concernant cette expérimentation ?",
+"o": [
+"Les deux tranches fonctionnent en parallèle sur la même infrastructure physique sans que le trafic de la Tranche B n'interfère avec le SLA de la Tranche A.",
+"La Tranche A utilise un UPF Edge en périphérie pour garantir une très faible latence au transport intelligent.",
+"La Tranche B requiert obligatoirement un UPF Edge car son débit descendant est plus élevé.",
+"L'isolation des tranches impose d'installer des antennes physiques distinctes pour la Tranche A et la Tranche B."
+],
+"e": "L'expérimentation Orange/Ericsson a prouvé l'isolation de deux tranches sur une infrastructure physique commune : la tranche transport intelligent bénéficie d'un UPF local/Edge pour la faible latence, tandis que la tranche divertissement haut débit utilise un UPF central sans dégrader la tranche critique. L'eMBB n'exige pas un UPF Edge et le slicing partage le même réseau d'antennes."
+},
+"en": {
+"q": "In the Orange/Ericsson race track experiment (Slide 107), two simultaneously operating slices are summarized in the table. Which TWO statements are correct regarding this experiment?",
+"o": [
+"Both slices operate in parallel on the same physical infrastructure without Slice B traffic interfering with Slice A's SLA.",
+"Slice A uses an Edge UPF at the periphery to guarantee very low latency for intelligent transport.",
+"Slice B strictly requires an Edge UPF because its downlink throughput is higher.",
+"Slice isolation requires installing separate physical antennas for Slice A and Slice B."
+],
+"e": "The Orange/Ericsson trial proved isolation between two slices over shared physical infrastructure: intelligent transport uses a local Edge UPF for low latency, while passenger entertainment uses a central UPF without degrading the critical slice. eMBB does not mandate an Edge UPF, and slicing shares physical antennas."
+}
+},
+{
+"k": "m4.p04",
+"t": 210,
+"m": 1,
+"v": {
+"t": "seq",
+"actors": [
+"UE (Robot)",
+"gNodeB",
+"UPF Central",
+"App Server"
+],
+"msgs": [
+{
+"a": 0,
+"b": 1,
+"text": "1. Control Data (0 ms)"
+},
+{
+"a": 1,
+"b": 2,
+"text": "2. N3 Backhaul (8 ms queuing)"
+},
+{
+"a": 2,
+"b": 3,
+"text": "3. Core Transport (9 ms)"
+},
+{
+"a": 3,
+"b": 0,
+"text": "4. SLA Timeout Exceeded (34 ms total)"
+}
+]
+},
+"fr": {
+"q": "Le chronogramme d'échanges montre une défaillance de SLA (latence totale de 34 ms pour une cible de 2 ms) lors d'un contrôle de robotique industrielle. Quelle combinaison de mesures résoudra ce problème de latence ?",
+"o": [
+"Activer l'isolation des tranches sur le backhaul ET déporter l'UPF ainsi que l'application en périphérie (MEC).",
+"Augmenter la puissance d'émission radio du gNodeB et remplacer l'AMF.",
+"Supprimer l'interface N3 et faire passer le plan usager directement par l'AMF.",
+"Passer la tranche en 4G LTE et désactiver le service CUPS."
+],
+"e": "Le délai de 34 ms provient des files d'attente du backhaul non isolé (8 ms) et de la traversée jusqu'au serveur central (9 ms aller + retour). Pour atteindre < 2 ms, il faut isoler la tranche (éliminer l'attente eMBB) ET rapprocher l'UPF et l'application en Edge Computing (MEC)."
+},
+"en": {
+"q": "The message flow diagram above shows an SLA breach (34 ms total latency against a 2 ms target) during an industrial robotics control loop. Which combination of actions will resolve this latency issue?",
+"o": [
+"Enable slice isolation on the backhaul AND relocate both the UPF and application to the edge (MEC).",
+"Increase gNodeB radio transmit power and replace the AMF.",
+"Remove the N3 interface and route user plane traffic directly through the AMF.",
+"Switch the slice to 4G LTE and disable CUPS service."
+],
+"e": "The 34 ms delay stems from unisolated backhaul queueing (8 ms) and round-trip routing to the central server (9 ms each way). Reaching < 2 ms requires slice isolation (eliminating eMBB queueing) combined with deploying the UPF and application at the MEC."
+}
+},
+{
+"k": "m4.p02",
+"t": 150,
+"m": 2,
+"v": {
+"t": "flow",
+"nodes": [
+{
+"id": "cp",
+"c": 0,
+"r": 0,
+"text": "Plan Contrôle (SMF)"
+},
+{
+"id": "up",
+"c": 2,
+"r": 0,
+"text": "Plan Usager (UPF)"
+}
+],
+"edges": [
+{
+"a": "cp",
+"b": "up",
+"text": "N4 (CUPS)",
+"both": 1
+}
+]
+},
+"fr": {
+"q": "L'architecture 5G utilise le concept CUPS (Control and User Plane Separation). Quelles sont les DEUX affirmations exactes décrivant le fonctionnement et le rôle de l'interface N4 ?",
+"o": [
+"L'interface N4 permet au SMF (Plan Contrôle) d'ordonnancer et configurer le routage des paquets exécuté par l'UPF (Plan Usager).",
+"CUPS permet de dimensionner et de déployer le plan usager (UPF) indépendamment du plan de contrôle selon la localisation géographique des serveurs MEC.",
+"L'interface N4 transporte directement le trafic de données utilisateur 4K et le flux vidéo vers le serveur d'application.",
+"Le principe CUPS oblige le plan contrôle et le plan usager à résider physiquement dans le même centre de données."
+],
+"e": "CUPS sépare le contrôle et l'usager : le SMF pilote l'UPF via l'interface N4 (signalisation de contrôle), permettant de placer l'UPF près de l'utilisateur (MEC) indépendamment du plan de contrôle centralisé. Le trafic de données utilisateur passe par les interfaces N3/N6 et non N4."
+},
+"en": {
+"q": "5G architecture uses the CUPS (Control and User Plane Separation) concept. Which TWO statements correctly describe the operation and role of the N4 interface?",
+"o": [
+"The N4 interface enables the SMF (Control Plane) to schedule and configure packet routing executed by the UPF (User Plane).",
+"CUPS allows sizing and deploying the User Plane (UPF) independently from the Control Plane according to the geographic location of MEC servers.",
+"The N4 interface directly transports 4K user data traffic and video streams to the application server.",
+"The CUPS principle forces the control plane and user plane to physically reside in the same data center."
+],
+"e": "CUPS decouples control and user planes: the SMF controls the UPF over N4 (control signaling), allowing the UPF to be placed near the user (MEC) independently of the centralized control plane. User data payload travels over N3/N6 interfaces, not N4."
+}
+},
+{
+"k": "m4.p03",
+"t": 120,
+"m": 1,
+"fr": {
+"q": "Selon les principes de déploiement réseau 5G (Slide 110), quelle est la répartition matérielle/logicielle recommandée pour moderniser le cœur de réseau tout en assurant la coexistence avec les réseaux existants ?",
+"o": [
+"Les fonctions du cœur 5G sont virtualisées sur des serveurs standard, seule la partie radio (RAN) restant spécialisée, avec une coexistence 4G/5G sur la décennie.",
+"L'intégralité du réseau (radio et cœur) doit être construite sur des équipements matériels propriétaires dédiés non virtualisés.",
+"Les antennes radio sont virtualisées sur des serveurs Cloud centraux tandis que le cœur de réseau reste sur du matériel 4G fixe.",
+"La 4G LTE doit être immédiatement coupée dès le déploiement de la première tranche 5G."
+],
+"e": "La Slide 110 précise que la radio reste un équipement spécialisé, tandis que toutes les fonctions du cœur 5G sont virtualisées sur des serveurs informatique standard. De plus, la 4G LTE et la 5G coexisteront pendant environ une décennie durant la migration progressive."
+},
+"en": {
+"q": "According to 5G network deployment principles (Slide 110), what is the recommended hardware/software distribution to modernize the core network while ensuring coexistence with legacy networks?",
+"o": [
+"5G core functions are virtualized on standard servers, with only the radio part (RAN) remaining specialized, alongside a 4G/5G coexistence over a decade.",
+"The entire network (radio and core) must be built on dedicated non-virtualized proprietary hardware.",
+"Radio antennas are virtualized on central Cloud servers while the core network remains on fixed 4G hardware.",
+"4G LTE must be shut down immediately upon deploying the first 5G slice."
+],
+"e": "Slide 110 specifies that radio remains specialized equipment, while all 5G core functions are virtualized on standard compute servers. Furthermore, 4G LTE and 5G will coexist over a decade during gradual application migration."
+}
+},
+{
+"k": "m4.p03",
+"t": 180,
+"m": 1,
+"v": {
+"t": "bars",
+"xl": "Traffic Type",
+"yl": "Bandwidth (Mbps)",
+"x": [
+"4K Streams",
+"Web Data",
+"Total Backhaul"
+],
+"series": [
+{
+"name": "Without MEC",
+"v": [
+3750,
+100,
+3850
+]
+},
+{
+"name": "With MEC",
+"v": [
+15,
+100,
+115
+]
+}
+]
+},
+"fr": {
+"q": "Une antenne 5G dessert simultanément 250 abonnés qui visionnent le même flux vidéo 4K en direct (15 Mbit/s par flux) et 50 abonnés effectuant de la navigation web classique (2 Mbit/s par abonné). En vous appuyant sur le graphique des débits backhaul, quel est le gain exact de bande passante (économisée sur le réseau de collecte/backhaul) apporté par la mise en cache du flux 4K sur un serveur MEC local à la tour ?",
+"o": [
+"3735 Mbit/s (soit 3,735 Gbit/s)",
+"3850 Mbit/s (soit 3,850 Gbit/s)",
+"3750 Mbit/s (soit 3,750 Gbit/s)",
+"115 Mbit/s (soit 0,115 Gbit/s)"
+],
+"e": "Sans MEC, le backhaul transporte 250 x 15 = 3750 Mbit/s pour la vidéo plus 50 x 2 = 100 Mbit/s pour le web, soit 3850 Mbit/s au total. Avec le MEC, la vidéo 4K est acheminée une seule fois (15 Mbit/s) jusqu'à la tour puis redistribuée localement, soit un backhaul de 15 + 100 = 115 Mbit/s. L'économie réalisée sur le backhaul est donc de 3850 - 115 = 3735 Mbit/s."
+},
+"en": {
+"q": "A 5G gNB simultaneously serves 250 subscribers watching the same live 4K video stream (15 Mbps per stream) and 50 subscribers performing standard web browsing (2 Mbps per user). Based on the backhaul traffic bar chart above, what is the exact backhaul bandwidth savings achieved by caching the 4K stream on a local MEC server at the cell tower?",
+"o": [
+"3735 Mbps (3.735 Gbps)",
+"3850 Mbps (3.850 Gbps)",
+"3750 Mbps (3.750 Gbps)",
+"115 Mbps (0.115 Gbps)"
+],
+"e": "Without MEC, the backhaul carries 250 x 15 = 3750 Mbps for video plus 50 x 2 = 100 Mbps for web traffic, totaling 3850 Mbps. With MEC, the 4K video stream is fetched only once (15 Mbps) to the edge server and distributed locally, reducing backhaul traffic to 15 + 100 = 115 Mbps. The bandwidth saved on the backhaul is 3850 - 115 = 3735 Mbps."
+}
+},
+{
+"k": "m4.p02",
+"t": 150,
+"m": 1,
+"v": {
+"t": "seq",
+"actors": [
+"UE",
+"AMF",
+"SMF",
+"UPF"
+],
+"msgs": [
+{
+"a": 0,
+"b": 1,
+"text": "1. Registration Request (S-NSSAI)"
+},
+{
+"a": 1,
+"b": 2,
+"text": "2. N11 Create Session Request"
+},
+{
+"a": 1,
+"b": 3,
+"text": "3. N4 Session Establishment Request"
+},
+{
+"a": 3,
+"b": 1,
+"text": "4. N4 Session Establishment Response"
+}
+]
+},
+"fr": {
+"q": "Examinez le diagramme de séquence représentant la mise en place d'une session PDU pour une tranche réseau 5G. Quelle erreur d'architecture violant le principe CUPS (Control and User Plane Separation) s'est glissée dans ce déroulement ?",
+"o": [
+"L'AMF tente d'établir directement la session N4 avec l'UPF, alors que l'interface N4 est strictement réservée entre le SMF et l'UPF.",
+"L'UE communique en direct avec l'AMF sans passer par la fonction NSSF pour valider l'identifiant S-NSSAI.",
+"La fonction SMF aurait dû être fusionnée avec l'UPF au sein du même boîtier matériel pour respecter le slicing.",
+"Le message N11 devrait être envoyé directement de l'UE vers le SMF sans passer par l'AMF."
+],
+"e": "Le principe CUPS découple le plan de contrôle du plan usager. L'interface N4 relie exclusivement le SMF (Control Plane) à l'UPF (User Plane) afin de piloter les règles de transfert de paquets. L'AMF gère le contrôle d'accès et la mobilité mais ne doit jamais interagir directement avec l'UPF sur l'interface N4."
+},
+"en": {
+"q": "Examine the sequence diagram above illustrating PDU session setup for a 5G network slice. Which architectural error violating the CUPS (Control and User Plane Separation) principle is present in this sequence?",
+"o": [
+"The AMF attempts to establish the N4 session directly with the UPF, whereas the N4 interface is strictly between the SMF and the UPF.",
+"The UE communicates directly with the AMF without consulting the NSSF function to validate the S-NSSAI identifier.",
+"The SMF function should have been merged with the UPF into the same physical box to comply with network slicing.",
+"The N11 message should be sent directly from the UE to the SMF without passing through the AMF."
+],
+"e": "The CUPS principle decouples the control plane from the user plane. The N4 interface strictly connects the SMF (Control Plane) to the UPF (User Plane) to control packet forwarding rules. The AMF manages access and mobility control but must never interact directly with the UPF via the N4 interface."
+}
+},
+{
+"k": "m4.p03",
+"t": 120,
+"m": 2,
+"fr": {
+"q": "Parmi les affirmations suivantes concernant l'architecture 5G, le découpage en tranches (Network Slicing) et l'Edge Computing (MEC), lesquelles DEUX sont exactes selon le cours ?",
+"o": [
+"Les fonctions du cœur de réseau 5G sont virtualisées sur des serveurs informatiques standard, tandis que la partie radio (RAN) reste spécialisée.",
+"Le concept CUPS permet de déployer l'UPF en périphérie (MEC) au plus près des antennes tout en conservant les fonctions de contrôle (AMF/SMF) centralisées ou partagées.",
+"Chaque tranche réseau nécessite l'installation de pylônes et d'antennes physiques physiquement séparés pour isoler les services.",
+"Pour optimiser la puissance de calcul du cœur 5G, une tranche dédiée aux capteurs IoT (mMTC) doit systématiquement embarquer toutes les fonctions de gestion vocale."
+],
+"e": "Le cours (Slide 110) précise que seule la radio reste spécialisée, le cœur 5G étant virtualisé sur des serveurs standard. De plus, CUPS sépare le plan de contrôle du plan usager, permettant de placer l'UPF en périphérie tout en partageant les fonctions de contrôle. Les antennes sont partagées sur une infrastructure physique unique (Slide 100/106), et la tranche IoT omet précisément les fonctions vocales inutiles pour économiser les ressources (Slide 100)."
+},
+"en": {
+"q": "Among the following statements regarding 5G architecture, Network Slicing, and Edge Computing (MEC), which TWO are correct according to the course?",
+"o": [
+"5G core network functions are virtualized on standard COTS servers, whereas the radio access network (RAN) hardware remains specialized.",
+"The CUPS architecture allows deploying the UPF at the edge (MEC) close to base stations while keeping control functions (AMF/SMF) centralized or shared.",
+"Each network slice requires physically separate cell towers and base station hardware to isolate services.",
+"To optimize core 5G processing power, an IoT sensor slice (mMTC) must systematically instantiate all voice management functions."
+],
+"e": "Slide 110 states that radio remains specialized while 5G core functions are virtualized on standard servers. CUPS decouples control plane from user plane, allowing the UPF to be placed at the edge while sharing control functions. Slices share a single physical infrastructure (Slide 100/106), and IoT slices explicitly omit unnecessary voice functions (Slide 100)."
+}
+},
+{
+"k": "m4.p04",
+"t": 180,
+"m": 1,
+"v": {
+"t": "table",
+"side": 1,
+"head": [
+"Config",
+"UPF Location",
+"Slice Isolation",
+"Backhaul Latency",
+"Queue Delay",
+"Total Latency"
+],
+"rows": [
+[
+"Config 1",
+"Central Cloud",
+"Active",
+"18,0 ms",
+"0,5 ms",
+"18,5 ms"
+],
+[
+"Config 2",
+"Edge (MEC)",
+"Disabled",
+"0,1 ms",
+"14,0 ms",
+"14,1 ms"
+],
+[
+"Config 3",
+"Edge (MEC)",
+"Active",
+"0,1 ms",
+"0,5 ms",
+"0,6 ms"
+]
+]
+},
+"fr": {
+"q": "Un site industriel teste trois configurations réseau 5G pour un système de contrôle de robotique critique exigeant un SLA de latence globale strict de 2,0 ms. En analysant le tableau de mesures réalisé lors d'un pic de trafic eMBB à 130 %, pourquoi la Configuration 2 échoue-t-elle à respecter le SLA malgré le positionnement de l'UPF en périphérie (MEC) ?",
+"o": [
+"En l'absence d'isolation des tranches, les paquets vidéo eMBB massifs partagent le même UPF et engorgent ses files d'attente, provoquant un délai de traitement inacceptable.",
+"Le réseau de collecte (backhaul) introduit une latence de propagation optique excessive lorsque l'isolation des tranches est désactivée.",
+"Les fonctions du plan de contrôle (AMF/SMF) forcent la retransmission de tous les paquets usagers vers le cloud central en l'absence de slicing.",
+"La radio 5G NR bascule automatiquement en mode 4G LTE dès qu'une tranche réseau n'est pas isolée."
+],
+"e": "La Configuration 2 montre qu'un UPF Edge réduit la latence de transport backhaul à 0,1 ms, mais sans isolation logique des tranches (Network Slicing), le trafic eMBB massif partage les mêmes ressources d'UPF que le trafic critique. La file d'attente sature et génère 14,0 ms de délai (total 14,1 ms > target 2,0 ms). Seule la Configuration 3 (MEC + Isolation) respecte le SLA de 2,0 ms (0,6 ms au total)."
+},
+"en": {
+"q": "An industrial plant evaluates three 5G network configurations for a critical robotics control application requiring a strict total latency SLA of 2.0 ms. Based on the diagnostic measurement table above recorded during a 130% eMBB traffic load spike, why does Configuration 2 fail to meet the SLA despite locating the UPF at the Edge (MEC)?",
+"o": [
+"Without slice isolation, massive eMBB video traffic shares the same UPF resources and overwhelms processing queues, causing unacceptable queuing delays.",
+"The backhaul transport network introduces excessive optical propagation latency whenever slice isolation is disabled.",
+"The Control Plane functions (AMF/SMF) force all user packets to route back to the central cloud when slicing is inactive.",
+"The 5G NR radio access network automatically falls back to 4G LTE mode whenever slice isolation is omitted."
+],
+"e": "Configuration 2 shows that an Edge UPF reduces backhaul transport latency to 0.1 ms, but without logical slice isolation, heavy eMBB traffic shares the same UPF instance as critical control traffic. Queue congestion adds 14.0 ms of processing delay (totaling 14.1 ms > 2.0 ms target). Only Configuration 3 (MEC + Isolation) satisfies the SLA (0.6 ms total)."
+}
+},
+{
+"k": "m4.p06",
+"t": 150,
+"m": 1,
+"v": {
+"t": "table",
+"side": 1,
+"head": [
+"Couche / Layer",
+"gNB-DU",
+"gNB-CU"
+],
+"rows": [
+[
+"PHY",
+"Oui / Yes",
+"Non / No"
+],
+[
+"MAC",
+"Oui / Yes",
+"Non / No"
+],
+[
+"RLC",
+"Oui / Yes",
+"Non / No"
+],
+[
+"PDCP",
+"Non / No",
+"Oui / Yes"
+],
+[
+"SDAP",
+"Non / No",
+"Oui / Yes"
+],
+[
+"RRC",
+"?",
+"?"
+]
+],
+"hl": [
+[
+5,
+1
+],
+[
+5,
+2
+]
+]
+},
+"fr": {
+"q": "Dans cette découpe fonctionnelle C-RAN de la pile protocolaire du gNB (split gNB-CU / gNB-DU), quelle unité gère la couche RRC (Radio Resource Control) et quelle est la répartition exacte des fonctions de contrôle ?",
+"o": [
+"Le gNB-CU héberge RRC (ainsi que SDAP et PDCP), tandis que le gNB-DU gère les couches temps réel basse pile PHY, MAC et RLC.",
+"Le gNB-DU héberge RRC, RLC, MAC et PHY afin de traiter la signalisation de contrôle au plus près des antennes radio.",
+"Le gNB-CU héberge uniquement RRC, tandis que SDAP, PDCP, RLC, MAC et PHY sont tous localisés dans le gNB-DU.",
+"La couche RRC est déportée dans l'unité RRH (Remote Radio Head) pour optimiser l'interface eCPRI de fronthaul."
+],
+"e": "Selon la spécification d'architecture C-RAN 5G, le gNB-CU centralise les couches RRC, SDAP et PDCP. Le gNB-DU prend en charge les couches basses RLC, MAC et PHY. Placer RRC dans le DU ou le RRH est incorrect car le RRH se limite à la RF/PHY bas et le DU s'arrête à la couche RLC."
+},
+"en": {
+"q": "In this C-RAN functional split of the gNB protocol stack (gNB-CU / gNB-DU split), which unit hosts the RRC (Radio Resource Control) layer and what is the exact control function distribution?",
+"o": [
+"gNB-CU hosts RRC (along with SDAP and PDCP), while gNB-DU manages low-stack real-time layers PHY, MAC, and RLC.",
+"gNB-DU hosts RRC, RLC, MAC, and PHY in order to process control signaling close to the radio antennas.",
+"gNB-CU hosts RRC exclusively, whereas SDAP, PDCP, RLC, MAC, and PHY are all localized inside gNB-DU.",
+"The RRC layer is offloaded into the RRH (Remote Radio Head) unit to optimize the eCPRI fronthaul interface."
+],
+"e": "According to the 5G C-RAN functional split architecture, gNB-CU centralizes RRC, SDAP, and PDCP layers. gNB-DU handles lower layers RLC, MAC, and PHY. Assigning RRC to DU or RRH is incorrect because RRH is limited to RF/low-PHY and DU stops at RLC."
+}
+},
+{
+"k": "m4.p06",
+"t": 180,
+"m": 1,
+"v": {
+"t": "flow",
+"nodes": [
+{
+"id": "n1",
+"c": 0,
+"r": 0,
+"text": "UE"
+},
+{
+"id": "n2",
+"c": 1,
+"r": 0,
+"text": "eNB (LTE)"
+},
+{
+"id": "n3",
+"c": 2,
+"r": 0,
+"text": "gNB (5G NR)"
+},
+{
+"id": "n4",
+"c": 1,
+"r": 1,
+"text": "EPC (4G Core)"
+}
+],
+"edges": [
+{
+"a": "n1",
+"b": "n2",
+"text": "LTE"
+},
+{
+"a": "n1",
+"b": "n3",
+"text": "NR"
+},
+{
+"a": "n2",
+"b": "n4",
+"text": "S1-C/U"
+},
+{
+"a": "n3",
+"b": "n2",
+"text": "X2"
+}
+]
+},
+"fr": {
+"q": "Un exploitant d'usine intelligente évalue l'architecture de migration représentée dans le schéma (Option 3 NSA) pour interconnecter des bras robotiques nécessitant une latence URLLC ≤ 1 ms et du Network Slicing. Pourquoi cette option doit-elle être remplacée par l'Option 2 Standalone (SA) ?",
+"o": [
+"L'Option 3 s'appuie sur une ancre LTE et le coeur EPC 4G, ce qui empêche le Network Slicing de bout en bout et ne permet pas la latence URLLC ≤ 1 ms.",
+"L'Option 3 empêche tout débit eMBB pour les caméras 4K en raison du manque de support NR sur le plan usager.",
+"L'Option 3 ne permet pas d'interconnecter le gNB au réseau local de l'usine via des interfaces Ethernet standard.",
+"L'Option 3 supprime l'interface N4 entre le SMF et l'UPF, bloquant ainsi le routage des paquets d'urgence."
+],
+"e": "L'Option 3 Non-Standalone (NSA) s'appuie sur une ancre 4G LTE et un coeur EPC 4G monolithique. Elle ne permet pas de déployer la SBA complète, le Network Slicing de bout en bout ni d'atteindre la latence ultra-faible URLLC ≤ 1 ms. Seule l'Option 2 SA (gNB connecté au 5GC) permet d'exploiter toutes ces capacités."
+},
+"en": {
+"q": "A smart factory operator evaluates the migration architecture shown in the diagram (Option 3 NSA) to interconnect robotic arms requiring URLLC latency ≤ 1 ms and Network Slicing. Why must this option be replaced by Option 2 Standalone (SA)?",
+"o": [
+"Option 3 relies on an LTE anchor and the 4G EPC core, which prevents end-to-end Network Slicing and cannot achieve URLLC latency ≤ 1 ms.",
+"Option 3 completely prevents eMBB throughput for 4K cameras due to the lack of NR user plane support.",
+"Option 3 does not allow connecting the gNB to the factory local network via standard Ethernet interfaces.",
+"Option 3 removes the N4 interface between SMF and UPF, thereby blocking emergency packet routing."
+],
+"e": "Non-Standalone (NSA) Option 3 relies on a 4G LTE anchor and monolithic 4G EPC core. It cannot support complete SBA, end-to-end Network Slicing, or ultra-low URLLC latency ≤ 1 ms. Only Standalone (SA) Option 2 (gNB connected to 5GC) fulfills these requirements."
+}
+},
+{
+"k": "m4.p06",
+"t": 150,
+"m": 1,
+"fr": {
+"q": "Un ingénieur compare le coeur de réseau 4G EPC à l'architecture basée sur les services (SBA) du coeur 5G. Quelle affirmation résume avec exactitude l'avantage technique fondamental de la SBA 5G par rapport à l'EPC 4G ?",
+"o": [
+"L'EPC 4G est monolithique sur matériel propriétaire avec des interfaces point à point rigides, alors que la SBA décompose les fonctions en microservices communicant par API sur un bus commun sur serveurs standard.",
+"L'EPC 4G s'appuie sur des microservices cloud natifs, alors que la SBA 5G réintroduit des équipements matériels dédiés pour chaque fonction réseau.",
+"La SBA 5G regroupe l'AMF et le SMF dans une seule entité physique monolithique MME pour réduire le nombre d'interfaces.",
+"L'EPC 4G permettait déjà le Network Slicing natif de bout en bout grâce au bus d'API HTTP/2 reliant l'eNB à l'HSS."
+],
+"e": "Le coeur 4G EPC reposait sur une architecture monolithique avec matériel propriétaire et interfaces point à point (S1-MME, S11, S6a). La SBA 5G décompose le coeur en microservices (AMF, SMF, PCF, UDM, etc.) s'exécutant sur des serveurs standard et communicant par API sur un bus d'interconnexion, ce qui apporte agilité et support natif du Network Slicing."
+},
+"en": {
+"q": "An engineer compares the 4G EPC core network with the Service-Based Architecture (SBA) of the 5G Core. Which statement accurately summarizes the fundamental technical advantage of 5G SBA over 4G EPC?",
+"o": [
+"4G EPC is monolithic on proprietary hardware with rigid point-to-point interfaces, whereas 5G SBA decomposes functions into microservices communicating via APIs on a common bus over standard hardware.",
+"4G EPC relies on cloud-native microservices, whereas 5G SBA reintroduces dedicated hardware nodes for each network function.",
+"5G SBA merges AMF and SMF into a single monolithic physical MME entity to reduce interface complexity.",
+"4G EPC already provided native end-to-end Network Slicing thanks to an HTTP/2 API bus connecting eNB to HSS."
+],
+"e": "4G EPC relied on monolithic proprietary hardware with rigid point-to-point interfaces (S1-MME, S11, S6a). 5G SBA decomposes core functions into microservices (AMF, SMF, PCF, UDM, etc.) running on standard COTS servers and communicating via APIs over a service bus, enabling high agility and native Network Slicing."
+}
+},
+{
+"k": "m4.p06",
+"t": 180,
+"m": 1,
+"v": {
+"t": "flow",
+"nodes": [
+{
+"id": "rrh",
+"c": 0,
+"r": 0,
+"text": "RRH"
+},
+{
+"id": "du",
+"c": 1,
+"r": 0,
+"text": "gNB-DU"
+},
+{
+"id": "cu",
+"c": 2,
+"r": 0,
+"text": "gNB-CU"
+},
+{
+"id": "ric",
+"c": 2,
+"r": 1,
+"text": "Near-RT RIC"
+}
+],
+"edges": [
+{
+"a": "rrh",
+"b": "du",
+"text": "eCPRI"
+},
+{
+"a": "du",
+"b": "cu",
+"text": "F1"
+},
+{
+"a": "ric",
+"b": "du",
+"text": "E2"
+}
+]
+},
+"fr": {
+"q": "Dans le déploiement C-RAN d'une usine intelligente schématisé, les boucles de contrôle des chariots autonomes (AGV) subissent des variations de latence. Quel est le rôle de la liaison eCPRI de fronthaul et comment le C-RAN contribue-t-il à la QoS ?",
+"o": [
+"Le fronthaul eCPRI relie les têtes radio (RRH) aux pools BBU/gNB-DU centralisés, mutualisant le calcul et facilitant la coordination d'interférences (ICIC).",
+"Le fronthaul eCPRI transporte directement les messages du plan contrôle RRC entre le RRH et l'AMF du coeur 5G.",
+"Le fronthaul eCPRI remplace l'interface N4 pour permettre au gNB-DU de piloter directement les instances UPF de l'usine.",
+"Le fronthaul eCPRI désactive le protocole RLC pour forcer le gNB-CU à traiter la couche physique RF."
+],
+"e": "Le concept C-RAN découple les têtes radio (RRH) des pools BBU/gNB-DU centralisés à travers un fronthaul fibre à protocole eCPRI. Cette centralisation mutualise les ressources de calcul et simplifie la coordination d'interférences radio (ICIC), sécurisant la mobilité des AGV. Le fronthaul ne transporte pas RRC à l'AMF ni ne remplace N4."
+},
+"en": {
+"q": "In the smart factory C-RAN deployment, autonomous guided vehicle (AGV) control loops experience latency fluctuations. What is the role of the eCPRI fronthaul link and how does C-RAN contribute to QoS?",
+"o": [
+"The eCPRI fronthaul connects radio heads (RRH) to centralized BBU/gNB-DU pools, pooling computing resources and facilitating interference coordination (ICIC).",
+"The eCPRI fronthaul directly transports RRC control plane messages between the RRH and the 5G Core AMF.",
+"The eCPRI fronthaul replaces the N4 interface to enable the gNB-DU to directly manage factory UPF instances.",
+"The eCPRI fronthaul disables the RLC protocol to force gNB-CU to process the RF physical layer."
+],
+"e": "C-RAN decouples radio heads (RRH) from centralized BBU/gNB-DU processing pools using fiber fronthaul with eCPRI protocol. Centralization pools computing power and facilitates inter-cell interference coordination (ICIC), securing AGV mobility. The fronthaul does not carry RRC to AMF nor does it replace N4."
+}
+},
+{
+"k": "m4.p06",
+"t": 180,
+"m": 1,
+"v": {
+"t": "table",
+"side": 1,
+"head": [
+"Tranche / Slice",
+"Latence / Latency",
+"Fiabilité / Reliability",
+"Débit / Throughput",
+"Densité / Density"
+],
+"rows": [
+[
+"S1",
+"<= 1 ms",
+"99,999 %",
+"Modéré / Moderate",
+"Faible / Low"
+],
+[
+"S2",
+"~ 4 ms",
+"Standard",
+"Très élevé (4K/8K)",
+"Faible / Low"
+],
+[
+"S3",
+"Variable",
+"Standard",
+"Faible / Low",
+"Des milliers (IoT)"
+]
+],
+"hl": []
+},
+"fr": {
+"q": "Un ingénieur réseau analyse le tableau de télémétrie de trois tranches de réseau (S1, S2, S3) déployées dans un site industriel. En vous basant sur les spécifications 5G du cours, associez correctement chaque tranche à son cas d'usage typique.",
+"o": [
+"S1 = URLLC (bras robotiques et AGV), S2 = eMBB (caméras 4K/8K et RA), S3 = mMTC (capteurs IoT stock/température).",
+"S1 = eMBB (caméras 4K/8K et RA), S2 = URLLC (bras robotiques et AGV), S3 = mMTC (capteurs IoT stock/température).",
+"S1 = mMTC (capteurs IoT stock/température), S2 = URLLC (bras robotiques et AGV), S3 = eMBB (caméras 4K/8K et RA).",
+"S1 = URLLC (bras robotiques et AGV), S2 = mMTC (capteurs IoT stock/température), S3 = eMBB (caméras 4K/8K et RA)."
+],
+"e": "Selon le cours, l'URLLC exige une latence ≤ 1 ms et une fiabilité de 99,999 % pour la robotique et les AGV (S1). L'eMBB fournit un très haut débit pour les caméras 4K/8K et la réalité augmentée avec une latence d'environ 4 ms (S2). Le mMTC gère la connectivité massive de milliers de capteurs IoT à faible débit (S3)."
+},
+"en": {
+"q": "A network engineer analyzes the telemetry table for three network slices (S1, S2, S3) deployed in an industrial site. Based on the 5G course specifications, correctly match each slice to its typical usage scenario.",
+"o": [
+"S1 = URLLC (robotic arms and AGVs), S2 = eMBB (4K/8K cameras and AR), S3 = mMTC (IoT inventory/temperature sensors).",
+"S1 = eMBB (4K/8K cameras and AR), S2 = URLLC (robotic arms and AGVs), S3 = mMTC (IoT inventory/temperature sensors).",
+"S1 = mMTC (IoT inventory/temperature sensors), S2 = URLLC (robotic arms and AGVs), S3 = eMBB (4K/8K cameras and AR).",
+"S1 = URLLC (robotic arms and AGVs), S2 = mMTC (IoT inventory/temperature sensors), S3 = eMBB (4K/8K cameras and AR)."
+],
+"e": "According to the course text, URLLC requires latency ≤ 1 ms and 99.999% reliability for robotics and AGVs (S1). eMBB delivers high throughput for 4K/8K cameras and augmented reality with ~ 4 ms latency (S2). mMTC manages massive connectivity for thousands of low-throughput IoT sensors (S3)."
+}
+},
+{
+"k": "m4.p06",
+"t": 210,
+"m": 1,
+"v": {
+"t": "flow",
+"nodes": [
+{
+"id": "ue",
+"c": 0,
+"r": 0,
+"text": "UE"
+},
+{
+"id": "gnb",
+"c": 1,
+"r": 0,
+"text": "gNB"
+},
+{
+"id": "amf",
+"c": 2,
+"r": 0,
+"text": "AMF"
+},
+{
+"id": "smf",
+"c": 2,
+"r": 1,
+"text": "SMF"
+},
+{
+"id": "upf",
+"c": 1,
+"r": 1,
+"text": "UPF"
+}
+],
+"edges": [
+{
+"a": "ue",
+"b": "gnb",
+"text": "NR"
+},
+{
+"a": "gnb",
+"b": "amf",
+"text": "N2"
+},
+{
+"a": "gnb",
+"b": "upf",
+"text": "N3"
+},
+{
+"a": "smf",
+"b": "upf",
+"text": "?"
+},
+{
+"a": "ue",
+"b": "amf",
+"text": "N1",
+"dash": 1
+}
+]
+},
+"fr": {
+"q": "Examinez le schéma d'architecture 5G illustrant les liaisons entre le RAN et les fonctions du coeur 5G. Quelle est l'étiquette de l'interface notée « ? » reliant le SMF à l'UPF et quel principe concrétise-t-elle ?",
+"o": [
+"L'interface N4, qui concrétise le concept CUPS (découplage du plan de contrôle et du plan usager).",
+"L'interface N6, qui concrétise l'interconnexion entre l'UPF et le réseau de données externe DN.",
+"L'interface N2, qui transporte la signalisation NAS entre le gNB et l'AMF.",
+"L'interface N3, qui véhicule le trafic de données utilisateur du plan usager entre le gNB et le coeur."
+],
+"e": "L'interface entre la fonction de gestion des sessions (SMF, plan de contrôle) et la fonction de plan utilisateur (UPF, plan usager) est l'interface N4. Elle concrétise le concept CUPS. N6 relie UPF au DN, N2 connecte gNB à l'AMF et N3 connecte gNB à l'UPF."
+},
+"en": {
+"q": "Inspect the 5G architecture diagram showing the links between the RAN and 5G core functions. What is the label of the interface marked with \"?\" connecting SMF to UPF and what principle does it embody?",
+"o": [
+"The N4 interface, embodying the CUPS concept (Control and User Plane Separation).",
+"The N6 interface, embodying the interconnection between the UPF and external Data Network DN.",
+"The N2 interface, carrying NAS control plane signaling between gNB and AMF.",
+"The N3 interface, transporting user plane data traffic between gNB and the core network."
+],
+"e": "The interface separating the Session Management Function (SMF, control plane) from the User Plane Function (UPF, user plane) is N4. It embodies the CUPS concept. N6 links UPF to DN, N2 connects gNB to AMF, and N3 connects gNB to UPF."
+}
+},
+{
+"k": "m4.p06",
+"t": 180,
+"m": 2,
+"fr": {
+"q": "Un audit technique étudie les bénéfices de l'architecture 5G C-RAN et SBA pour une usine connectée. Sélectionnez les DEUX affirmations exactes décrivant le fonctionnement et les avantages de ces concepts selon le cours.",
+"o": [
+"Le C-RAN mutualise les ressources de calcul BBU en pools virtualisés et facilite la coordination d'interférences (ICIC) pour sécuriser la mobilité des AGV.",
+"Dans la SBA, la fonction NRF (Network Repository Function) permet la découverte dynamique et l'enregistrement des instances de microservices du coeur 5G.",
+"Le C-RAN oblige le traitement des couches RRC et SDAP directement sur les têtes radio RRH au niveau de l'antenne.",
+"La SBA 5G remplace toutes les liaisons radio NR par des interfaces filaires propriétaires N4 pour garantir zéro latence."
+],
+"e": "Le C-RAN centralise le traitement BBU (gNB-CU/DU) et facilite la coordination d'interférences ICIC. Dans la SBA, le NRF assure la découverte et l'enregistrement dynamique des services. Les couches RRC/SDAP sont dans le gNB-CU (pas le RRH) et la SBA ne remplace pas l'interface radio NR."
+},
+"en": {
+"q": "A technical audit examines the benefits of 5G C-RAN and SBA architecture for a connected factory. Select the TWO correct statements describing the operation and benefits of these concepts according to the course.",
+"o": [
+"C-RAN pools BBU processing resources into virtualized pools and facilitates interference coordination (ICIC) to secure AGV mobility.",
+"In SBA, the NRF (Network Repository Function) enables dynamic discovery and registration of 5G core microservice instances.",
+"C-RAN forces RRC and SDAP layers to be processed directly on the RRH radio heads at the antenna site.",
+"5G SBA replaces all NR radio interfaces with proprietary wired N4 links to guarantee zero latency."
+],
+"e": "C-RAN centralizes BBU processing (gNB-CU/DU) and facilitates ICIC interference coordination. In SBA, NRF handles dynamic service registration and discovery. RRC/SDAP layers reside in gNB-CU (not RRH), and SBA does not replace the NR radio interface."
+}
+},
+{
+"k": "m5.p02",
+"t": 120,
+"m": 1,
+"v": {
+"t": "table",
+"side": 1,
+"head": [
+"Couche",
+"Unite (Rel-15)",
+"Responsabilites"
+],
+"rows": [
+[
+"A",
+"gNB-CU (U-plane)",
+"Correspondance QoS flux IP / DRB, marquage ID QoS UL"
+],
+[
+"B",
+"gNB-DU",
+"Correction rapide HARQ, mux/demux canaux logiques/transport"
+],
+[
+"C",
+"gNB-CU (C & U)",
+"Compression d'en-tete, chiffrement/integrite, numerotation"
+],
+[
+"D",
+"gNB-DU",
+"Correction d'erreur ARQ, numerotation UM/AM, segmentation"
+]
+]
+},
+"fr": {
+"q": "En vous appuyant sur le tableau récapitulatif des sous-couches de la pile gNB, identifiez la séquence exacte des sous-couches correspondant respectivement aux lettres A, B, C et D.",
+"o": [
+"A = SDAP, B = MAC, C = PDCP, D = RLC",
+"A = PDCP, B = RLC, C = SDAP, D = MAC",
+"A = SDAP, B = RLC, C = PDCP, D = MAC",
+"A = RRC, B = MAC, C = SDAP, D = PHY"
+],
+"e": "SDAP (A) gère la correspondance des flux QoS IP vers les DRB et le marquage UL. MAC (B) assure la multiplexation et la correction rapide HARQ. PDCP (C) gère la compression d'en-tête, la numérotation et le chiffrement. RLC (D) assure l'ARQ et la segmentation."
+},
+"en": {
+"q": "Based on the summary table of gNB protocol sublayers, identify the exact sequence of sublayers corresponding respectively to letters A, B, C, and D.",
+"o": [
+"A = SDAP, B = MAC, C = PDCP, D = RLC",
+"A = PDCP, B = RLC, C = SDAP, D = MAC",
+"A = SDAP, B = RLC, C = PDCP, D = MAC",
+"A = RRC, B = MAC, C = SDAP, D = PHY"
+],
+"e": "SDAP (A) handles IP QoS flow to DRB mapping and UL marking. MAC (B) handles multiplexing and fast HARQ correction. PDCP (C) handles header compression, numbering, and ciphering. RLC (D) provides ARQ and segmentation."
+}
+},
+{
+"k": "m5.p04",
+"t": 150,
+"m": 1,
+"v": {
+"t": "flow",
+"nodes": [
+{
+"id": "mano",
+"c": 0,
+"r": 0,
+"text": "MANO / ONAP"
+},
+{
+"id": "n1",
+"c": 1,
+"r": 0,
+"text": "Node 1",
+"hl": 1
+},
+{
+"id": "n2",
+"c": 2,
+"r": 0,
+"text": "Node 2",
+"hl": 1
+},
+{
+"id": "gnb",
+"c": 3,
+"r": 0,
+"text": "gNB-CU / gNB-DU"
+}
+],
+"edges": [
+{
+"a": "mano",
+"b": "n1",
+"text": "NST"
+},
+{
+"a": "n1",
+"b": "n2",
+"text": "A1"
+},
+{
+"a": "n2",
+"b": "gnb",
+"text": "E2"
+}
+]
+},
+"fr": {
+"q": "Dans l'architecture de contrôle O-RAN représentée sur le schéma, identifiez le rôle et la nature exacte des contrôleurs représentés par Node 1 et Node 2.",
+"o": [
+"Node 1 est le RIC Non-RT (gestion du SLA et déploiement/scaling des tranches SNI) ; Node 2 est le RIC Near-RT (gestion RRM entre gNB-CU et gNB-DU).",
+"Node 1 est le RIC Near-RT (gestion RRM entre gNB-CU et gNB-DU) ; Node 2 est le RIC Non-RT (gestion du SLA et déploiement des tranches SNI).",
+"Node 1 est le gNB-CU (gestion RRC/PDCP) ; Node 2 est le gNB-DU (gestion RLC/MAC/PHY).",
+"Node 1 est le module OSS/BSS (facturation) ; Node 2 est le coeur 5G SBA (AMF/UPF)."
+],
+"e": "Selon la Slide 135, l'Alliance O-RAN définit le RIC non-RT en amont (connecté à MANO/ONAP) pour le respect du SLA et le déploiement/mise à l'échelle des tranches, et le RIC near-RT en aval pour la gestion fine du RRM entre gNB-CU et gNB-DU."
+},
+"en": {
+"q": "In the O-RAN control architecture shown in the diagram, identify the exact role and nature of the controllers represented by Node 1 and Node 2.",
+"o": [
+"Node 1 is the Non-RT RIC (SLA compliance and SNI slice deployment/scaling); Node 2 is the Near-RT RIC (RRM management between gNB-CU and gNB-DU).",
+"Node 1 is the Near-RT RIC (RRM management between gNB-CU and gNB-DU); Node 2 is the Non-RT RIC (SLA compliance and slice scaling).",
+"Node 1 is the gNB-CU (RRC/PDCP management); Node 2 is the gNB-DU (RLC/MAC/PHY management).",
+"Node 1 is the OSS/BSS module (billing); Node 2 is the 5G SBA core (AMF/UPF)."
+],
+"e": "According to Slide 135, O-RAN defines the Non-RT RIC upstream (connected to MANO/ONAP) for SLA compliance and slice scaling, and the Near-RT RIC downstream for radio resource management (RRM) between gNB-CU and gNB-DU."
+}
+},
+{
+"k": "m5.p03",
+"t": 120,
+"m": 1,
+"v": {
+"t": "table",
+"side": 1,
+"head": [
+"Client",
+"Besoin operationnel"
+],
+"rows": [
+[
+"Client X",
+"Entreprise privee exigeant une infrastructure d'antenne dediee sous SLA"
+],
+[
+"Client Y",
+"3 operateurs publics partageant l'acces radio vers leurs coeurs respectifs"
+]
+]
+},
+"fr": {
+"q": "Un opérateur d'infrastructure analyse les besoins de deux clients décrits dans le tableau. Quels modèles de virtualisation et de partage de station de base (Slide 132) doivent être retenus respectivement pour le Client X et le Client Y ?",
+"o": [
+"Client X = DAS (Distributed Antenna System) dédié ; Client Y = Shared RAN / MOCN (Multi-Operator Core Network).",
+"Client X = Shared RAN / MOCN ; Client Y = DAS (Distributed Antenna System) dédié.",
+"Client X = gNB-DU mutualisé ; Client Y = gNB-CU privé.",
+"Client X = Non-RT RIC ; Client Y = Near-RT RIC."
+],
+"e": "Slide 132 indique que pour une entreprise privée nécessitant une infrastructure d'antenne dédiée sous SLA, la solution est le DAS dédié. Pour plusieurs opérateurs partageant le réseau d'accès connecté à leurs coeurs de réseau respectifs, la solution est le Shared RAN / MOCN (Multi-Operator Core Network)."
+},
+"en": {
+"q": "An infrastructure operator analyzes the needs of two clients described in the table. Which base station virtualization and sharing models (Slide 132) must be selected for Client X and Client Y respectively?",
+"o": [
+"Client X = dedicated DAS (Distributed Antenna System); Client Y = Shared RAN / MOCN (Multi-Operator Core Network).",
+"Client X = Shared RAN / MOCN; Client Y = dedicated DAS (Distributed Antenna System).",
+"Client X = pooled gNB-DU; Client Y = private gNB-CU.",
+"Client X = Non-RT RIC; Client Y = Near-RT RIC."
+],
+"e": "Slide 132 specifies that for a private enterprise needing dedicated antenna infrastructure under SLA, dedicated DAS is used. For multiple operators sharing radio access connected to their respective cores, Shared RAN / MOCN (Multi-Operator Core Network) is used."
+}
+},
+{
+"k": "m5.p06",
+"t": 180,
+"m": 2,
+"v": {
+"t": "table",
+"side": 1,
+"head": [
+"Sous-couche / Sublayer",
+"Rôle 1 / Function 1",
+"Rôle 2 / Function 2"
+],
+"rows": [
+[
+"SDAP",
+"Correspondance QoS flux IP / support radio",
+"?"
+],
+[
+"PDCP",
+"?",
+"Compression d'en-tête"
+],
+[
+"RLC",
+"Modes UM/AM",
+"Segmentation / re-segmentation"
+]
+]
+},
+"fr": {
+"q": "En vous appuyant sur le tableau synthétique des sous-couches du plan usager 5G, quelles assertions identifient correctement les fonctions manquantes pour SDAP et PDCP ?",
+"o": [
+"Pour SDAP, le rôle manquant est le marquage QoS en liaison montante (UL).",
+"Pour PDCP, le rôle manquant inclut le routage en double connectivité, le chiffrement et la protection d'intégrité.",
+"Pour SDAP, le rôle manquant est l'exécution du réordonnancement HARQ et la modulation RF.",
+"Pour PDCP, le rôle manquant est la re-segmentation RLC et la conversion analogique-numérique."
+],
+"e": "La sous-couche SDAP est chargée de la correspondance entre flux QoS IP et supports radio ainsi que du marquage QoS en UL. La couche PDCP assure le routage en double connectivité, la compression d'en-tête, le chiffrement et le contrôle d'intégrité. HARQ est géré par MAC, et la conversion A/N est réalisée dans la RRH."
+},
+"en": {
+"q": "Based on the summary table of 5G user plane sublayers, which assertions correctly identify the missing functions for SDAP and PDCP?",
+"o": [
+"For SDAP, the missing function is uplink (UL) QoS marking.",
+"For PDCP, the missing function includes dual connectivity routing, ciphering, and integrity protection.",
+"For SDAP, the missing function is HARQ reordering and RF modulation.",
+"For PDCP, the missing function is RLC re-segmentation and analog-to-digital conversion."
+],
+"e": "The SDAP sublayer handles mapping between IP QoS flows and radio bearers as well as UL QoS marking. The PDCP layer provides dual connectivity routing, header compression, ciphering, and integrity protection. HARQ is handled by MAC, and A/D conversion is performed in the RRH."
+}
+},
+{
+"k": "m5.p06",
+"t": 210,
+"m": 1,
+"v": {
+"t": "flow",
+"nodes": [
+{
+"id": "bbu",
+"c": 0,
+"r": 0,
+"w": 2,
+"text": "Pool BBU Centralisé (10 à 1000 RRH)"
+},
+{
+"id": "fh",
+"c": 2,
+"r": 0,
+"text": "Fronthaul CPRI Option 8"
+},
+{
+"id": "rrh",
+"c": 3,
+"r": 0,
+"text": "RRH (RF, Filtrage, ADC/DAC, Ordonnancement)"
+}
+],
+"edges": [
+{
+"a": "bbu",
+"b": "fh",
+"text": ""
+},
+{
+"a": "fh",
+"b": "rrh",
+"text": ""
+}
+]
+},
+"fr": {
+"q": "L'architecture C-RAN présente une anomalie d'affectation de fonction et un problème de montée en charge pour le Massive MIMO. Quelles corrections doivent être apportées ?",
+"o": [
+"Déplacer l'ordonnancement de la RRH vers le BBU Pool/DU (la RRH ne faisant que la conversion RF, l'amplification, le filtrage et ADC/DAC) et passer de CPRI à eCPRI sur Ethernet.",
+"Déplacer la conversion RF de la RRH vers le BBU Pool et virtualiser la tête radio matérielle.",
+"Remplacer le réseau fronthaul par des paires torsadées analogiques pour éliminer le besoin de compression d'en-tête PDCP.",
+"Conserver l'ordonnancement dans la RRH mais migrer le chiffrement et la protection d'intégrité PDCP vers la RRH."
+],
+"e": "La RRH réalise uniquement la conversion RF, l'amplification, le filtrage, et les conversions A/N-N/A ; l'ordonnancement relève du MAC dans le BBU/DU. De plus, le bus CPRI Option 8 voit son débit I/Q exploser avec le Massive MIMO et la bande passante, imposant l'évolution vers eCPRI sur Ethernet."
+},
+"en": {
+"q": "The C-RAN architecture shown contains a functional allocation anomaly and a scalability bottleneck for Massive MIMO. Which corrections must be applied?",
+"o": [
+"Relocate scheduling from the RRH to the BBU Pool/DU (as RRH handles only RF conversion, amplification, filtering, and ADC/DAC) and transition from CPRI to eCPRI over Ethernet.",
+"Relocate RF conversion from the RRH to the BBU Pool and virtualize the physical radio head hardware.",
+"Replace the fronthaul network with analog twisted pair cables to eliminate the need for PDCP header compression.",
+"Retain scheduling in the RRH but migrate PDCP ciphering and integrity protection to the RRH."
+],
+"e": "The RRH performs only RF conversion, amplification, filtering, and ADC/DAC; scheduling belongs to MAC in the BBU/DU. Furthermore, CPRI Option 8 faces I/Q bitrate explosion with Massive MIMO and wide bandwidth, necessitating the move to eCPRI over Ethernet."
+}
+},
+{
+"k": "m5.p06",
+"t": 150,
+"m": 2,
+"fr": {
+"q": "Quelles affirmations concernant la gestion des retransmissions et les technologies de transport fronthaul en 5G sont exactes ?",
+"o": [
+"Le mécanisme ARQ est assuré par la sous-couche RLC, tandis que le mécanisme HARQ, plus rapide, est géré dans la sous-couche MAC.",
+"Le bus CPRI transporte des échantillons I/Q bruts causant une explosion du débit en Massive MIMO, alors qu'eCPRI réduit les besoins en bande passante en fonctionnant sur Ethernet.",
+"Les mécanismes ARQ et HARQ sont tous deux exécutés dans la couche PHY située à l'intérieur de la RRH.",
+"Le bus CPRI utilise exclusivement des connexions Bluetooth à courte portée, tandis qu'eCPRI requiert des lignes téléphoniques analogiques."
+],
+"e": "L'ARQ réside dans la couche RLC tandis que le HARQ (plus rapide) réside dans MAC. CPRI transporte les échantillons I/Q bruts dont le débit explose avec la bande passante et le Massive MIMO, alors qu'eCPRI réduit ce besoin en utilisant Ethernet. Les options suggérant Bluetooth ou la couche PHY pour l'ARQ/HARQ sont fausses."
+},
+"en": {
+"q": "Which statements regarding retransmission management and fronthaul transport technologies in 5G are correct?",
+"o": [
+"The ARQ mechanism is handled by the RLC sublayer, whereas the faster HARQ mechanism is managed in the MAC sublayer.",
+"The CPRI bus transports raw I/Q samples causing a bitrate explosion with Massive MIMO, whereas eCPRI reduces bandwidth requirements by running over Ethernet.",
+"Both ARQ and HARQ mechanisms are executed in the PHY layer inside the RRH.",
+"The CPRI bus uses exclusively short-range Bluetooth connections, whereas eCPRI requires analog telephone lines."
+],
+"e": "ARQ resides in the RLC layer while HARQ (faster) resides in MAC. CPRI transports raw I/Q samples whose bitrate explodes with bandwidth and Massive MIMO, whereas eCPRI reduces this demand by using Ethernet. Options suggesting Bluetooth or PHY layer for ARQ/HARQ are incorrect."
+}
+},
+{
+"k": "m5.p07",
+"t": 210,
+"m": 2,
+"v": {
+"t": "flow",
+"nodes": [
+{
+"id": "m1",
+"c": 0,
+"r": 0,
+"text": "MeNB (4G LTE)"
+},
+{
+"id": "s1",
+"c": 2,
+"r": 0,
+"text": "SeNB (5G NR)"
+},
+{
+"id": "epc",
+"c": 1,
+"r": 2,
+"text": "EPC Core (MME/S-GW)"
+}
+],
+"edges": [
+{
+"a": "m1",
+"b": "epc",
+"text": "S1-C / S1-U"
+},
+{
+"a": "m1",
+"b": "s1",
+"text": "X2-C / X2-U"
+},
+{
+"a": "s1",
+"b": "epc",
+"text": "S1-U (Option 3x)"
+}
+]
+},
+"fr": {
+"q": "Sur la base du schéma de double connectivité 4G/5G NSA (Option 3x), quelles sont les <b>DEUX</b> propositions exactes concernant le traitement des plans de contrôle (C-plane) et d'utilisateur (U-plane) ?",
+"o": [
+"Le plan de contrôle (C-plane) reste ancré sur la macro-cellule MeNB via l'interface S1-C avec le MME, garantissant la stabilité de la mobilité sans handovers fréquents de signalisation.",
+"En Option 3x, les données du plan utilisateur (U-plane) 5G sont transmises directement du S-GW au SeNB (SgNB) via S1-U, avec une possibilité de routage/séparation au niveau PDCP vers le MeNB.",
+"Le SeNB (SgNB) gère directement les messages RRC de gestion de mobilité NAS avec le MME à travers l'interface X2-C.",
+"La séparation des flux utilisateur (U-plane) s'effectue exclusivement au niveau de la couche RLC du MeNB avant tout envoi vers le SeNB."
+],
+"e": "En Option 3x (NSA), l'ancre de contrôle C-plane est conservée sur le MeNB (LTE) connecté au MME via S1-C pour éviter d'incessants handovers de signalisation. Le trafic usager 5G (U-plane) arrive directement sur le SeNB (SgNB) via S1-U, et la couche PDCP du SeNB effectue la séparation/routage des données vers le MeNB si besoin. Le SeNB ne dialogue pas en NAS directement avec le MME, et la séparation U-plane s'effectue en PDCP."
+},
+"en": {
+"q": "Based on the 4G/5G NSA (Option 3x) dual connectivity diagram shown, which <b>TWO</b> statements are correct regarding the control plane (C-plane) and user plane (U-plane) handling?",
+"o": [
+"The control plane (C-plane) remains anchored on the macro cell MeNB via the S1-C interface with the MME, ensuring mobility stability without frequent signaling handovers.",
+"In Option 3x, 5G user plane (U-plane) data is transmitted directly from the S-GW to the SeNB (SgNB) via S1-U, with optional routing/splitting at the PDCP layer towards the MeNB.",
+"The SeNB (SgNB) directly manages NAS mobility RRC messages with the MME across the X2-C interface.",
+"User plane (U-plane) flow splitting is performed exclusively at the RLC layer of the MeNB before sending any traffic to the SeNB."
+],
+"e": "In Option 3x (NSA), the C-plane control anchor is maintained on the LTE MeNB connected to the MME via S1-C to avoid frequent signaling handovers. 5G user traffic (U-plane) connects directly to the SeNB (SgNB) via S1-U, and the SeNB PDCP layer handles data splitting/routing to the MeNB if needed. The SeNB does not communicate NAS signaling directly with the MME, and U-plane splitting occurs at PDCP."
+}
+},
+{
+"k": "m5.p07",
+"t": 180,
+"m": 1,
+"v": {
+"t": "table",
+"side": 1,
+"head": [
+"Couche / Layer",
+"Chiffrement / Ciphering",
+"Modulation / Retransmission",
+"Mappage QoS / Mapping"
+],
+"rows": [
+[
+"SDAP",
+"Non / No",
+"Non / No",
+"? (Y1)"
+],
+[
+"PDCP",
+"? (Y2)",
+"Non / No",
+"Non / No"
+],
+[
+"RLC",
+"Non / No",
+"ARQ (AM)",
+"Non / No"
+],
+[
+"MAC",
+"Non / No",
+"HARQ",
+"Logique vers Transport"
+]
+]
+},
+"fr": {
+"q": "En analysant le tableau récapitulatif des fonctions des couches de la pile protocolaire radio 5G NR, quelles sont les valeurs exactes des cases masquées <b>(Y1)</b> et <b>(Y2)</b> ?",
+"o": [
+"(Y1) = Mappage des flux QoS (QoS Flows) vers les supports radio (DRB) ; (Y2) = Oui (Chiffrement et protection d'intégrité).",
+"(Y1) = Multiplexage des canaux logiques vers les canaux de transport ; (Y2) = Non.",
+"(Y1) = Segmentation et re-segmentation des PDU ; (Y2) = Oui (Chiffrement uniquement pour le plan C-plane).",
+"(Y1) = Codage canal LDPC et Polar ; (Y2) = Non (géré par la couche RLC)."
+],
+"e": "La couche SDAP (Service Data Adaptation Protocol), introduite en 5G, a pour rôle principal de mapper les flux de QoS (QoS Flows) venant du cœur 5GC vers les supports de données radio (DRB) : c'est la case (Y1). La couche PDCP assure le chiffrement (ciphering) et la protection d'intégrité du plan de contrôle et du plan utilisateur : c'est la case (Y2) = Oui."
+},
+"en": {
+"q": "Analyzing the summary table of 5G NR radio protocol stack layer functions above, what are the exact values for hidden cells <b>(Y1)</b> and <b>(Y2)</b>?",
+"o": [
+"(Y1) = Mapping QoS Flows to Data Radio Bearers (DRB); (Y2) = Yes (Ciphering and integrity protection).",
+"(Y1) = Multiplexing logical channels to transport channels; (Y2) = No.",
+"(Y1) = PDU segmentation and re-segmentation; (Y2) = Yes (Ciphering for C-plane only).",
+"(Y1) = LDPC and Polar channel coding; (Y2) = No (handled by the RLC layer)."
+],
+"e": "The SDAP layer (Service Data Adaptation Protocol), introduced in 5G, primarily maps QoS Flows coming from the 5GC core to Data Radio Bearers (DRBs): this is cell (Y1). The PDCP layer provides ciphering and integrity protection for both control plane and user plane: this is cell (Y2) = Yes."
+}
+},
+{
+"k": "m5.p07",
+"t": 180,
+"m": 1,
+"v": {
+"t": "bars",
+"xl": "Composantes du temps de transfert / Delay components",
+"yl": "Ms",
+"x": [
+"Radio PHY/MAC",
+"Fronthaul eCPRI",
+"Traitement CU/DU",
+"Cœur Central vs Edge"
+],
+"series": [
+{
+"name": "eMBB Central",
+"v": [
+2.5,
+0.8,
+1.2,
+12.0
+]
+},
+{
+"name": "URLLC Edge",
+"v": [
+0.3,
+0.1,
+0.2,
+0.3
+]
+}
+]
+},
+"fr": {
+"q": "À partir des mesures de latence du plan usager présentées dans le graphique pour les déploiements eMBB Central et URLLC Edge, calculez la latence totale d'un paquet du plan utilisateur pour la configuration <b>URLLC Edge</b> et concluez sur sa conformité avec l'exigence URLLC (cible ≤ 1,0 ms au niveau du plan usager radio/local).",
+"o": [
+"Latence totale URLLC Edge = 0,9 ms ; le système respecte l'exigence URLLC de latence inférieure ou égale à 1,0 ms.",
+"Latence totale URLLC Edge = 16,5 ms ; le système dépasse la limite URLLC et doit basculer sur l'architecture eMBB.",
+"Latence totale URLLC Edge = 1,2 ms ; le système échoue car le temps de transport fronthaul eCPRI est trop élevé.",
+"Latence totale URLLC Edge = 0,6 ms ; le système respecte la cible mais requiert obligatoirement une ancre 4G MeNB."
+],
+"e": "Calcul de la somme pour URLLC Edge : 0,3 (Radio PHY/MAC) + 0,1 (Fronthaul) + 0,2 (Traitement CU/DU) + 0,3 (Cœur Edge UPF) = 0,9 ms. Cette valeur de 0,9 ms est strictement inférieure ou égale à la contrainte de 1,0 ms requise pour le cas d'usage URLLC 5G."
+},
+"en": {
+"q": "From the user plane latency measurements shown in the bar chart for eMBB Central and URLLC Edge deployments, calculate the total user plane latency for the <b>URLLC Edge</b> configuration and conclude on its compliance with the URLLC target (≤ 1.0 ms for local radio/user plane).",
+"o": [
+"Total URLLC Edge latency = 0.9 ms; the system satisfies the URLLC requirement of latency less than or equal to 1.0 ms.",
+"Total URLLC Edge latency = 16.5 ms; the system exceeds the URLLC limit and must switch to the eMBB architecture.",
+"Total URLLC Edge latency = 1.2 ms; the system fails because the eCPRI fronthaul transport time is too high.",
+"Total URLLC Edge latency = 0.6 ms; the system meets the target but strictly requires a 4G MeNB anchor."
+],
+"e": "Calculation for URLLC Edge sum: 0.3 (Radio PHY/MAC) + 0.1 (Fronthaul) + 0.2 (CU/DU processing) + 0.3 (Edge UPF core) = 0.9 ms. This 0.9 ms value is strictly less than or equal to the 1.0 ms requirement for the 5G URLLC use case."
+}
+},
+{
+"k": "m5.p07",
+"t": 150,
+"m": 1,
+"v": {
+"t": "code",
+"text": "{\n  \"nfInstanceId\": \"amf-node-01\",\n  \"nfType\": \"AMF\",\n  \"nfStatus\": \"REGISTERED\",\n  \"heartBeatTimer\": 30,\n  \"amfInfo\": {\n    \"amfSetId\": \"351\",\n    \"guamiList\": [{\"plmnId\": {\"mcc\": \"208\", \"mnc\": \"15\"}}]\n  },\n  \"allowedInterfaces\": [\"N1\", \"N2\", \"N4\"],\n  \"ipAddresses\": [\"192.168.10.5\"]\n}"
+},
+"fr": {
+"q": "Lors de l'inspection de la fiche d'enregistrement JSON d'une fonction réseau auprès du NRF (Network Repository Function), quelle anomalie d'interface protocolaire devez-vous relever concernant l'entité <b>AMF</b> ?",
+"o": [
+"L'interface N4 est incorrectement attribuée à l'AMF ; l'interface N4 est exclusivement réservée à la liaison de contrôle entre le SMF et l'UPF.",
+"L'interface N1 ne doit pas apparaître car elle est réservée à la communication entre le gNB-CU et le SMF.",
+"L'interface N2 est erronée car l'AMF communique avec le RAN uniquement via le bus de service HTTP/2 SBI.",
+"Le paramètre nfType devrait être positionné à MME-5G pour autoriser le support de l'interface N2."
+],
+"e": "Dans l'architecture 5G (CUPS / SBA), l'interface N4 est l'interface du plan de contrôle définie strictement entre le SMF (Session Management Function) et l'UPF (User Plane Function). L'AMF gère N1 (NAS avec l'UE) et N2 (signalisation avec le RAN / N3IWF), mais ne supporte pas N4."
+},
+"en": {
+"q": "Inspecting the JSON registration profile of a Network Function at the NRF (Network Repository Function), which protocol interface anomaly must you report regarding the <b>AMF</b> entity?",
+"o": [
+"Interface N4 is incorrectly assigned to the AMF; interface N4 is strictly reserved for control communication between SMF and UPF.",
+"Interface N1 should not appear because it is reserved for communication between the gNB-CU and the SMF.",
+"Interface N2 is incorrect because the AMF communicates with the RAN exclusively via the HTTP/2 SBI service bus.",
+"The nfType parameter should be set to MME-5G to allow N2 interface support."
+],
+"e": "In 5G architecture (CUPS / SBA), the N4 interface is the control plane interface strictly defined between the SMF (Session Management Function) and the UPF (User Plane Function). The AMF handles N1 (NAS with UE) and N2 (signaling with RAN / N3IWF), but does not support N4."
+}
+},
+{
+"k": "m5.p07",
+"t": 180,
+"m": 2,
+"fr": {
+"q": "Dans un déploiement 5G C-RAN basé sur le découpage CU/DU standardisé (Release 15), quelles sont les <b>DEUX</b> affirmations exactes concernant la répartition des responsabilités des couches protocolaires et des fonctions associées ?",
+"o": [
+"La couche SDAP et la couche PDCP résident sur le gNB-CU (centralisé), gérant respectivement la correspondance des flux QoS et la numérotation/chiffrement des paquets.",
+"La couche RLC et la couche MAC résident sur le gNB-DU (distribué), gérant localement la retransmission ARQ, l'ordonnancement (scheduling) et les boucles rapides HARQ.",
+"Le protocole RRC réside sur le gNB-DU pour traiter la signalisation de mobilité NAS sans passer par l'interface F1.",
+"La couche SDAP est déplacée sur la tête radio distante (RRH) pour appliquer la compression d'en-tête IP au plus près des antennes."
+],
+"e": "Selon la répartition 3GPP Rel-15 C-RAN : (1) Le gNB-CU centralise le plan de contrôle supérieur (RRC) et le plan usager supérieur (SDAP pour la QoS, PDCP pour le chiffrement, la numérotation et le routage de double connectivité). (2) Le gNB-DU héberge les couches basses du plan usager et de contrôle radio : RLC (ARQ, segmentation), MAC (HARQ, scheduling, mux) et la partie supérieure de la couche PHY. Le RRC est sur le CU, et SDAP n'est jamais sur le RRH."
+},
+"en": {
+"q": "In a 5G C-RAN deployment based on the standardized CU/DU split (Release 15), which <b>TWO</b> statements are correct regarding the distribution of protocol layer responsibilities and associated functions?",
+"o": [
+"The SDAP layer and PDCP layer reside on the gNB-CU (centralized), handling QoS flow mapping and packet numbering/ciphering respectively.",
+"The RLC layer and MAC layer reside on the gNB-DU (distributed), locally managing ARQ retransmission, scheduling, and fast HARQ loops.",
+"The RRC protocol resides on the gNB-DU to process NAS mobility signaling without crossing the F1 interface.",
+"The SDAP layer is shifted to the Remote Radio Head (RRH) to perform IP header compression closer to the antennas."
+],
+"e": "According to the 3GPP Rel-15 C-RAN split: (1) The gNB-CU centralizes upper control plane (RRC) and upper user plane (SDAP for QoS, PDCP for ciphering, reordering, and dual-connectivity routing). (2) The gNB-DU hosts lower user plane and radio control layers: RLC (ARQ, segmentation), MAC (HARQ, scheduling, mux), and upper PHY. RRC is on the CU, and SDAP is never on the RRH."
+}
+}
+]

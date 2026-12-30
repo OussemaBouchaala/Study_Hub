@@ -1,0 +1,600 @@
+# figure label | French | English   (used by build.mjs for labels that were written in one language only)
+Porteuses 20 MHz disponibles|Porteuses 20 MHz disponibles|20 MHz carriers available
+MIMO DL max|MIMO DL max|Max DL MIMO
+Bande passante max exploitée|Bande passante exploitée|Bandwidth used
+3 porteuses|3 porteuses|3 carriers
+6 porteuses|6 porteuses|6 carriers
+Équipements EPC|Équipements EPC|EPC equipment
+Charge de traitement relative (%)|Charge de traitement relative (%)|Relative processing load (%)
+Session Data active (Streaming)|Streaming en cours|Active streaming
+Vague de demandes d'attachement|Vague d'attachements|Wave of attach requests
+Entites EPC|Entités EPC|EPC entities
+Charge CPU (%)|Charge CPU (%)|CPU load (%)
+Node A|Nœud A|Node A
+Node B|Nœud B|Node B
+Node C|Nœud C|Node C
+Node 1|Nœud 1|Node 1
+Node 2|Nœud 2|Node 2
+Component Carrier|Porteuse|Component carrier
+Bandwidth|Bande passante|Bandwidth
+Status|État|Status
+Active|Active|Active
+Inactive|Inactive|Inactive
+Architecture Node / Link|Élément|Element
+Radio Node|Nœud radio|Radio node
+Inter-node Interface|Entre nœuds|Between nodes
+Iur (between RNCs)|Iur (entre RNC)|Iur (between RNCs)
+X2 (between eNodeBs)|X2 (entre eNodeB)|X2 (between eNodeBs)
+Control Interface to Core|Contrôle vers le cœur|Control to core
+User Interface to Core|Usager vers le cœur|User plane to core
+Iu-u|Iu-CS / Iu-PS|Iu-CS / Iu-PS
+3GPP Release and Link|Release 3GPP et sens|3GPP release and link
+Max MIMO Spatial Layers|Couches MIMO max|Max MIMO layers
+Node|Nœud|Node
+Plane|Plan|Plane
+Main Role|Rôle principal|Main role
+Control|Contrôle|Control
+User|Usager|User
+Mobility & Session signaling|Signalisation (mobilité, session)|Mobility & session signaling
+Local mobility anchor|Ancre locale de mobilité|Local mobility anchor
+Subscriber profiles & auth keys|Profils des abonnés et clés|Subscriber profiles & keys
+DL/UL Reports|Rapports|Reports
+X2 Interface|X2|X2
+Neighbor eNodeB|eNodeB voisin|Neighbor eNodeB
+Statique|Statique|Static
+Semi-statique|Semi-statique|Semi-static
+Dynamique|Dynamique|Dynamic
+Indicateur KPI|Indicateur|KPI
+Base 4G LTE|4G LTE|4G LTE
+Cible 5G IMT-2020|Cible IMT-2020|IMT-2020 target
+Débit crête|Débit crête|Peak rate
+Jusqu'à 10 Gbit/s|Jusqu'à 10 Gbit/s|Up to 10 Gbit/s
+Débit moyen garanti|Débit moyen garanti|Guaranteed average rate
+50 Mbit/s partout|50 Mbit/s partout|50 Mbit/s everywhere
+Latence URLLC (UP)|Latence URLLC (UP)|URLLC latency (UP)
+Densité d'appareils|Densité d'appareils|Device density
+100x appareils / surface|100x appareils / surface|100x devices / area
+Réduction d'énergie réseau|Réduction d'énergie réseau|Network energy reduction
+Référence (0 %)|Référence (0 %)|Reference (0%)
+Seuil T_slot <= 0.25 ms|Seuil 0,25 ms|Threshold 0.25 ms
+T_slot (ms)|Durée du slot (ms)|Slot duration (ms)
+Numerologie mu|Numérologie µ|Numerology µ
+Numerology (mu)|Numérologie µ|Numerology µ
+Slot Duration|Durée du slot|Slot duration
+0.5 ms|0,5 ms|0.5 ms
+0.25 ms|0,25 ms|0.25 ms
+0,1 ms|0,1 ms|0.1 ms
+UE (Low Ptx)|UE (faible puissance)|UE (low power)
+gNB (C-band)|gNB (bande C)|gNB (C-band)
+DL: 3.5 GHz|DL : 3,5 GHz|DL: 3.5 GHz
+UL: ? (Bottleneck)|UL : ? (limite)|UL: ? (bottleneck)
+Channel Type|Canal|Channel
+Function|Fonction|Function
+Coding Scheme|Codage|Coding scheme
+User Data Transport|Transport des données|User data transport
+Control Signaling|Signalisation de contrôle|Control signaling
+Profile A|Profil A|Profile A
+Profile B|Profil B|Profile B
+User Plane Latency (ms)|Latence plan usager (ms)|User plane latency (ms)
+Service Profiles|Profils de service|Service profiles
+Coverage Depth|Couverture|Coverage
+Frequency Band (GHz)|Fréquence (GHz)|Frequency (GHz)
+Coverage & Penetration (%)|Couverture et pénétration (%)|Coverage & penetration (%)
+Coeur / Core|Cœur|Core
+Maître (C) / Master (C)|Maître (C)|Master (C)
+Secondaire (U) / Secondary (U)|Secondaire (U)|Secondary (U)
+Aucun / None|Aucun|None
+2. Select SMF|2. Choix du SMF|2. Select SMF
+5. Interface ? to DN|5. Interface ? vers DN|5. Interface ? to DN
+Entité|Entité|Entity
+Rôle principal attribué dans l'architecture|Rôle principal|Main role
+Nouveauté 5G ?|Nouveauté 5G ?|New in 5G?
+Sélection de la ou des tranches de réseau adaptées à l'UE|Sélection de la ou des tranches de réseau adaptées à l'UE|Selects the network slice(s) suited to the UE
+Oui (SBA)|Oui (SBA)|Yes (SBA)
+Exposition sécurisée des capacités réseau à des applications tierces|Exposition sécurisée des capacités réseau à des applications tierces|Secure exposure of network capabilities to third-party applications
+Enregistrement centralisé et découverte dynamique des NF par API|Enregistrement centralisé et découverte dynamique des NF par API|Central registration and dynamic discovery of NFs by API
+Fonction 4G (EPC)|Fonction 4G (EPC)|4G function (EPC)
+Fonction 5G équivalente (SBA)|Fonction 5G (SBA)|5G function (SBA)
+Rôle principal|Rôle principal|Main role
+MME (Gestion Mobilité)|MME (mobilité)|MME (mobility)
+Point d'entrée unique signalisation & mobilité|Point d'entrée unique, signalisation et mobilité|Single entry point, signaling and mobility
+MME (Authentification)|MME (authentification)|MME (authentication)
+? (Ligne 1)|? (Ligne 1)|? (Row 1)
+? (Ligne 2)|? (Ligne 2)|? (Row 2)
+Serveur d'authentification UE|Serveur d'authentification UE|UE authentication server
+Gestion unifiée des données d'abonné|Gestion unifiée des données d'abonné|Unified subscriber data management
+Contrôle des politiques et QoS|Contrôle des politiques et QoS|Policy and QoS control
+Control & Data|Contrôle + données|Control + data
+Data (NR)|Données (NR)|Data (NR)
+Sans MEC (Central)|Sans MEC (central)|Without MEC (central)
+Avec MEC (Edge)|Avec MEC (edge)|With MEC (edge)
+Débit Backhaul (Mbps)|Débit backhaul (Mbit/s)|Backhaul rate (Mbit/s)
+UPF Central|UPF central|Central UPF
+Tranche|Tranche|Slice
+Usage|Usage|Use
+SLA Latence|Latence (SLA)|Latency (SLA)
+Débit DL|Débit DL|DL rate
+Tranche A|Tranche A|Slice A
+Tranche B|Tranche B|Slice B
+Transport intelligent|Transport intelligent|Smart transport
+Divertissement passagers|Divertissement passagers|Passenger entertainment
+1 Mbps|1 Mbit/s|1 Mbit/s
+100 Mbps|100 Mbit/s|100 Mbit/s
+App Server|Serveur|App server
+1. Control Data (0 ms)|1. Commande (0 ms)|1. Control data (0 ms)
+2. N3 Backhaul (8 ms queuing)|2. N3 backhaul (file 8 ms)|2. N3 backhaul (8 ms queuing)
+3. Core Transport (9 ms)|3. Transport cœur (9 ms)|3. Core transport (9 ms)
+4. SLA Timeout Exceeded (34 ms total)|4. SLA dépassé (34 ms aller-retour)|4. SLA exceeded (34 ms round trip)
+Plan Contrôle (SMF)|Plan contrôle (SMF)|Control plane (SMF)
+Plan Usager (UPF)|Plan usager (UPF)|User plane (UPF)
+Traffic Type|Type de trafic|Traffic type
+Bandwidth (Mbps)|Débit (Mbit/s)|Rate (Mbit/s)
+4K Streams|Vidéo 4K|4K streams
+Web Data|Web|Web data
+Total Backhaul|Total backhaul|Total backhaul
+Without MEC|Sans MEC|Without MEC
+With MEC|Avec MEC|With MEC
+UPF Location|UPF|UPF
+Slice Isolation|Isolation|Isolation
+Backhaul Latency|Backhaul|Backhaul
+Queue Delay|File|Queue
+Total Latency|Total|Total
+Central Cloud|Cloud central|Central cloud
+Disabled|Désactivée|Disabled
+Couche / Layer|Couche|Layer
+Oui / Yes|Oui|Yes
+Non / No|Non|No
+EPC (4G Core)|EPC (cœur 4G)|EPC (4G core)
+Tranche / Slice|Tranche|Slice
+Latence / Latency|Latence|Latency
+Fiabilité / Reliability|Fiabilité|Reliability
+Débit / Throughput|Débit|Rate
+Densité / Density|Densité|Density
+Modéré / Moderate|Modéré|Moderate
+Faible / Low|Faible|Low
+Très élevé (4K/8K)|Très élevé (4K/8K)|Very high (4K/8K)
+Des milliers (IoT)|Des milliers (IoT)|Thousands (IoT)
+Couche|Couche|Layer
+Unite (Rel-15)|Unité (Rel-15)|Unit (Rel-15)
+Responsabilites|Responsabilités|Responsibilities
+Correspondance QoS flux IP / DRB, marquage ID QoS UL|Correspondance QoS flux IP / DRB, marquage ID QoS UL|QoS flow to DRB mapping, UL QoS ID marking
+Correction rapide HARQ, mux/demux canaux logiques/transport|Correction rapide HARQ, mux/demux canaux logiques/transport|Fast HARQ correction, mux/demux of logical/transport channels
+Compression d'en-tete, chiffrement/integrite, numerotation|Compression d'en-tête, chiffrement/intégrité, numérotation|Header compression, ciphering/integrity, numbering
+Correction d'erreur ARQ, numerotation UM/AM, segmentation|Correction d'erreur ARQ, numérotation UM/AM, segmentation|ARQ error correction, UM/AM numbering, segmentation
+Besoin operationnel|Besoin opérationnel|Operational need
+Entreprise privee exigeant une infrastructure d'antenne dediee sous SLA|Entreprise privée exigeant une infrastructure d'antenne dédiée sous SLA|Private company requiring a dedicated antenna infrastructure under SLA
+3 operateurs publics partageant l'acces radio vers leurs coeurs respectifs|3 opérateurs publics partageant l'accès radio vers leurs cœurs respectifs|3 public operators sharing radio access towards their own cores
+Sous-couche / Sublayer|Sous-couche|Sublayer
+Rôle 1 / Function 1|Rôle 1|Function 1
+Rôle 2 / Function 2|Rôle 2|Function 2
+Correspondance QoS flux IP / support radio|Correspondance QoS flux IP / support radio|QoS flow to radio bearer mapping
+Compression d'en-tête|Compression d'en-tête|Header compression
+Modes UM/AM|Modes UM/AM|UM/AM modes
+Pool BBU Centralisé (10 à 1000 RRH)|Pool BBU centralisé (10 à 1000 RRH)|Centralised BBU pool (10 to 1000 RRHs)
+RRH (RF, Filtrage, ADC/DAC, Ordonnancement)|RRH (RF, filtrage, CAN/CNA, scheduling)|RRH (RF, filtering, ADC/DAC, scheduling)
+EPC Core (MME/S-GW)|EPC (MME/S-GW)|EPC (MME/S-GW)
+Chiffrement / Ciphering|Chiffrement|Ciphering
+Modulation / Retransmission|Retransmission|Retransmission
+Mappage QoS / Mapping|Mappage|Mapping
+Logique vers Transport|Logique vers transport|Logical to transport
+Composantes du temps de transfert / Delay components|Composantes du délai|Delay components
+Traitement CU/DU|Traitement CU/DU|CU/DU processing
+Cœur Central vs Edge|Cœur|Core
+eMBB Central|eMBB central|eMBB central
+URLLC Edge|URLLC edge|URLLC edge
+Ms|ms|ms
+# conduite
+Init A (Culture)|Init. A (culture)|Init. A (culture)
+Init B (Maint)|Init. B (maintenance)|Init. B (maintenance)
+Init C (Régul)|Init. C (réglementation)|Init. C (regulation)
+Dépt Alpha|Dépt Alpha|Dept Alpha
+Dépt Beta|Dépt Beta|Dept Beta
+Dépt Gamma|Dépt Gamma|Dept Gamma
+Ingénieur A|Ingénieur A|Engineer A
+Ingénieur B|Ingénieur B|Engineer B
+Tâche 1|Tâche 1|Task 1
+Tâche 2|Tâche 2|Task 2
+Tâche 3|Tâche 3|Task 3
+Tâche 4|Tâche 4|Task 4
+Tâche 5|Tâche 5|Task 5
+Acteur|Acteur|Actor
+Équipe Support|Équipe support|Support team
+Chefs de projet|Chefs de projet|Project managers
+Experts Réseau|Experts réseau|Network experts
+Techniciens|Techniciens|Technicians
+Comportement observé|Comportement observé|Observed behaviour
+Temps (mois)|Temps (mois)|Time (months)
+Groupes pilotes|Groupes pilotes|Pilot groups
+Ateliers collaboratifs|Ateliers collaboratifs|Collaborative workshops
+Description du plan de communication|Description du plan de communication|Communication plan description
+Projet A (Sans accompagnement)|Projet A (sans accompagnement)|Project A (without support)
+Projet B (Avec accompagnement)|Projet B (avec accompagnement)|Project B (with support)
+Accompagnement 0|Accompagnement 0|Support 0
+Accompagnement 90|Accompagnement 90|Support 90
+Groupe d'acteurs|Groupe d'acteurs|Group
+Stratégie requise|Stratégie requise|Required strategy
+G1: Managers de proximité|G1 : managers de proximité|G1: front-line managers
+Forte|Forte|High
+Neutre / Réticent|Neutre, réticent|Neutral, reluctant
+G2: Sponsors projet|G2 : sponsors du projet|G2: project sponsors
+Allié|Allié|Ally
+G3: Employés opposants|G3 : employés opposants|G3: opposing employees
+Faible|Faible|Low
+Opposant|Opposant|Opponent
+G4: Relais RH|G4 : relais RH|G4: HR relays
+Managers Intermédiaires|Managers intermédiaires|Middle managers
+Équipes|Équipes|Teams
+Résultat|Résultat|Result
+Autonomie|Autonomie|Autonomy
+Hiérarchie|Hiérarchie|Hierarchy
+Informel|Informel|Informal
+Formalisé|Formalisé|Formal
+1. Urgence|1. Urgence|1. Urgency
+4. Communiquer|4. Communiquer|4. Communicate
+4. Commun.|4. Commun.|4. Commun.
+6. Victoires|6. Victoires|6. Quick wins
+7. Consolider|7. Consolider|7. Consolidate
+8. Ancrer|8. Ancrer|8. Anchor
+Élément|Élément|Element
+Description du cas|Description du cas|Case description
+Axe 1|Axe 1|Axis 1
+Axe 2|Axe 2|Axis 2
+Axe 3|Axe 3|Axis 3
+Réorganisation des processus internes|Réorganisation des processus internes|Reorganisation of internal processes
+Introduction de nouveaux outils numériques|Introduction de nouveaux outils numériques|Introduction of new digital tools
+Évolution des pratiques managériales|Évolution des pratiques managériales|Change of management practices
+Managers : sentiment de perte de légitimité et de contrôle|Managers : sentiment de perte de légitimité et de contrôle|Managers: feeling of losing legitimacy and control
+Équipes : remise en cause des pratiques historiques|Équipes : remise en cause des pratiques historiques|Teams: historical practices called into question
+Indicateurs managers|Indicateurs managers|Manager indicators
+Pourcentage (%)|Pourcentage (%)|Percentage (%)
+Rôle clair|Rôle clair|Clear role
+Inclusion décisions|Associés aux décisions|Included in decisions
+Risque résistance|Risque de résistance|Resistance risk
+Phase 1: Diagnostic|Phase 1 : diagnostic|Phase 1: diagnosis
+Phase 2: Stratégie|Phase 2 : stratégie|Phase 2: strategy
+Phase 3: Pilotage|Phase 3 : pilotage|Phase 3: steering
+Phase 4: Célébration|Phase 4 : célébration|Phase 4: celebration
+1. Contact client|1. Contact client|1. Client contact
+2. Collecte info|2. Collecte d'information|2. Information collection
+3. Analyse causes|3. Analyse des causes|3. Cause analysis
+4. Solutions et choix|4. Solutions et choix|4. Solutions and choice
+O. Grunberg (Décideur)|O. Grunberg (décideur)|O. Grunberg (decision maker)
+Manager Veolia (Autorité)|Manager Veolia (autorité)|Veolia manager (authority)
+Cadres Transdev (Influence)|Cadres Transdev (influence)|Transdev managers (influence)
+Équipes Transdev (Nombre)|Équipes Transdev (nombre)|Transdev teams (number)
+Équipes Veolia (Soutien)|Équipes Veolia (soutien)|Veolia teams (support)
+Carte blanche|Carte blanche|Free hand
+Blocage / Rejet|Blocage|Blocking
+Relais d'opinion|Relais d'opinion|Opinion relay
+Lien direct|Lien direct|Direct link
+Donnée du cas Total|Donnée du cas Total|Total case data
+Valeur / Description factuelle|Description|Description
+Suppressions d'emplois|Suppressions d'emplois|Job cuts
+550 postes en France (malgré 13,9 Md€ de bénéfices)|550 postes en France (malgré 13,9 Md€ de bénéfices)|550 jobs in France (despite €13.9 bn profit)
+Personnes concernées|Personnes concernées|People concerned
+620 personnes à Dunkerque (dont 260 sous-traitants)|620 personnes à Dunkerque (dont 260 sous-traitants)|620 people in Dunkirk (including 260 subcontractors)
+Échéances clés|Échéances clés|Key dates
+8 janvier (Conseil d'entreprise), 13 janvier (Appel grève nationale)|8 janvier (conseil d'entreprise), 13 janvier (appel à la grève nationale)|8 January (works council), 13 January (national strike call)
+Diagnostic des salariés|Parole des salariés|Employees' words
+« On veut savoir. La date du 8 janvier est trop tardive »|« On veut savoir. La date du 8 janvier est trop tardive »|"We want to know. 8 January is too late"
+Pôle d'activité|Pôle d'activité|Business line
+Part du CA 2007|Part du CA 2007|Share of 2007 sales
+Part marché FR / Évolution|Part France / évolution|French share / change
+Variation pôle|Variation|Change
+Produits laitiers frais (Yaourts)|Produits laitiers frais (yaourts)|Fresh dairy (yoghurts)
+Alimentation infantile (Bébé)|Alimentation infantile|Baby food
+Monde|Monde|World
+Eaux conditionnées|Eaux conditionnées|Bottled water
+Nutrition médicale|Nutrition médicale|Medical nutrition
+DG Bosseur|DG Bosseur|CEO Bosseur
+DGA|DGA|Deputy CEO
+TV / Radio|TV et radio|TV and radio
+Presse|Presse|Press
+Canaux de communication|Canaux de communication|Communication channels
+% du budget marketing|% du budget marketing|% of marketing budget
+Avant RESET|Avant RESET|Before RESET
+Après RESET|Après RESET|After RESET
+Direction|Direction|Management
+# normes
+Événement / Action|Événement ou action|Event or action
+Périmètre proposé|Périmètre proposé|Proposed scope
+Un contrat confidentiel papier est oublié sur l'imprimante|Un contrat confidentiel papier est oublié sur l'imprimante|A confidential paper contract is left on the printer
+Sécurité de l'information|Sécurité de l'information|Information security
+Configuration des règles d'un pare-feu réseau|Configuration des règles d'un pare-feu réseau|Configuring the rules of a network firewall
+Sécurité informatique|Sécurité informatique|IT security
+Procédure d'accueil et de revue des accès des employés|Procédure d'accueil et de revue des accès des employés|Onboarding and access review procedure for employees
+Sécurité des systèmes d'information|Sécurité des systèmes d'information|Information systems security
+Correction d'une vulnérabilité sur un serveur web|Correction d'une vulnérabilité sur un serveur web|Fixing a vulnerability on a web server
+Sécurité de l'information uniquement|Sécurité de l'information uniquement|Information security only
+Attaquant RaaS|Attaquant RaaS|RaaS attacker
+SMBv1 non patché|SMBv1 non patché|Unpatched SMBv1
+Serveur comptable|Serveur comptable|Accounting server
+Perte financière|Perte financière|Financial loss
+exploite|exploite|exploits
+sur|sur|on
+entraîne|entraîne|causes
+Étudiant|Étudiant|Student
+Serveur Web|Serveur web|Web server
+Base de données|Base de données|Database
+1. Requête de modification de note|1. Requête de modification de note|1. Grade change request
+3. Confirmation de mise à jour (sans log)|3. Confirmation de mise à jour (sans log)|3. Update confirmation (no log)
+4. Affichage de la nouvelle note|4. Affichage de la nouvelle note|4. New grade displayed
+Référentiel|Référentiel|Reference
+Type de document proposé|Type de document|Document type
+Objectif de l'entreprise|Objectif|Purpose
+Norme d'exigences (SMSI)|Norme d'exigences (SMSI)|Requirements standard (ISMS)
+Certification organisationnelle|SMSI|ISMS
+Certification de continuité|Continuité d'activité|Business continuity
+Catalogue de 93 mesures|Catalogue de 93 mesures|Catalogue of 93 controls
+Lignes directrices de risque|Lignes directrices|Guidelines
+Guide d'évaluation|Gestion du risque|Risk management
+Norme d'exigences (Continuité)|Norme d'exigences|Requirements standard
+Cadre de cybersécurité|Cadre volontaire|Voluntary framework
+Incidents détectés simultanément|Incident|Incident
+Nature présumée de la menace|Fait observé|Observed fact
+Conséquence immédiate|Conséquence|Consequence
+Message d'un fournisseur demandant un changement de RIB|Message d'un fournisseur demandant un changement de RIB|Supplier message asking to change bank details
+Perte financière potentielle|Perte financière potentielle|Potential financial loss
+Modification non autorisée de la page d'accueil du site web|Modification non autorisée de la page d'accueil du site web|Unauthorised change of the website home page
+Atteinte à l'image et compromission serveur|Atteinte à l'image|Damage to reputation
+Client|Client|Client
+Server|Serveur|Server
+Attacker|Attaquant|Attacker
+1. HTTP Request|1. Requête HTTP|1. HTTP request
+2. HTTP Response|2. Réponse HTTP|2. HTTP response
+3. Mirror Port Sniffing|3. Capture sur port miroir|3. Capture on mirror port
+1. Claim ID (Alice)|1. Je suis Alice|1. I am Alice
+2. Password / Token|2. Mot de passe / jeton|2. Password / token
+3. Query Record|3. Demande de l'enregistrement|3. Record request
+4. Signed Response|4. Réponse signée|4. Signed response
+Count|Nombre|Count
+Pair 1|Paire 1|Pair 1
+Pair 2|Paire 2|Pair 2
+Pair 3|Paire 3|Pair 3
+Pair 4|Paire 4|Pair 4
+Traffic (Gbps)|Trafic (Gbit/s)|Traffic (Gbit/s)
+Availability (%)|Disponibilité (%)|Availability (%)
+Service Availability|Disponibilité du service|Service availability
+Outage|Arrêt|Outage
+Parameter|Paramètre|Parameter
+Fréquence (incidents/an)|Fréquence (incidents/an)|Frequency (incidents/year)
+Impact par incident|Impact par incident|Impact per incident
+Coût annuel de mesure|Coût annuel de la mesure|Annual cost of the control
+Mesure / Control|Mesure|Control
+Statut / Status|Statut|Status
+Renseignement sur les menaces / Threat intelligence|Renseignement sur les menaces|Threat intelligence
+Sauvegarde / Backup|Sauvegarde|Backup
+Gestion de la configuration / Configuration management|Gestion de la configuration|Configuration management
+Filtrage web / Web filtering|Filtrage web|Web filtering
+Mesure|Mesure|Control
+Type de mesure|Type de mesure|Control type
+Proprietes|Propriétés|Properties
+Concept NIST|Concept NIST|NIST concept
+8.13 Sauvegarde|8.13 Sauvegarde|8.13 Backup
+Integrite, Disponibilite|Intégrité, Disponibilité|Integrity, Availability
+8.15 Journalisation|8.15 Journalisation|8.15 Logging
+Confidentialite, Integrite|Confidentialité, Intégrité|Confidentiality, Integrity
+Confidentialite, Integrite, Disponibilite|Confidentialité, Intégrité, Disponibilité|Confidentiality, Integrity, Availability
+Detecter|Détecter|Detect
+8.7 Programmes malveillants|8.7 Programmes malveillants|8.7 Malware
+Preventive, Detective, Corrective|Préventive, Détective, Corrective|Preventive, Detective, Corrective
+Proteger, Detecter, Respondre|Protéger, Détecter|Protect, Detect
+1. Orientation|1. Orientation|1. Direction
+2. Collecte|2. Collecte|2. Collection
+4. Analyse|4. Analyse|4. Analysis
+5. Diffusion|5. Diffusion|5. Dissemination
+Element d'information collecteur|Élément d'information|Item of information
+Niveau de renseignement|Niveau|Level
+Tendances des rancongiciels presentees au conseil d'administration|Tendances des rançongiciels présentées au conseil d'administration|Ransomware trends presented to the board
+Description des methodes d'attaque et modes operatoires d'un groupe d'attaquants|Description des méthodes d'attaque et modes opératoires d'un groupe d'attaquants|Description of the attack methods and procedures of an attacker group
+Rapport sur une campagne d'hameconnage en cours ciblant le secteur financier cette semaine|Rapport sur une campagne d'hameçonnage en cours ciblant le secteur financier cette semaine|Report on an ongoing phishing campaign targeting the financial sector this week
+Liste d'adresses IP et d'empreintes de fichiers malveillants a charger dans le pare-feu|Liste d'adresses IP et d'empreintes de fichiers malveillants à charger dans le pare-feu|List of IP addresses and malicious file hashes to load in the firewall
+Utilisateur|Utilisateur|User
+Systeme IAM|Système IAM|IAM system
+1. Pretention d'identite (ID)|1. « Je suis u42 »|1. "I am u42"
+2. Preuve de secret (Secret)|2. Secret|2. Secret
+3. Verification des droits attribues|3. Vérification des droits attribués|3. Check of the granted rights
+4. Journalisation de l'action|4. Journalisation de l'action|4. Action logged
+Clause ISO 27002|Clause ISO 27002|ISO 27002 clause
+Theme de la clause|Thème|Theme
+Nombre de mesures|Nombre de mesures|Number of controls
+Organisationnelles|Organisationnelles|Organizational
+Personnes|Personnes|People
+Physiques|Physiques|Physical
+Technologiques|Technologiques|Technological
+Activité / Activity|Activité|Activity
+Acteur / Actor|Acteur|Actor
+Objectif / Objective|Objectif|Objective
+Activité A|Activité A|Activity A
+Activité B|Activité B|Activity B
+Auditeur externe indépendant / External auditor|Auditeur externe indépendant|Independent external auditor
+Évaluer si l'approche globale de sécurité est appropriée|Évaluer si l'approche globale de sécurité est appropriée|Assess whether the overall security approach is suitable
+Responsable opérationnel / Team manager|Responsable opérationnel|Team manager
+Vérifier l'application effective des configurations par ses équipes|Vérifier l'application effective des configurations par ses équipes|Check that the teams really apply the configurations
+Contrat & SLA|Contrat et SLA|Contract and SLA
+Sous-traitance|Sous-traitance|Subcontracting
+Cas / Case|Cas|Case
+Fait observé / Observed fact|Fait observé|Observed fact
+Impact / Impact|Impact|Impact
+Cas 1|Cas 1|Case 1
+Cas 2|Cas 2|Case 2
+Cas 3|Cas 3|Case 3
+10 échecs de mot de passe consécutifs sur un compte|10 échecs de mot de passe consécutifs sur un compte|10 consecutive password failures on an account
+Aucune interruption du service|Aucune interruption du service|No service interruption
+11ème connexion réussie depuis une IP étrangère|11e connexion réussie depuis une IP étrangère|11th login succeeds from a foreign IP
+Accès non autorisé aux données de ventes|Accès non autorisé aux données de ventes|Unauthorised access to sales data
+Chiffrement de tous les serveurs par un ransomware|Chiffrement de tous les serveurs par un rançongiciel|All servers encrypted by ransomware
+Dépasse l'organisation normale, la direction décide|Dépasse l'organisation normale, la direction décide|Beyond the normal organisation, top management decides
+Coût / Cost|Coût|Cost
+1. Sauvegarde nocturne|1. Sauvegarde nocturne|1. Nightly backup
+jusqu'à 24 h|jusqu'à 24 h|up to 24 h
+heures à jours|heures à jours|hours to days
+2. Réplication second site|2. Réplication second site|2. Second-site replication
+secondes à minutes|secondes à minutes|seconds to minutes
+minutes à heures|minutes à heures|minutes to hours
+Élevé / High|Élevé|High
+3. Grappe active|3. Grappe active|3. Active cluster
+proche de zéro|proche de zéro|near zero
+secondes|secondes|seconds
+Très élevé / Very High|Très élevé|Very high
+Alarme (08:00)|Alarme (08:00)|Alarm (08:00)
+SOC N1|SOC N1|SOC L1
+RSSI Client|RSSI client|Client CISO
+Équipe SOC|Équipe SOC|SOC team
+Logistique / Logistics|Logistique|Logistics
+RH / HR|RH|HR
+1. Demande de mutation / Mobility request|1. Demande de mutation|1. Transfer request
+2. Validation RH & Mgr / HR & Mgr approval|2. Validation RH et manager|2. HR and manager approval
+3. Attribution accès Compta / Grant Accounting access|3. Attribution des accès Comptabilité|3. Accounting access granted
+4. Prise de poste en Compta / Start in Accounting|4. Prise de poste en Comptabilité|4. Start in Accounting
+PC Personnel familial / Shared Family PC|PC familial partagé|Shared family PC
+Passerelle VPN / Corporate VPN Gateway|Passerelle VPN|VPN gateway
+Serveur de Prod / Prod DB Server|Serveur de production|Production server
+RDP direct|RDP direct|Direct RDP
+Serveur Alpha|Serveur Alpha|Alpha server
+Serveur Bêta|Serveur Bêta|Beta server
+Serveur Gamma|Serveur Gamma|Gamma server
+Utilisateur Admin|Utilisateur admin|Admin user
+Mot de passe + PIN|Mot de passe + PIN|Password + PIN
+Compte partagé 'admin'|Compte partagé 'admin'|Shared 'admin' account
+Sudo permanent|Sudo permanent|Permanent sudo
+1. Authentification|1. Authentification|1. Authentication
+2. Connexion|2. Connexion|2. Login
+3. Privilèges|3. Privilèges|3. Privileges
+Équipement|Équipement|Device
+Horloge locale|Horloge locale|Local clock
+Décalage par rapport à UTC|Décalage / UTC|Offset / UTC
+Horodatage enregistré|Horodatage enregistré|Recorded timestamp
+Pare-feu|Pare-feu|Firewall
+NTP Synchro (UTC)|NTP synchronisée|NTP synchronised
+Non synchro|Non synchronisée|Not synchronised
+Serveur VPN|Serveur VPN|VPN server
+5.12 / 5.13 Classification|5.12 / 5.13 Classification|5.12 / 5.13 Classification
+5.14 Règles de transfert|5.14 Règles de transfert|5.14 Transfer rules
+8.12 Outillage DLP|8.12 Outil DLP|8.12 DLP tool
+Alimente|Alimente|Feeds
+Complète|Complète|Completes
+Entreprise|Entreprise|Company
+Supports|Supports|Media
+Hors site|Hors site|Off-site
+Hors ligne / Immuable|Hors ligne ou immuable|Offline or immutable
+Erreurs de restauration|Erreurs de restauration|Restore errors
+Serveur|Serveur|Server
+Exposition|Exposition|Exposure
+Exploitabilité|Exploitabilité|Exploitability
+Criticité métier|Criticité métier|Business criticality
+Mesures compensatoires|Mesures compensatoires|Compensating controls
+Externe (Internet)|Externe (Internet)|External (Internet)
+Élevée (PoC public)|Élevée (PoC public)|High (public PoC)
+Critique (Cœur de métier)|Critique (cœur de métier)|Critical (core business)
+Aucune|Aucune|None
+Interne isolé|Interne isolé|Isolated internal
+Mineure (Intranet)|Mineure (intranet)|Minor (intranet)
+Présentes (Pare-feu + WAF)|Présentes (pare-feu + WAF)|Present (firewall + WAF)
+Interne|Interne|Internal
+Moyenne|Moyenne|Medium
+Présentes (MFA)|Présentes (MFA)|Present (MFA)
+Externe|Externe|External
+Accès|Accès|Access
+Méthode|Méthode|Method
+Base d'origine|Base d'origine|Source database
+Donnée produite|Donnée produite|Data produced
+Réversibilité|Réversibilité|Reversibility
+Donnée personnelle ?|Donnée personnelle ?|Personal data?
+Originale|Originale|Original
+Écran affiche '****1234'|Écran affiche '****1234'|Screen shows '****1234'
+Original intact|Original intact|Original intact
+Oui (en base)|Oui (en base)|Yes (in the database)
+Base de test avec faux noms|Base de test avec faux noms|Test database with fake names
+Copie modifiée|Copie modifiée|Modified copy
+Non (si anonymisée)|Non (si anonymisée)|No (if anonymised)
+ID 'USR-9941' via table|ID 'USR-9941' via table|ID 'USR-9941' via table
+Réversible via table|Réversible via table|Reversible with the table
+Oui|Oui|Yes
+Suppression définitive|Suppression définitive|Permanent deletion
+Irréversible|Irréversible|Irreversible
+Non|Non|No
+Outil|Outil|Tool
+Périmètre de collecte / surveillance|Périmètre surveillé|Monitored scope
+Mode de détection|Mode de détection|Detection method
+Outil A|Outil A|Tool A
+Outil B|Outil B|Tool B
+Outil C|Outil C|Tool C
+Fichiers connus sur un poste client|Fichiers d'un poste client|Files of a workstation
+Signatures de fichiers connus|Signatures de fichiers connus|Known file signatures
+Comportement du terminal|Comportement du terminal|Endpoint behaviour
+Analyse comportementale, enquête et isolement|Analyse comportementale, enquête et isolement|Behaviour analysis, investigation and isolation
+Terminaux, réseau, mail, identité, cloud|Terminaux, réseau, mail, identité, cloud|Endpoints, network, mail, identity, cloud
+Corrélation multi-sources et analyse globale|Corrélation multi-sources et analyse globale|Multi-source correlation and global analysis
+Événement enregistré|Événement enregistré|Recorded event
+État FIM fichier system.dll|État FIM de system.dll|FIM state of system.dll
+14:02:10 (NTP incohérent)|14:02:10 (NTP incohérent)|14:02:10 (NTP inconsistent)
+Fichier system.dll modifié|Fichier system.dll modifié|File system.dll modified
+Hash modifié (A1F -> 99E)|Hash modifié (A1F → 99E)|Hash changed (A1F → 99E)
+Serveur DB|Serveur BDD|DB server
+13:58:45 (NTP actif)|13:58:45 (NTP actif)|13:58:45 (NTP active)
+Accès privilégié non autorisé|Accès privilégié non autorisé|Unauthorised privileged access
+Hash inchangé|Hash inchangé|Hash unchanged
+Corrélation en échec|Corrélation en échec|Correlation failed
+Clés en local|Clés en local|Keys stored locally
+Compte ouvert|Compte ouvert|Open account
+Accès distant|Accès distant|Remote access
+Access|Accès|Access
+Direct Flow|Flux direct|Direct flow
+FileServer|Serveur de fichiers|File server
+02:10 - Login VPN OK|02:10 - Login VPN OK|02:10 - VPN login OK
+RPO target|RPO cible|RPO target
+RPO measured|RPO mesuré|RPO measured
+RTO target|RTO cible|RTO target
+RTO measured|RTO mesuré|RTO measured
+Paie / Payroll|Paie|Payroll
+Vente / E-commerce|Vente en ligne|E-commerce
+Messagerie / Mail|Messagerie|Mail
+Outil / Tool|Outil|Tool
+Périmètre / Scope|Périmètre|Scope
+Analyse / Analysis|Analyse|Analysis
+Action / Action|Action|Action
+Fichiers poste|Fichiers du poste|Workstation files
+Bloquer, quarantaine|Bloquer, quarantaine|Block, quarantine
+Terminaux|Terminaux|Endpoints
+Comportement|Comportement|Behaviour
+Isoler poste, tuer processus|Isoler le poste, tuer le processus|Isolate host, kill process
+Terminaux+Réseau+Mail|Terminaux + réseau + mail|Endpoints + network + mail
+Corrélation multi-couches|Corrélation multi-couches|Multi-layer correlation
+Réponse coordonnée|Réponse coordonnée|Coordinated response
+Journaux centralisés|Journaux centralisés|Central logs
+Règles / Historique|Règles, historique|Rules, history
+Alerter, archiver|Alerter, archiver|Alert, archive
+Policy Parameter|Paramètre|Parameter
+Value|Valeur|Value
+Initial Compromise Date|Intrusion initiale|Initial intrusion
+45 days ago|il y a 45 jours|45 days ago
+Daily Backup Retention|Sauvegardes quotidiennes gardées|Daily backups kept
+30 days|30 jours|30 days
+Monthly Backup Retention|Sauvegardes mensuelles gardées|Monthly backups kept
+12 months|12 mois|12 months
+Ransomware Trigger Date|Déclenchement du rançongiciel|Ransomware triggered
+Today (Day 0)|Aujourd'hui (J0)|Today (day 0)
+Auditor|Auditeur|Auditor
+Target Server|Serveur cible|Target server
+Mechanism|Mécanisme|Mechanism
+Primary Property|Propriété principale|Main property
+Storage Location|Lieu de stockage|Storage
+M1: Digital Signature|M1 : signature électronique|M1: digital signature
+Integrity, Authenticity, Non-repudiation|Intégrité, authenticité, non-répudiation|Integrity, authenticity, non-repudiation
+M2: Encryption|M2 : chiffrement|M2: encryption
+Confidentiality|Confidentialité|Confidentiality
+M3: Hash|M3 : empreinte|M3: hash
+Integrity|Intégrité|Integrity
+Database|Base de données|Database
+M4: Plaintext Key|M4 : clé en clair|M4: plaintext key
+None|Aucune|None
+Source code|Code source|Source code
+SQL Injection|Injection SQL|SQL injection
+Hardcoded Key|Clé en dur|Hardcoded key
+Missing Header|En-tête absent|Missing header
+Weak Session|Session faible|Weak session
+Constat|Constat|Finding
+Constat 1|Constat 1|Finding 1
+Constat 2|Constat 2|Finding 2
+Constat 3|Constat 3|Finding 3

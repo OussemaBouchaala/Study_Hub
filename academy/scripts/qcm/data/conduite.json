@@ -1,0 +1,3740 @@
+[
+{
+"k": "m0.p04",
+"t": 180,
+"m": 2,
+"v": {
+"t": "flow",
+"nodes": [
+{
+"id": "n1",
+"c": 0,
+"r": 0,
+"text": {
+"fr": "Siège central (État A)",
+"en": "Central HQ (State A)"
+}
+},
+{
+"id": "n2",
+"c": 1,
+"r": 0,
+"text": {
+"fr": "Agences régionales autonomes",
+"en": "Autonomous regional branches"
+}
+},
+{
+"id": "n3",
+"c": 2,
+"r": 0,
+"text": {
+"fr": "Rôles transversaux (État B)",
+"en": "Cross-functional roles (State B)"
+}
+}
+],
+"edges": [
+{
+"a": "n1",
+"b": "n2",
+"text": {
+"fr": "Décentralisation",
+"en": "Decentralization"
+}
+},
+{
+"a": "n2",
+"b": "n3",
+"text": {
+"fr": "Nouvelles procédures",
+"en": "New procedures"
+}
+}
+]
+},
+"fr": {
+"q": "Examinez la restructuration d'entreprise illustrée par le schéma. La société passe d'un siège décisionnel unique à des agences régionales dotées de leur propre budget et de rôles transversaux sur une période de 2 ans. Quelles DEUX affirmations sont correctes d'après les définitions et le vocabulaire du cours ?",
+"o": [
+"Il s'agit d'un changement organisationnel global car il modifie durablement la structure, l'environnement et le personnel de l'ensemble des unités.",
+"Ce projet se qualifie comme un changement organisationnel et managérial avec impact structurel plutôt qu'un simple changement incrémental.",
+"C'est un changement partiel car seules les agences régionales reçoivent un budget propre tandis que le siège conserve des prérogatives.",
+"Ce projet ne répond pas à la définition du changement organisationnel car il n'implique pas obligatoirement le remplacement d'un logiciel numérique."
+],
+"e": "Les deux premières options sont justes : le passage de la décision centralisée aux agences régionales autonomes est l'exemple exact de la diapositive 6 pour la modification d'organisation, et cela concerne l'ensemble de l'entreprise (global). De plus, réorganiser les budgets et les rôles transversaux constitue un changement organisationnel et managérial (et non une simple amélioration continue incrémentale). L'option 3 est fausse car la décentralisation réorganise l'ensemble de la structure. L'option 4 est fausse car le changement organisationnel porte sur la structure, le personnel et l'environnement, pas uniquement l'outil numérique."
+},
+"en": {
+"q": "Examine the corporate restructuring shown in the diagram. The company transitions from a single decision-making HQ to regional branches with their own budgets and cross-functional roles over a 2-year period. Which TWO statements are correct based on the course definitions and vocabulary?",
+"o": [
+"It constitutes a global organizational change because it durably modifies the structure, environment, and staff across all units.",
+"This project qualifies as an organizational and managerial change with structural impact rather than a simple incremental change.",
+"It is a partial change because only regional branches receive dedicated budgets while HQ retains central prerogatives.",
+"This project fails to meet the definition of organizational change because it does not strictly require replacing a digital software tool."
+],
+"e": "The first two options are correct: moving from centralized decisions to autonomous regional branches is the exact example from slide 6 for an organizational shift, impacting all units (global). Furthermore, restructuring budgets and cross-functional roles represents an organizational and managerial change (not a mere incremental tweak). Option 3 is wrong because decentralization transforms the entire structural setup. Option 4 is wrong because organizational change applies to structure, staff, and environment, not strictly software."
+}
+},
+{
+"k": "m0.p03",
+"t": 150,
+"m": 1,
+"fr": {
+"q": "Le conseil d'administration d'un opérateur télécom subit trois exigences simultanées : les actionnaires exigent une augmentation de rentabilité, les clients exigent un raccordement fibre en 24 h, et les jeunes ingénieurs exigent du télétravail hybride et moins de hiérarchie. Selon la diapositive 3 du cours, comment se composent ces forces autour de l'entreprise ?",
+"o": [
+"Elles représentent les trois parties prenantes directes (Actionnaire, Client, Collaborateur), elles-mêmes entourées par les pressions de l'environnement (technologique, sociologique, réglementaire, etc.).",
+"Elles représentent les quatre sources de Rondeau (1999), entourées par les trois types de changements (comportement, culture, organisation).",
+"Les actionnaires et clients forment les facteurs internes de pouvoir, tandis que les collaborateurs constituent le facteur externe de configuration.",
+"Elles illustrent les trois citations d'ouverture du cours (Mme du Châtelet, Kettering, Malory)."
+],
+"e": "La diapositive 3 place précisément l'entreprise au centre de trois parties prenantes : le client (veut mieux, plus vite, moins cher), l'actionnaire (veut de la rentabilité) et le collaborateur (veut du sens, des conditions, un salaire). Autour d'eux se trouvent les évolutions globales de l'environnement (technologie, sociologie, réglementation, etc.)."
+},
+"en": {
+"q": "A telecom operator's board faces three simultaneous demands: shareholders demand higher profitability, clients demand 24-hour fiber activation, and young engineers demand hybrid telework and less hierarchy. According to Slide 3 of the course, how are these forces structured around the enterprise?",
+"o": [
+"They represent the three direct stakeholders (Shareholder, Customer, Employee), surrounded by environmental pressures (technological, sociological, regulatory, etc.).",
+"They represent Rondeau's (1999) four sources, surrounded by the three types of change (behavior, culture, organization).",
+"Shareholders and customers form internal power factors, while employees constitute the external configuration factor.",
+"They illustrate the three opening quotes of the course (Mme du Châtelet, Kettering, Malory)."
+],
+"e": "Slide 3 explicitly places the company at the center of three core stakeholders: customer (better, faster, cheaper), shareholder (profitability), and employee (meaning, conditions, pay). Surrounding them are overall environmental dynamics (technology, sociology, regulation, etc.)."
+}
+},
+{
+"k": "m0.p01",
+"t": 180,
+"m": 1,
+"v": {
+"t": "code",
+"text": "def execute_change_project(project):\n    if project.software_installed == True:\n        project.deploy_to_production()\n        project.status = \"COMPLETED\"  # Line 4\n    return project.status"
+},
+"fr": {
+"q": "Un étudiant écrit le script pour simuler la conduite d'un projet de changement en entreprise. Pourquoi l'affectation <code>project.status = \"COMPLETED\"</code> à la ligne 4 constitue-t-elle une faute majeure au regard des enseignements de la première séance ?",
+"o": [
+"Elle confond la mise en service d'un outil (événement, 30 % de l'effort) avec le processus complet de conduite du changement et d'adoption humaine (70 %).",
+"Elle omet de vérifier si un cahier papier secret a été distribué au chef d'atelier avant la mise en production.",
+"Elle enfreint la règle de Rondeau en supposant qu'un logiciel ne modifie que la configuration sans toucher la culture.",
+"Elle aurait dû placer l'affectation avant la fonction <code>deploy_to_production()</code> pour valider l'accord des actionnaires."
+],
+"e": "La mise en service d'un logiciel est un simple événement technique (environ 30 % du projet). Déclarer le projet 'COMPLETED' dès cette étape ignore l'essentiel du métier de la conduite du changement : le processus de transition humaine (70 %), la gestion de la peur, des habitudes et de la perte de pouvoir."
+},
+"en": {
+"q": "A student writes the code shown to simulate a change management project in a company. Why does setting <code>project.status = \"COMPLETED\"</code> at line 4 represent a major flaw according to the introductory concepts of the course?",
+"o": [
+"It confuses technical deployment (an event, 30% of effort) with the full process of change management and human adoption (70%).",
+"It fails to check whether a secret paper notebook was handed out to the workshop manager prior to production deployment.",
+"It violates Rondeau's rule by assuming that software only alters configuration without impacting culture.",
+"It should have placed the assignment before <code>deploy_to_production()</code> to ensure shareholder sign-off."
+],
+"e": "Software deployment is merely a technical event (about 30% of the project). Marking the project as 'COMPLETED' at this stage ignores the core of change management: the human transition process (70%), addressing fear, habits, and shifts in power."
+}
+},
+{
+"k": "m0.p05",
+"t": 150,
+"m": 1,
+"v": {
+"t": "bars",
+"xl": {
+"fr": "Projets de transformation",
+"en": "Transformation projects"
+},
+"yl": {
+"fr": "Durée d'implémentation (mois)",
+"en": "Implementation duration (months)"
+},
+"x": [
+"Init A (Culture)",
+"Init B (Maint)",
+"Init C (Régul)"
+],
+"v": [
+24,
+3,
+6
+]
+},
+"fr": {
+"q": "Un directeur d'ingénierie compare la durée de trois initiatives dans son département (présentées sur le graphique). En se référant aux principes du cours, quel rapport de durée sépare l'initiative culturelle A de l'initiative partiel-maintenance B, et quelle raison fondamentale explique cette durée supérieure ?",
+"o": [
+"L'initiative A dure 8 fois plus longtemps que B car la culture constitue la partie cachée de l'iceberg, la plus lente à faire évoluer",
+"L'initiative A dure 4 fois plus longtemps que B car le changement de comportement exige une décision de justice",
+"L'initiative A dure 2 fois plus longtemps que B car les changements partiels sont toujours plus lents que les changements globaux",
+"L'initiative A dure 6 fois plus longtemps que B car le facteur configuration bloque l'adaptation technologique"
+],
+"e": "Le graphique montre 24 mois pour Init A et 3 mois pour Init B, soit un rapport de 24/3 = 8. Le cours précise que la culture est la partie cachée de l'iceberg, ce qui la rend généralement plus lente à modifier qu'un changement opérationnel partiel comme l'outil de maintenance."
+},
+"en": {
+"q": "An engineering director compares the implementation duration of three initiatives in his department (shown in the chart). Referring to course fundamentals, what duration ratio separates cultural initiative A from partial maintenance initiative B, and what core reason explains this longer duration?",
+"o": [
+"Initiative A takes 8 times longer than B because culture represents the hidden part of the iceberg, which is the slowest to change",
+"Initiative A takes 4 times longer than B because behavioral change requires a court ruling",
+"Initiative A takes 2 times longer than B because partial changes are always slower than global changes",
+"Initiative A takes 6 times longer than B because the configuration factor blocks technological adaptation"
+],
+"e": "The bar chart displays 24 months for Init A and 3 months for Init B, giving a ratio of 24/3 = 8. The course highlights that corporate culture is the hidden part of the iceberg, making it significantly slower to change than partial operational shifts like maintenance upgrades."
+}
+},
+{
+"k": "m0.p05",
+"t": 120,
+"m": 2,
+"fr": {
+"q": "Quelles affirmations distinguent correctement le facteur « Pouvoir » du facteur « Configuration », ainsi qu'un changement partiel d'un changement global selon le cours ? (Sélectionnez les 2 bonnes réponses)",
+"o": [
+"Le facteur pouvoir correspond à l'adaptation aux réglementations et lois, alors que le facteur configuration concerne des contraintes structurelles telles que la taille ou les sites",
+"Un changement limité au seul service maintenance est qualifié de partiel car il ne touche qu'une sous-unité de l'organisation",
+"Le facteur pouvoir désigne la modification du cœur de métier alors que la configuration concerne uniquement les valeurs des salariés",
+"Un changement partiel entraîne obligatoirement une rupture radicale à l'échelle de l'ensemble de l'entreprise"
+],
+"e": "Le cours définit le facteur Pouvoir comme l'adaptation à la réglementation en vigueur et le facteur Configuration comme l'adaptation à des contraintes structurelles (taille, sites, fusion). De plus, un changement ne concernant que le service maintenance est l'exemple exact du cours pour un changement partiel. Le cœur de métier relève de la stratégie, non du pouvoir."
+},
+"en": {
+"q": "Which statements correctly distinguish the 'Power' factor from the 'Configuration' factor, as well as a partial change from a global change according to the course? (Select the 2 correct options)",
+"o": [
+"The power factor corresponds to adapting to regulations and laws, whereas the configuration factor concerns structural constraints such as size or multi-site distribution",
+"A change restricted solely to the maintenance service is classified as partial because it affects only a sub-unit of the organization",
+"The power factor refers to redefining core business while configuration concerns only employee personal values",
+"A partial change systematically triggers a radical rupture across the entire enterprise"
+],
+"e": "The course defines Power as adaptation to active regulations/laws, and Configuration as adaptation to structural constraints (size, sites, mergers). A change affecting only the maintenance department is explicitly given in the text as a partial change. Core business realignment belongs to strategy, not power."
+}
+},
+{
+"k": "m0.p06",
+"t": 120,
+"m": 1,
+"fr": {
+"q": "Dans l'étude de cas Microsoft, Satya Nadella a remplacé la posture « je-sais-tout » par une culture du « tout-apprendre » (état d'esprit de développement de Carol Dweck). Pourquoi la transformation de cette culture d'entreprise prend-elle plus de temps que la modification d'une procédure technique administrative ?",
+"o": [
+"Parce que la culture est la partie cachée de l'iceberg, englobant les valeurs et représentations profondes qui évoluent très lentement",
+"Parce qu'un changement culturel nécessite obligatoirement la réécriture complète des statuts juridiques déposés à l'État",
+"Parce que les modifications de comportements entraînent toujours une annulation immédiate des licences logiciels",
+"Parce que la culture est un facteur purement technologique dépendant de la fréquence de mise à jour des serveurs"
+],
+"e": "Le cours enseigne que la culture constitue la partie cachée de l'iceberg. Modifier un comportement ou des valeurs nécessite d'agir sur l'empathie, le mindset et l'éthique, ce qui est structurellement plus lent que de modifier une procédure de travail visible."
+},
+"en": {
+"q": "In the Microsoft case study, Satya Nadella replaced the 'know-it-all' posture with a 'learn-it-all' culture (Carol Dweck's growth mindset). Why does transforming this corporate culture require more time than altering a technical administrative procedure?",
+"o": [
+"Because culture represents the hidden part of the iceberg, encompassing deep-seated values and mindsets that evolve very slowly",
+"Because cultural changes strictly require a complete rewrite of corporate legal bylaws filed with the State",
+"Because behavioral modifications systematically cause the immediate cancellation of software licenses",
+"Because culture is a purely technological factor tied to server update frequencies"
+],
+"e": "The course states that corporate culture is the hidden part of the iceberg. Changing mindsets, values, and empathy requires steady long-term effort, making it inherently slower than modifying superficial operational rules."
+}
+},
+{
+"k": "m0.p05",
+"t": 120,
+"m": 1,
+"fr": {
+"q": "Un responsable d'exploitation réseau qualifie la mise en place d'un script correctif d'urgence de deux semaines de « changement organisationnel majeur ». Selon la définition exacte du cours, pourquoi cette qualification est-elle erronée ?",
+"o": [
+"Parce qu'un changement organisationnel exige une modification durable de l'environnement, de la structure ou du personnel pour améliorer le fonctionnement",
+"Parce qu'un changement organisationnel ne peut jamais concerner des équipements technologiques ou du code informatique",
+"Parce qu'un plan d'urgence constitue nécessairement une rupture culturelle globale de l'entreprise",
+"Parce que seules les décisions prises par les actionnaires peuvent être qualifiées de changements organisationnels"
+],
+"e": "Le cours précise explicitement qu'un plan d'urgence de deux semaines n'est pas un changement organisationnel car la modification doit être durable. De plus, son objectif doit être une amélioration significative du fonctionnement et des résultats."
+},
+"en": {
+"q": "A network operations manager describes a two-week emergency hotfix script rollout as a 'major organizational change'. Based on the course definition, why is this classification incorrect?",
+"o": [
+"Because an organizational change requires a durable modification of the environment, structure, or personnel to achieve significant performance improvement",
+"Because organizational changes can never involve technological equipment or software code",
+"Because an emergency plan necessarily represents a global cultural breakthrough across the firm",
+"Because only decisions made directly by shareholders can be classified as organizational changes"
+],
+"e": "The course explicitly notes that a two-week emergency plan is not an organizational change because the change must be durable. Furthermore, it must aim for a significant improvement in overall operational performance and results."
+}
+},
+{
+"k": "m1.p04",
+"t": 180,
+"m": 1,
+"v": {
+"t": "table",
+"side": 1,
+"head": [
+"",
+{
+"fr": "Comm & Formation",
+"en": "Comm & Training"
+},
+{
+"fr": "Modalités",
+"en": "Modalities"
+},
+{
+"fr": "Temps de formation",
+"en": "Training time"
+},
+{
+"fr": "Indicateurs de suivi",
+"en": "Tracking metrics"
+}
+],
+"rows": [
+[
+"Dépt Alpha",
+{
+"fr": "Oui (expliqué)",
+"en": "Yes (explained)"
+},
+{
+"fr": "Clairs (cadrés)",
+"en": "Clear (framed)"
+},
+{
+"fr": "Oui (sur temps travail)",
+"en": "Yes (on work time)"
+},
+{
+"fr": "Oui (taux usage)",
+"en": "Yes (usage rate)"
+}
+],
+[
+"Dépt Beta",
+{
+"fr": "Oui (expliqué)",
+"en": "Yes (explained)"
+},
+{
+"fr": "Clairs (cadrés)",
+"en": "Clear (framed)"
+},
+{
+"fr": "Non (hors temps travail)",
+"en": "No (outside work time)"
+},
+{
+"fr": "Non (aucun)",
+"en": "No (none)"
+}
+],
+[
+"Dépt Gamma",
+{
+"fr": "Non (e-mail)",
+"en": "No (email)"
+},
+{
+"fr": "Flous",
+"en": "Vague"
+},
+{
+"fr": "Non",
+"en": "No"
+},
+{
+"fr": "Non",
+"en": "No"
+}
+]
+]
+},
+"fr": {
+"q": "En analysant le tableau de suivi des trois départements lors du déploiement d'un nouvel outil de gestion de réseau, quels sont les deux facteurs d'échec présents dans le Département Beta, et quel sous-objectif est ainsi directement compromis ?",
+"o": [
+"Facteurs : Ne pas prendre le temps de former et Ne pas avoir d'outils de pilotage ; sous-objectif compromis : TRANSFORMER (groupe).",
+"Facteurs : Non-adhésion des acteurs et Mauvaise formalisation des livrables ; sous-objectif compromis : ADHÉRER (individus).",
+"Facteurs : Manque d'information sur les modalités et Inertie des structures ; sous-objectif compromis : ÉVOLUER (entreprise).",
+"Facteurs : Ne pas voir les problèmes et Mauvaise formalisation des livrables ; sous-objectif compromis : ADHÉRER (individus)."
+],
+"e": "Dans le Département Beta, la formation hors temps de travail illustre le facteur « Ne pas prendre le temps de former », et l'absence d'indicateurs correspond au facteur « Ne pas avoir d'outils de pilotage ». Sans temps de formation adapté ni suivi, la mise en situation de production collective et les pratiques innovantes du groupe sont bloquées, ce qui empêche d'atteindre le sous-objectif TRANSFORMER. Les options mentionnant l'absence d'information sur les modalités ou la non-adhésion initiale sont fausses car les modalités et la communication étaient cadrées et expliquées."
+},
+"en": {
+"q": "Analyzing the tracking table of three departments during a new network management tool rollout, which two failure factors are present in Department Beta, and which sub-objective is directly compromised as a result?",
+"o": [
+"Factors: Not taking time to train and Lack of monitoring tools; compromised sub-objective: TRANSFORM (group).",
+"Factors: Non-adherence of key actors and Poor formalization of deliverables; compromised sub-objective: ADHERE (individuals).",
+"Factors: Lack of information on modalities and Structural inertia; compromised sub-objective: EVOLVE (enterprise).",
+"Factors: Not seeing arising problems and Poor formalization of deliverables; compromised sub-objective: ADHERE (individuals)."
+],
+"e": "In Department Beta, training scheduled outside work time illustrates \"Not taking time to train\", while the lack of metrics corresponds to \"Lack of monitoring tools\". Without allocated training time and tracking, collective group production and innovative practices are blocked, preventing the TRANSFORM sub-objective from being reached. Options claiming lack of modality info or initial non-adherence are incorrect because modalities and comm were framed and explained."
+}
+},
+{
+"k": "m1.p03",
+"t": 180,
+"m": 1,
+"v": {
+"t": "seq",
+"actors": [
+"Manager",
+"Ingénieur A",
+"Ingénieur B"
+],
+"msgs": [
+{
+"a": 0,
+"b": 1,
+"text": {
+"fr": "1. Vision globale transmise",
+"en": "1. Global vision shared"
+}
+},
+{
+"a": 0,
+"b": 2,
+"text": {
+"fr": "2. Traitement peur individuelle",
+"en": "2. Individual fear addressed"
+}
+},
+{
+"a": 1,
+"b": 0,
+"text": {
+"fr": "3. Rétention des scripts clefs",
+"en": "3. Key scripts retained"
+}
+}
+]
+},
+"fr": {
+"q": "Observez la séquence d'interactions dans le schéma entre le manager et deux ingénieurs réseau. L'ingénieur A détient seul des scripts d'automatisation secrets. Quelles tâches du manager (diapositive 12) sont exécutées aux étapes 1 et 2, et quel concept sociologique décrit la situation de l'ingénieur A à l'étape 3 ?",
+"o": [
+"Tâches : Communiquer la vision du changement et Traiter les résistances indépendamment ; concept : zone d'incertitude (maîtrise d'une information/compétence créant du pouvoir).",
+"Tâches : Développer l'argumentation et Avoir une vision plannings ; concept : inertie des structures organisationnelles.",
+"Tâches : Faire une cartographie et Communiquer la vision ; concept : sous-objectif ÉVOLUER à long terme.",
+"Tâches : Traiter les résistances indépendamment et Faire une cartographie ; concept : zone d'incertitude liée au logiciel."
+],
+"e": "Le message 1 montre le manager partageant la vision globale (« Communiquer la vision »), et le message 2 aborde la crainte individuelle de l'ingénieur B (« Traiter les résistances indépendamment les unes des autres »). L'ingénieur A maîtrise une compétence exclusive (scripts), ce qui constitue une « zone d'incertitude » lui conférant du pouvoir selon Crozier et Friedberg. Les autres options identifient mal les tâches exécutées ou le concept sociologique de la zone d'incertitude."
+},
+"en": {
+"q": "Observe the interaction sequence in the diagram between the manager and two network engineers. Engineer A exclusively holds secret automation scripts. Which manager tasks (slide 12) are executed in steps 1 and 2, and what sociological concept describes Engineer A's situation in step 3?",
+"o": [
+"Tasks: Communicate the vision of change and Treat resistances independently; concept: zone of uncertainty (mastery of information/skill creating power).",
+"Tasks: Develop argumentation and Have a planning vision; concept: inertia of organizational structures.",
+"Tasks: Make a mapping and Communicate the vision; concept: long-term EVOLVE sub-objective.",
+"Tasks: Treat resistances independently and Make a mapping; concept: software-related zone of uncertainty."
+],
+"e": "Message 1 shows the manager sharing the global vision (\"Communicate the vision\"), and message 2 addresses Engineer B's individual fear (\"Treat resistances independently from one another\"). Engineer A holds exclusive knowledge (scripts), which constitutes a \"zone of uncertainty\" providing power according to Crozier and Friedberg. The other options misidentify the performed tasks or the sociological concept of uncertainty zones."
+}
+},
+{
+"k": "m1.p02",
+"t": 150,
+"m": 2,
+"fr": {
+"q": "Un responsable télécom compare l'approche historique de la conduite du changement apparue dans les années 90 au dispositif complet enseigné dans le cours. Quelles sont les DEUX affirmations exactes caractérisant ces deux approches ? (Sélectionnez 2 réponses)",
+"o": [
+"L'appellation initiale des années 90 regroupait uniquement la communication et la formation.",
+"Le dispositif complet actuel réalise le cadrage du périmètre, la communication, la formation/accompagnement et la mesure permanente.",
+"L'approche des années 90 intégrait dès le départ la mesure permanente des indicateurs de satisfaction.",
+"Le dispositif complet actuel supprime la communication pour la remplacer exclusivement par de la formation technique.",
+"L'approche des années 90 autorisait les collaborateurs à modifier librement les prescriptions du projet."
+],
+"e": "La diapositive 10 précise qu'au début (années 90), la CC regroupait uniquement la communication et la formation. La diapositive 17 conclut que le dispositif complet s'articule autour de 4 verbes : cadrer le périmètre, communiquer, former/accompagner, et mesurer en permanence. Les propositions suggérant que les années 90 mesuraient déjà en permanence ou que le dispositif moderne élimine la communication sont contredites par le texte."
+},
+"en": {
+"q": "A telecom manager compares the historical approach of change management from the 1990s with the complete framework taught in the course. Which TWO statements accurately characterize these two approaches? (Select 2 answers)",
+"o": [
+"The initial 1990s scope exclusively grouped communication and training.",
+"The modern complete device performs perimeter framing, communication, training/support, and continuous measurement.",
+"The 1990s approach integrated continuous measurement of satisfaction metrics right from the start.",
+"The modern complete device removes communication to replace it exclusively with technical training.",
+"The 1990s approach allowed employees to freely modify project prescriptions."
+],
+"e": "Slide 10 specifies that initially (1990s), CM grouped only communication and training. Slide 17 concludes that the full device rests on 4 verbs: perimeter framing, communicating, training/supporting, and continuous measurement. Statements claiming the 1990s had continuous measurement or that the modern framework eliminates comm are directly contradicted by the text."
+}
+},
+{
+"k": "m1.p04",
+"t": 210,
+"m": 1,
+"v": {
+"t": "lines",
+"x0": 0,
+"x1": 12,
+"y0": 0,
+"y1": 140,
+"series": [
+{
+"name": {
+"fr": "Projet X (avec CC)",
+"en": "Project X (with CM)"
+},
+"pts": [
+[
+0,
+100
+],
+[
+2,
+70
+],
+[
+4,
+100
+],
+[
+6,
+130
+]
+]
+},
+{
+"name": {
+"fr": "Projet Y (sans CC)",
+"en": "Project Y (without CM)"
+},
+"pts": [
+[
+0,
+100
+],
+[
+5,
+40
+],
+[
+10,
+100
+],
+[
+12,
+120
+]
+]
+}
+],
+"xl": {
+"fr": "Mois",
+"en": "Months"
+},
+"yl": {
+"fr": "Performance (%)",
+"en": "Performance (%)"
+}
+},
+"fr": {
+"q": "Observez les courbes de performance du Projet X (avec conduite du changement) et du Projet Y (sans conduite du changement) dans le graphique. Calculez la réduction du temps d'apprentissage (temps nécessaire pour retrouver le niveau nominal de 100 %) et l'avance des bénéfices (temps pour dépasser 100 %) offertes par le Projet X.",
+"o": [
+"Réduction du temps d'apprentissage : 6 mois ; avance des bénéfices : 6 mois.",
+"Réduction du temps d'apprentissage : 4 mois ; avance des bénéfices : 4 mois.",
+"Réduction du temps d'apprentissage : 8 mois ; avance des bénéfices : 2 mois.",
+"Réduction du temps d'apprentissage : 2 mois ; avance des bénéfices : 8 mois."
+],
+"e": "Pour le Projet Y, le niveau 100 % est retrouvé à t = 10 mois. Pour le Projet X, le niveau 100 % est retrouvé à t = 4 mois. La réduction du temps d'apprentissage est donc de 10 - 4 = 6 mois. De plus, les effets positifs (dépassement de 100 %) surviennent à t = 4 mois pour X contre t = 10 mois pour Y, soit un gain de 6 mois, ce qui valide parfaitement l'objectif principal de la CC. Les autres calculs résultent d'erreurs de lecture des points d'intersection sur l'axe des abscisses."
+},
+"en": {
+"q": "Observe the performance curves of Project X (with change management) and Project Y (without change management) in the graph. Calculate the reduction in learning time (time to return to nominal 100% performance) and the gain in early effect onset (time to exceed 100%) provided by Project X.",
+"o": [
+"Reduction in learning time: 6 months; early effect onset gain: 6 months.",
+"Reduction in learning time: 4 months; early effect onset gain: 4 months.",
+"Reduction in learning time: 8 months; early effect onset gain: 2 months.",
+"Reduction in learning time: 2 months; early effect onset gain: 8 months."
+],
+"e": "For Project Y, the 100% level is restored at t = 10 months. For Project X, the 100% level is restored at t = 4 months. The learning time reduction is 10 - 4 = 6 months. Furthermore, positive effects (exceeding 100%) start at t = 4 months for X compared to t = 10 months for Y, yielding a gain of 6 months, perfectly confirming the main objective of CM. Other values stem from misreading axis intersection points."
+}
+},
+{
+"k": "m1.p03",
+"t": 180,
+"m": 1,
+"v": {
+"t": "table",
+"side": 1,
+"head": [
+{
+"fr": "Tâche manager",
+"en": "Manager task"
+},
+{
+"fr": "Action concrète",
+"en": "Concrete action"
+}
+],
+"rows": [
+[
+"Tâche 1",
+{
+"fr": "?",
+"en": "?"
+}
+],
+[
+"Tâche 2",
+{
+"fr": "Cartographie attentes & compétences",
+"en": "Map expectations & skills"
+}
+],
+[
+"Tâche 3",
+{
+"fr": "Vision plannings & production",
+"en": "Planning & production vision"
+}
+],
+[
+"Tâche 4",
+{
+"fr": "Communiquer la vision",
+"en": "Communicate the vision"
+}
+],
+[
+"Tâche 5",
+{
+"fr": "Traiter résistances isolément",
+"en": "Treat resistances independently"
+}
+]
+]
+},
+"fr": {
+"q": "Analysez le tableau des 5 tâches du manager. Complétez la tâche 1 masquée par « ? » et identifiez quelle tâche du tableau empêche d'organiser des sessions de formation en pleine période de pic de trafic réseau.",
+"o": [
+"Tâche 1 : Développer l'argumentation pour expliquer pourquoi il est nécessaire de changer ; tâche préventive : Avoir une vision à moyen et long terme sur les plannings et la production.",
+"Tâche 1 : Rédiger un manuel utilisateur technique ; tâche préventive : Traiter les résistances indépendamment les unes des autres.",
+"Tâche 1 : Remplacer l'équipe d'exploitation ; tâche préventive : Faire une cartographie des attentes et des compétences.",
+"Tâche 1 : Développer l'argumentation pour expliquer pourquoi il est nécessaire de changer ; tâche préventive : Communiquer la vision du changement."
+],
+"e": "La diapositive 12 définit explicitement la tâche 1 comme « Développer l'argumentation pour expliquer pourquoi il est nécessaire de changer ». Pour éviter de former les équipes pendant un pic de production, le manager doit « Avoir une vision à moyen et long terme sur les plannings et la production ». Les autres options attribuent cette contrainte calendaire à la communication de la vision ou au traitement des résistances."
+},
+"en": {
+"q": "Analyze the table of 5 manager tasks. Fill in Task 1 masked by \"?\" and identify which task from the table prevents scheduling training sessions during a peak network traffic period.",
+"o": [
+"Task 1: Develop argumentation to explain why change is necessary; preventive task: Have a medium and long term vision on schedules and production.",
+"Task 1: Write a technical user manual; preventive task: Treat resistances independently from one another.",
+"Task 1: Replace the operations team; preventive task: Make a mapping of expectations and skills.",
+"Task 1: Develop argumentation to explain why change is necessary; preventive task: Communicate the vision of change."
+],
+"e": "Slide 12 explicitly defines Task 1 as \"Develop argumentation to explain why change is necessary\". To avoid training during peak production, the manager must \"Have a medium and long term vision on schedules and production\". Other options misattribute this scheduling constraint to vision communication or treating resistances."
+}
+},
+{
+"k": "m1.p04",
+"t": 180,
+"m": 2,
+"fr": {
+"q": "Parmi les facteurs d'échec d'un projet de changement énumérés à la diapositive 16, quelles sont les DEUX associations correctes entre un facteur d'échec et son action d'atténuation managériale ? (Sélectionnez 2 réponses)",
+"o": [
+"Le facteur « Ne pas voir les problèmes qui se posent et les résoudre » est atténué par la mise en place de cercles d'écoute et de retours du terrain.",
+"Le facteur « Mauvaise formalisation des livrables » est atténué par la définition écrite et précise des rôles et des livrables pour chaque partie prenante.",
+"Le facteur « Non adhésion des principaux acteurs » est atténué par l'interdiction d'exprimer toute résistance individuelle.",
+"Le facteur « Ne pas prendre le temps de former » est atténué par l'envoi d'un manuel au format PDF à étudier le week-end.",
+"Le facteur « Ne pas avoir d'outils de pilotage » est atténué par la suppression de tout indicateur d'usage pour éviter le stress."
+],
+"e": "La diapositive 16 liste les facteurs d'échec et leurs parades. La mise en place d'écoute et de retours terrain permet de déceler les problèmes non vus. La formalisation écrite des livrables et rôles répond directement au risque de mauvaise formalisation. Les options préconisant l'étude le week-end, la suppression d'indicateurs ou l'interdiction de résistance sont contraires aux enseignements du cours."
+},
+"en": {
+"q": "Among the change project failure factors listed on slide 16, which TWO associations correctly pair a failure factor with its managerial mitigation action? (Select 2 answers)",
+"o": [
+"The factor \"Not seeing arising problems and resolving them\" is mitigated by establishing listening circles and field feedback loops.",
+"The factor \"Poor formalization of deliverables\" is mitigated by written and precise definition of roles and deliverables for each stakeholder.",
+"The factor \"Non-adherence of key actors\" is mitigated by prohibiting any expression of individual resistance.",
+"The factor \"Not taking time to train\" is mitigated by sending a PDF manual to be studied over the weekend.",
+"The factor \"Lack of monitoring tools\" is mitigated by removing all usage metrics to avoid stress."
+],
+"e": "Slide 16 lists failure factors and counter-measures. Listening circles and field feedback allow detecting unseen problems. Written formalization of deliverables and roles directly addresses poor formalization. Options suggesting weekend studying, deleting metrics, or prohibiting resistance contradict the course principles."
+}
+},
+{
+"k": "m1.p05",
+"t": 150,
+"m": 1,
+"v": {
+"t": "flow",
+"nodes": [
+{
+"id": "n1",
+"c": 0,
+"r": 0,
+"text": {
+"fr": "1. ADHÉRER (Individus)",
+"en": "1. ADHERE (Individuals)"
+}
+},
+{
+"id": "n2",
+"c": 1,
+"r": 0,
+"text": "?",
+"hl": 1
+},
+{
+"id": "n3",
+"c": 2,
+"r": 0,
+"text": {
+"fr": "3. ÉVOLUER (Entreprise)",
+"en": "3. EVOLVE (Company)"
+}
+}
+],
+"edges": [
+{
+"a": "n1",
+"b": "n2",
+"text": {
+"fr": "Condition",
+"en": "Condition"
+}
+},
+{
+"a": "n2",
+"b": "n3",
+"text": {
+"fr": "Moyen/Long terme",
+"en": "Medium/Long term"
+}
+}
+]
+},
+"fr": {
+"q": "En analysant la chaîne des sous-objectifs de la conduite du changement représentée dans le schéma, quelle est la définition exacte du nœud manquant et de son niveau d'action ?",
+"o": [
+"Le nœud 2 est TRANSFORMER au niveau du Groupe, qui dépend directement du premier objectif ADHÉRER.",
+"Le nœud 2 est ÉVOLUER au niveau du Groupe, qui est une conséquence immédiate de l'action managériale.",
+"Le nœud 2 est TRANSFORMER au niveau de l'Entreprise, qui s'obtient indépendamment de l'adhésion individuelle.",
+"Le nœud 2 est INNOVER au niveau du Personnel, qui remplace les prescriptions d'origine de la direction."
+],
+"e": "La chaîne définie dans le cours est ADHÉRER (niveau individuel), TRANSFORMER (niveau groupe), puis ÉVOLUER (niveau entreprise à moyen et long terme). L'objectif TRANSFORMER dépend directement de l'adhésion des individus. L'option indiquant une conséquence immédiate ou un niveau entreprise pour le nœud 2 confond les étapes de la chaîne."
+},
+"en": {
+"q": "Analyzing the chain of change management sub-objectives shown in the diagram, what is the exact definition of the missing node and its action level?",
+"o": [
+"Node 2 is TRANSFORM at the Group level, which directly depends on the first objective ADHERE.",
+"Node 2 is EVOLVE at the Group level, which is an immediate consequence of managerial action.",
+"Node 2 is TRANSFORM at the Company level, which is obtained independently of individual adherence.",
+"Node 2 is INNOVATE at the Personnel level, which replaces the original prescriptions of management."
+],
+"e": "The chain defined in the course is ADHERE (individual level), TRANSFORM (group level), then EVOLVE (company level in the medium and long term). The TRANSFORM objective directly depends on the adherence of individuals. Options stating an immediate consequence or company level for node 2 mix up the steps in the chain."
+}
+},
+{
+"k": "m1.p05",
+"t": 120,
+"m": 1,
+"fr": {
+"q": "Selon les fondements du cours, quelle est la caractérisation exacte du passage d'état opéré par le management du changement et la nature des prescriptions imposées aux salariés ?",
+"o": [
+"Passer d'un état d'équilibre à un autre, en faisant accepter des prescriptions que les salariés n'ont pas choisies et ne peuvent pas modifier.",
+"Passer d'un état d'équilibre à un état de crise permanent, sur des prescriptions rédigées conjointement par les salariés.",
+"Passer d'une rupture de service à un état d'équilibre, en rendant l'ensemble des prescriptions facultatives pour le personnel.",
+"Passer d'un état d'incertitude à un statut figé sans transition, en laissant les salariés modifier librement les processus."
+],
+"e": "Manager le changement consiste à passer d'un état d'équilibre à un autre. De plus, la conduite du changement consiste d'abord à faire accepter des prescriptions que les salariés n'ont pas choisies et ne peuvent pas modifier. Les options proposant un état de crise permanent, des prescriptions facultatives ou modifiables contredisent directement le texte du cours."
+},
+"en": {
+"q": "According to the course foundations, what is the exact characterization of the state transition driven by change management and the nature of the prescriptions imposed on employees?",
+"o": [
+"Transitioning from one state of equilibrium to another, while making employees accept prescriptions they did not choose and cannot modify.",
+"Transitioning from a state of equilibrium to a permanent state of crisis, based on prescriptions co-written by employees.",
+"Transitioning from a service outage to a state of equilibrium, making all prescriptions optional for staff.",
+"Transitioning from a state of uncertainty to a fixed status without transition, allowing employees to freely modify processes."
+],
+"e": "Managing change means moving from one state of equilibrium to another. Furthermore, change management primarily consists of getting people to accept prescriptions they did not choose and cannot modify. Options suggesting a permanent crisis state, optional prescriptions, or editable rules directly contradict the course text."
+}
+},
+{
+"k": "m1.p05",
+"t": 90,
+"m": 1,
+"fr": {
+"q": "Quelle est l'origine historique de la conduite du changement et le périmètre d'action de ses débuts d'après le cours ?",
+"o": [
+"Elle est apparue dans les années 90 avec les grands projets informatiques et regroupait initialement uniquement la communication et la formation.",
+"Elle est apparue dans les années 70 lors de la crise industrielle et regroupait initialement l'audit financier et la réduction des effectifs.",
+"Elle est apparue dans les années 2000 avec Internet et visait uniquement à supprimer le rôle des managers intermédiaires.",
+"Elle est apparue dans les années 90 et intégrait dès son origine le cadrage, la mesure permanente et la refonte organisationnelle."
+],
+"e": "Le cours indique que la conduite du changement est apparue dans les années 90, avec les grands projets informatiques (pour une bonne utilisation des nouveaux SI). À ses débuts, l'appellation ne regroupait uniquement que la communication et la formation, avant de s'étendre aux dispositifs complets incluant cadrage et mesure en permanence."
+},
+"en": {
+"q": "What is the historical origin of change management and its initial scope of action according to the course?",
+"o": [
+"It emerged in the 1990s with major IT projects and initially encompassed only communication and training.",
+"It emerged in the 1970s during the industrial crisis and initially encompassed financial auditing and workforce reduction.",
+"It emerged in the 2000s with the Internet and aimed solely at eliminating the role of intermediate managers.",
+"It emerged in the 1990s and included scope framing, continuous measurement, and organizational redesign right from its inception."
+],
+"e": "The course states that change management appeared in the 1990s with major IT projects (for proper usage of new IS). At the beginning, the term encompassed only communication and training, before broadening into full frameworks including framing and continuous measurement."
+}
+},
+{
+"k": "m2.p05",
+"t": 150,
+"m": 1,
+"v": {
+"t": "table",
+"side": 1,
+"head": [
+"Acteur",
+"Attitude",
+"Influence"
+],
+"rows": [
+[
+"Équipe Support",
+{
+"fr": "Opposant",
+"en": "Opponent"
+},
+{
+"fr": "Élevée",
+"en": "High"
+}
+],
+[
+"Chefs de projet",
+{
+"fr": "Allié",
+"en": "Ally"
+},
+{
+"fr": "Moyenne",
+"en": "Medium"
+}
+],
+[
+"Experts Réseau",
+{
+"fr": "Neutre",
+"en": "Neutral"
+},
+{
+"fr": "Élevée",
+"en": "High"
+}
+],
+[
+"Techniciens",
+{
+"fr": "Neutre",
+"en": "Neutral"
+},
+{
+"fr": "Faible",
+"en": "Low"
+}
+]
+]
+},
+"fr": {
+"q": "En analysant le tableau de la carte des acteurs ci-présent, quelle est l'attribution correcte des stratégies d'interaction (extension, engagement, contention) et quel groupe neutre doit être ciblé en priorité selon le cours ?",
+"o": [
+"Experts Réseau: Engagement (priorité car forte influence) ; Chefs de projet: Extension ; Équipe Support: Contention.",
+"Experts Réseau: Contention ; Chefs de projet: Engagement ; Équipe Support: Extension.",
+"Techniciens: Engagement (priorité car neutres) ; Chefs de projet: Extension ; Équipe Support: Contention.",
+"Équipe Support: Extension ; Chefs de projet: Contention ; Experts Réseau: Engagement."
+],
+"e": "Selon la diapositive 16, les Alliés relèvent de l'extension, les Neutres de l'engagement et les Opposants de la contention. De plus, un neutre très influent (comme les Experts Réseau) est prioritaire car son basculement entraîne l'adhésion d'autres acteurs."
+},
+"en": {
+"q": "Analyzing the stakeholder map table provided, what is the correct attribution of interaction strategies (extension, engagement, contention) and which neutral group should be targeted as a priority according to the course?",
+"o": [
+"Network Experts: Engagement (priority due to high influence); Project Managers: Extension; Support Team: Contention.",
+"Network Experts: Contention; Project Managers: Engagement; Support Team: Extension.",
+"Technicians: Engagement (priority because neutral); Project Managers: Extension; Support Team: Contention.",
+"Support Team: Extension; Project Managers: Contention; Network Experts: Engagement."
+],
+"e": "According to slide 16, Allies require extension, Neutrals require engagement, and Opponents require contention. Furthermore, a highly influential neutral (such as Network Experts) is a priority because their shift brings along other stakeholders."
+}
+},
+{
+"k": "m2.p02",
+"t": 180,
+"m": 1,
+"v": {
+"t": "table",
+"side": 1,
+"head": [
+"Agent",
+"Comportement observé"
+],
+"rows": [
+[
+"Agent A",
+{
+"fr": "Continue d'utiliser les fiches papier sans rien dire à son manager",
+"en": "Continues using paper forms without telling their manager"
+}
+],
+[
+"Agent B",
+{
+"fr": "Envoie un e-mail rédigé listant 4 failles ergonomiques du logiciel",
+"en": "Sends a detailed email listing 4 ergonomic flaws of the software"
+}
+],
+[
+"Agent C",
+{
+"fr": "Débranche volontairement le câble réseau pour paralyser le test",
+"en": "Voluntarily unplugs the network cable to freeze testing"
+}
+]
+]
+},
+"fr": {
+"q": "Considérez les comportements des trois agents décrits dans le tableau. Diagnostiquez la forme de résistance de chaque agent et identifiez celui dont la réaction apporte une valeur utile au projet.",
+"o": [
+"Agent A: Inertie ; Agent B: Argumentation (apporte de la valeur utile) ; Agent C: Sabotage.",
+"Agent A: Sabotage ; Agent B: Révolte ; Agent C: Inertie.",
+"Agent A: Argumentation ; Agent B: Inertie (apporte de la valeur utile) ; Agent C: Révolte.",
+"Agent A: Inertie ; Agent B: Révolte ; Agent C: Sabotage (apporte de la valeur utile)."
+],
+"e": "L'agent A fait preuve d'inertie (passive et silencieuse). L'agent B fait de l'argumentation : d'après le cours, ceux qui argumentent sont engagés et fournissent de l'information utile sur les risques ou contraintes. L'agent C réalise un sabotage (action cachée et destructrice)."
+},
+"en": {
+"q": "Consider the behaviors of the three agents described in the table. Diagnose the form of resistance for each agent and identify whose reaction brings useful value to the project.",
+"o": [
+"Agent A: Inertia; Agent B: Argumentation (brings useful value); Agent C: Sabotage.",
+"Agent A: Sabotage; Agent B: Revolt; Agent C: Inertia.",
+"Agent A: Argumentation; Agent B: Inertia (brings useful value); Agent C: Revolt.",
+"Agent A: Inertia; Agent B: Revolt; Agent C: Sabotage (brings useful value)."
+],
+"e": "Agent A demonstrates inertia (passive and silent). Agent B uses argumentation: according to the course, those who argue are still engaged and provide useful information about risks or constraints. Agent C commits sabotage (destructive, hidden action)."
+}
+},
+{
+"k": "m2.p03",
+"t": 180,
+"m": 1,
+"v": {
+"t": "lines",
+"x0": 0,
+"x1": 10,
+"y0": 0,
+"y1": 100,
+"xl": "Temps (mois)",
+"yl": "Performance (%)",
+"series": [
+{
+"name": "Performance",
+"pts": [
+[
+0,
+80
+],
+[
+2,
+40
+],
+[
+4,
+20
+],
+[
+6,
+30
+],
+[
+8,
+60
+],
+[
+10,
+90
+]
+]
+}
+],
+"marks": [
+{
+"x": 1,
+"y": 70,
+"name": "P1"
+},
+{
+"x": 3,
+"y": 30,
+"name": "P2"
+},
+{
+"x": 7,
+"y": 45,
+"name": "P3"
+},
+{
+"x": 9,
+"y": 80,
+"name": "P4"
+}
+]
+},
+"fr": {
+"q": "Sur le graphique représentant la courbe du deuil de Kübler-Ross, quatre points (P1, P2, P3, P4) sont identifiés. Les déclarations associées sont : P1 (« Ils vont abandonner dans un mois »), P2 (« D'accord, mais seulement si je garde l'ancien système en parallèle »), P3 (« Pourquoi pas, profitons de cette option »), P4 (« Le nouveau système est notre standard »). Quelle association phase / rôle du manager est exacte ?",
+"o": [
+"P1: Déni (Choc / INFORMER) ; P2: Marchandage (Remise en question / GUIDER) ; P3: Acceptation (Remobilisation / ENCOURAGER) ; P4: Action (Engagement / RECONNAÎTRE).",
+"P1: Colère (Choc / GUIDER) ; P2: Dépression (Remise en question / INFORMER) ; P3: Négociation (Remobilisation / RECONNAÎTRE) ; P4: Action (Engagement / ENCOURAGER).",
+"P1: Déni (Choc / ENCOURAGER) ; P2: Marchandage (Remise en question / RECONNAÎTRE) ; P3: Acceptation (Remobilisation / GUIDER) ; P4: Action (Engagement / INFORMER).",
+"P1: Marchandage (Remise en question / GUIDER) ; P2: Déni (Choc / INFORMER) ; P3: Action (Engagement / RECONNAÎTRE) ; P4: Acceptation (Remobilisation / ENCOURAGER)."
+],
+"e": "P1 correspond au déni (phase de Choc -> rôle: INFORMER). P2 représente le marchandage avec acceptation sous condition (Remise en question -> rôle: GUIDER). P3 marque l'acceptation et la découverte du sens (Remobilisation -> rôle: ENCOURAGER). P4 est le passage à l'action pérenne (Engagement -> rôle: RECONNAÎTRE)."
+},
+"en": {
+"q": "On the graph representing Kübler-Ross's change curve, four points (P1, P2, P3, P4) are marked. Associated quotes are: P1 ('They will give up in a month'), P2 ('Okay, but only if I keep the old system in parallel'), P3 ('Why not, let's test these new features'), P4 ('The new system is now our standard'). Which phase / manager role association is correct?",
+"o": [
+"P1: Denial (Shock / INFORM); P2: Bargaining (Questioning / GUIDE); P3: Acceptance (Remobilization / ENCOURAGE); P4: Action (Commitment / RECOGNIZE).",
+"P1: Anger (Shock / GUIDE); P2: Depression (Questioning / INFORM); P3: Negotiation (Remobilization / RECOGNIZE); P4: Action (Commitment / ENCOURAGE).",
+"P1: Denial (Shock / ENCOURAGE); P2: Bargaining (Questioning / RECOGNIZE); P3: Acceptance (Remobilization / GUIDE); P4: Action (Commitment / INFORM).",
+"P1: Bargaining (Questioning / GUIDE); P2: Denial (Shock / INFORM); P3: Action (Commitment / RECOGNIZE); P4: Acceptance (Remobilization / ENCOURAGE)."
+],
+"e": "P1 corresponds to denial (Shock phase -> role: INFORM). P2 represents bargaining with conditional acceptance (Questioning -> role: GUIDE). P3 marks acceptance and finding meaning (Remobilization -> role: ENCOURAGE). P4 represents long-term action (Commitment -> role: RECOGNIZE)."
+}
+},
+{
+"k": "m2.p04",
+"t": 150,
+"m": 1,
+"v": {
+"t": "flow",
+"nodes": [
+{
+"id": "n1",
+"c": 0,
+"r": 0,
+"text": "Consultation"
+},
+{
+"id": "n2",
+"c": 1,
+"r": 0,
+"text": "Groupes pilotes"
+},
+{
+"id": "n3",
+"c": 2,
+"r": 0,
+"text": "Ateliers collaboratifs"
+},
+{
+"id": "n4",
+"c": 3,
+"r": 0,
+"text": "Co-construction"
+}
+],
+"edges": [
+{
+"a": "n1",
+"b": "n2"
+},
+{
+"a": "n2",
+"b": "n3"
+},
+{
+"a": "n3",
+"b": "n4"
+}
+]
+},
+"fr": {
+"q": "Un responsable informatique fait intervenir les techniciens pour concevoir ensemble les nouvelles procédures réseau, puis confie le test à une équipe restreinte avant le déploiement général. En vous référant au schéma des formes de participation, quelles formes sont utilisées et quel est leur objectif stratégique selon la diapositive 10 ?",
+"o": [
+"Co-construction (conception conjointe) et Groupes pilotes (test à petite échelle) ; objectif : transformer la résistance en engagement.",
+"Consultation (conception conjointe) et Ateliers collaboratifs (test à petite échelle) ; objectif : supprimer totalement le creux de performance.",
+"Groupes pilotes (conception conjointe) et Co-construction (test à petite échelle) ; objectif : imposer la décision sans contestation possible.",
+"Ateliers collaboratifs uniquement ; objectif : identifier et sanctionner les opposants au projet."
+],
+"e": "La conception conjointe avec ceux qui vivront le changement est la definition de la co-construction. Tester à petite échelle avec une équipe restreinte définit les groupes pilotes. Selon la diapositive 10, le but ultime de l'implication des acteurs est de transformer la résistance en engagement."
+},
+"en": {
+"q": "An IT manager involves technicians to jointly design new network procedures, then assigns testing to a small team before full rollout. Referring to the participation diagram, which forms are used and what is their strategic goal according to slide 10?",
+"o": [
+"Co-construction (joint design) and Pilot groups (small-scale test); objective: transform resistance into commitment.",
+"Consultation (joint design) and Collaborative workshops (small-scale test); objective: completely eliminate the performance dip.",
+"Pilot groups (joint design) and Co-construction (small-scale test); objective: enforce management decision without contestation.",
+"Collaborative workshops only; objective: identify and sanction project opponents."
+],
+"e": "Joint design with those affected by change is co-construction. Small-scale testing with a representative group defines pilot groups. According to slide 10, the strategic goal of stakeholder involvement is to transform resistance into commitment."
+}
+},
+{
+"k": "m2.p04",
+"t": 210,
+"m": 1,
+"v": {
+"t": "table",
+"side": 1,
+"head": [
+"Action",
+"Description du plan de communication"
+],
+"rows": [
+[
+"Action 1",
+{
+"fr": "E-mail unique sans canal de retour (adresse noreply)",
+"en": "Single e-mail with no feedback channel (noreply address)"
+}
+],
+[
+"Action 2",
+{
+"fr": "Document de 45 pages rempli d'acronymes complexes",
+"en": "45-page document full of complex jargon"
+}
+],
+[
+"Action 3",
+{
+"fr": "Discours 'l'humain d'abord' puis suppression du budget formation",
+"en": "'People first' speech followed by training budget suppression"
+}
+],
+[
+"Action 4",
+{
+"fr": "Masquage de la suppression prévue de 2 postes",
+"en": "Hiding the planned suppression of 2 job positions"
+}
+]
+]
+},
+"fr": {
+"q": "Examinez les 4 actions de communication présentées dans le tableau. Associez chaque action au principe de communication du cours (diapositive 12) qu'elle viole directement.",
+"o": [
+"Action 1: Feedback et Répétition ; Action 2: Simplicité ; Action 3: Cohérence ; Action 4: Transparence.",
+"Action 1: Transparence ; Action 2: Feedback ; Action 3: Simplicité ; Action 4: Cohérence.",
+"Action 1: Cohérence ; Action 2: Répétition ; Action 3: Transparence ; Action 4: Simplicité.",
+"Action 1: Simplicité ; Action 2: Cohérence ; Action 3: Feedback ; Action 4: Répétition."
+],
+"e": "Action 1 viole le Feedback (noreply) et la Répétition (e-mail unique). Action 2 viole la Simplicité (45 pages de jargon). Action 3 viole la Cohérence (actes contraires aux paroles). Action 4 viole la Transparence (cacher les mauvaises nouvelles)."
+},
+"en": {
+"q": "Examine the 4 communication actions shown in the table. Match each action with the communication quality from the course (slide 12) that it directly violates.",
+"o": [
+"Action 1: Feedback and Repetition; Action 2: Simplicity; Action 3: Coherence; Action 4: Transparency.",
+"Action 1: Transparency; Action 2: Feedback; Action 3: Simplicity; Action 4: Coherence.",
+"Action 1: Coherence; Action 2: Repetition; Action 3: Transparency; Action 4: Simplicity.",
+"Action 1: Simplicity; Action 2: Coherence; Action 3: Feedback; Action 4: Repetition."
+],
+"e": "Action 1 violates Feedback (noreply) and Repetition (one-off email). Action 2 violates Simplicity (45 pages of jargon). Action 3 violates Coherence (actions contradicting speech). Action 4 violates Transparency (hiding bad news)."
+}
+},
+{
+"k": "m2.p03",
+"t": 210,
+"m": 1,
+"v": {
+"t": "lines",
+"x0": 0,
+"x1": 12,
+"y0": 0,
+"y1": 100,
+"xl": "Temps (mois)",
+"yl": "Performance (%)",
+"series": [
+{
+"name": "Projet A (Sans accompagnement)",
+"pts": [
+[
+0,
+100
+],
+[
+2,
+20
+],
+[
+6,
+20
+],
+[
+12,
+70
+]
+]
+},
+{
+"name": "Projet B (Avec accompagnement)",
+"pts": [
+[
+0,
+100
+],
+[
+1,
+60
+],
+[
+3,
+60
+],
+[
+6,
+100
+]
+]
+}
+]
+},
+"fr": {
+"q": "Comparez la trajectoire des deux projets sur le graphique de performance. Quelle conclusion fondamentale le cours tire-t-il sur l'objectif de la conduite du changement, et quel rôle le manager doit-il adopter pendant la phase 2 (Remise en question) ?",
+"o": [
+"L'accompagnement ne supprime pas le creux mais le rend moins profond et plus court ; en phase 2, le manager doit GUIDER.",
+"L'accompagnement élimine totalement le creux de performance ; en phase 2, le manager doit RECONNAÎTRE.",
+"L'accompagnement garantit une performance constante à 100 % ; en phase 2, le manager doit INFORMER.",
+"Le creux du Projet B est évitable par des sanctions ; en phase 2, le manager doit ENCOURAGER."
+],
+"e": "L'encadré 'Réflexes d'examen' du cours spécifie que le but de l'accompagnement n'est pas d'éviter le creux (phénomène humain normal), mais de le rendre moins profond et plus court. Durant la phase 2 (Remise en question), le rôle managérial prescrit est GUIDER."
+},
+"en": {
+"q": "Compare the trajectory of both projects on the performance graph. What fundamental conclusion does the course draw regarding the goal of change management, and which manager role is required during phase 2 (Questioning)?",
+"o": [
+"Change management does not eliminate the dip but makes it shallower and shorter; in phase 2, the manager must GUIDE.",
+"Change management completely eliminates the performance dip; in phase 2, the manager must RECOGNIZE.",
+"Change management guarantees constant 100% performance; in phase 2, the manager must INFORM.",
+"The dip in Project B is avoidable through sanctions; in phase 2, the manager must ENCOURAGE."
+],
+"e": "The course warning box specifies that the goal of change management is not to avoid the dip (it is human and inevitable), but to make it shallower and shorter. During Phase 2 (Questioning), the prescribed manager role is GUIDE."
+}
+},
+{
+"k": "m2.p06",
+"t": 180,
+"m": 1,
+"v": {
+"t": "lines",
+"x0": 0,
+"x1": 12,
+"y0": 0,
+"y1": 140,
+"series": [
+{
+"name": "Accompagnement 0",
+"pts": [
+[
+0,
+100
+],
+[
+6,
+40
+],
+[
+10,
+100
+],
+[
+12,
+90
+]
+]
+},
+{
+"name": "Accompagnement 90",
+"pts": [
+[
+0,
+100
+],
+[
+3,
+70
+],
+[
+5,
+100
+],
+[
+8,
+120
+]
+]
+}
+],
+"xl": {
+"fr": "Temps (mois)",
+"en": "Time (months)"
+},
+"yl": {
+"fr": "Performance (%)",
+"en": "Performance (%)"
+}
+},
+"fr": {
+"q": "Un responsable de projet analyse les deux courbes de performance issues du simulateur de la conduite du changement. Quelle est la réduction de la profondeur du creux de performance et le gain de temps pour retrouver le niveau initial de 100 % lorsqu'on passe d'un accompagnement de 0 à un accompagnement de 90 ?",
+"o": [
+"Profondeur du creux réduite de 30 points de pourcentage (de 60 % à 30 % d'impact) et temps de retour à 100 % réduit de 5 mois (de t = 10 à t = 5).",
+"Profondeur du creux réduite de 40 points de pourcentage (de 60 % à 20 % d'impact) et temps de retour à 100 % réduit de 3 mois.",
+"Profondeur du creux réduite de 30 points de pourcentage, mais la durée pour retrouver 100 % de performance reste identique à 10 mois.",
+"Profondeur du creux inchangée à 40 %, mais la performance finale est augmentée de 50 points de pourcentage."
+],
+"e": "Sur la courbe sans accompagnement (0), la perte maximale est de 100 % - 40 % = 60 % (creux à 40 %) et le retour à 100 % a lieu à t = 10 mois. Avec l'accompagnement 90, la perte est de 100 % - 70 % = 30 % (creux à 70 %) et le retour à 100 % s'effectue à t = 5 mois. La réduction du creux est donc de 60 - 30 = 30 points de pourcentage et le gain de temps est de 10 - 5 = 5 mois. L'option indiquant 40 points confond le niveau minimal atteint (40 %) avec l'amplitude de la baisse."
+},
+"en": {
+"q": "A project manager analyzes the two performance curves from the change management simulator in the diagram. What is the reduction in maximum performance drop depth and the time gain to recover the initial 100% performance level when moving from support 0 to support 90?",
+"o": [
+"Drop depth reduced by 30 percentage points (from 60% to 30% drop) and time to reach 100% reduced by 5 months (from t = 10 to t = 5).",
+"Drop depth reduced by 40 percentage points (from 60% to 20% drop) and time to reach 100% reduced by 3 months.",
+"Drop depth reduced by 30 percentage points, but the duration to recover 100% performance remains identical at 10 months.",
+"Drop depth unchanged at 40%, but final performance is increased by 50 percentage points."
+],
+"e": "Without support (0), maximum drop is 100% - 40% = 60% (dip at 40%) and recovery to 100% occurs at t = 10 months. With support 90, maximum drop is 100% - 70% = 30% (dip at 70%) and recovery to 100% occurs at t = 5 months. Drop depth reduction is 60 - 30 = 30 percentage points and time gain is 10 - 5 = 5 months. The option stating 40 percentage points confuses the minimum level reached (40%) with the drop magnitude."
+}
+},
+{
+"k": "m2.p06",
+"t": 210,
+"m": 1,
+"v": {
+"t": "table",
+"side": 1,
+"head": [
+"Groupe d'acteurs",
+"Influence",
+"Attitude",
+"Stratégie requise"
+],
+"rows": [
+[
+"G1: Managers de proximité",
+"Forte",
+"Neutre / Réticent",
+"?"
+],
+[
+"G2: Sponsors projet",
+"Forte",
+"Allié",
+"Extension"
+],
+[
+"G3: Employés opposants",
+"Faible",
+"Opposant",
+"?"
+],
+[
+"G4: Relais RH",
+"Forte",
+"Allié",
+"Extension"
+]
+]
+},
+"fr": {
+"q": "À partir du tableau de cartographie des acteurs inspiré du cas NOVALIS, quelle démarche stratégique prioritaire le responsable du changement doit-il adopter pour maximiser l'adhésion globale ?",
+"o": [
+"Traiter G1 (Managers de proximité) en priorité absolue via une stratégie d'engagement avant qu'ils ne deviennent opposants, appliquer l'extension à G2/G4 et la contention à G3.",
+"Traiter G3 (Employés opposants) en priorité absolue via des sanctions immédiates, informer G1 puis ignorer G2 et G4 qui sont déjà acquis.",
+"Mobiliser 100 % du temps sur G2 et G4 par extension, tout en ignorant G1 qui finira par exécuter les ordres de la direction.",
+"Appliquer la stratégie d'extension à G1 et l'engagement à G3, tout en maintenant G2 et G4 en contention pour équilibrer les pouvoirs."
+],
+"e": "Les managers de proximité (G1) ont une forte influence et une attitude neutre/réticente ; ils sont la priorité absolue (engagement) pour éviter qu'ils ne basculent en opposants. La stratégie pour les alliés (G2, G4) est l'extension, et pour les opposants (G3), la contention (écouter, comprendre, convaincre). La sanction n'est pas une stratégie du cours, et ignorer G1 crée une résistance indirecte majeure."
+},
+"en": {
+"q": "Based on the actor mapping table in the diagram adapted from the NOVALIS case, which priority strategic approach should the change manager adopt to maximize overall buy-in?",
+"o": [
+"Treat G1 (Frontline managers) as top priority using an engagement strategy before they become opponents, apply extension to G2/G4, and contention to G3.",
+"Treat G3 (Opposing employees) as top priority through immediate sanctions, inform G1, and ignore G2 and G4 who are already convinced.",
+"Focus 100% of effort on G2 and G4 via extension, while ignoring G1 who will eventually follow executive orders.",
+"Apply extension strategy to G1 and engagement to G3, while keeping G2 and G4 under contention to balance influence."
+],
+"e": "Frontline managers (G1) have high influence and a neutral/reluctant attitude; they are the top priority (engagement) to prevent them from becoming opponents. Allies (G2, G4) require extension, while opponents (G3) require contention (listen, understand, convince). Sanction is not a course strategy, and ignoring G1 creates major indirect resistance."
+}
+},
+{
+"k": "m2.p07",
+"t": 180,
+"m": 1,
+"v": {
+"t": "flow",
+"nodes": [
+{
+"id": "n1",
+"c": 0,
+"r": 0,
+"text": {
+"fr": "Phase 1: Le Choc",
+"en": "Phase 1: Shock"
+}
+},
+{
+"id": "n2",
+"c": 1,
+"r": 0,
+"text": "Rôle X: ?"
+},
+{
+"id": "n3",
+"c": 0,
+"r": 1,
+"text": {
+"fr": "Phase 2: Remise en question",
+"en": "Phase 2: Questioning"
+}
+},
+{
+"id": "n4",
+"c": 1,
+"r": 1,
+"text": "Rôle Y: ?"
+},
+{
+"id": "n5",
+"c": 0,
+"r": 2,
+"text": {
+"fr": "Phase 3: Remobilisation",
+"en": "Phase 3: Remobilization"
+}
+},
+{
+"id": "n6",
+"c": 1,
+"r": 2,
+"text": "Rôle Z: ?"
+},
+{
+"id": "n7",
+"c": 0,
+"r": 3,
+"text": {
+"fr": "Phase 4: L'Engagement",
+"en": "Phase 4: Engagement"
+}
+},
+{
+"id": "n8",
+"c": 1,
+"r": 3,
+"text": "Rôle W: ?"
+}
+],
+"edges": [
+{
+"a": "n1",
+"b": "n2"
+},
+{
+"a": "n3",
+"b": "n4"
+},
+{
+"a": "n5",
+"b": "n6"
+},
+{
+"a": "n7",
+"b": "n8"
+}
+]
+},
+"fr": {
+"q": "Complétez le schéma des rôles du manager le long de la courbe du changement de Kübler-Ross en identifiant l'association exacte des rôles X, Y, Z et W dans l'ordre chronologique des phases.",
+"o": [
+"X : INFORMER, Y : GUIDER, Z : ENCOURAGER, W : RECONNAÎTRE.",
+"X : GUIDER, Y : INFORMER, Z : RECONNAÎTRE, W : ENCOURAGER.",
+"X : INFORMER, Y : ENCOURAGER, Z : GUIDER, W : RECONNAÎTRE.",
+"X : CONVAINCRE, Y : SANCTIONNER, Z : INFORMER, W : VALIDER."
+],
+"e": "Selon les cartes de révision du cours, les 4 rôles du manager le long des 4 phases de la courbe de Kübler-Ross sont, dans l'ordre exact : INFORMER (Phase 1), GUIDER (Phase 2), ENCOURAGER (Phase 3) et RECONNAÎTRE (Phase 4). Les propositions inversant guider et encourager ou introduisant des notions comme convaincre ou sanctionner sont contraires au modèle enseigné."
+},
+"en": {
+"q": "Complete the diagram of manager roles along the Kübler-Ross change curve by identifying the exact association of roles X, Y, Z, and W in chronological phase order.",
+"o": [
+"X: INFORM, Y: GUIDE, Z: ENCOURAGE, W: RECOGNIZE.",
+"X: GUIDE, Y: INFORM, Z: RECOGNIZE, W: ENCOURAGE.",
+"X: INFORM, Y: ENCOURAGE, Z: GUIDE, W: RECOGNIZE.",
+"X: CONVINCE, Y: SANCTION, Z: INFORM, W: VALIDATE."
+],
+"e": "According to the course flashcards, the 4 manager roles along the 4 phases of the Kübler-Ross curve are, in exact order: INFORM (Phase 1), GUIDE (Phase 2), ENCOURAGE (Phase 3), and RECOGNIZE (Phase 4). Options swapping guide and encourage or adding terms like sanction or convince contradict the course model."
+}
+},
+{
+"k": "m2.p07",
+"t": 240,
+"m": 2,
+"v": {
+"t": "bars",
+"x": [
+"D1",
+"D2",
+"D3",
+"D4"
+],
+"series": [
+{
+"name": {
+"fr": "Inertie",
+"en": "Inertia"
+},
+"v": [
+15,
+70,
+10,
+20
+]
+},
+{
+"name": {
+"fr": "Argumentation",
+"en": "Argumentation"
+},
+"v": [
+60,
+10,
+15,
+20
+]
+},
+{
+"name": {
+"fr": "Sabotage",
+"en": "Sabotage"
+},
+"v": [
+5,
+5,
+55,
+10
+]
+}
+],
+"xl": {
+"fr": "Départements",
+"en": "Departments"
+},
+"yl": {
+"fr": "Part des retours d'équipe (%)",
+"en": "Share of team feedback (%)"
+}
+},
+"fr": {
+"q": "Une enquête sur les formes de résistance mesure les comportements dans 4 départements (D1 à D4). À partir du graphique et des concepts du cours, quelles DEUX conclusions de diagnostic et de conduite à tenir sont correctes ?",
+"o": [
+"Le département D1 présente une majorité d'argumentation (60 %), ce qui est une bonne nouvelle car ces salariés sont encore engagés et apportent de l'information utile.",
+"Le département D2 présente une dominance d'inertie (70 %), une forme passive qui ne dit rien et s'avère plus problématique à traiter que l'argumentation de D1.",
+"Le département D1 est le plus dangereux de l'entreprise car l'argumentation constitue la forme de résistance la plus active et cachée.",
+"Le département D2 nécessite une sanction immédiate de l'équipe car l'inertie est définie dans le cours comme une révolte explicite."
+],
+"e": "L'argumentation (60 % dans D1) signale que les salariés sont engagés et fournissent des données pour ajuster le projet (bonne nouvelle). L'inertie (70 % dans D2) est une forme passive silencieuse qui n'apporte aucun retour d'information, la rendant plus difficile à traiter. L'option qualifiant l'argumentation de cachée est fausse (c'est le sabotage qui est actif et caché), et l'inertie n'est pas une révolte à sanctionner."
+},
+"en": {
+"q": "A survey on resistance forms measures behaviors across 4 departments (D1 to D4). Based on the bar chart and course concepts, which TWO diagnostic conclusions and management actions are correct?",
+"o": [
+"Department D1 exhibits majority argumentation (60%), which is good news because these employees are still engaged and provide valuable information.",
+"Department D2 exhibits dominant inertia (70%), a passive form that reveals nothing and is more problematic to handle than D1's argumentation.",
+"Department D1 is the most dangerous because argumentation is defined as the most active and hidden form of resistance.",
+"Department D2 requires immediate team sanctions because inertia is defined in the course as explicit revolt."
+],
+"e": "Argumentation (60% in D1) shows that employees remain engaged and provide constructive information. Inertia (70% in D2) is a passive, silent form that gives no feedback, making it harder to address. The option labeling argumentation as hidden is wrong (sabotage is active and hidden), and inertia is passive, not an explicit revolt to be penalized."
+}
+},
+{
+"k": "m2.p07",
+"t": 150,
+"m": 1,
+"fr": {
+"q": "Dans le cadre d'un projet de migration vers un système de gestion automatisé, le responsable du changement utilise l'outil QQOQCP pour formaliser sa communication. Quelle est la signification exacte du dernier « P » du QQOQCP et quelle cause fondamentale de résistance son traitement permet-il d'éliminer ?",
+"o": [
+"Le dernier P signifie « Pourquoi » ; y répondre permet d'expliciter le sens et les bénéfices attendus, éliminant ainsi le manque de sens.",
+"Le dernier P signifie « Planning » ; y répondre fixe le calendrier précis des jalons, éliminant ainsi la peur de l'échec.",
+"Le dernier P signifie « Prix » ; y répondre détaille le budget financier du projet, éliminant ainsi les mauvaises expériences passées.",
+"Le dernier P signifie « Processus » ; y répondre décrit les workflows techniques, éliminant ainsi la perte de contrôle."
+],
+"e": "Dans le QQOQCP (Quoi, Qui, Où, Quand, Comment, Pourquoi), le dernier P correspond à « Pourquoi ». Il clarifie les raisons d'être du projet et ses bénéfices, ce qui résout directement le « manque de sens » (l'une des 4 causes majeures de résistance avec la peur, la perte de contrôle et les mauvaises expériences). Planning, Prix ou Processus ne font pas partie de l'acronyme QQOQCP du cours."
+},
+"en": {
+"q": "In a migration project to an automated management system, the change manager uses the 5Ws and 1H tool (QQOQCP). What is the exact meaning of the final 'P' in QQOQCP and which fundamental cause of resistance does it eliminate when addressed?",
+"o": [
+"The final P stands for 'Pourquoi' (Why); addressing it clarifies the purpose and expected benefits, thus eliminating the lack of meaning.",
+"The final P stands for 'Planning'; addressing it sets the project schedule, thus eliminating the fear of failure.",
+"The final P stands for 'Prix' (Price/Cost); addressing it details the budget, thus eliminating past bad experiences.",
+"The final P stands for 'Processus' (Process); addressing it describes technical workflows, thus eliminating loss of control."
+],
+"e": "In QQOQCP (Quoi, Qui, Où, Quand, Comment, Pourquoi), the last P is 'Pourquoi' (Why). It gives meaning to the change and clarifies expected benefits, directly tackling 'lack of meaning' (one of the 4 key causes of resistance along with fear, loss of control, and bad experiences). Planning, Price, or Process are not part of the course QQOQCP definition."
+}
+},
+{
+"k": "m2.p08",
+"t": 180,
+"m": 2,
+"fr": {
+"q": "Dans le cas BIOCARE, la direction installe des réunions hebdomadaires, un reporting standardisé et un coordinateur interservices suite à des non-conformités d'audit. Quels DEUX choix qualifient correctement la nature de ce changement et la stratégie de communication amont recommandée ?",
+"o": [
+"Ce changement est principalement un changement organisationnel et managérial.",
+"L'action de communication amont la plus pertinente consiste à expliquer les problèmes actuels de non-conformité et les bénéfices attendus du projet.",
+"Ce changement est un changement uniquement technique d'automatisation des processus.",
+"L'action de communication amont la plus pertinente consiste à envoyer uniquement un e-mail contenant les nouvelles règles applicables sans réunion."
+],
+"e": "Il s'agit d'un changement organisationnel et managérial (modification de la coordination interservices, des processus de travail et des règles de reporting sans introduction de nouvelle technologie). Pour donner du sens et limiter la résistance amont, il faut expliquer les problèmes détectés et les bénéfices attendus. La communication uniquement par e-mail est contraire au cours qui privilégie la transparence, la pédagogie et l'interaction."
+},
+"en": {
+"q": "In the BIOCARE case, management introduces weekly meetings, standardized reporting, and an inter-service coordinator following audit non-conformities. Which TWO choices correctly characterize the nature of this change and the recommended upstream communication strategy?",
+"o": [
+"This change is primarily an organizational and managerial change.",
+"The most relevant upstream communication action is to explain current non-conformity issues and expected benefits of the project.",
+"This change is strictly a technical change focused on process automation.",
+"The most relevant upstream communication action is to broadcast the new rules exclusively via email without meetings."
+],
+"e": "This is an organizational and managerial change (modifying inter-service coordination, workflows, and reporting mechanisms with no new tech). To give meaning and prevent resistance, upstream communication must explain current issues and expected benefits. Email-only communication contradicts the course principles of transparency, meaning, and interaction."
+}
+},
+{
+"k": "m2.p10",
+"t": 150,
+"m": 1,
+"v": {
+"t": "table",
+"side": 1,
+"head": [
+{
+"fr": "Dimension",
+"en": "Dimension"
+},
+{
+"fr": "Avant fusion",
+"en": "Pre-merger"
+},
+{
+"fr": "Cible fusion",
+"en": "Merger target"
+}
+],
+"rows": [
+[
+{
+"fr": "Orientation stratégique",
+"en": "Strategic focus"
+},
+{
+"fr": "Opportunité marché",
+"en": "Market opportunity"
+},
+{
+"fr": "Mutualisation & Coûts",
+"en": "Pooling & Costs"
+}
+],
+[
+{
+"fr": "Culture d'entreprise",
+"en": "Corporate culture"
+},
+{
+"fr": "Deux cultures opposées",
+"en": "Two opposing cultures"
+},
+{
+"fr": "Culture commune (< 1 an)",
+"en": "Common culture (< 1 year)"
+}
+],
+[
+{
+"fr": "Processus & Outils",
+"en": "Processes & Tools"
+},
+{
+"fr": "Autonomie vs Reporting",
+"en": "Autonomy vs Reporting"
+},
+{
+"fr": "Harmonisation globale",
+"en": "Global harmonization"
+}
+]
+]
+},
+"fr": {
+"q": "Au vu du tableau comparatif des dimensions de la fusion SYNERGIA, comment qualifie-t-on principalement la nature du changement engagé par le groupe ?",
+"o": [
+"Un changement stratégique et culturel.",
+"Un changement incrémental (à petits pas).",
+"Un changement uniquement structurel.",
+"Un changement exclusivement technologique."
+],
+"e": "Le changement est motivé par une opportunité de marché (dimension stratégique) et vise la création d'une culture commune à partir de deux entités opposées (dimension culturelle). Il ne s'agit ni de petits pas (changement rapide et profond) ni d'une simple réorganisation administrative ou technique."
+},
+"en": {
+"q": "Based on the comparative matrix of SYNERGIA merger dimensions, how can the nature of the change initiated by the group be primarily qualified?",
+"o": [
+"A strategic and cultural change.",
+"An incremental change (small steps).",
+"A purely structural change.",
+"An exclusively technological change."
+],
+"e": "The change is driven by a market opportunity (strategic dimension) and aims to create a common culture from two contrasting entities (cultural dimension). It is neither incremental (rapid and deep transformation) nor a simple administrative or technical adjustment."
+}
+},
+{
+"k": "m2.p10",
+"t": 180,
+"m": 1,
+"v": {
+"t": "seq",
+"actors": [
+"Direction",
+"Managers Intermédiaires",
+"Équipes"
+],
+"msgs": [
+{
+"a": 0,
+"b": 1,
+"text": {
+"fr": "1. Objectif: Culture commune < 1 an",
+"en": "1. Goal: Common culture < 1 year"
+}
+},
+{
+"a": 1,
+"b": 2,
+"text": {
+"fr": "2. Imposer procédures uniformes",
+"en": "2. Impose uniform procedures"
+}
+},
+{
+"a": 2,
+"b": 1,
+"text": {
+"fr": "3. Turnover & Défiance",
+"en": "3. Turnover & Distrust"
+}
+}
+]
+},
+"fr": {
+"q": "Examinez la séquence de communication déployée à la suite de la fusion. Quelle action corrective immédiate la direction doit-elle appliquer au message n° 2 pour réduire les tensions et l'incertitude ?",
+"o": [
+"Clarifier le projet de fusion et ses bénéfices collectifs plutôt qu'imposer des règles rigides.",
+"Sanctionner immédiatement les comportements non coopératifs pour accélérer la convergence.",
+"Reporter toutes les décisions organisationnelles d'au moins deux ans.",
+"Déclarer ouvertement que les anciennes cultures d'entreprise doivent disparaître."
+],
+"e": "Imposer des procédures uniformes augmente la défiance et l'incertitude. La priorité du management est de donner du sens en clarifiant le projet et ses bénéfices collectifs. Sanctionner ou déprécier l'histoire des entités accentuerait le blocage, tandis que reporter les décisions prolongerait l'incertitude."
+},
+"en": {
+"q": "Examine the communication sequence deployed following the merger. What immediate corrective action should management apply to message #2 to reduce tensions and uncertainty?",
+"o": [
+"Clarify the merger project and its collective benefits rather than imposing rigid rules.",
+"Immediately sanction uncooperative behavior to accelerate convergence.",
+"Postpone all organizational decisions by at least two years.",
+"Openly state that legacy corporate cultures must disappear."
+],
+"e": "Imposing uniform procedures increases distrust and uncertainty. Management's priority is to provide meaning by clarifying the project and its collective benefits. Sanctioning or devaluing legacy cultures worsens resistance, while delaying decisions prolongs uncertainty."
+}
+},
+{
+"k": "m2.p10",
+"t": 150,
+"m": 1,
+"v": {
+"t": "lines",
+"x0": 0,
+"x1": 12,
+"y0": 0,
+"y1": 30,
+"xl": {
+"fr": "Mois après fusion",
+"en": "Months post-merger"
+},
+"yl": {
+"fr": "Taux de turnover profils clés (%)",
+"en": "Key profile turnover rate (%)"
+},
+"series": [
+{
+"name": {
+"fr": "Turnover observé",
+"en": "Observed turnover"
+},
+"pts": [
+[
+0,
+5
+],
+[
+3,
+12
+],
+[
+6,
+19
+],
+[
+9,
+24
+],
+[
+12,
+28
+]
+]
+}
+],
+"hl": [
+{
+"v": 15,
+"name": {
+"fr": "Seuil d'alerte",
+"en": "Alert threshold"
+}
+}
+]
+},
+"fr": {
+"q": "Sur la courbe d'évolution du turnover chez SYNERGIA, le seuil d'alerte critique de 15 % est franchi au bout de 5 mois. Quel est le risque principal pour l'entreprise si la dimension culturelle reste sous-estimée ?",
+"o": [
+"Une perte durable d'engagement et de compétences clés.",
+"Un simple ralentissement temporaire du projet d'intégration.",
+"Une augmentation strictement ponctuelle des coûts de recrutement.",
+"Une complexité administrative accrue sans impact sur le chiffre d'affaires."
+],
+"e": "Un turnover continu des profils clés au-delà du seuil critique détruit le capital de compétences et l'engagement des consultants/experts. Qualifier ce risque de 'simple ralentissement' ou d'impact 'ponctuel' sous-estime gravement la menace sur le cœur de métier de SYNERGIA."
+},
+"en": {
+"q": "On SYNERGIA's turnover trend curve, the critical alert threshold of 15% is crossed after 5 months. What is the main risk for the company if the cultural dimension remains underestimated?",
+"o": [
+"A sustainable loss of engagement and key skills.",
+"A simple temporary slowdown of the integration project.",
+"A strictly one-off increase in recruitment costs.",
+"Increased administrative complexity with no impact on revenue."
+],
+"e": "Continuous key profile turnover past the critical threshold destroys core competence capital and consultant engagement. Qualifying this risk as a 'simple slowdown' or 'one-off' cost severely underestimates the threat to SYNERGIA's core business."
+}
+},
+{
+"k": "m2.p10",
+"t": 120,
+"m": 1,
+"fr": {
+"q": "Lors du séminaire d'intégration de SYNERGIA, la direction cherche à formuler le message prioritaire à transmettre aux 2 000 collaborateurs pour favoriser la cohésion tout en préservant la performance. Quel message doit être porté en priorité ?",
+"o": [
+"« La fusion vise à combiner les forces et expertises des deux entités. »",
+"« Les anciennes cultures doivent disparaître au profit d'un modèle unique. »",
+"« Les objectifs financiers priment sur les méthodes de travail. »",
+"« Les pratiques actuelles sont inefficaces et doivent être remplacées. »"
+],
+"e": "Pour remobiliser les équipes sans nier leur identité, le message doit valoriser la complémentarité ('combiner les forces'). Déclarer que les anciennes cultures doivent disparaître ou que les pratiques actuelles sont inefficaces crée du rejet et dévalorise le travail passé."
+},
+"en": {
+"q": "During SYNERGIA's integration seminar, top management seeks to formulate the priority message to be delivered to the 2,000 employees to foster cohesion while maintaining performance. Which message should be prioritized?",
+"o": [
+"“The merger aims to combine the strengths and expertise of both entities.”",
+"“Legacy cultures must disappear in favor of a single model.”",
+"“Financial targets take precedence over working methods.”",
+"“Current practices are inefficient and must be replaced.”"
+],
+"e": "To re-engage teams without negating their identity, the message must emphasize complementarity ('combine strengths'). Stating that legacy cultures must disappear or that current practices are inefficient causes resentment and devalues past work."
+}
+},
+{
+"k": "m2.p10",
+"t": 180,
+"m": 1,
+"v": {
+"t": "slots",
+"xl": {
+"fr": "Matrice des cultures d'origine",
+"en": "Source culture matrix"
+},
+"head": [
+"SYNERGIA Conseil",
+"SYNERGIA Solutions"
+],
+"rows": [
+{
+"name": {
+"fr": "Culture",
+"en": "Culture"
+},
+"cells": [
+{
+"x": "Résultat",
+"c": 1
+},
+{
+"x": "Reporting",
+"c": 2
+}
+]
+},
+{
+"name": {
+"fr": "Organisation",
+"en": "Organization"
+},
+"cells": [
+{
+"x": "Autonomie",
+"c": 1
+},
+{
+"x": "Hiérarchie",
+"c": 2
+}
+]
+},
+{
+"name": {
+"fr": "Processus",
+"en": "Processes"
+},
+"cells": [
+{
+"x": "Informel",
+"c": 1
+},
+{
+"x": "Formalisé",
+"c": 2
+}
+]
+}
+]
+},
+"fr": {
+"q": "En comparant les profilés culturels de SYNERGIA Conseil et SYNERGIA Solutions présentés dans le tableau, de quelle nature relèvent principalement les blocages constatés lors du regroupement des équipes ?",
+"o": [
+"Des résistances humaines et culturelles.",
+"Des résistances exclusivement techniques.",
+"Des résistances purement conjoncturelles liées au marché.",
+"Des résistances administratives et juridiques."
+],
+"e": "L'affrontement entre une culture de l'autonomie/résultat individuel et une culture du reporting/hiérarchie génère des peurs identitaires et de la défiance. Il s'agit typiquement de résistances humaines et culturelles, et non de problèmes d'outils techniques ou de simple conjoncture."
+},
+"en": {
+"q": "Comparing the cultural profiles of SYNERGIA Conseil and SYNERGIA Solutions shown in the grid, what is the primary nature of the blockages observed during team integration?",
+"o": [
+"Human and cultural resistances.",
+"Exclusively technical resistances.",
+"Purely contextual resistances linked to market conditions.",
+"Administrative and legal resistances."
+],
+"e": "The clash between an autonomy/individual result culture and a reporting/hierarchy culture creates identity fears and distrust. These represent typical human and cultural resistances, rather than technical tool issues or purely external market factors."
+}
+},
+{
+"k": "m3.p02",
+"t": 180,
+"m": 1,
+"v": {
+"t": "table",
+"side": 1,
+"head": [
+{
+"fr": "Force identifiée",
+"en": "Identified Force"
+},
+{
+"fr": "Nature",
+"en": "Nature"
+},
+{
+"fr": "Intensité",
+"en": "Intensity"
+}
+],
+"rows": [
+[
+{
+"fr": "Concurrence des banques en ligne",
+"en": "Online bank competition"
+},
+{
+"fr": "Motrice",
+"en": "Driving"
+},
+"+4"
+],
+[
+{
+"fr": "Nouvelle réglementation de suivi",
+"en": "New tracking regulation"
+},
+{
+"fr": "Motrice",
+"en": "Driving"
+},
+"+3"
+],
+[
+{
+"fr": "Peur de l'outil numérique",
+"en": "Fear of digital tools"
+},
+{
+"fr": "Résistance",
+"en": "Resistance"
+},
+"-4"
+],
+[
+{
+"fr": "Surcharge de travail perçue",
+"en": "Perceived workload overload"
+},
+{
+"fr": "Résistance",
+"en": "Resistance"
+},
+"-3"
+]
+]
+},
+"fr": {
+"q": "Une équipe d'ingénierie réseau étudie le champ de forces de Lewin pour un projet de transformation. L'état initial présente un solde nul (forces motrices = +7, forces de résistance = -7). Pour atteindre un solde cible de +3 en faveur du changement, deux stratégies sont envisagées :<br>- Stratégie A : augmenter les forces motrices de 3 points en accentuant la pression managériale (+10 au total).<br>- Stratégie B : réduire les forces de résistance de 3 points par de la formation et de l'écoute (intensité totale de résistance ramenée à -4).<br><br>Selon le modèle de Lewin, quelle stratégie doit être privilégiée et quelle sera l'intensité de résistance résultante ?",
+"o": [
+"La stratégie B, avec une intensité de résistance ramenée à -4, car elle déplace l'équilibre en générant moins de tension et de conflit.",
+"La stratégie A, avec une intensité motrice de +10, car augmenter la pression est le levier le plus rapide et le plus efficace pour dégeler.",
+"La stratégie B, avec une intensité de résistance maintenant la valeur initiale de -7, car les freins ne peuvent jamais être réduits.",
+"La stratégie A, avec une intensité motrice de +7, car Lewin recommande de ne jamais modifier les forces motrices initiales."
+],
+"e": "Selon le modèle du champ de forces de Lewin, augmenter les forces motrices (Stratégie A) accroît la tension organisationnelle et alimente les résistances. La réduction des forces de résistance (Stratégie B) permet d'obtenir le même solde positif (+3) avec une intensité de résistance abaissée de -7 à -4, déplaçant l'équilibre avec moins de conflit et de tension."
+},
+"en": {
+"q": "A network engineering team evaluates Lewin's force field analysis for a transformation project. The initial state has a zero net balance (driving forces = +7, resistance forces = -7). To reach a target balance of +3 in favor of change, two strategies are considered:<br>- Strategy A: increase driving forces by 3 points by raising managerial pressure (+10 total).<br>- Strategy B: reduce resistance forces by 3 points through training and listening (total resistance intensity reduced to -4).<br><br>According to Lewin's model, which strategy should be prioritized and what will be the resulting resistance intensity?",
+"o": [
+"Strategy B, with a resistance intensity reduced to -4, because it shifts the equilibrium while generating less tension and conflict.",
+"Strategy A, with a driving intensity of +10, because increasing pressure is the fastest and most effective lever to unfreeze.",
+"Strategy B, with a resistance intensity remaining at its initial value of -7, because brakes can never be reduced.",
+"Strategy A, with a driving intensity of +7, because Lewin recommends never altering the initial driving forces."
+],
+"e": "According to Lewin's force field analysis, increasing driving forces (Strategy A) heightens organizational tension and feeds resistance. Reducing resistance forces (Strategy B) achieves the same positive balance (+3) with a lower resistance magnitude reduced from -7 to -4, shifting the equilibrium with less conflict and tension."
+}
+},
+{
+"k": "m3.p04",
+"t": 150,
+"m": 1,
+"v": {
+"t": "table",
+"side": 1,
+"head": [
+{
+"fr": "Élément ADKAR",
+"en": "ADKAR Element"
+},
+{
+"fr": "Score (/5)",
+"en": "Score (/5)"
+},
+{
+"fr": "Constat de terrain",
+"en": "Field observation"
+}
+],
+"rows": [
+[
+"Awareness",
+{
+"fr": "4,5 / 5",
+"en": "4.5 / 5"
+},
+{
+"fr": "Compréhension claire des risques et enjeux",
+"en": "Clear understanding of risks and stakes"
+}
+],
+[
+"Desire",
+{
+"fr": "4,2 / 5",
+"en": "4.2 / 5"
+},
+{
+"fr": "Forte adhésion aux bénéfices individuels",
+"en": "Strong adherence to individual benefits"
+}
+],
+[
+"Knowledge",
+{
+"fr": "4,8 / 5",
+"en": "4.8 / 5"
+},
+{
+"fr": "20h de formation théorique validées",
+"en": "20h of theoretical training validated"
+}
+],
+[
+"Ability",
+{
+"fr": "1,5 / 5",
+"en": "1.5 / 5"
+},
+{
+"fr": "Blocage systématique lors du traitement des cas réels",
+"en": "Systematic blockage during real-world tasks"
+}
+],
+[
+"Reinforcement",
+{
+"fr": "2,0 / 5",
+"en": "2.0 / 5"
+},
+{
+"fr": "Aucun suivi ni valorisation des progrès",
+"en": "No tracking or recognition of progress"
+}
+]
+]
+},
+"fr": {
+"q": "L'analyse des scores ADKAR d'une équipe technique donne les résultats présentés dans le tableau. En appliquant la règle séquentielle du modèle ADKAR (identification du point de blocage), quel est le point de blocage prioritaire et quelle action doit être entreprise par le responsable du projet ?",
+"o": [
+"Le point de blocage est Ability ; l'action prioritaire est d'assurer un accompagnement pratique, du coaching et du soutien sur les premières utilisations réelles.",
+"Le point de blocage est Knowledge ; l'action prioritaire est de rajouter des heures de cours théoriques pour approfondir les manuels d'utilisation.",
+"Le point de blocage est Reinforcement ; l'action prioritaire est de mettre immédiatement en place des primes financières d'incitation.",
+"Le point de blocage est Desire ; l'action prioritaire est d'organiser des réunions d'explication sur le pourquoi du projet."
+],
+"e": "Dans le modèle ADKAR, le premier élément dont la note chute fortement dans l'ordre séquentiel constitue le point de blocage. Ici, les collaborateurs ont la connaissance théorique (Knowledge = 4,8), mais ne savent pas encore faire sur le terrain (Ability = 1,5). L'action corrective est l'accompagnement des premières utilisations et le coaching, et non plus la théorie."
+},
+"en": {
+"q": "The analysis of ADKAR scores for a technical team gives the results shown in the table. Applying the sequential rule of the ADKAR model (identifying the blockage point), what is the priority blockage point and what action should the project manager take?",
+"o": [
+"The blockage point is Ability; the priority action is providing hands-on support, coaching, and assistance during initial real-world use.",
+"The blockage point is Knowledge; the priority action is adding more hours of theoretical courses to review user manuals.",
+"The blockage point is Reinforcement; the priority action is immediately implementing financial incentive bonuses.",
+"The blockage point is Desire; the priority action is organizing explanatory meetings on why the project exists."
+],
+"e": "In the ADKAR model, the first element with a low score in sequential order forms the blockage point. Here, employees possess theoretical knowledge (Knowledge = 4.8), but cannot execute in practice (Ability = 1.5). The required corrective action is hands-on support for initial real-world uses and coaching, rather than additional theory."
+}
+},
+{
+"k": "m3.p05",
+"t": 150,
+"m": 2,
+"fr": {
+"q": "Lors d'une étude comparative des trois modèles de conduite du changement (Lewin, Kotter, ADKAR), quelles DEUX affirmations décrivent avec exactitude le périmètre et les moteurs de ces modèles ?",
+"o": [
+"Kotter s'appuie sur les managers comme relais et traducteurs du changement au quotidien, en utilisant le sentiment d'urgence comme moteur principal.",
+"ADKAR se concentre sur le parcours individuel à travers 5 éléments séquentiels, où le désir personnel (D) constitue le moteur principal.",
+"Lewin considère le niveau individuel comme l'unique échelle d'analyse et ignore totalement les dynamiques de groupe et le champ de forces.",
+"Kotter propose une démarche exclusivement adaptée aux diagnostics individuels de blocage lorsqu'un salarié refuse d'utiliser un logiciel."
+],
+"e": "Les deux propositions exactes reflètent la synthèse du cours : Kotter cible l'organisation via les managers relais avec l'urgence comme moteur, tandis qu'ADKAR cible l'individu à travers 5 éléments avec le désir (D) comme moteur. Lewin analyse les dynamiques collectives/groupes, et ADKAR (non Kotter) est l'outil privilégié pour les diagnostics de blocage individuel."
+},
+"en": {
+"q": "During a comparative analysis of the three change management models (Lewin, Kotter, ADKAR), which TWO statements accurately describe the scope and key engines of these models?",
+"o": [
+"Kotter relies on line managers as daily relays and translators of change, using the sense of urgency as the primary engine.",
+"ADKAR focuses on the individual journey through 5 sequential elements, where personal desire (D) serves as the main engine.",
+"Lewin considers the individual level as the sole scale of analysis, completely ignoring group dynamics and force field analysis.",
+"Kotter provides a framework exclusively tailored to individual blockage diagnostics when an employee refuses to use a software."
+],
+"e": "The two correct statements match the synthesis table: Kotter addresses the organization via line managers driven by urgency, whereas ADKAR addresses the individual through 5 elements driven by personal desire (D). Lewin analyzes group/collective dynamics, and ADKAR (not Kotter) is the model dedicated to individual blockage diagnosis."
+}
+},
+{
+"k": "m3.p03",
+"t": 180,
+"m": 1,
+"v": {
+"t": "lines",
+"x0": 0,
+"x1": 24,
+"y0": 0,
+"y1": 100,
+"xl": {
+"fr": "Temps (mois)",
+"en": "Time (months)"
+},
+"yl": {
+"fr": "Niveau (%)",
+"en": "Level (%)"
+},
+"series": [
+{
+"name": {
+"fr": "Budget / Effort d'accompagnement",
+"en": "Budget / Support effort"
+},
+"pts": [
+[
+0,
+20
+],
+[
+6,
+100
+],
+[
+9,
+0
+],
+[
+24,
+0
+]
+]
+},
+{
+"name": {
+"fr": "Ancrage réel des nouvelles habitudes",
+"en": "Real anchoring of new habits"
+},
+"pts": [
+[
+0,
+0
+],
+[
+6,
+25
+],
+[
+12,
+55
+],
+[
+24,
+95
+]
+]
+}
+],
+"hl": [
+{
+"v": 9,
+"name": {
+"fr": "Arrêt de l'accompagnement (Mois 9)",
+"en": "End of support (Month 9)"
+}
+}
+]
+},
+"fr": {
+"q": "En observant les courbes de suivi d'un projet de transformation réseau conduit selon Kotter, un ingénieur constate que l'accompagnement s'arrête au mois 9 alors que l'ancrage réel des habitudes requiert jusqu'à 24 mois. Selon l'avertissement spécifique du cours sur l'étape 8 (« Ancrer le changement »), quel est le risque principal et le levier managérial d'ancrage requis ?",
+"o": [
+"Le risque est un retour en arrière car les délais d'ancrage sont plus longs que les temps d'accompagnement ; le levier consiste à instaurer de nouvelles règles, rituels, recrutements et indicateurs.",
+"Le risque est une perte du sentiment d'urgence à 9 mois ; le levier consiste à redémarrer immédiatement l'étape 1 en créant une nouvelle plateforme brûlante.",
+"Le risque est la dissolution de la coalition ; le levier consiste à remplacer l'équipe managériale par des consultants externes.",
+"Le risque est l'échec des victoires rapides ; le levier consiste à annuler le projet global pour revenir aux agences pilotes."
+],
+"e": "L'encadré du cours sur l'étape 8 de Kotter souligne expressément : « les délais d'ancrage sont souvent plus longs que les temps d'accompagnement. Si rien ne les ancre (règles, rituels, recrutement, indicateurs), les gens reviennent en arrière ». C'est précisément ce que montre le décalage entre la fin de l'accompagnement (mois 9) et le succès de l'ancrage (mois 24)."
+},
+"en": {
+"q": "Observing the tracking curves of a network transformation project driven by Kotter's model, an engineer notes that support stops at month 9 while the actual anchoring of habits requires up to 24 months. According to the course's specific warning on Step 8 ('Anchor the change'), what is the primary risk and the required managerial lever?",
+"o": [
+"The risk is a regression to old habits because anchoring timeframes are longer than change support timeframes; the required lever is establishing new rules, rituals, recruitment, and key performance indicators.",
+"The risk is a loss of urgency at month 9; the required lever is immediately restarting step 1 by creating a new burning platform.",
+"The risk is the dissolution of the coalition; the required lever is replacing the management team with external consultants.",
+"The risk is the failure of quick wins; the required lever is cancelling the global project to scale back to pilot sites."
+],
+"e": "The course callout on Kotter's step 8 explicitly stresses: 'anchoring timeframes are often longer than change support timeframes. If nothing anchors them (rules, rituals, recruitment, indicators), people revert to old ways.' This directly matches the gap between support end (month 9) and full habit anchoring (month 24)."
+}
+},
+{
+"k": "m3.p01",
+"t": 150,
+"m": 2,
+"fr": {
+"q": "Une question classique d'examen (citée dans le cours à propos de la session 2026) porte sur les points communs entre les trois modèles de conduite du changement (Lewin, Kotter, ADKAR). Quelles DEUX propositions expriment exactement ces points communs et principes fondamentaux enseigné(e)s dans le cours ?",
+"o": [
+"Ils proposent tous une démarche progressive et structurée pour piloter le changement.",
+"Ils partent tous du constat qu'un changement non préparé échoue presque toujours.",
+"Ils imposent tous une approche exclusivement descendante qui supprime le rôle des acteurs du terrain.",
+"Ils considèrent tous le désir individuel (D) comme l'unique point de départ possible de toute transformation."
+],
+"e": "La diapositive 2 et le dialogue d'introduction indiquent clairement : (1) « l'examen 2026 demandait leur point commun : ils proposent tous une démarche progressive et structurée », et (2) la diapositive 2 rappelle que « un changement non préparé échoue presque toujours ». Les modèles ne sont pas tous exclusivement descendants (Lewin s'appuie sur les acteurs) et ne démarrent pas tous par le désir individuel."
+},
+"en": {
+"q": "A classic exam question (cited in the course text regarding the 2026 exam) addresses the common points among the three change management models (Lewin, Kotter, ADKAR). Which TWO statements accurately capture these shared principles taught in the course?",
+"o": [
+"They all offer a progressive and structured approach to guide change.",
+"They all start from the premise that an unprepared change almost always fails.",
+"They all impose an exclusively top-down command approach that eliminates the role of operational actors.",
+"They all consider individual desire (D) as the sole possible starting point for any transformation."
+],
+"e": "Slide 2 and the introductory conversation state: (1) 'the 2026 exam asked for their common point: they all offer a progressive and structured approach', and (2) Slide 2 notes that 'an unprepared change almost always fails'. The models are not all strictly top-down (Lewin leverages operational actors as agents of change) nor do they all start with individual desire."
+}
+},
+{
+"k": "m3.p03",
+"t": 150,
+"m": 1,
+"v": {
+"t": "seq",
+"actors": [
+{
+"fr": "Direction",
+"en": "Execs"
+},
+{
+"fr": "Coalition",
+"en": "Coalition"
+},
+{
+"fr": "Managers",
+"en": "Managers"
+},
+{
+"fr": "Opérationnels",
+"en": "Staff"
+}
+],
+"msgs": [
+{
+"a": 0,
+"b": 1,
+"text": {
+"fr": "1. Diffuser urgence & vision",
+"en": "1. Spread urgency & vision"
+}
+},
+{
+"a": 1,
+"b": 2,
+"text": {
+"fr": "2. Déployer moyens & coaching",
+"en": "2. Deploy resources & coaching"
+}
+},
+{
+"a": 2,
+"b": 3,
+"text": {
+"fr": "3. Inciter à l'action sur le pilote",
+"en": "3. Empower action on pilot site"
+}
+},
+{
+"a": 3,
+"b": 2,
+"text": {
+"fr": "4. Réclamation -40% (Victoire rapide)",
+"en": "4. Complaints -40% (Quick win)"
+}
+},
+{
+"a": 2,
+"b": 0,
+"text": {
+"fr": "5. ?",
+"en": "5. ?"
+}
+}
+]
+},
+"fr": {
+"q": "Le diagramme de séquence illustre la conduite d'un projet de digitalisation de livraison de colis (cas Kotter). Après la remontée d'une victoire rapide à l'Étape 6 (-40% de réclamations après 1 mois sur le site pilote), quelle action correspondant exactement à l'Étape 7 doit figurer au message 5 ?",
+"o": [
+"Consolider les succès en étendant l'expérimentation pilote à l'ensemble des autres sites opérationnels.",
+"Ancrer le changement en supprimant définitivement le budget projet et les formations.",
+"Créer l'urgence en modifiant la vision initiale pour imposer de nouveaux objectifs aux chauffeurs.",
+"Former une nouvelle coalition managériale pour remplacer l'équipe du site pilote."
+],
+"e": "Dans la méthodologie de Kotter, l'Étape 6 consiste à générer des victoires rapides. L'Étape 7 qui la suit directement est « Consolider les succès », dont l'action typique (tableau diapositive 9 et cas résolu) consiste à généraliser l'expérimentation pilote réussie à tous les autres sites."
+},
+"en": {
+"q": "The sequence diagram illustrates a logistics digitalization project managed with Kotter's framework. Following the communication of a quick win at Step 6 (-40% complaints after 1 month on the pilot site), what action matching Step 7 must be placed at message 5?",
+"o": [
+"Consolidate gains by extending the pilot experiment to all remaining operational sites.",
+"Anchor the change by permanently closing project budget and training activities.",
+"Create urgency by altering the initial vision to impose new metrics on drivers.",
+"Form a new managerial coalition to replace the pilot site team."
+],
+"e": "In Kotter's methodology, Step 6 consists of generating short-term wins. Step 7 directly following it is 'Consolidate gains', whose typical action (Slide 9 table and resolved case) is extending the successful pilot experiment across all other sites."
+}
+},
+{
+"k": "m3.p07",
+"t": 180,
+"m": 1,
+"v": {
+"t": "flow",
+"nodes": [
+{
+"id": "s1",
+"c": 0,
+"r": 0,
+"text": "1. Urgence"
+},
+{
+"id": "s2",
+"c": 1,
+"r": 0,
+"text": "2. Coalition"
+},
+{
+"id": "s3",
+"c": 2,
+"r": 0,
+"text": "3. Vision"
+},
+{
+"id": "s4",
+"c": 3,
+"r": 0,
+"text": "4. Communiquer"
+},
+{
+"id": "s5",
+"c": 0,
+"r": 1,
+"text": "?",
+"hl": 1
+},
+{
+"id": "s6",
+"c": 1,
+"r": 1,
+"text": "6. Victoires"
+},
+{
+"id": "s7",
+"c": 2,
+"r": 1,
+"text": "7. Consolider"
+},
+{
+"id": "s8",
+"c": 3,
+"r": 1,
+"text": "8. Ancrer"
+}
+],
+"edges": [
+{
+"a": "s1",
+"b": "s2"
+},
+{
+"a": "s2",
+"b": "s3"
+},
+{
+"a": "s3",
+"b": "s4"
+},
+{
+"a": "s4",
+"b": "s5"
+},
+{
+"a": "s5",
+"b": "s6"
+},
+{
+"a": "s6",
+"b": "s7"
+},
+{
+"a": "s7",
+"b": "s8"
+}
+]
+},
+"fr": {
+"q": "Dans le diagramme représentant le modèle de Kotter, quel est le rôle de l'étape 5 (masquée par « ? ») et quels éléments le manager doit-il y traiter ?",
+"o": [
+"Inciter à l'action / lever les obstacles ; le manager doit y traiter les résistances et les irritants.",
+"Généraliser les victoires rapides ; le manager doit étendre les expérimentations réussies à tout le périmètre.",
+"Ancrer les évolutions ; le manager doit modifier les systèmes de rémunération globale.",
+"Créer le sentiment d'urgence ; le manager doit communiquer la « burning platform » au comité de direction."
+],
+"e": "L'étape 5 du modèle de Kotter est « Inciter à l'action » (ou lever les obstacles). Le cours précise explicitement qu'à cette étape, le manager traite les obstacles en s'attaquant à la fois aux résistances des personnes et aux irritants opérationnels."
+},
+"en": {
+"q": "In the diagram illustrating Kotter's model, what is the role of Step 5 (hidden by '?') and what elements must the manager address during it?",
+"o": [
+"Empower action / remove obstacles; the manager must address both resistance and operational irritants.",
+"Generalize quick wins; the manager must expand successful experiments across the entire scope.",
+"Anchor changes; the manager must overhaul executive compensation packages.",
+"Create a sense of urgency; the manager must communicate the 'burning platform' to the board."
+],
+"e": "Step 5 of Kotter's model is 'Empower action' (or remove obstacles). The course explicitly states that during this step, managers deal with obstacles by addressing both human resistance and operational irritants."
+}
+},
+{
+"k": "m3.p09",
+"t": 240,
+"m": 1,
+"v": {
+"t": "table",
+"side": 1,
+"head": [
+"Élément",
+"Description du cas"
+],
+"rows": [
+[
+"Axe 1",
+"Réorganisation des processus internes"
+],
+[
+"Axe 2",
+"Introduction de nouveaux outils numériques"
+],
+[
+"Axe 3",
+"Évolution des pratiques managériales"
+],
+[
+"Signal 1",
+"Managers : sentiment de perte de légitimité et de contrôle"
+],
+[
+"Signal 2",
+"Équipes : remise en cause des pratiques historiques"
+]
+],
+"hl": [
+[
+3,
+1
+],
+[
+4,
+1
+]
+]
+},
+"fr": {
+"q": "En analysant le tableau récapitulatif du cas d'entreprise, quelles sont les dimensions du changement présentes et quel est le rôle dominant assigné aux managers de proximité ?",
+"o": [
+"Dimensions : technologique, organisationnelle, culturelle et managériale ; Rôle dominant : relais et traducteurs du changement.",
+"Dimensions : technologique, réglementaire, financière et managériale ; Rôle dominant : pilotes stratégiques de la vision.",
+"Dimensions : organisationnelle, réglementaire et culturelle ; Rôle dominant : valides des décisions de la direction générale.",
+"Dimensions : technologique, organisationnelle et réglementaire ; Rôle dominant : opposants actifs au déploiement."
+],
+"e": "Le cas NOVALIS comporte 4 dimensions : technologique (outils numériques), organisationnelle (processus), managériale (pratiques) et culturelle (pratiques historiques remises en cause). La dimension réglementaire est absente. Le rôle dominant des managers est d'être des relais locaux du changement."
+},
+"en": {
+"q": "Analyzing the summary table of the business case, which dimensions of change are present and what is the dominant role assigned to front-line managers?",
+"o": [
+"Dimensions: technological, organizational, cultural, and managerial; Dominant role: relays and translators of change.",
+"Dimensions: technological, regulatory, financial, and managerial; Dominant role: strategic vision leaders.",
+"Dimensions: organizational, regulatory, and cultural; Dominant role: executive decision approvers.",
+"Dimensions: technological, organizational, and regulatory; Dominant role: active resistors to deployment."
+],
+"e": "The NOVALIS case involves 4 dimensions: technological (digital tools), organizational (processes), managerial (practices), and cultural (challenge to historical practices). Regulatory dimension is absent. The dominant role of front-line managers is to act as local change relays."
+}
+},
+{
+"k": "m3.p07",
+"t": 120,
+"m": 1,
+"fr": {
+"q": "Un projet de refonte du système d'information s'achève après 6 mois d'accompagnement. Cependant, un an plus tard, les équipes réutilisent les anciens fichiers Excel. Pourquoi l'étape 8 de Kotter (l'ancrage) est-elle l'une des plus difficiles ?",
+"o": [
+"Parce que les délais d'ancrage culturel sont plus longs que les temps d'accompagnement du projet.",
+"Parce qu'elle impose de supprimer totalement le rôle des managers de proximité.",
+"Parce qu'elle constitue l'étape la plus coûteuse, absorbant 80 % du budget total de transformation.",
+"Parce qu'elle exige le remplacement complet du comité de direction."
+],
+"e": "Le cours (diapositive 9 et cartes de révision) explique que l'étape 8 de Kotter (ancrage) est l'un des points les plus difficiles car « les délais d'ancrage sont plus longs que les temps d'accompagnement ». L'ancrage nécessite une pérennisation comportementale au-delà du calendrier du projet."
+},
+"en": {
+"q": "An IT system redesign project completes after 6 months of change support. However, one year later, teams revert to legacy spreadsheets. Why is Kotter's Step 8 (anchoring) one of the most difficult?",
+"o": [
+"Because cultural anchoring timelines are longer than standard project change support timelines.",
+"Because it mandates the complete elimination of front-line managers' roles.",
+"Because it represents the most expensive phase, absorbing 80% of the total transformation budget.",
+"Because it requires the total replacement of executive leadership."
+],
+"e": "The course text explains that Kotter's Step 8 (anchoring) is particularly difficult because 'anchoring timelines are longer than change support timelines'. Cultural anchoring requires sustaining new behaviors long after formal project support ends."
+}
+},
+{
+"k": "m3.p09",
+"t": 210,
+"m": 2,
+"v": {
+"t": "bars",
+"xl": "Indicateurs managers",
+"yl": "Pourcentage (%)",
+"x": [
+"Rôle clair",
+"Inclusion décisions",
+"Risque résistance"
+],
+"v": [
+20,
+15,
+75
+]
+},
+"fr": {
+"q": "Un audit auprès des managers de proximité donne les résultats affichés dans le graphique. Quelles DEUX actions sont prioritaires pour sécuriser la réussite du projet ?",
+"o": [
+"Clarifier les rôles et responsabilités des managers de proximité.",
+"Associer les managers aux décisions opérationnelles de déploiement.",
+"Accélérer le calendrier de déploiement pour imposer l'urgence.",
+"Réduire les réunions d'information pour limiter les inquiétudes."
+],
+"e": "Selon l'analyse du cas d'examen (Q15), l'urgence absolue pour lever les résistances des managers de proximité consiste à clarifier leurs rôles et responsabilités et à les associer aux décisions opérationnelles. Accélérer ou réduire la communication aggraverait le sentiment d'exclusion."
+},
+"en": {
+"q": "An audit of front-line managers yields the results shown in the chart. Which TWO actions are priority measures to secure project success?",
+"o": [
+"Clarify the roles and responsibilities of front-line managers.",
+"Involve front-line managers in operational deployment decisions.",
+"Accelerate the deployment schedule to force urgency.",
+"Reduce informational meetings to limit employee anxiety."
+],
+"e": "According to the case analysis (Q15), the priority actions to mitigate resistance among front-line managers are clarifying their roles and involving them in decisions. Accelerating or reducing communication would worsen feelings of exclusion."
+}
+},
+{
+"k": "m3.p07",
+"t": 150,
+"m": 1,
+"v": {
+"t": "code",
+"text": "OBJET : Lancement du nouvel outil de supervision réseau\nDATE DE DÉPLOIEMENT : 12 mai\nCONSIGNE : Veuillez installer le client logiciel via l'intranet.\nFORMATION : Un guide utilisateur de 15 pages est joint en PDF.\nSUPPORT : Contacter le guichet d'assistance en cas de bug."
+},
+"fr": {
+"q": "Selon les règles d'une communication proactive du changement (Lewin / cours), quelle composante fondamentale fait défaut dans la note diffusée ?",
+"o": [
+"Le « pourquoi » (donner du sens, présenter les raisons et les bénéfices attendus).",
+"Le « comment » (les modalités techniques et pratiques de mise en œuvre).",
+"Le « quoi » (la désignation de l'outil technique concerné).",
+"Le calendrier des fenêtres de maintenance matérielle."
+],
+"e": "Le cours précise (diapositive 6 du chapitre Modèles et examen 2026 P1 Q1) qu'une communication efficace doit véhiculer le quoi, le comment et le pourquoi. Le message fourni donne le quoi (outil) et le comment (installation, guide), mais omet totalement le pourquoi (le sens, les objectifs et bénéfices)."
+},
+"en": {
+"q": "According to the principles of effective change communication (Lewin / course), which fundamental component is missing from the announcement text?",
+"o": [
+"The 'why' (providing meaning, stating reasons and expected benefits).",
+"The 'how' (technical and operational implementation modalities).",
+"The 'what' (identification of the software tool involved).",
+"The schedule for physical hardware maintenance windows."
+],
+"e": "The course states (Models chapter slide 6 and 2026 exam P1 Q1) that effective communication must address the what, the how, and the why. The text provides the what (tool) and how (installation, guide), but completely omits the why (reasons and benefits)."
+}
+},
+{
+"k": "m3.p07",
+"t": 90,
+"m": 1,
+"fr": {
+"q": "Lors du choix d'une démarche d'accompagnement pour un projet de transformation réseau, quelle est la distinction d'orientation majeure entre les modèles de Lewin, Kotter et ADKAR ?",
+"o": [
+"Lewin met l'accent sur la dynamique du changement, Kotter sur le leadership et la mobilisation collective, et ADKAR sur le parcours individuel.",
+"Lewin s'applique exclusivement aux matériels, Kotter aux logiciels, et ADKAR aux normes de sécurité.",
+"Lewin est centré sur la directivité managériale, Kotter sur les outils informatiques, et ADKAR sur les aspects financiers.",
+"Les trois modèles partagent une focalisation identique et interchangeable sur la formation technique."
+],
+"e": "La diapositive 13 résume clairement la spécificité de chaque modèle : Lewin se concentre sur la dynamique globale du changement (dégel, changement, regel), Kotter sur le leadership et la dynamique collective, et ADKAR sur le cheminement et le point de blocage individuel."
+},
+"en": {
+"q": "When choosing a change approach for a network transformation project, what is the key distinction in emphasis between Lewin, Kotter, and ADKAR models?",
+"o": [
+"Lewin emphasizes change dynamics, Kotter emphasizes leadership and collective mobilization, and ADKAR emphasizes the individual journey.",
+"Lewin applies exclusively to hardware, Kotter to software, and ADKAR to security compliance.",
+"Lewin focuses on directive management, Kotter on IT tools, and ADKAR on financial metrics.",
+"All three models share an identical and interchangeable focus on technical training."
+],
+"e": "Slide 13 summarizes the specific focus of each framework: Lewin focuses on change dynamics (unfreeze, change, refreeze), Kotter on leadership and collective mobilization, and ADKAR on the individual journey and personal blockage points."
+}
+},
+{
+"k": "m3.p10",
+"t": 120,
+"m": 1,
+"v": {
+"t": "flow",
+"nodes": [
+{
+"id": "n1",
+"c": 0,
+"r": 0,
+"text": "1. Urgence"
+},
+{
+"id": "n2",
+"c": 1,
+"r": 0,
+"text": "2. Coalition"
+},
+{
+"id": "n3",
+"c": 2,
+"r": 0,
+"text": "3. Vision"
+},
+{
+"id": "n4",
+"c": 3,
+"r": 0,
+"text": "4. Commun."
+},
+{
+"id": "n5",
+"c": 0,
+"r": 1,
+"text": "5. ?",
+"hl": 1
+},
+{
+"id": "n6",
+"c": 1,
+"r": 1,
+"text": "6. Victoires"
+},
+{
+"id": "n7",
+"c": 2,
+"r": 1,
+"text": "7. Consolider"
+},
+{
+"id": "n8",
+"c": 3,
+"r": 1,
+"text": "8. Culture"
+}
+],
+"edges": [
+{
+"a": "n1",
+"b": "n2"
+},
+{
+"a": "n2",
+"b": "n3"
+},
+{
+"a": "n3",
+"b": "n4"
+},
+{
+"a": "n4",
+"b": "n5"
+},
+{
+"a": "n5",
+"b": "n6"
+},
+{
+"a": "n6",
+"b": "n7"
+},
+{
+"a": "n7",
+"b": "n8"
+}
+]
+},
+"fr": {
+"q": "En examinant le diagramme de flux représentant la démarche de Karim selon les 8 étapes de Kotter, quelle action opérationnelle Karim mène-t-il spécifiquement lors de l'étape 5 (« ? ») ?",
+"o": [
+"Il identifie et élimine les barrières, fournit les ressources nécessaires au staff et demande aux 5 membres de la coalition de lui remonter toute entrave.",
+"Il organise une cérémonie pour exposer l'enquête auprès des clients et la croissance du chiffre d'affaires prévisionnel.",
+"Il définit la structure tarifaire avec Adam et gère la logistique d'achat de matériel avec Meriem.",
+"Il demande à chaque employé de discuter avec les clients pour faire des propositions individuelles de nouveaux services."
+],
+"e": "L'étape 5 chez Kotter correspond à « Inciter à l'action / lever les obstacles ». Dans le texte du TD, Karim passe du temps à identifier et enlever les barrières, s'assurer que les ressources sont disponibles et demande aux 5 employés de lui rapporter toute entrave. La cérémonie est l'étape 7 (ou 6), la définition des rôles est l'étape 2, et la recherche d'idées avec les clients est l'étape 8."
+},
+"en": {
+"q": "Examining the flow diagram representing Karim's approach according to Kotter's 8 steps, which specific operational action does Karim take during Step 5 (\"?\")?",
+"o": [
+"He identifies and removes barriers, provides necessary resources to staff, and requires the 5 coalition members to report any obstacles to him.",
+"He organizes a ceremony to present the customer survey results and projected revenue growth.",
+"He defines the pricing structure with Adam and manages purchasing logistics with Meriem.",
+"He asks each employee to talk to customers and submit individual proposals for new services."
+],
+"e": "Step 5 in Kotter's model is \"Empower Action / Remove Obstacles\". In the case text, Karim spends time identifying and removing barriers, ensuring resources are available, and having the 5 key employees report any impediments. The ceremony is Step 7 (or 6), role assignment is Step 2, and gathering client feedback for new ideas is Step 8."
+}
+},
+{
+"k": "m3.p10",
+"t": 120,
+"m": 1,
+"v": {
+"t": "table",
+"side": 1,
+"head": [
+"#",
+{
+"fr": "Description de l'action",
+"en": "Action Description"
+},
+{
+"fr": "Étape Kotter visée",
+"en": "Intended Kotter Step"
+}
+],
+"rows": [
+[
+"P1",
+{
+"fr": "Discussions clients & propositions individ. de prestations",
+"en": "Client discussions & individ. service proposals"
+},
+{
+"fr": "Étape 8 : Ancrer dans la culture",
+"en": "Step 8: Anchor in Culture"
+}
+],
+[
+"P2",
+{
+"fr": "Réunions quotidiennes de félicitation des paliers",
+"en": "Daily meetings praising completed thresholds"
+},
+{
+"fr": "Étape 8 : Ancrer dans la culture",
+"en": "Step 8: Anchor in Culture"
+}
+],
+[
+"P3",
+{
+"fr": "Nomination de 5 responsables logistique/marketing",
+"en": "Appointing 5 logistics/marketing leaders"
+},
+{
+"fr": "Étape 7 : Consolider",
+"en": "Step 7: Consolidate Gains"
+}
+],
+[
+"P4",
+{
+"fr": "Réunion d'alerte sur le risque de faillite",
+"en": "Warning meeting on bankruptcy risk"
+},
+{
+"fr": "Étape 3 : Créer une vision",
+"en": "Step 3: Create Vision"
+}
+]
+]
+},
+"fr": {
+"q": "Sur la base du tableau présentant 4 propositions managériales, quelle proposition correspond exactement à l'Étape 8 (« Ancrer dans la culture ») selon le modèle de Kotter appliqué au cas de la station de lavage ?",
+"o": [
+"La proposition P1, car inciter le personnel à échanger avec la clientèle et à proposer individuellement de nouveaux services transforme l'innovation continue en un mode de fonctionnement permanent.",
+"La proposition P2, car féliciter quotidiennement les employés garantit l'ancrage culturel par le biais de primes financières court terme.",
+"La proposition P3, car la centralisation des pouvoirs décisionnels auprès de 5 responsables établit une culture d'entreprise hiérarchique pérenne.",
+"La proposition P4, car maintenir un sentiment de peur de la faillite auprès du staff constitue le principal levier culturel à long terme."
+],
+"e": "Selon la correction du TD, l'Étape 8 (Ancrer dans la culture) est matérialisée par la demande de Karim à son staff de discuter avec les clients et d'émettre individuellement des idées de nouvelles prestations : « l'innovation devient une manière de fonctionner ». La proposition P1 résume exactement ce mécanisme."
+},
+"en": {
+"q": "Based on the table presenting 4 managerial proposals, which proposal exactly matches Step 8 (\"Anchor in culture\") according to Kotter's model applied to the car wash case?",
+"o": [
+"Proposal P1, because encouraging staff to interact with clients and individually propose new services turns continuous innovation into a permanent operational mindset.",
+"Proposal P2, because daily praise guarantees cultural embedding through short-term monetary incentives.",
+"Proposal P3, because centralizing decision authority among 5 leaders creates a lasting hierarchical culture.",
+"Proposal P4, because maintaining fear of bankruptcy among staff serves as the main long-term cultural driver."
+],
+"e": "According to the TD solution, Step 8 (Anchor in culture) is realized when Karim asks his staff to talk to customers and generate proposals for new services individually: \"innovation becomes a way of operating\". Proposal P1 accurately captures this mechanism."
+}
+},
+{
+"k": "m4.p07",
+"t": 150,
+"m": 1,
+"v": {
+"t": "flow",
+"nodes": [
+{
+"id": "p1",
+"c": 0,
+"r": 0,
+"text": "Phase 1: Diagnostic"
+},
+{
+"id": "p2",
+"c": 1,
+"r": 0,
+"text": "Phase 2: Stratégie"
+},
+{
+"id": "p3",
+"c": 2,
+"r": 0,
+"text": "Phase 3: Pilotage"
+},
+{
+"id": "p4",
+"c": 3,
+"r": 0,
+"text": "Phase 4: Célébration"
+},
+{
+"id": "d1",
+"c": 0,
+"r": 1,
+"text": "1. Contact client"
+},
+{
+"id": "d2",
+"c": 0,
+"r": 2,
+"text": "2. Collecte info"
+},
+{
+"id": "d3",
+"c": 0,
+"r": 3,
+"text": "3. Analyse causes"
+},
+{
+"id": "d4",
+"c": 0,
+"r": 4,
+"text": "4. Solutions et choix"
+}
+],
+"edges": [
+{
+"a": "p1",
+"b": "p2"
+},
+{
+"a": "p2",
+"b": "p3"
+},
+{
+"a": "p3",
+"b": "p4"
+},
+{
+"a": "p1",
+"b": "d1"
+}
+]
+},
+"fr": {
+"q": "Examinez le schéma retraçant les 4 phases d'un projet de changement et les 4 étapes du diagnostic. Quelle proposition distingue correctement les étapes du diagnostic des phases du projet et identifie l'emplacement de l'action « identifier les résistances et les dénouer » ?",
+"o": [
+"« Célébration du changement » est la Phase 4 du projet et non une étape du diagnostic ; « identifier et dénouer les résistances » appartient à la Phase 3 (Pilotage).",
+"« Célébration du changement » est l'étape 4 du diagnostic ; « identifier et dénouer les résistances » appartient à la Phase 1 (Diagnostic).",
+"« Contact avec le client » est la Phase 1 du projet, tandis que « Diagnostic » est l'étape 1 de CREER.",
+"« Analyse et recherche des causes » est la Phase 3 du projet, tandis que « Pilotage » est l'étape 3 du diagnostic."
+],
+"e": "La diapositive 11 précise que la célébration est la phase 4 du projet global, et non une étape du diagnostic (qui comprend 1. Contact client, 2. Collecte d'information, 3. Analyse des causes, 4. Solutions et choix). La diapositive 7 indique qu'identifier les résistances et les dénouer relève de la Phase 3 (Pilotage)."
+},
+"en": {
+"q": "Examine the diagram showing the 4 phases of a change project and the 4 diagnostic steps. Which statement correctly distinguishes diagnostic steps from project phases and locates the action 'identify and untangle resistance'?",
+"o": [
+"'Celebration of change' is Phase 4 of the project and NOT a diagnostic step; 'identify and untangle resistance' belongs to Phase 3 (Steering).",
+"'Celebration of change' is Step 4 of the diagnosis; 'identify and untangle resistance' belongs to Phase 1 (Diagnosis).",
+"'Client contact' is Phase 1 of the project, while 'Diagnosis' is Step 1 of CREER.",
+"'Analysis and cause research' is Phase 3 of the project, while 'Steering' is Step 3 of diagnosis."
+],
+"e": "Slide 11 specifies that celebration is Phase 4 of the overall project, not a step of diagnosis (which includes 1. Client contact, 2. Information collection, 3. Cause analysis, 4. Solutions and choice). Slide 7 indicates that identifying and untangling resistance belongs to Phase 3 (Steering)."
+}
+},
+{
+"k": "m4.p07",
+"t": 180,
+"m": 2,
+"v": {
+"t": "bars",
+"xl": {
+"fr": "Source d'information",
+"en": "Information Source"
+},
+"yl": {
+"fr": "Niveau de risque de biais",
+"en": "Bias Risk Level"
+},
+"x": [
+{
+"fr": "Entrevue",
+"en": "Interview"
+},
+{
+"fr": "Document",
+"en": "Document"
+},
+{
+"fr": "Consultant",
+"en": "Consultant"
+}
+],
+"series": [
+{
+"name": {
+"fr": "Désirabilité sociale",
+"en": "Social desirability"
+},
+"v": [
+8,
+1,
+1
+]
+},
+{
+"name": {
+"fr": "Discours officiel",
+"en": "Official discourse"
+},
+"v": [
+1,
+9,
+2
+]
+},
+{
+"name": {
+"fr": "Subjectivité d'interprétation",
+"en": "Subjective interpretation"
+},
+"v": [
+2,
+1,
+8
+]
+}
+]
+},
+"fr": {
+"q": "Lors de la phase de collecte d'information du diagnostic, le consultant doit identifier les biais associés aux différentes méthodes. En vous appuyant sur le graphique et le cours (diapositive 16), quelles DEUX affirmations sont exactes ?",
+"o": [
+"La « désirabilité sociale » est un biais propre aux répondants lors des entrevues.",
+"Le « discours officiel » est un biais inhérent à l'analyse documentaire.",
+"La « désirabilité sociale » est un biais attribuable à la subjectivité du consultant.",
+"L'analyse documentaire est principalement altérée par les pertes de mémoire des répondants."
+],
+"e": "La diapositive 16 liste les biais de la collecte d'information : les entrevues souffrent des biais de mémoire et de désirabilité sociale des répondants ; les documents portent le biais du discours officiel de l'organisation ; et la subjectivité d'interprétation est le biais propre au consultant. Les options 1 et 2 sont donc exactes."
+},
+"en": {
+"q": "During the diagnostic information collection phase, the consultant must identify biases associated with different methods. Based on the chart and slide 16, which TWO statements are correct?",
+"o": [
+"'Social desirability' is a bias specific to respondents during interviews.",
+"'Official discourse' is an inherent bias of document analysis.",
+"'Social desirability' is a bias attributable to consultant subjectivity.",
+"Document analysis is primarily altered by respondent memory loss."
+],
+"e": "Slide 16 details information collection biases: interviews suffer from respondent memory loss and social desirability; documents carry the official discourse bias of the organization; and subjective interpretation is the consultant's own bias. Options 1 and 2 are correct."
+}
+},
+{
+"k": "m4.p08",
+"t": 210,
+"m": 1,
+"v": {
+"t": "flow",
+"nodes": [
+{
+"id": "g",
+"c": 0,
+"r": 0,
+"text": "O. Grunberg (Décideur)"
+},
+{
+"id": "m",
+"c": 1,
+"r": 0,
+"text": "Manager Veolia (Autorité)"
+},
+{
+"id": "ct",
+"c": 2,
+"r": 0,
+"text": "Cadres Transdev (Influence)"
+},
+{
+"id": "et",
+"c": 3,
+"r": 0,
+"text": "Équipes Transdev (Nombre)"
+},
+{
+"id": "ev",
+"c": 1,
+"r": 1,
+"text": "Équipes Veolia (Soutien)"
+}
+],
+"edges": [
+{
+"a": "g",
+"b": "m",
+"text": "Carte blanche"
+},
+{
+"a": "m",
+"b": "ct",
+"text": "Blocage / Rejet",
+"dash": 1
+},
+{
+"a": "ct",
+"b": "et",
+"text": "Relais d'opinion"
+},
+{
+"a": "m",
+"b": "ev",
+"text": "Lien direct"
+}
+]
+},
+"fr": {
+"q": "L'analyse synchronique du site d'Issy montre que le manager issu de Veolia possède l'autorité légitime mais est coupé des cadres Transdev qui détiennent l'influence réelle sur le personnel plus ancien et plus nombreux. Quelle combinaison stratégique est recommandée par le cours pour débloquer la situation ?",
+"o": [
+"Combiner « Recentrer sur un objectif commun » (sauver les emplois, réussir la fusion) et « Rendre le système auteur et acteur » (groupes de travail mixtes), avec « Influencer par le réseau » (via Grunberg) en réserve.",
+"Appliquer le principe de rupture « Modifier le processus relationnel » en licenciant immédiatement les cadres Transdev opposants.",
+"Appliquer le principe évolutif « Autoriser le système à s'autoréguler » en laissant les deux clans s'affronter sans intervention pendant 12 mois.",
+"Appliquer le principe de rupture « Déstabiliser le système » en transférant le manager Veolia à Nanterre et en fermant le site d'Issy."
+],
+"e": "Dans la résolution du cas Veolia Transdev, faire accepter directement le chef (objectif n) créerait de la résistance (piège du contenu). La stratégie recommandée associe des principes évolutifs : recentrer sur l'objectif commun (emplois, introduction en bourse) et rendre le système auteur et acteur en associant les cadres Transdev à la réorganisation du site."
+},
+"en": {
+"q": "Synchronic analysis of the Issy site shows the Veolia manager holds formal authority but is cut off from Transdev cadres who hold real influence over older, more numerous staff. Which strategic combination is recommended by the course to resolve this deadlock?",
+"o": [
+"Combine 'Refocus on a common goal' (save jobs, succeed merger) and 'Make the system author and actor' (mixed workgroups), with 'Influence through network' (via Grunberg) as backup.",
+"Apply the rupture principle 'Modify relational process' by immediately firing opposing Transdev cadres.",
+"Apply the evolutionary principle 'Allow system self-regulation' by letting both clans collide without management intervention for 12 months.",
+"Apply the rupture principle 'Destabilize system' by transferring the Veolia manager to Nanterre and closing the Issy site."
+],
+"e": "In the Veolia Transdev case solution, directly forcing acceptance of the manager (objective n) triggers resistance. The course solution combines evolutionary principles: refocusing on a common goal (jobs, IPO) and making the system author and actor by involving Transdev cadres in designing the site organization."
+}
+},
+{
+"k": "m4.p09",
+"t": 180,
+"m": 1,
+"v": {
+"t": "table",
+"side": 1,
+"head": [
+"Donnée du cas Total",
+"Valeur / Description factuelle"
+],
+"rows": [
+[
+"Suppressions d'emplois",
+"550 postes en France (malgré 13,9 Md€ de bénéfices)"
+],
+[
+"Personnes concernées",
+"620 personnes à Dunkerque (dont 260 sous-traitants)"
+],
+[
+"Échéances clés",
+"8 janvier (Conseil d'entreprise), 13 janvier (Appel grève nationale)"
+],
+[
+"Diagnostic des salariés",
+"« On veut savoir. La date du 8 janvier est trop tardive »"
+]
+]
+},
+"fr": {
+"q": "Examinez le tableau récapitulatif des données de l'examen 2024 (grève chez Total Dunkerque). Quelle proposition formule avec exactitude l'objectif n, l'objectif n+1 et le diagnostic fondamental tiré des déclarations syndicales ?",
+"o": [
+"Objectif n : arrêter la grève ; Objectif n+1 : rétablir le dialogue social en informant et associant les salariés ; Diagnostic : problème majeur de rétention et de déficit d'information.",
+"Objectif n : fermer la raffinerie de Dunkerque ; Objectif n+1 : supprimer 550 emplois ; Diagnostic : manque de moyens financiers.",
+"Objectif n : avancer le Conseil d'entreprise au 8 janvier ; Objectif n+1 : bloquer l'accès aux médias ; Diagnostic : incompétence des sous-traitants.",
+"Objectif n : lancer une grève nationale le 13 janvier ; Objectif n+1 : porter les bénéfices au-delà de 13,9 Md€ ; Diagnostic : excès de communication."
+],
+"e": "Dans le cadrage du cas Total (examen 2024), la direction demande d'arrêter la grève (objectif n). L'objectif n+1 consiste à rétablir le dialogue social et la confiance. La citation des salariés (« On veut savoir... ») constitue le diagnostic : le problème clé est l'absence d'information transmise par la direction aux équipes."
+},
+"en": {
+"q": "Examine the summary table of data from the 2024 exam (strike at Total Dunkirk). Which option accurately states objective n, objective n+1, and the fundamental diagnosis derived from union statements?",
+"o": [
+"Objective n: stop the strike; Objective n+1: restore social dialogue by informing and involving employees; Diagnosis: major problem of information withholding and deficit.",
+"Objective n: close the Dunkirk refinery; Objective n+1: eliminate 550 jobs; Diagnosis: lack of financial resources.",
+"Objective n: move Works Council forward to Jan 8; Objective n+1: block media access; Diagnosis: subcontractor incompetence.",
+"Objective n: launch national strike on Jan 13; Objective n+1: push profits beyond 13.9 billion €; Diagnosis: excessive communication."
+],
+"e": "In the framing of the Total case (2024 exam), management asks to stop the strike (objective n). Objective n+1 is restoring social dialogue and trust. The strikers' quote ('We want to know...') provides the diagnosis: the root problem is an information deficit from management."
+}
+},
+{
+"k": "m4.p07",
+"t": 120,
+"m": 1,
+"fr": {
+"q": "Dans la démarche CREER développée dans le cours, que désignent exactement les cinq lettres de l'acronyme, quelle est la spécificité de la dernière étape et comment le cadrage articule-t-il les objectifs ?",
+"o": [
+"Cadrer, Représenter, Élaborer, Engager, Réguler ; Réguler est une étape transversale ; le cadrage passe de l'objectif n à n+1 en posant la question « Pourquoi ? / Pour quoi faire ? ».",
+"Créer, Relancer, Évaluer, Expliquer, Récompenser ; Récompenser est l'étape transversale ; le cadrage passe de n à n+1 en posant « Combien ? ».",
+"Comprendre, Réagir, Élaborer, Engager, Réguler ; Comprendre est l'étape transversale ; le cadrage passe de n à n+1 en posant « Comment ? ».",
+"Cadrer, Représenter, Évaluer, Engager, Réguler ; Évaluer est l'étape transversale ; le cadrage passe de n à n+1 en identifiant les biais des répondants."
+],
+"e": "La diapositive 8 et la fiche de révision définissent CREER : Cadrer, Représenter, Élaborer, Engager, plus Réguler qui est une étape transversale. La diapositive 11 confirme que le passage de l'objectif n à n+1 s'effectue en posant la question « Pourquoi ? / Pour quoi faire ? »."
+},
+"en": {
+"q": "In the CREER framework presented in the course, what do the five letters stand for, what is special about the last step, and how does framing articulate objectives?",
+"o": [
+"Cadrer (Frame), Représenter (Represent), Élaborer (Elaborate), Engager (Engage), Réguler (Regulate); Réguler is a transversal step; framing moves from objective n to n+1 by asking 'Why? / For what purpose?'.",
+"Créer, Relancer, Évaluer, Expliquer, Récompenser; Récompenser is the transversal step; framing moves from n to n+1 by asking 'How much?'.",
+"Comprendre, Réagir, Élaborer, Engager, Réguler; Comprendre is the transversal step; framing moves from n to n+1 by asking 'How?'.",
+"Cadrer, Représenter, Évaluer, Engager, Réguler; Évaluer is the transversal step; framing moves from n to n+1 by identifying respondent biases."
+],
+"e": "Slide 8 and review cards define CREER: Cadrer, Représenter, Élaborer, Engager, plus Réguler as a transversal step. Slide 11 confirms moving from objective n to n+1 is done by asking 'Why? / For what purpose?'."
+}
+},
+{
+"k": "m4.p11",
+"t": 180,
+"m": 1,
+"v": {
+"t": "table",
+"side": 1,
+"head": [
+"",
+{
+"fr": "Valeur 2005",
+"en": "2005 Value"
+},
+{
+"fr": "Valeur calculée",
+"en": "Calculated value"
+}
+],
+"rows": [
+[
+{
+"fr": "Bénéfice net (baisse de 21,4 %)",
+"en": "Net profit (21.4% drop)"
+},
+"103 M€",
+"?"
+],
+[
+{
+"fr": "Budget R&D (1,5 % du CA)",
+"en": "R&D budget (1.5% of sales)"
+},
+"50 M€",
+"-"
+],
+[
+{
+"fr": "Chiffre d'affaires (CA)",
+"en": "Total Turnover (CA)"
+},
+"-",
+"?"
+]
+],
+"hl": [
+[
+0,
+2
+],
+[
+2,
+2
+]
+]
+},
+"fr": {
+"q": "À partir des données financières 2005 de SEB figurant dans le tableau, calculez le bénéfice net de l'entreprise pour l'année 2004 ainsi que le chiffre d'affaires (CA) total estimé sur la base du budget R&D.",
+"o": [
+"131,04 M€ pour le bénéfice net 2004 et 3 333,33 M€ pour le chiffre d'affaires.",
+"125,04 M€ pour le bénéfice net 2004 et 750,00 M€ pour le chiffre d'affaires.",
+"81,04 M€ pour le bénéfice net 2004 et 5 000,00 M€ pour le chiffre d'affaires.",
+"131,04 M€ pour le bénéfice net 2004 et 333,33 M€ pour le chiffre d'affaires."
+],
+"e": "Bénéfice 2004 = 103 M€ / (1 - 0,214) = 103 / 0,786 = 131,04 M€. Chiffre d'affaires = 50 M€ / 0,015 = 3 333,33 M€. Les mauvaises réponses résultent d'erreurs d'application de pourcentage (ex: ajouter 21,4 % directement à 103 M€) ou d'erreurs d'échelle sur le calcul du CA."
+},
+"en": {
+"q": "Based on SEB's 2005 financial data presented in the table, calculate the net profit for 2004 and the estimated total turnover (CA) derived from the R&D budget.",
+"o": [
+"131.04 M€ for 2004 net profit and 3,333.33 M€ for total turnover.",
+"125.04 M€ for 2004 net profit and 750.00 M€ for total turnover.",
+"81.04 M€ for 2004 net profit and 5,000.00 M€ for total turnover.",
+"131.04 M€ for 2004 net profit and 333.33 M€ for total turnover."
+],
+"e": "2004 Net profit = 103 M€ / (1 - 0.214) = 103 / 0.786 = 131.04 M€. Total turnover = 50 M€ / 0.015 = 3,333.33 M€. Wrong options stem from misapplying percentage calculations (e.g., adding 21.4% directly to 103 M€) or scale errors on the turnover formula."
+}
+},
+{
+"k": "m4.p12",
+"t": 150,
+"m": 1,
+"v": {
+"t": "flow",
+"nodes": [
+{
+"id": "a",
+"c": 0,
+"r": 0,
+"text": {
+"fr": "M. Jeanlez (Demandeur)",
+"en": "M. Jeanlez (Requester)"
+}
+},
+{
+"id": "b",
+"c": 1,
+"r": 0,
+"text": {
+"fr": "Obj n: Formation communication",
+"en": "Obj n: Communication training"
+}
+},
+{
+"id": "c",
+"c": 2,
+"r": 0,
+"text": {
+"fr": "Obj n+1: ?",
+"en": "Obj n+1: ?"
+},
+"hl": 1
+},
+{
+"id": "d",
+"c": 3,
+"r": 0,
+"text": {
+"fr": "Obj n+2: Ligne 2013 (70 M€)",
+"en": "Obj n+2: Line 2013 (70 M€)"
+}
+}
+],
+"edges": [
+{
+"a": "a",
+"b": "b",
+"text": ""
+},
+{
+"a": "b",
+"b": "c",
+"text": ""
+},
+{
+"a": "c",
+"b": "d",
+"text": ""
+}
+]
+},
+"fr": {
+"q": "Examinez l'enchaînement des objectifs du projet de la ligne de raffinage dans le schéma. Quel est le véritable objectif n+1, et pourquoi la demande initiale d'action (formation à la communication) présente-t-elle une incohérence stratégique avec cet objectif ?",
+"o": [
+"L'objectif n+1 est d'améliorer la coordination entre les personnes impliquées ; la formation ne permet pas de l'atteindre car le demandeur est lui-même l'obstacle relationnel qu'il refuse de voir.",
+"L'objectif n+1 est de réduire le budget de 30 % à 50 % ; la formation est inefficace car elle ne s'adresse qu'au fournisseur sous-traitant Jobert.",
+"L'objectif n+1 est de reporter le délai d'un mois ; l'incohérence vient du fait que la formation demande 6 mois d'organisation.",
+"L'objectif n+1 est de remplacer M. Charlet ; l'incohérence vient du fait que le directeur de la raffinerie s'y oppose fermement."
+],
+"e": "Selon l'analyse de cadrage officielle, l'objectif n+1 est d'améliorer la coordination entre les intervenants. La formation demandée par M. Jeanlez (objectif n) est inadaptée car elle ne résoudra pas l'exclusion relationnelle dans laquelle il s'est placé lui-même."
+},
+"en": {
+"q": "Examine the objective sequence for the refining line project shown in the diagram. What is the actual goal n+1, and why is there a strategic misfit between the initial request (communication training) and goal n+1?",
+"o": [
+"Goal n+1 is to improve coordination between involved actors; training will not achieve it because the requester himself is the relational obstacle he ignores.",
+"Goal n+1 is to cut the budget by 30% to 50%; training is ineffective because it targets subcontractor Jobert only.",
+"Goal n+1 is to delay the schedule by one month; the misfit arises because organizing training takes 6 months.",
+"Goal n+1 is to replace M. Charlet; the misfit comes from the refinery director strictly opposing any staffing change."
+],
+"e": "According to the official framing framework, goal n+1 is improving coordination among actors. M. Jeanlez's training request (goal n) is a strategic misfit because it fails to address his own relational exclusion from the project flow."
+}
+},
+{
+"k": "m4.p11",
+"t": 180,
+"m": 2,
+"v": {
+"t": "table",
+"side": 1,
+"head": [
+{
+"fr": "Axe stratégique",
+"en": "Strategic axis"
+},
+{
+"fr": "Diagnostic / Problème",
+"en": "Diagnostic / Problem"
+},
+{
+"fr": "Action clé",
+"en": "Key Action"
+}
+],
+"rows": [
+[
+{
+"fr": "1. Marchés émergents",
+"en": "1. Emerging markets"
+},
+{
+"fr": "Pas de croissance UE, coûts élevés",
+"en": "No EU growth, high costs"
+},
+"?"
+],
+[
+{
+"fr": "4. Transversalité & partenariats",
+"en": "4. Transversality & partnerships"
+},
+"?",
+{
+"fr": "Équipes mixtes, Krups/Nestlé",
+"en": "Mixed teams, Krups/Nestlé"
+}
+]
+],
+"hl": [
+[
+0,
+2
+],
+[
+1,
+1
+]
+]
+},
+"fr": {
+"q": "Consultez le tableau synthétisant le plan stratégique de SEB. Sélectionne les DEUX propositions correctes qui complètent exactement les cases d'action et de diagnostic manquantes.",
+"o": [
+"Pour la stratégie 1, l'action clé est la prise de contrôle de Supor en Chine et la délocalisation en Asie de l'assemblage de l'entrée de gamme.",
+"Pour la stratégie 4, le problème identifié est que les trouvailles ne débouchent pas toujours sur de vrais produits et qu'il existe des querelles de susceptibilité entre chercheurs et marketing.",
+"Pour la stratégie 1, l'action clé est la fermeture totale de tous les sites d'assemblage en France et le transfert de 100 % de la R&D en Chine.",
+"Pour la stratégie 4, le problème identifié réside dans l'expiration des brevets des friteuses à une cuillère d'huile.",
+"Pour la stratégie 1, l'action clé est le rachat exclusif de la marque Moulinex en 2001."
+],
+"e": "Les actions de la stratégie 1 incluent la prise de contrôle de Supor (numéro 1 chinois) et la délocalisation de l'assemblage entrée de gamme (bouilloires, grille-pains). Le diagnostic de la stratégie 4 pointe le blocage des innovations industrielles et les frictions chercheurs/marketing."
+},
+"en": {
+"q": "Consult the table summarizing SEB's strategic plan. Select the TWO correct statements completing the missing action and diagnostic cells.",
+"o": [
+"For Strategy 1, the key action is taking control of Supor in China and offshoring entry-level product assembly to Asia.",
+"For Strategy 4, the diagnostic problem is that innovations do not always reach market product stage and friction exists between researchers and marketing.",
+"For Strategy 1, the key action is closing all French assembly sites and transferring 100% of R&D to China.",
+"For Strategy 4, the diagnostic problem identified is the expiration of 1-spoon oil fryer patents.",
+"For Strategy 1, the key action is the exclusive buyout of the Moulinex brand in 2001."
+],
+"e": "Strategy 1 actions explicitly involve acquiring control of Supor (China #1) and offshoring entry-level assembly. Strategy 4 diagnostic highlights research findings failing to become commercial products due to research vs. marketing friction."
+}
+},
+{
+"k": "m4.p11",
+"t": 180,
+"m": 1,
+"v": {
+"t": "table",
+"side": 1,
+"head": [
+{
+"fr": "Produit remastérisé",
+"en": "Remastered product"
+},
+{
+"fr": "Prix unitaire (€)",
+"en": "Unit price (€)"
+},
+{
+"fr": "Donnée commerciale",
+"en": "Commercial data"
+}
+],
+"rows": [
+[
+{
+"fr": "Bouilloire Krups",
+"en": "Krups kettle"
+},
+"120",
+{
+"fr": "Température contrôlée",
+"en": "Temperature controlled"
+}
+],
+[
+{
+"fr": "Nutricook",
+"en": "Nutricook"
+},
+"200",
+{
+"fr": "Haut de gamme",
+"en": "Premium range"
+}
+],
+[
+{
+"fr": "Friteuse Actifry",
+"en": "Actifry fryer"
+},
+"135",
+{
+"fr": "> 2 millions d'unités vendues",
+"en": "> 2 million units sold"
+}
+]
+],
+"hl": [
+[
+2,
+1
+],
+[
+2,
+2
+]
+]
+},
+"fr": {
+"q": "Sur la base des données présentées dans le tableau pour la stratégie 2 de SEB (« Remastériser les vieux succès »), calculez le chiffre d'affaires minimal généré par la friteuse Actifry et comparez son prix unitaire à celui du Nutricook.",
+"o": [
+"Le chiffre d'affaires minimal généré par l'Actifry est de 270 000 000 € (270 M€), et son prix unitaire est inférieur de 65 € à celui du Nutricook.",
+"Le chiffre d'affaires minimal généré par l'Actifry est de 240 000 000 € (240 M€), et son prix unitaire est supérieur de 15 € à celui de la bouilloire Krups.",
+"Le chiffre d'affaires minimal généré par l'Actifry est de 400 000 000 € (400 M€), et son prix unitaire est égal à celui du Nutricook.",
+"Le chiffre d'affaires minimal généré par l'Actifry est de 135 000 000 € (135 M€), et son prix unitaire est inférieur de 85 € à celui du Nutricook."
+],
+"e": "CA Actifry = 135 € * 2 000 000 = 270 000 000 € (270 M€). Écart avec le Nutricook = 200 € - 135 € = 65 €. L'Actifry est donc bien 65 € moins chère que le Nutricook."
+},
+"en": {
+"q": "Based on the table data regarding SEB's Strategy 2 ('Remastering old classics'), calculate the minimum total revenue generated by the Actifry fryer and compare its unit price to that of the Nutricook.",
+"o": [
+"Minimum revenue generated by Actifry is 270,000,000 € (270 M€), and its unit price is 65 € lower than Nutricook.",
+"Minimum revenue generated by Actifry is 240,000,000 € (240 M€), and its unit price is 15 € higher than the Krups kettle.",
+"Minimum revenue generated by Actifry is 400,000,000 € (400 M€), and its unit price equals Nutricook.",
+"Minimum revenue generated by Actifry is 135,000,000 € (135 M€), and its unit price is 85 € lower than Nutricook."
+],
+"e": "Actifry Revenue = 135 € * 2,000,000 = 270,000,000 € (270 M€). Price difference vs Nutricook = 200 € - 135 € = 65 €. Actifry is exactly 65 € cheaper than Nutricook."
+}
+},
+{
+"k": "m4.p14",
+"t": 210,
+"m": 1,
+"v": {
+"t": "table",
+"side": 1,
+"head": [
+"Pôle d'activité",
+"Part du CA 2007",
+"Part marché FR / Évolution",
+"Variation pôle"
+],
+"rows": [
+[
+"Produits laitiers frais (Yaourts)",
+"60%",
+"40% du pôle en FR",
+"-15% (FR)"
+],
+[
+"Alimentation infantile (Bébé)",
+"20%",
+"Monde",
+"+5%"
+],
+[
+"Eaux conditionnées",
+"15%",
+"Monde",
+"0%"
+],
+[
+"Nutrition médicale",
+"5%",
+"Monde",
+"+8%"
+]
+]
+},
+"fr": {
+"q": "En vous appuyant sur le tableau synthétisant la situation du groupe Danone (CA 2007 = 12 776 M€), calculez l'impact financier net global (en M€) de ces variations sur le chiffre d'affaires du groupe et déterminez le nouveau CA obtenu.",
+"o": [
+"-281,07 M€ (Nouveau CA : 12 494,93 M€)",
+"-459,94 M€ (Nouveau CA : 12 316,06 M€)",
+"-689,90 M€ (Nouveau CA : 12 086,10 M€)",
+"-115,00 M€ (Nouveau CA : 12 661,00 M€)"
+],
+"e": "Calcul pas à pas : 1) Pertes yaourts FR = 12 776 * 0,60 * 0,40 * (-0,15) = -459,936 M€. 2) Gain alimentation infantile = 12 776 * 0,20 * (+0,05) = +127,76 M€. 3) Gain nutrition médicale = 12 776 * 0,05 * (+0,08) = +51,104 M€. 4) Variation nette = -459,936 + 127,76 + 51,104 = -281,072 M€ (soit -281,07 M€). Le nouveau CA est de 12 494,93 M€. L'option 2 oublie la croissance des autres pôles. L'option 3 applique la chute de 15 % à l'ensemble du pôle yaourts mondial."
+},
+"en": {
+"q": "Based on the table summarizing Danone's situation (2007 turnover = 12,776 M€), calculate the overall net financial impact (in M€) of these variations on total turnover and determine the resulting turnover.",
+"o": [
+"-281.07 M€ (New turnover: 12,494.93 M€)",
+"-459.94 M€ (New turnover: 12,316.06 M€)",
+"-689.90 M€ (New turnover: 12,086.10 M€)",
+"-115.00 M€ (New turnover: 12,661.00 M€)"
+],
+"e": "Step-by-step calculation: 1) French yogurt loss = 12,776 * 0.60 * 0.40 * (-0.15) = -459.936 M€. 2) Baby food gain = 12,776 * 0.20 * (+0.05) = +127.76 M€. 3) Medical nutrition gain = 12,776 * 0.05 * (+0.08) = +51.104 M€. 4) Net variation = -459.936 + 127.76 + 51.104 = -281.072 M€ (-281.07 M€). The new turnover is 12,494.93 M€. Option 2 forgets the growth of other sectors. Option 3 applies the 15% drop to the entire global yogurt segment."
+}
+},
+{
+"k": "m4.p13",
+"t": 180,
+"m": 1,
+"v": {
+"t": "flow",
+"nodes": [
+{
+"id": "pdg",
+"c": 0,
+"r": 0,
+"text": {
+"fr": "PDG (Bénévole)",
+"en": "Chairman (Volun.)"
+}
+},
+{
+"id": "dg",
+"c": 1,
+"r": 0,
+"text": "DG Bosseur"
+},
+{
+"id": "edg",
+"c": 2,
+"r": 0,
+"text": {
+"fr": "Épouse DG",
+"en": "CEO's Wife"
+}
+},
+{
+"id": "edga",
+"c": 2,
+"r": 1,
+"text": {
+"fr": "Épouse DGA",
+"en": "Dep. CEO's Wife"
+}
+},
+{
+"id": "dga",
+"c": 1,
+"r": 1,
+"text": "DGA"
+},
+{
+"id": "dm",
+"c": 0,
+"r": 1,
+"text": {
+"fr": "DM (Futur DG)",
+"en": "Mktg Dir. (Fut. CEO)"
+}
+}
+],
+"edges": [
+{
+"a": "dg",
+"b": "edg",
+"text": "Info"
+},
+{
+"a": "edg",
+"b": "edga",
+"text": {
+"fr": "Pression",
+"en": "Pressure"
+},
+"both": 1
+},
+{
+"a": "dga",
+"b": "edga",
+"text": "Info"
+},
+{
+"a": "dga",
+"b": "dg",
+"text": {
+"fr": "Conflit",
+"en": "Conflict"
+},
+"both": 1
+}
+]
+},
+"fr": {
+"q": "Au vu du réseau d'influence et de blocage modélisé dans le schéma, quelle combinaison d'actions permet de déstabiliser le système actuel pour rétablir la prise de décision opérationnelle tout en respectant le cadrage stratégique ?",
+"o": [
+"Nommer immédiatement le DM comme nouveau DG, nommer M. Bosseur conseiller du PDG/futur DG, et imposer une co-décision DM/DGA pendant 1 an.",
+"Organiser un entretien tripartite entre le PDG, M. Bosseur et les deux épouses afin de neutraliser directement le canal d'information informel.",
+"Conserver M. Bosseur au poste de DG pendant 2 ans tout en retirant l'ensemble des prérogatives opérationnelles au DGA.",
+"Proposer la démission immédiate du DGA pour rupture de confidentialité à travers sa relation familiale."
+],
+"e": "Selon la correction officielle, le principe de rupture consiste à déstabiliser le système en sortant M. Bosseur de la ligne décisionnelle directrice (nommé conseiller) et en installant le DM comme DG immédiatement. La co-décision pendant 1 an entre DM et DGA assure la transition. Rencontrer les épouses est expressément exclu par les contraintes (« Il est bien entendu exclu que vous rencontriez nos épouses »), et éviter la démission du DGA avant 12 mois est une contrainte explicite."
+},
+"en": {
+"q": "Based on the influence and deadlock network modeled in the diagram, which combination of actions destabilizes the current system to restore operational decision-making while respecting the strategic framing?",
+"o": [
+"Appoint the Marketing Director (DM) as new CEO immediately, make M. Bosseur Advisor to the Chairman/new CEO, and enforce a 1-year co-decision period between DM and Deputy CEO (DGA).",
+"Organize a three-way interview between Chairman, M. Bosseur and both wives to directly neutralize the informal information channel.",
+"Keep M. Bosseur as CEO for 2 years while stripping all operational authority from the Deputy CEO (DGA).",
+"Request the immediate resignation of the Deputy CEO (DGA) for breach of confidentiality through his family relationship."
+],
+"e": "According to the official correction, the principle of rupture destabilizes the system by shifting M. Bosseur out of the direct decision chain (named Advisor) and appointing DM as CEO immediately. A 1-year co-decision between DM and DGA secures the transition. Meeting the wives is explicitly forbidden by constraints (\"It is out of the question to meet our wives\"), and avoiding the resignation of the DGA for at least 12 months is an explicit constraint."
+}
+},
+{
+"k": "m4.p14",
+"t": 180,
+"m": 1,
+"v": {
+"t": "bars",
+"x": [
+"TV / Radio",
+"Presse",
+"Internet"
+],
+"xl": "Canaux de communication",
+"yl": "% du budget marketing",
+"series": [
+{
+"name": "Avant RESET",
+"v": [
+70,
+28,
+2
+]
+},
+{
+"name": "Après RESET",
+"v": [
+50,
+36,
+14
+]
+}
+]
+},
+"fr": {
+"q": "Sur la base des dépenses de communication illustrées dans le graphique (budget marketing total conservé à 200 M€), calculez l'augmentation budgétaire nette (en M€) attribuée au canal Internet et identifiez la justification stratégique exacte (Situation 3) associée à cette réallocation.",
+"o": [
+"Augmentation de 24 M€ ; objectif : avoir une communication plus ciblée et plus proche du consommateur.",
+"Augmentation de 28 M€ ; objectif : absorber directement les surcoûts engendrés par la stratégie RESET.",
+"Augmentation de 24 M€ ; objectif : imposer la baisse unilatérale des prix dans les filiales étrangères.",
+"Augmentation de 12 M€ ; objectif : supprimer la communication sur les marques phares comme Danette."
+],
+"e": "Calcul : Budget Internet avant = 2 % * 200 M€ = 4 M€. Budget Internet après = 14 % * 200 M€ = 28 M€. La hausse est de 28 - 4 = 24 M€. Sur le plan stratégique (Situation 3 du cas Danone), cette réallocation vise à adopter une politique de communication plus ciblée, plus proche du consommateur et moins exclusivement centrée sur un message santé rigide."
+},
+"en": {
+"q": "Based on the communication expenditures shown in the bar chart (total marketing budget constant at 200 M€), calculate the net monetary increase (in M€) allocated to Internet marketing and identify the exact strategic rationale (Situation 3) linked to this reallocation.",
+"o": [
+"24 M€ increase; objective: implement a more targeted communication closer to consumers.",
+"28 M€ increase; objective: directly absorb the extra costs generated by the RESET strategy.",
+"24 M€ increase; objective: enforce unilateral price drops across foreign subsidiaries.",
+"12 M€ increase; objective: stop communication on core brands like Danette."
+],
+"e": "Calculation: Internet budget before = 2% * 200 M€ = 4 M€. Internet budget after = 14% * 200 M€ = 28 M€. The net increase is 28 - 4 = 24 M€. Strategically (Situation 3 in Danone case), this shift aims for a targeted communication strategy closer to consumers rather than a rigid health-oriented message."
+}
+},
+{
+"k": "m4.p13",
+"t": 150,
+"m": 1,
+"fr": {
+"q": "Dans le cas Assurance-Tourisk, après la mise en place de la stratégie de rupture (nomination du DM comme DG et passage de Bosseur comme conseiller), pourquoi les mesures de 'Régulation' sont-elles indispensables pour valider l'Objectif n+1 ?",
+"o": [
+"Parce que la nouvelle structure nécessite un accompagnement du DGA et du DM pour apprendre à co-décider, renforcé par des actions d'assistance ponctuelles de M. Bosseur.",
+"Parce que le PDG exige une révision mensuelle des statuts juridiques de la mutuelle avant de valider la retraite de Bosseur.",
+"Parce que les régulations visent à licencier le DGA à l'issue d'une période d'essai de 12 mois.",
+"Parce qu'elles permettent de contraindre les épouses à signer un engagement de non-immixion dans les affaires de l'entreprise."
+],
+"e": "Selon la correction officielle du TD 5 (diapositive 8 'Régulations'), la déstabilisation du système doit être stabilisée par deux régulations : des actions ponctuelles d'assistance de M. Bosseur dans son nouveau rôle de conseiller au DM, et un travail d'accompagnement du DGA et du DM pour s'entraîner à travailler ensemble pendant la période de co-décision."
+},
+"en": {
+"q": "In the Assurance-Tourisk case, after applying the rupture strategy (appointing DM as CEO and shifting Bosseur to Advisor), why are the 'Regulation' measures indispensable to validate Objectif n+1?",
+"o": [
+"Because the new structure requires coaching for the DGA and DM to learn co-decision making, supported by periodic assistance from M. Bosseur.",
+"Because the Chairman requires a monthly review of the mutual company bylaws before approving Bosseur's retirement.",
+"Because regulations aim to terminate the Deputy CEO (DGA) after a 12-month trial period.",
+"Because they force the wives to sign a non-interference agreement regarding company business."
+],
+"e": "According to the official TD 5 correction (slide 8 'Regulations'), destabilizing the system requires stabilizing regulations: periodic assistance from M. Bosseur in his advisor role to the new CEO, and coaching/training for both DGA and DM to practice co-deciding together during the 1-year transition."
+}
+}
+]

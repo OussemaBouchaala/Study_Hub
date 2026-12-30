@@ -21,12 +21,12 @@ const T = {
   code(s, l) { return `<pre class="g-code-b" dir="ltr"><code>${esc(tr(s.text, l))}</code></pre>`; },
   // vertical bars: x labels, one or several series
   bars(s, l) {
-    const S = s.series || [{ v: s.v }], n = s.x.length, max = s.max ?? Math.max(...S.flatMap((q) => q.v)) * 1.12, L0 = 50, B = 205, top = S.length > 1 ? 34 : 16, gw = (W - L0 - 8) / n, bw = Math.min(46, gw * .78 / S.length); let b = "";
+    const S = s.series || [{ v: s.v }], n = s.x.length, max = s.max ?? Math.max(...S.flatMap((q) => q.v)) * 1.12, tk = ticks(0, max, 4), L0 = Math.max(50, 26 + Math.max(...tk.map((v) => cw(num(v, l), 12)))), lw = S.length > 1 ? S.map((q) => 34 + cw(tr(q.name, l), 12)) : [], two = lw.reduce((a, c) => a + c, 0) > W - L0 - 6 ? 18 * (S.length - 1) : 0, top = S.length > 1 ? 34 + two : 16, B = 205 + two, gw = (W - L0 - 8) / n, bw = Math.min(46, gw * .78 / S.length); let b = "";
     const Y = (v) => B - (v / max) * (B - top);
-    ticks(0, max, 4).forEach((v) => { b += `<path class="gr" d="M${L0} ${r1(Y(v))}H${W - 6}"/>` + text(L0 - 6, Y(v) + 4, num(v, l), { a: "end", f: 12 }); });
+    tk.forEach((v) => { b += `<path class="gr" d="M${L0} ${r1(Y(v))}H${W - 6}"/>` + text(L0 - 6, Y(v) + 4, num(v, l), { a: "end", f: 12 }); });
     S.forEach((q, k) => q.v.forEach((v, i) => { const x = L0 + gw * (i + .5) - bw * S.length / 2 + k * bw; b += `<rect class="c${k + 1}" x="${r1(x + 1)}" y="${r1(Y(v))}" width="${r1(bw - 2)}" height="${r1(B - Y(v))}" rx="2"/>`; if (s.values !== false && bw > 15) b += text(x + bw / 2, Y(v) - 4, num(v, l), { a: "middle", f: 11, c: "la" }); }));
     const xs = s.x.map((x) => wrap(tr(x, l), gw - 3, 12)), hx = Math.max(...xs.map((x) => x.length)); xs.forEach((x, i) => { b += lines(L0 + gw * (i + .5), B + 16, x, { a: "middle", f: 12, lh: 14 }); });
-    if (S.length > 1) { let x = L0; S.forEach((q, k) => { const t = tr(q.name, l); b += `<rect class="c${k + 1}" x="${x}" y="4" width="12" height="12" rx="2"/>` + text(x + 17, 15, t, { f: 12 }); x += 34 + cw(t, 12); }); }
+    if (S.length > 1) { let x = L0; S.forEach((q, k) => { const t = tr(q.name, l), y = two ? 18 * k : 0; b += `<rect class="c${k + 1}" x="${r1(x)}" y="${4 + y}" width="12" height="12" rx="2"/>` + text(x + 17, 15 + y, t, { f: 12 }); if (!two) x += lw[k]; }); }
     if (s.line != null) b += `<path class="lim" d="M${L0} ${r1(Y(s.line))}H${W - 6}"/>` + (s.lineLabel ? text(W - 8, Y(s.line) - 5, tr(s.lineLabel, l), { a: "end", f: 12, b: 1, c: "la" }) : "");
     let h = B + 14 + hx * 14; if (s.xl) { b += text((L0 + W) / 2, h + 10, tr(s.xl, l), { a: "middle", f: 12.5, b: 1 }); h += 16; } if (s.yl) b += text(12, (B + top) / 2, tr(s.yl, l), { a: "middle", f: 12.5, b: 1, r: -90 });
     return svg(W, h, b, tr(s.alt || s.yl, l));
@@ -34,7 +34,7 @@ const T = {
   // curves: series [{name, pts:[[x,y]], dots}], marks [{x,y,name}], v/h limits
   lines(s, l) {
     const all = s.series.flatMap((q) => q.pts).concat((s.marks || []).map((m) => [m.x, m.y])), x0 = s.x0 ?? Math.min(...all.map((p) => p[0])), x1 = s.x1 ?? Math.max(...all.map((p) => p[0])), y0 = s.y0 ?? Math.min(0, ...all.map((p) => p[1])), y1 = s.y1 ?? Math.max(...all.map((p) => p[1])) * 1.06;
-    const L0 = 54, R0 = W - 14, B = 222, top = 14, X = (v) => L0 + (v - x0) / (x1 - x0) * (R0 - L0), Y = (v) => B - (v - y0) / (y1 - y0) * (B - top); let b = "";
+    const L0 = Math.max(54, 26 + Math.max(...ticks(y0, y1, 5).map((v) => cw(num(v, l), 12)))), R0 = W - 14, B = 222, top = 14, X = (v) => L0 + (v - x0) / (x1 - x0) * (R0 - L0), Y = (v) => B - (v - y0) / (y1 - y0) * (B - top); let b = "";
     ticks(y0, y1, 5).forEach((v) => { b += `<path class="gr" d="M${L0} ${r1(Y(v))}H${R0}"/>` + text(L0 - 6, Y(v) + 4, num(v, l), { a: "end", f: 12 }); });
     ticks(x0, x1, 6).forEach((v) => { b += `<path class="gr" d="M${r1(X(v))} ${top}V${B}"/>` + text(X(v), B + 16, num(v, l), { a: "middle", f: 12 }); });
     b += `<path class="ax" d="M${L0} ${top}V${B}H${R0}"/>`;
@@ -49,14 +49,14 @@ const T = {
   },
   // boxes on a grid (c = column, r = row, from 0; w = columns covered) and arrows
   flow(s, l) {
-    const cols = Math.max(...s.nodes.map((n) => n.c + (n.w || 1))), rows = Math.max(...s.nodes.map((n) => n.r)) + 1, G = cols > 3 ? 26 : cols > 2 ? 34 : 50, CW = (Math.max(W, cols > 3 ? 132 * cols : 0) - 8 - G * (cols - 1)) / cols, WW = CW * cols + G * (cols - 1) + 8, N = {}; let b = mark, y = 6;
+    const cols = Math.max(...s.nodes.map((n) => n.c + (n.w || 1))), rows = Math.max(...s.nodes.map((n) => n.r)) + 1, at = (id) => s.nodes.find((n) => n.id === id), G = Math.max(cols > 3 ? 26 : cols > 2 ? 34 : 50, ...s.edges.map((e) => { const a = at(e.a), z = at(e.b); return e.text && a && z && a.r === z.r && Math.abs(a.c - z.c) === 1 ? Math.min(140, cw(tr(e.text, l), 13.2) + 16) : 0; })), CW = Math.max((Math.max(W, cols > 3 ? 132 * cols : 0) - 8 - G * (cols - 1)) / cols, 84, ...s.nodes.filter((n) => !n.w || n.w < 2).map((n) => Math.max(...tr(n.text, l).split(/\s/).map((x) => cw(x, 13))) + 14)), WW = CW * cols + G * (cols - 1) + 8, N = {}; let b = mark, y = 6;
     const H = Array(rows).fill(38); s.nodes.forEach((n) => { n._w = CW * (n.w || 1) + G * ((n.w || 1) - 1); n._l = wrap(tr(n.text, l), n._w - 16, 13); H[n.r] = Math.max(H[n.r], n._l.length * 16 + 16); }); const Yr = [], gap = Array(rows).fill(28);
     s.edges.forEach((e) => { const a = s.nodes.find((n) => n.id === e.a), z = s.nodes.find((n) => n.id === e.b); if (!a || !z) throw new Error("flow: unknown node " + e.a + "-" + e.b); if (e.text && a.r !== z.r) gap[Math.min(a.r, z.r)] = 40; });
     H.forEach((h, i) => { Yr[i] = y; y += h + gap[i]; }); const HH = y - gap[rows - 1] + 6;
     s.nodes.forEach((n) => { n._x = 4 + n.c * (CW + G); n._y = Yr[n.r]; n._h = H[n.r]; N[n.id] = n; });
-    let lab = ""; s.edges.forEach((e) => {
+    let lab = ""; s.edges.forEach((e, ei) => { const pair = s.edges.findIndex((o) => (o.a === e.a && o.b === e.b) || (o.a === e.b && o.b === e.a)), dup = s.edges.filter((o) => (o.a === e.a && o.b === e.b) || (o.a === e.b && o.b === e.a)).length > 1 ? (pair === ei ? -8 : 8) : 0;
       const a = N[e.a], z = N[e.b], ax = a._x + a._w / 2, ay = a._y + a._h / 2, zx = z._x + z._w / 2, zy = z._y + z._h / 2; let p, m;
-      if (a.r === z.r) { const d = zx > ax ? 1 : -1, x = d > 0 ? a._x + a._w : a._x, X = d > 0 ? z._x : z._x + z._w; if (Math.abs(a.c - z.c) > 1 && s.nodes.some((n) => n.r === a.r && n.c > Math.min(a.c, z.c) && n.c < Math.max(a.c, z.c))) { const yy = a._y + a._h + 14; p = `M${r1(ax)} ${a._y + a._h}V${yy}H${r1(zx)}V${z._y + z._h}`; m = [(ax + zx) / 2, yy - 3]; } else { p = `M${r1(x)} ${r1(ay)}H${r1(X)}`; m = [(x + X) / 2, ay - 6]; } }
+      if (a.r === z.r) { const d = zx > ax ? 1 : -1, x = d > 0 ? a._x + a._w : a._x, X = d > 0 ? z._x : z._x + z._w; if (Math.abs(a.c - z.c) > 1 && s.nodes.some((n) => n.r === a.r && n.c > Math.min(a.c, z.c) && n.c < Math.max(a.c, z.c))) { const yy = a._y + a._h + 14; p = `M${r1(ax)} ${a._y + a._h}V${yy}H${r1(zx)}V${z._y + z._h}`; m = [(ax + zx) / 2, yy - 3]; } else { p = `M${r1(x)} ${r1(ay + dup)}H${r1(X)}`; m = [(x + X) / 2, ay + (dup > 0 ? 21 : dup - 6)]; } }
       else { const d = z.r > a.r ? 1 : -1, y1 = d > 0 ? a._y + a._h : a._y, y2 = d > 0 ? z._y : z._y + z._h; const wide = (n, o) => { const lo = n._x + 10, hi = n._x + n._w - 10; return Math.max(lo, Math.min(hi, o)); }; let sx = ax, ex = zx; if (a._w > z._w) sx = wide(a, zx); else if (z._w > a._w) ex = wide(z, ax);
         const skip = Math.abs(a.r - z.r) > 1 && s.nodes.some((n) => n.r > Math.min(a.r, z.r) && n.r < Math.max(a.r, z.r) && n._x < Math.max(sx, ex) + 4 && n._x + n._w > Math.min(sx, ex) - 4);
         if (skip) { const right = ax >= WW / 2, bx = right ? WW - 2 : 2; const s1 = right ? a._x + a._w : a._x, s2 = right ? z._x + z._w : z._x; p = `M${r1(s1)} ${r1(ay)}H${bx}V${r1(zy)}H${r1(s2)}`; m = [bx + (right ? -4 : 4), (ay + zy) / 2, right ? "end" : "start"]; }
