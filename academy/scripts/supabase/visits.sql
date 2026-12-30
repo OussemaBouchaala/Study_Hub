@@ -1,6 +1,5 @@
 -- Anonymous visit counter of Study Hub Academy. Run once in the Supabase SQL editor.
 -- No name, no e-mail, no IP address: only a random number per browser, the day and the subject.
-create schema if not exists private;
 create table if not exists public.visits (
   day date not null default (now() at time zone 'Africa/Tunis')::date,
   device uuid not null,
@@ -13,9 +12,6 @@ create index if not exists visits_last_seen on public.visits (last_seen);
 alter table public.visits enable row level security;          -- no policy: nobody reads or writes the table directly
 revoke all on public.visits from anon, authenticated;
 
-create table if not exists private.admins (user_id uuid primary key references auth.users (id) on delete cascade);
-alter table private.admins enable row level security;
-
 -- called by every visitor, once a minute while the page is visible
 create or replace function public.ping(d uuid, s text) returns void language plpgsql security definer set search_path = '' as $$
 declare today date := (now() at time zone 'Africa/Tunis')::date;
@@ -27,11 +23,10 @@ begin
   insert into public.visits (day, device, subject) values (today, d, s) on conflict (day, device, subject) do update set last_seen = now();
 end $$;
 
--- admins only
+-- totals only, open to everyone
 create or replace function public.visit_stats() returns json language plpgsql stable security definer set search_path = '' as $$
 declare today date := (now() at time zone 'Africa/Tunis')::date;
 begin
-  if not exists (select 1 from private.admins where user_id = auth.uid()) then raise exception 'not an admin' using errcode = '42501'; end if;
   return json_build_object(
     'now',   (select count(distinct device) from public.visits where last_seen > now() - interval '2 minutes'),
     'today', (select count(distinct device) from public.visits where day = today),
@@ -48,4 +43,4 @@ end $$;
 revoke all on function public.ping(uuid, text) from public, anon, authenticated;
 revoke all on function public.visit_stats() from public, anon, authenticated;
 grant execute on function public.ping(uuid, text) to anon, authenticated;
-grant execute on function public.visit_stats() to authenticated;
+grant execute on function public.visit_stats() to anon, authenticated;
