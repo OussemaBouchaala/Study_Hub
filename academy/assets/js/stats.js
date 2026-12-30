@@ -30,35 +30,51 @@
   }
 
   /* ---------- admin ---------- */
-  var tok = null, timer = null, box = null;
-  try { tok = sessionStorage.getItem("sh_admin"); } catch (e) { /* asked again */ }
-  function keep(t) { tok = t; try { if (t) sessionStorage.setItem("sh_admin", t); else sessionStorage.removeItem("sh_admin"); } catch (e) { /* this page only */ } }
+  /* stays signed in on this browser: the server's pass and its renewal key are kept, never the password (the browser's own password manager can keep that) */
+  var mem = null, timer = null, box = null, AK = "sh_admin";
+  try { sessionStorage.removeItem(AK); } catch (e) { /* old place of the pass */ }
+  function pass() { try { return JSON.parse(localStorage.getItem(AK)) || mem; } catch (e) { return mem; } }
+  function keep(j) { mem = j ? { a: j.access_token, r: j.refresh_token } : null; try { if (mem) localStorage.setItem(AK, JSON.stringify(mem)); else localStorage.removeItem(AK); } catch (e) { /* this page only */ } }
+  /* a renewal key works once: one tab renews at a time, the others take the new pass. Resolves to false when the server refuses it. */
+  function renew(old) {
+    var go = function () {
+      var k = pass(); if (!k) return false; if (k.a !== old) return true;
+      return api("/auth/v1/token?grant_type=refresh_token", { refresh_token: k.r }).then(function (r) {
+        if (r.status >= 500 || r.status === 429) throw 0;
+        return r.json().then(function (j) { if (!r.ok || !j.access_token) return false; keep(j); return true; });
+      });
+    };
+    return navigator.locks ? navigator.locks.request(AK, go) : Promise.resolve().then(go);
+  }
   function el(t, c, x) { var e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; }
   function close() { clearInterval(timer); if (box) box.remove(); box = null; opener.focus(); }
   function open() {
     if (box) return;
     box = el("div", "overlay open ad"); box.setAttribute("role", "dialog"); box.setAttribute("aria-modal", "true"); box.setAttribute("aria-label", T("admin"));
     box.addEventListener("click", function (e) { if (e.target === box) close(); }); box.addEventListener("keydown", function (e) { if (e.key === "Escape") close(); });
-    body.appendChild(box); if (tok) load(); else login("");
+    body.appendChild(box); if (pass()) load(); else login("");
   }
   function card() { box.innerHTML = ""; var c = el("div", "card ad-card"), h = el("div", "ad-head"), x = el("button", "btn", T("close")); x.type = "button"; x.onclick = close; h.appendChild(el("h2", null, T("admin"))); h.appendChild(x); c.appendChild(h); box.appendChild(c); return c; }
   function login(msg) {
     clearInterval(timer); var c = card(), f = el("form", "ad-form"), m, p;
-    [["mail", "text", "username"], ["pass", "password", "current-password"]].forEach(function (x) { var l = el("label", null, T(x[0])), i = el("input"); i.type = x[1]; i.required = true; i.autocomplete = x[2]; i.dir = "ltr"; i.autocapitalize = "none"; i.spellcheck = false; l.appendChild(i); f.appendChild(l); if (x[0] === "mail") m = i; else p = i; });
+    [["mail", "text", "username"], ["pass", "password", "current-password"]].forEach(function (x) { var l = el("label", null, T(x[0])), i = el("input"); i.type = x[1]; i.name = i.id = "ad-" + x[2]; i.required = true; i.autocomplete = x[2]; i.dir = "ltr"; i.autocapitalize = "none"; i.spellcheck = false; l.appendChild(i); f.appendChild(l); if (x[0] === "mail") m = i; else p = i; });
     var er = el("p", "ad-msg", msg); er.setAttribute("role", "alert"); var b = el("button", "btn primary", T("enter")); f.appendChild(er); f.appendChild(b); c.appendChild(f); m.focus();
     f.onsubmit = function (e) {
       e.preventDefault(); b.disabled = true; er.textContent = "";
-      api("/auth/v1/token?grant_type=password", { email: user(m.value), password: p.value }).then(function (r) { return r.json().then(function (j) { if (!r.ok || !j.access_token) { b.disabled = false; er.textContent = r.status >= 500 || r.status === 429 ? T("net") : T("bad"); p.value = ""; return; } keep(j.access_token); load(); }); })
+      api("/auth/v1/token?grant_type=password", { email: user(m.value), password: p.value }).then(function (r) { return r.json().then(function (j) { if (!r.ok || !j.access_token) { b.disabled = false; er.textContent = r.status >= 500 || r.status === 429 ? T("net") : T("bad"); p.value = ""; return; } keep(j); offer(m.value.trim(), p.value); load(); }); })
         .catch(function () { b.disabled = false; er.textContent = T("net"); });
     };
   }
   /* the sign-in service wants an address: a username becomes name@studyhub.example (a domain that cannot exist, no mail is ever sent) */
   function user(v) { v = v.trim().toLowerCase(); return v.indexOf("@") < 0 ? v + "@studyhub.example" : v; }
-  function load() {
-    api("/rest/v1/rpc/visit_stats", {}, tok).then(function (r) {
-      if (!box) return; if (r.status === 401) { keep(null); login(""); return; } if (r.status === 403) { keep(null); login(T("no")); return; } if (!r.ok) throw 0;
+  /* the browser asks "Save password?" (Chrome, Edge; the others ask by themselves) */
+  function offer(u, w) { try { if (window.PasswordCredential) navigator.credentials.store(new PasswordCredential({ id: u, password: w })).catch(function () { /* refused */ }); } catch (e) { /* not available */ } }
+  function load(again) {
+    var k = pass(); if (!k) { if (box) login(""); return; }
+    api("/rest/v1/rpc/visit_stats", {}, k.a).then(function (r) {
+      if (!box) return; if (r.status === 401) { if (again === true) { keep(null); login(""); return; } return renew(k.a).then(function (ok) { if (!ok) keep(null); if (!box) return; if (ok) load(true); else login(""); }); } if (r.status === 403) { keep(null); login(T("no")); return; } if (!r.ok) throw 0;
       return r.json().then(function (s) { if (!box) return; show(s); clearInterval(timer); timer = setInterval(load, 20000); });
-    }).catch(function () { if (box && !box.querySelector(".ad-nums")) login(T("net")); });
+    }).catch(function () { if (!box || box.querySelector(".ad-nums")) return; card().appendChild(el("p", "ad-msg", T("net"))); clearInterval(timer); timer = setInterval(load, 5000); });
   }
   function show(s) {
     var keepTop = box.firstChild ? box.firstChild.scrollTop : 0, c = card(), n = el("div", "ad-nums");
@@ -70,7 +86,7 @@
     t.appendChild(tb); var tw = el("div", "ad-table"); tw.appendChild(t); c.appendChild(tw);
     c.appendChild(el("h3", null, T("days"))); var g = el("div", "ad-days"), mx = Math.max.apply(null, s.days.map(function (d) { return d[1]; }).concat([1])); g.dir = "ltr";
     s.days.forEach(function (d) { var o = el("div"), i = el("i"); i.style.blockSize = Math.round(70 * d[1] / mx) + "px"; o.appendChild(el("b", null, d[1])); o.appendChild(i); o.appendChild(el("span", null, d[0].slice(8) + "/" + d[0].slice(5, 7))); g.appendChild(o); }); c.appendChild(g);
-    c.appendChild(el("p", "ad-note", T("note"))); var q = el("button", "btn", T("out")); q.type = "button"; q.onclick = function () { api("/auth/v1/logout?scope=local", {}, tok).catch(function () { /* the pass expires alone */ }); keep(null); login(""); }; c.appendChild(q);
+    c.appendChild(el("p", "ad-note", T("note"))); var q = el("button", "btn", T("out")); q.type = "button"; q.onclick = function () { var k = pass(); if (k) api("/auth/v1/logout?scope=local", {}, k.a).catch(function () { /* the pass expires alone */ }); keep(null); login(""); }; c.appendChild(q);
     c.scrollTop = keepTop;
   }
   var opener = el("button", "ad-open"); opener.type = "button"; opener.setAttribute("aria-label", T("admin"));
