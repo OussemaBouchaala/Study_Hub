@@ -12,6 +12,27 @@
     catch (e) { return d; }
   }
 
+  /* Video analysis has its own platform (heavy audio and simulations), so this card is only a link to it. */
+  var VISION = {
+    url: "https://visioncraft-academy.vercel.app/",
+    title: { en: "Video Analysis", fr: "Analyse vidéo", aeb: "تحليل الفيديو" },
+    summary: {
+      en: "Segmentation, optical flow, tracking, Kalman and FlowNet: 104 lessons, interactive labs, the real January 2026 exam corrected and 120 practice questions.",
+      fr: "Segmentation, flot optique, suivi, Kalman et FlowNet : 104 leçons, labos interactifs, le vrai examen de janvier 2026 corrigé et 120 QCM d'entraînement.",
+      aeb: "Segmentation، flot optique، suivi، Kalman و FlowNet: 104 دروس، labos تفاعليين، امتحان جانفي 2026 مصلّح و120 QCM للتدريب."
+    },
+    go: { en: "Opens VisionCraft Academy", fr: "Ouvre VisionCraft Academy", aeb: "يحلّ VisionCraft Academy" }
+  };
+  function externalCard(A) {
+    var el = A.el, a = el("a", { "class": "scard reveal", href: VISION.url });
+    a.style.setProperty("--accent", "#7a4a00");
+    var ph = el("div", { "class": "ph" }); ph.style.backgroundColor = "#7a4a00"; ph.style.backgroundImage = "url('" + A.root + "assets/img/photo/analyse_video_card.webp')"; a.appendChild(ph);
+    var bd = el("div", { "class": "bd" }), b = el("b"); b.innerHTML = I.title(VISION.title); bd.appendChild(b);
+    bd.appendChild(el("div", { style: "font-size:.9rem" }, I.tr(VISION.summary)));
+    var sm = el("small"); sm.textContent = I.tr(VISION.go) + " ↗"; bd.appendChild(sm);
+    a.appendChild(bd); return a;
+  }
+
   function renderIndex(host, A) {
     var el = A.el;
     var h1 = el("h1"); h1.textContent = T("home_title"); var hb = el("div", { "class": "home-brand" }); hb.insertAdjacentHTML("beforeend", A.logo(84)); hb.appendChild(h1); host.appendChild(hb);
@@ -44,6 +65,7 @@
       var sm2 = el("small"); sm2.textContent = T("progress_pct", { n: p }) + " | " + T("pages_n", { n: s.sequence.length }); bd.appendChild(sm2);
       a.appendChild(bd); grid.appendChild(a);
     });
+    grid.appendChild(externalCard(A));
     host.appendChild(grid);
   }
 
