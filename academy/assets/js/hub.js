@@ -21,12 +21,13 @@
       fr: "Segmentation, flot optique, suivi, Kalman et FlowNet : 104 leçons, labos interactifs, le vrai examen de janvier 2026 corrigé et 120 QCM d'entraînement.",
       aeb: "Segmentation، flot optique، suivi، Kalman و FlowNet: 104 دروس، labos تفاعليين، امتحان جانفي 2026 مصلّح و120 QCM للتدريب."
     },
+    isNew: { en: "NEW", fr: "NOUVEAU", aeb: "جديد" },
     go: { en: "Opens VisionCraft Academy", fr: "Ouvre VisionCraft Academy", aeb: "يحلّ VisionCraft Academy" }
   };
   function externalCard(A) {
-    var el = A.el, a = el("a", { "class": "scard reveal", href: VISION.url });
+    var el = A.el, a = el("a", { "class": "scard scard-new reveal", href: VISION.url });
     a.style.setProperty("--accent", "#7a4a00");
-    var ph = el("div", { "class": "ph" }); ph.style.backgroundColor = "#7a4a00"; ph.style.backgroundImage = "url('" + A.root + "assets/img/photo/analyse_video_card.webp')"; a.appendChild(ph);
+    var ph = el("div", { "class": "ph" }); ph.style.backgroundColor = "#7a4a00"; ph.style.backgroundImage = "url('" + A.root + "assets/img/photo/analyse_video_card.webp')"; ph.appendChild(el("span", { "class": "new-badge" })).textContent = I.tr(VISION.isNew); a.appendChild(ph);
     var bd = el("div", { "class": "bd" }), b = el("b"); b.innerHTML = I.title(VISION.title); bd.appendChild(b);
     bd.appendChild(el("div", { style: "font-size:.9rem" }, I.tr(VISION.summary)));
     var sm = el("small"); sm.textContent = I.tr(VISION.go) + " ↗"; bd.appendChild(sm);

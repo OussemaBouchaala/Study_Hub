@@ -543,3 +543,11 @@ textarea.ink-note { resize: none; overflow: hidden; outline: 2px solid var(--c);
 .pen-dot { inline-size: var(--d); block-size: var(--d); border-radius: 50%; background: currentColor; }
 @media (max-width: 560px) { .pen-open span { display: none; } .pen-open { inline-size: 50px; block-size: 50px; padding: 0; justify-content: center; } .pen-bar { gap: .1rem .5rem; padding: .4rem .5rem; } .pen-b { inline-size: 38px; } .pen-c { inline-size: 34px; } }
 @media print { .pen-bar, .pen-open { display: none; } }
+
+/* "New" mark on a subject card */
+.scard.scard-new { border: 3px solid #d32f45; box-shadow: 0 0 0 5px rgba(211, 47, 69, .18), 0 14px 34px rgba(211, 47, 69, .28); }
+.scard-new .ph { position: relative; }
+.new-badge { position: absolute; z-index: 2; inset-block-start: 14px; inset-inline-start: 14px; padding: .3rem 1.05rem; border-radius: 999px; background: #c4203a; color: #fff; border: 3px solid #fff; font-weight: 800; font-size: 1.3rem; line-height: 1.35; letter-spacing: .05em; box-shadow: 0 4px 16px rgba(0, 0, 0, .45); animation: new-pop 1.6s ease-in-out infinite; }
+[dir="rtl"] .new-badge { letter-spacing: 0; }
+@keyframes new-pop { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.1); } }
+@media (prefers-reduced-motion: reduce) { .new-badge { animation: none; } }
