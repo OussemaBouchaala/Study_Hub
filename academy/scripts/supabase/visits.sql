@@ -12,11 +12,12 @@ create index if not exists visits_last_seen on public.visits (last_seen);
 alter table public.visits enable row level security;          -- no policy: nobody reads or writes the table directly
 revoke all on public.visits from anon, authenticated;
 
+-- 'video' = VisionCraft Academy (separate site).
 -- called by every visitor, once a minute while the page is visible
 create or replace function public.ping(d uuid, s text) returns void language plpgsql security definer set search_path = '' as $$
 declare today date := (now() at time zone 'Africa/Tunis')::date;
 begin
-  if d is null or s is null or s not in ('home','game','planif','conduite','iot','entrepreneuriat','mobiles','eco','indexation','arch','normes','apprentissage','ethical','devops','cyberops') then return; end if;
+  if d is null or s is null or s not in ('home','game','planif','conduite','iot','entrepreneuriat','mobiles','eco','indexation','arch','normes','apprentissage','ethical','devops','cyberops','video') then return; end if;
   update public.visits set last_seen = now() where day = today and device = d and subject = s;
   if found then return; end if;
   if (select count(*) from public.visits where day = today) > 20000 then return; end if;   -- flood protection

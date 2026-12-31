@@ -5,9 +5,9 @@
   var CFG = window.SHGameNet || {}, I = window.SHI18n, C = window.SHCurriculum, body = document.body;
   if (!CFG.url || !CFG.key) return;
   var W = {
-    fr: { title: "Visiteurs", close: "Fermer", net: "Connexion impossible. Réessayez.", now: "Actifs maintenant", nowCol: "Actifs", today: "Aujourd'hui", week: "7 derniers jours", total: "Depuis le début", subject: "Matière", home: "Accueil et pages communes", game: "Jeu", days: "Visiteurs par jour", note: "Un visiteur = un navigateur. La même personne sur téléphone et ordinateur compte deux fois. Actif = page ouverte dans les 2 dernières minutes." },
-    en: { title: "Visitors", close: "Close", net: "Cannot connect. Try again.", now: "Active now", nowCol: "Active", today: "Today", week: "Last 7 days", total: "Since the start", subject: "Subject", home: "Home and shared pages", game: "Game", days: "Visitors per day", note: "One visitor = one browser. The same person on a phone and a computer counts twice. Active = page open in the last 2 minutes." },
-    aeb: { title: "الزوّار", close: "سكّر", net: "ما نجّمناش نتّصلو. عاود جرّب.", now: "موجودين توّا", nowCol: "توّا", today: "اليوم", week: "آخر 7 أيام", total: "من الأوّل", subject: "المادة", home: "الصفحة الأولى والصفحات المشتركة", game: "اللعبة", days: "الزوّار كل يوم", note: "زائر = متصفّح واحد. نفس الشخص على التليفون والحاسوب يتحسب مرّتين. موجود = الصفحة محلولة في آخر دقيقتين." }
+    fr: { title: "Visiteurs", close: "Fermer", net: "Connexion impossible. Réessayez.", now: "Actifs maintenant", nowCol: "Actifs", today: "Aujourd'hui", week: "7 derniers jours", total: "Depuis le début", subject: "Matière", home: "Accueil et pages communes", game: "Jeu", video: "Analyse vidéo", days: "Visiteurs par jour", note: "Un visiteur = un navigateur. La même personne sur téléphone et ordinateur compte deux fois. Actif = page ouverte dans les 2 dernières minutes." },
+    en: { title: "Visitors", close: "Close", net: "Cannot connect. Try again.", now: "Active now", nowCol: "Active", today: "Today", week: "Last 7 days", total: "Since the start", subject: "Subject", home: "Home and shared pages", game: "Game", video: "Video Analysis", days: "Visitors per day", note: "One visitor = one browser. The same person on a phone and a computer counts twice. Active = page open in the last 2 minutes." },
+    aeb: { title: "الزوّار", close: "سكّر", net: "ما نجّمناش نتّصلو. عاود جرّب.", now: "موجودين توّا", nowCol: "توّا", today: "اليوم", week: "آخر 7 أيام", total: "من الأوّل", subject: "المادة", home: "الصفحة الأولى والصفحات المشتركة", game: "اللعبة", video: "تحليل الفيديو", days: "الزوّار كل يوم", note: "زائر = متصفّح واحد. نفس الشخص على التليفون والحاسوب يتحسب مرّتين. موجود = الصفحة محلولة في آخر دقيقتين." }
   };
   function T(k) { return (W[I.lang] || W.en)[k]; }
   function api(path, data) {
@@ -28,6 +28,9 @@
     var ping = function () { if (document.visibilityState !== "visible") return; var d = device(); if (d) api("/rest/v1/rpc/ping", { d: d, s: where() }).catch(function () { /* next minute */ }); };
     ping(); setInterval(ping, 60000); document.addEventListener("visibilitychange", ping);
   }
+
+  /* the Video Analysis academy is another site: give it the same random number, so one visitor is not counted twice (its page removes it from the address at once) */
+  document.addEventListener("click", function (e) { var a = e.target.closest && e.target.closest('a[href^="https://visioncraft-academy.vercel.app"]'), d = a && device(); if (d) a.href = a.href.split("#")[0] + "#sv=" + d; }, true);
 
   /* ---------- numbers ---------- */
   var timer = null, box = null;
@@ -50,7 +53,7 @@
     var keepTop = box.firstChild ? box.firstChild.scrollTop : 0, c = card(), n = el("div", "ad-nums");
     ["now", "today", "week", "total"].forEach(function (k) { var d = el("div", k === "now" ? "on" : ""); d.appendChild(el("b", null, s[k])); d.appendChild(el("span", null, T(k))); n.appendChild(d); }); c.appendChild(n);
     var t = el("table"), tr = el("tr"); ["subject", "nowCol", "today", "week", "total"].forEach(function (k) { tr.appendChild(el("th", null, T(k))); }); var th = el("thead"); th.appendChild(tr); t.appendChild(th); var tb = el("tbody");
-    C.subjects.map(function (x) { return [x.id, I.tr(x.title)]; }).concat([["game", T("game")], ["home", T("home")]]).map(function (x) { return [x[1], s.subjects[x[0]] || [0, 0, 0, 0]]; })
+    C.subjects.map(function (x) { return [x.id, I.tr(x.title)]; }).concat([["video", T("video")], ["game", T("game")], ["home", T("home")]]).map(function (x) { return [x[1], s.subjects[x[0]] || [0, 0, 0, 0]]; })
       .sort(function (a, b) { return b[1][0] - a[1][0] || b[1][1] - a[1][1] || b[1][3] - a[1][3]; })
       .forEach(function (x) { var r = el("tr"), a = el("td"); I.html(a, x[0]); r.appendChild(a); x[1].forEach(function (v) { r.appendChild(el("td", v ? "" : "z", v)); }); tb.appendChild(r); });
     t.appendChild(tb); var tw = el("div", "ad-table"); tw.appendChild(t); c.appendChild(tw);
